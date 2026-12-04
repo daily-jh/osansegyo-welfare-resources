@@ -1,0 +1,647 @@
+﻿구분,기관ID,기관명,서비스ID,서비스명,홈페이지등록,전화등록,주소등록,등록근거,검수범위
+기관,b45bc16582,오산세교종합사회복지관,,,등록,등록,등록,https://www.osgwc.or.kr/,필드 존재 여부
+서비스,b45bc16582,오산세교종합사회복지관,SVC-00001,사례관리 및 서비스 연계,,,,https://www.osgwc.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,b45bc16582,오산세교종합사회복지관,SVC-00002,가족기능 강화,,,,https://www.osgwc.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,b45bc16582,오산세교종합사회복지관,SVC-00003,지역사회 돌봄 및 주민지원,,,,https://www.osgwc.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,b45bc16582,오산세교종합사회복지관,SVC-00004,주민조직화·자원개발,,,,https://www.osgwc.or.kr/,등록 목록 대조·접수상태 미확인
+기관,36cf6918f3,오산종합사회복지관,,,등록,등록,등록,https://osanwelfare.co.kr/,필드 존재 여부
+서비스,36cf6918f3,오산종합사회복지관,SVC-00005,통합사례관리,,,,https://osanwelfare.co.kr/,등록 목록 대조·접수상태 미확인
+서비스,36cf6918f3,오산종합사회복지관,SVC-00006,가족·아동청소년 프로그램,,,,https://osanwelfare.co.kr/,등록 목록 대조·접수상태 미확인
+서비스,36cf6918f3,오산종합사회복지관,SVC-00007,지역사회보호·주민조직화,,,,https://osanwelfare.co.kr/,등록 목록 대조·접수상태 미확인
+기관,2097512abd,오산남부종합사회복지관,,,등록,등록,등록,https://www.ossw.or.kr/home/,필드 존재 여부
+서비스,2097512abd,오산남부종합사회복지관,SVC-00008,사례관리,,,,https://www.ossw.or.kr/home/,등록 목록 대조·접수상태 미확인
+서비스,2097512abd,오산남부종합사회복지관,SVC-00009,아동·가족서비스,,,,https://www.ossw.or.kr/home/,등록 목록 대조·접수상태 미확인
+서비스,2097512abd,오산남부종합사회복지관,SVC-00010,지역사회보호·나눔,,,,https://www.ossw.or.kr/home/,등록 목록 대조·접수상태 미확인
+기관,438b636f15,오산시 동 행정복지센터,,,등록,미기재,미기재,https://www.osan.go.kr/main.do,필드 존재 여부
+기관,259715c9f4,오산시청,,,등록,등록,등록,https://www.osan.go.kr/,필드 존재 여부
+서비스,259715c9f4,오산시청,SVC-00015,복지위기가구 관련부서 연계,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-00017,누구나돌봄 지역 접수·연계,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00001909,공공치료기관 이용 아동 재활치료비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001909&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00004253,보완적 출산장려지원 (첫째아이 이상 출산지원금 지급),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004253&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003657,보완적 출산장려지원 (출산축하용품),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003657&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003679,보훈수당 및 보훈대상 사망위로금 지급,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003679&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003680,어린이집 입학준비금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003680&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00004759,오산시 미취업청년과 중소기업상생사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004759&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00006191,오산시 청년 및 신혼부부 주택임차 보증금 대출이자 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006191&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00005934,오산시 초등학교 입학축하금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005934&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00005917,오산시 화장장려금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005917&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00001023,장애인활동지원 시추가지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001023&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003786,재해 이재민 구호물품 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003786&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003787,"재해 이재민·행려자 보호(행려자 응급구료비, 행려자 귀항여비, 무연고사망자 장례비 지원)",,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003787&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003788,저소득 한부모가정 아동발달 지원계좌 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003788&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003789,저소득 한부모가정 지원 (연료비),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003789&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00001024,저소득 한부모가정 초·중·고등학생  체험학습비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001024&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00002992,저소득 한부모가족 대학등록금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002992&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00001044,저소득 한부모가족 안경 구입비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001044&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00002993,저소득층 성인여성 위생용품 지급,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002993&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00002994,중증장애인 택시요금 할인카드 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002994&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00004700,청년 면접합격 응원세트,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004700&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003881,홍익일자리사업추진,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003881&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-SSIS-WLF00003763,청각장애아동재활치료비,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003763&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,259715c9f4,오산시청,SVC-CARE26-011,의료·요양 통합돌봄 총괄·문의(희망복지과 통합돌봄팀),,,,https://www.osan.go.kr/search/search.jsp,등록 목록 대조·접수상태 미확인
+기관,953caa9fe6,오산시아동보호전문기관,,,등록,등록,등록,https://osan.gcps.or.kr/gnosan/json/branchinfo,필드 존재 여부
+서비스,953caa9fe6,오산시아동보호전문기관,SVC-00018,피해아동·가족 사례관리,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,953caa9fe6,오산시아동보호전문기관,SVC-00019,아동학대 예방 및 유관기관 협력,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+기관,6b509a4355,오산시가족센터,,,등록,등록,등록,https://osan.familynet.or.kr/center/lay1/program/S295T315C321/center_info/view.do,필드 존재 여부
+서비스,6b509a4355,오산시가족센터,SVC-00020,가족상담·관계증진,,,,https://www.familynet.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,6b509a4355,오산시가족센터,SVC-00021,한부모·다문화가족 지원,,,,https://www.familynet.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,6b509a4355,오산시가족센터,SVC-00022,아이돌봄서비스 연계,,,,https://www.familynet.or.kr/,등록 목록 대조·접수상태 미확인
+기관,6dff4fa866,오산시청소년상담복지센터,,,등록,등록,등록,https://www.osan1318.or.kr/1318/main.do,필드 존재 여부
+서비스,6dff4fa866,오산시청소년상담복지센터,SVC-00023,청소년 심리상담,,,,https://www.cyber1388.kr/,등록 목록 대조·접수상태 미확인
+서비스,6dff4fa866,오산시청소년상담복지센터,SVC-00024,청소년안전망·청소년동반자 연계,,,,https://www.cyber1388.kr/,등록 목록 대조·접수상태 미확인
+서비스,6dff4fa866,오산시청소년상담복지센터,SVC-N24-004,심리위기 예방·개입·회복 통합지원(자해 예방),,,,https://www.vision21.kr/news/article.html?no=572249,등록 목록 대조·접수상태 미확인
+서비스,6dff4fa866,오산시청소년상담복지센터,SVC-N24-005,1388청소년지원단 위기청소년 발견·연계,,,,https://www.ajunews.com/view/20260724134429563,등록 목록 대조·접수상태 미확인
+기관,d0f9a938bd,오산시학교밖청소년지원센터 꿈드림,,,등록,등록,등록,https://www.osan.go.kr/depart/contents.do?mId=0405020000,필드 존재 여부
+서비스,d0f9a938bd,오산시학교밖청소년지원센터 꿈드림,SVC-00025,검정고시·학업복귀 지원,,,,https://www.kdream.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,d0f9a938bd,오산시학교밖청소년지원센터 꿈드림,SVC-00026,진로·취업·자립지원,,,,https://www.kdream.or.kr/,등록 목록 대조·접수상태 미확인
+기관,b89fdc14c6,오산시정신건강복지센터,,,등록,등록,등록,https://www.osmh.or.kr/,필드 존재 여부
+서비스,b89fdc14c6,오산시정신건강복지센터,SVC-00027,정신건강 상담·사례관리,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,b89fdc14c6,오산시정신건강복지센터,SVC-00028,아동청소년 정신건강 연계,,,,https://www.osmh.or.kr/Business,등록 목록 대조·접수상태 미확인
+서비스,b89fdc14c6,오산시정신건강복지센터,SVC-00029,자살예방 상담 연계,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,b89fdc14c6,오산시정신건강복지센터,SVC-N24-002,자살 시도자·유족 지원과 위기 대응,,,,https://www.osmh.or.kr/Business,등록 목록 대조·접수상태 미확인
+서비스,b89fdc14c6,오산시정신건강복지센터,SVC-N24-003,경기도 청(소)년 마인드케어 외래진료비 지원,,,,https://www.osmh.or.kr/Business,등록 목록 대조·접수상태 미확인
+기관,72c103f3f5,오산시보건소,,,등록,등록,등록,https://www.osan.go.kr/depart/contents.do?mId=0502070000,필드 존재 여부
+서비스,72c103f3f5,오산시보건소,SVC-00030,예방접종·모자보건,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,72c103f3f5,오산시보건소,SVC-00031,방문건강관리 및 만성질환 관리,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,72c103f3f5,오산시보건소,SVC-00032,치매안심센터,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,72c103f3f5,오산시보건소,SVC-CARE26-012,AI·IoT 기반 어르신 건강관리,,,,https://www.osan.go.kr/search/search.jsp,등록 목록 대조·접수상태 미확인
+기관,718d662023,오산시장애인종합복지관,,,등록,등록,등록,https://www.osrc.or.kr/,필드 존재 여부
+서비스,718d662023,오산시장애인종합복지관,SVC-00033,장애인 상담·사례관리,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,718d662023,오산시장애인종합복지관,SVC-00034,재활·평생교육·직업지원,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,718d662023,오산시장애인종합복지관,SVC-00035,장애인가족 지원,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+기관,2cf31d5acc,오산시하나울복지센터,,,등록,등록,등록,https://hanaul.or.kr/,필드 존재 여부
+서비스,2cf31d5acc,오산시하나울복지센터,SVC-00036,발달장애인 평생교육,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,2cf31d5acc,오산시하나울복지센터,SVC-00037,가족·사회적응 지원,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+기관,b1583330f2,오산노인종합복지관,,,등록,등록,등록,https://osannoin.or.kr/,필드 존재 여부
+서비스,b1583330f2,오산노인종합복지관,SVC-00038,노인복지 상담 및 프로그램,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,b1583330f2,오산노인종합복지관,SVC-00039,노인돌봄·지역연계,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+기관,8571f153a6,오산시니어클럽,,,등록,등록,등록,http://ossc.kr/,필드 존재 여부
+서비스,8571f153a6,오산시니어클럽,SVC-00040,노인 일자리 참여,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+기관,cc9ee0124b,오산지역자활센터,,,등록,등록,등록,http://www.osjw.or.kr/g5/index.php,필드 존재 여부
+서비스,cc9ee0124b,오산지역자활센터,SVC-00041,자활근로 및 자립지원,,,,https://www.osan1365.or.kr/board/board.php?p=19&table=mn01_04_02,등록 목록 대조·접수상태 미확인
+서비스,cc9ee0124b,오산지역자활센터,SVC-00042,근로·취업역량 향상,,,,https://www.osan1365.or.kr/board/board.php?p=19&table=mn01_04_02,등록 목록 대조·접수상태 미확인
+기관,20f5466832,오산고용복지플러스센터,,,등록,등록,등록,https://www.work.go.kr/osan/main.do,필드 존재 여부
+서비스,20f5466832,오산고용복지플러스센터,SVC-00043,구직 상담·취업알선,,,,https://www.work.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,20f5466832,오산고용복지플러스센터,SVC-00044,국민취업지원제도 안내,,,,https://www.work.go.kr/,등록 목록 대조·접수상태 미확인
+기관,643408b80a,오산시자원봉사센터,,,등록,등록,등록,https://www.osan1365.or.kr/board/board.php?p=4&table=mn01_04_02,필드 존재 여부
+서비스,643408b80a,오산시자원봉사센터,SVC-00045,봉사자·봉사활동처 연결,,,,https://www.osan1365.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,643408b80a,오산시자원봉사센터,SVC-00046,취약계층 봉사활동 연계,,,,https://www.osan1365.or.kr/,등록 목록 대조·접수상태 미확인
+기관,1010335085,오산시지역사회보장협의체,,,등록,등록,등록,https://www.osan1365.or.kr/board/board.php?p=4&table=mn01_04_02,필드 존재 여부
+서비스,1010335085,오산시지역사회보장협의체,SVC-00047,민관협력·자원발굴,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,1010335085,오산시지역사회보장협의체,SVC-00048,동 지역사회보장협의체 연계,,,,https://www.osan.go.kr/,등록 목록 대조·접수상태 미확인
+기관,f6f1f88fda,오산시 지역아동센터,,,등록,미기재,미기재,https://www.osan.go.kr/depart/contents.do?mId=0403020500,필드 존재 여부
+서비스,f6f1f88fda,오산시 지역아동센터,SVC-00049,방과 후 아동돌봄,,,,https://www.osan1365.or.kr/board/board.php?p=19&table=mn01_04_02,등록 목록 대조·접수상태 미확인
+기관,4f434688e9,경기도청,,,등록,등록,등록,https://www.gg.go.kr/,필드 존재 여부
+서비스,4f434688e9,경기도청,SVC-00050,경기도형 긴급복지(무한돌봄),,,,https://www.gg.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-00051,누구나돌봄,,,,https://www.gg.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-00052,경기도 긴급복지 상담,,,,https://www.gg.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-Y22-013,경기도 청소년쉼터·보호시설 현황 안내,,,,https://www.gg.go.kr/bbs/boardView.do?bIdx=71116882&bcIdx=0&bsIdx=497&menuId=1860,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-Y22-014,2026 대안교육기관 등 학생 교복지원,,,,https://gg24.gg.go.kr/svcreqst/selectSvcReqst.do?svc_seq=939,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00001739,1인 소상공인 고용보험료 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001739&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000686,가정위탁 양육지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000686&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000687,가정위탁 학습활동 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000687&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000688,결식아동 급식지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000688&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005029,경기남부청소년자립지원관,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005029&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004990,경기도 농어민 기회소득,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004990&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00006107,경기도 분만취약지 임산부 교통비 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006107&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00001361,경기도 산후조리비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001361&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005270,경기도 소규모 노후주택 집수리 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005270&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004768,경기도 소상공인 사업정리 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004768&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004473,경기도 어린이·청소년 교통비 지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004473&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003575,경기도 의약품 안전사용 환경조성 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003575&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004995,경기도 장애인 누림통장,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004995&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004511,경기도 참전명예수당,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004511&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004207,경기도 청년노동자 통장(舊경기도 일하는 청년 통장),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004207&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00006073,경기도 청소년복지시설 퇴소청소년 자립정착금 지급,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006073&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003676,경기도 초등학생 치과주치의사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003676&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004801,경기도 학자금 장기연체자 신용회복 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004801&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003288,경기도 한부모가족복지시설 퇴소자 자립지원금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003288&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00006211,경기도이주여성상담센터,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006211&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005030,경기북부청소년자립지원관,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005030&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004076,경기여성 취업지원금 지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004076&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00006099,경기임산부 친환경농산물 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006099&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005170,경기청년 갭이어 프로그램 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005170&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00006126,경기청년 매치업 플러스(북부특화형),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006126&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005974,경기청년 역량강화 기회지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005974&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003847,국가유공자 생활보조보훈수당 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003847&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003678,기초생활수급 노인 월동난방비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003678&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000690,노숙인 보호 및 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000690&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003696,노숙인 일시보호소 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003696&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000715,노숙인 임시주거 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000715&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003697,노숙인 자활시설 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003697&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003846,누리과정 차액보육료 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003846&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003574,대학생 학자금 대출이자 지원(경기도),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003574&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004070,도비 장애수당,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004070&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003699,독립유공자 의료비 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003699&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00001235,미등록 대안교육기관 이용 청소년 급식비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001235&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00006773,미등록 이주배경아동 보육지원금(어린이집 직접지원),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006773&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003781,보훈대상자 위문금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003781&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005924,어르신 안전 하우징,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005924&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000717,일본군'위안부' 피해자 생활안정지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000717&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003392,장애인가구 냉난방비,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003392&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004069,저소득 노인가구 건강보험료,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004069&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004001,저소득 재가노인 식사배달,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004001&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00001237,저소득 주민을 위한 경기도 부동산 중개보수 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001237&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00006696,저소득장애인 의료비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006696&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000720,저소득층 청각장애인 재활지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000720&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00004161,정신질환자 치료지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004161&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003470,조손가정 손자녀 대학신입생 입학금(등록금) 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003470&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000835,"중, 고등학교 신입생 교복구입비 지원",,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000835&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003472,청각장애인 인공달팽이관 수술지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003472&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003473,청년 노동자 지원사업(중소기업 청년 노동자 지원사업),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003473&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003927,청년 노동자 지원사업(청년 복지포인트),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003927&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005405,청소년 자립두배통장,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005405&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005590,청소년 학습코칭 및 온라인서비스 제공,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005590&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003474,카네이션 하우스 운영지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003474&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00003476,한방난임 지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003476&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005926,햇살하우징 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005926&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005016,다문화가족 도비지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005016&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00000718,장애인활동지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000718&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+서비스,4f434688e9,경기도청,SVC-SSIS-WLF00005606,한부모가족 아동양육비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005606&wlfareInfoReldBztpCd=02,등록 목록 대조·접수상태 미확인
+기관,0ef71da5fe,경기도서민금융복지지원센터,,,등록,등록,등록,https://gcfwc.ggwf.or.kr/,필드 존재 여부
+서비스,0ef71da5fe,경기도서민금융복지지원센터,SVC-00053,채무조정·개인회생·파산 상담,,,,https://www.gg.go.kr/bbs/boardView.do?bIdx=45504717&bsIdx=711&menuId=2867,등록 목록 대조·접수상태 미확인
+서비스,0ef71da5fe,경기도서민금융복지지원센터,SVC-00054,금융복지·복지자원 연계,,,,https://www.gg.go.kr/bbs/boardView.do?bIdx=45504717&bsIdx=711&menuId=2867,등록 목록 대조·접수상태 미확인
+서비스,0ef71da5fe,경기도서민금융복지지원센터,SVC-SCR-20261102-001,불법추심 대응·채무자대리인 연계,,,,https://www.gg.go.kr/bbs/boardView.do?bIdx=45504717&bsIdx=711&menuId=2867,등록 목록 대조·접수상태 미확인
+기관,ee3da28d10,경기주거복지센터,,,등록,등록,등록,https://housing.gg.go.kr/html/27100.do,필드 존재 여부
+서비스,ee3da28d10,경기주거복지센터,SVC-00055,공공임대주택 정보,,,,https://housing.gg.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,ee3da28d10,경기주거복지센터,SVC-00056,주거복지 상담,,,,https://housing.gg.go.kr/,등록 목록 대조·접수상태 미확인
+기관,f9a63d4c92,경기도의료원,,,등록,등록,등록,https://www.medical.or.kr/center/index.do,필드 존재 여부
+서비스,f9a63d4c92,경기도의료원,SVC-00057,취약계층 의료비 지원사업,,,,https://www.medical.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,f9a63d4c92,경기도의료원,SVC-00058,공공의료·의료사회사업 연계,,,,https://www.medical.or.kr/,등록 목록 대조·접수상태 미확인
+기관,4e9030120d,경기도장애인복지종합지원센터(누림센터),,,등록,등록,등록,https://www.ggnurim.or.kr/,필드 존재 여부
+서비스,4e9030120d,경기도장애인복지종합지원센터(누림센터),SVC-00059,장애인복지 정보·상담,,,,https://www.ggnurim.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,4e9030120d,경기도장애인복지종합지원센터(누림센터),SVC-00060,누림통장·장애인 지원사업 정보,,,,https://www.ggnurim.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,4e9030120d,경기도장애인복지종합지원센터(누림센터),SVC-00061,자립·사회참여 지원,,,,https://www.ggnurim.or.kr/,등록 목록 대조·접수상태 미확인
+기관,073a6c4498,경기도발달장애인지원센터,,,등록,등록,등록,https://www.broso.or.kr/gyeonggi/mainPage.do,필드 존재 여부
+서비스,073a6c4498,경기도발달장애인지원센터,SVC-00062,개인별지원계획,,,,https://www.broso.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,073a6c4498,경기도발달장애인지원센터,SVC-00063,권리구제 및 돌봄 연계,,,,https://www.broso.or.kr/,등록 목록 대조·접수상태 미확인
+기관,c6dfc2d125,경기도청소년상담복지센터,,,등록,등록,등록,https://www.hi1318.or.kr/,필드 존재 여부
+서비스,c6dfc2d125,경기도청소년상담복지센터,SVC-00064,청소년안전망 광역연계,,,,https://www.hi1318.or.kr/base/contents/view?contentsNo=12&menuLevel=3&menuNo=32,등록 목록 대조·접수상태 미확인
+서비스,c6dfc2d125,경기도청소년상담복지센터,SVC-00065,청소년 상담기관 실무연계,,,,https://www.gysc.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,c6dfc2d125,경기도청소년상담복지센터,SVC-SCR-20261102-004,청소년동반자 찾아가는 상담,,,,https://www.hi1318.or.kr/base/contents/view?contentsNo=15&menuLevel=3&menuNo=22,등록 목록 대조·접수상태 미확인
+서비스,c6dfc2d125,경기도청소년상담복지센터,SVC-SCR-20261102-005,디지털미디어 피해 청소년 회복지원,,,,https://www.hi1318.or.kr/base/contents/view?contentsNo=17&menuLevel=3&menuNo=27,등록 목록 대조·접수상태 미확인
+기관,dc62532c91,경기도사회서비스원,,,등록,등록,등록,https://gg.pass.or.kr/,필드 존재 여부
+서비스,dc62532c91,경기도사회서비스원,SVC-00066,지역 돌봄·사회서비스 연계,,,,https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s026&number=5251,등록 목록 대조·접수상태 미확인
+서비스,dc62532c91,경기도사회서비스원,SVC-00067,사회서비스 기관·종사자 지원,,,,https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s026&number=5251,등록 목록 대조·접수상태 미확인
+기관,df2f6968e5,경기복지재단,,,등록,등록,등록,https://ggwf.gg.go.kr/,필드 존재 여부
+서비스,df2f6968e5,경기복지재단,SVC-00068,복지기관 전문교육,,,,https://edu.ggwf.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,df2f6968e5,경기복지재단,SVC-00069,복지정책·연구정보,,,,https://ggwf.gg.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,df2f6968e5,경기복지재단,SVC-SCR-20261102-011,경기 극저신용대출 2.0 불법사금융 피해자 대출(2026년 11월),,,,https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=71799,등록 목록 대조·접수상태 미확인
+기관,554a2d99a2,경기도일자리재단,,,등록,등록,등록,https://www.gjf.or.kr/main/main.do,필드 존재 여부
+서비스,554a2d99a2,경기도일자리재단,SVC-00070,직업교육·취업지원,,,,https://www.gjf.or.kr/main/intro.do,등록 목록 대조·접수상태 미확인
+서비스,554a2d99a2,경기도일자리재단,SVC-00071,취업취약계층 일자리 정보,,,,https://www.gjf.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,554a2d99a2,경기도일자리재단,SVC-SCR-20261102-006,여성 창업지원센터 운영(남부),,,,https://www.gjf.or.kr/main/main_biz/search/view.do?main_biz_sn=24,등록 목록 대조·접수상태 미확인
+기관,bd69f8d5ea,경기도교육청 Wee 프로젝트,,,등록,등록,미기재,https://www.goehs.kr/goehs/cm/cntnts/cntntsView.do?cntntsId=2147&mi=18023,필드 존재 여부
+서비스,bd69f8d5ea,경기도교육청 Wee 프로젝트,SVC-00072,Wee클래스·Wee센터 상담,,,,https://www.goe.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,bd69f8d5ea,경기도교육청 Wee 프로젝트,SVC-00073,위기학생 지역전문기관 연계,,,,https://www.goe.go.kr/,등록 목록 대조·접수상태 미확인
+서비스,bd69f8d5ea,경기도교육청 Wee 프로젝트,SVC-Y22-009,학교폭력 피해학생 전문상담·기관 연계,,,,https://www.goehs.kr/goehs/na/ntt/selectNttInfo.do?bbsId=9826&mi=17846&nttSn=1212366,등록 목록 대조·접수상태 미확인
+서비스,bd69f8d5ea,경기도교육청 Wee 프로젝트,SVC-Y22-010,학생마음바우처·정서행동 심층평가 안내,,,,https://munsi-m.goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196,등록 목록 대조·접수상태 미확인
+기관,2c45d092e2,초록우산,,,등록,등록,등록,https://www.chorogusan.or.kr/main.do,필드 존재 여부
+서비스,2c45d092e2,초록우산,SVC-00074,아이리더 인재양성,,,,https://www.chorogusan.or.kr/domesticBiz/childSupport/Education.do,등록 목록 대조·접수상태 미확인
+서비스,2c45d092e2,초록우산,SVC-00075,학습·교육지원,,,,https://www.chorogusan.or.kr/domesticBiz/childSupport/Education.do,등록 목록 대조·접수상태 미확인
+서비스,2c45d092e2,초록우산,SVC-00076,아동 주거·돌봄 지원,,,,https://www.chorogusan.or.kr/domesticBiz/childSupport/Living.do,등록 목록 대조·접수상태 미확인
+서비스,2c45d092e2,초록우산,SVC-00077,아동 자립·생활지원,,,,https://www.chorogusan.or.kr/domesticBiz/childSupport/Self-reliance.do,등록 목록 대조·접수상태 미확인
+서비스,2c45d092e2,초록우산,SVC-SCR-20261102-007,아동 의료비·심리치료 지원,,,,https://www.chorogusan.or.kr/domesticBiz/childSupport/Health&Safety.do,등록 목록 대조·접수상태 미확인
+기관,2060149408,굿네이버스,,,등록,등록,등록,https://www.goodneighbors.kr/,필드 존재 여부
+서비스,2060149408,굿네이버스,SVC-00078,국내 위기가정 지원,,,,https://www.goodneighbors.kr/business/korea_welfare/crisis.gn,등록 목록 대조·접수상태 미확인
+서비스,2060149408,굿네이버스,SVC-00079,아동 심리정서·가족지원,,,,https://www.goodneighbors.kr/business/korea_welfare/psychoemotional.gn,등록 목록 대조·접수상태 미확인
+서비스,2060149408,굿네이버스,SVC-00080,기업협력 위기가정 지원사업,,,,https://www.goodneighbors.kr/,등록 목록 대조·접수상태 미확인
+기관,f3647be053,월드비전,,,등록,등록,등록,https://www.worldvision.or.kr/,필드 존재 여부
+서비스,f3647be053,월드비전,SVC-00081,꿈꾸는아이들,,,,https://www.worldvision.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,f3647be053,월드비전,SVC-00082,국내 위기아동 지원,,,,https://helpchild.or.kr/frt/board/business.do,등록 목록 대조·접수상태 미확인
+서비스,f3647be053,월드비전,SVC-00083,식생활·돌봄 지원,,,,https://www.worldvision.or.kr/,등록 목록 대조·접수상태 미확인
+기관,d4b65309ba,세이브더칠드런,,,등록,등록,등록,https://www.sc.or.kr/,필드 존재 여부
+서비스,d4b65309ba,세이브더칠드런,SVC-00084,아동위기가정 지원,,,,https://www.sc.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,d4b65309ba,세이브더칠드런,SVC-00085,아동보호·심리정서 사업,,,,https://www.sc.or.kr/,등록 목록 대조·접수상태 미확인
+기관,336ba76069,밀알복지재단,,,등록,등록,등록,https://www.miral.org/etc/map.do,필드 존재 여부
+서비스,336ba76069,밀알복지재단,SVC-00086,위기가정 긴급지원,,,,https://www.miral.org/,등록 목록 대조·접수상태 미확인
+서비스,336ba76069,밀알복지재단,SVC-00087,장애아동 의료·재활지원,,,,https://www.miral.org/,등록 목록 대조·접수상태 미확인
+서비스,336ba76069,밀알복지재단,SVC-00088,장애·취약계층 복지사업,,,,https://www.miral.org/,등록 목록 대조·접수상태 미확인
+기관,f0af0f1a56,푸르메재단,,,등록,등록,등록,https://purme.org/,필드 존재 여부
+서비스,f0af0f1a56,푸르메재단,SVC-00089,장애어린이 재활치료비,,,,https://purme.org/,등록 목록 대조·접수상태 미확인
+서비스,f0af0f1a56,푸르메재단,SVC-00090,보조기구·치과치료 지원,,,,https://purme.org/,등록 목록 대조·접수상태 미확인
+서비스,f0af0f1a56,푸르메재단,SVC-00091,장애아동 가족지원,,,,https://purme.org/,등록 목록 대조·접수상태 미확인
+기관,bb4130b1c3,아름다운재단,,,등록,등록,등록,https://beautifulfund.org/,필드 존재 여부
+서비스,bb4130b1c3,아름다운재단,SVC-00092,자립준비청년 지원,,,,https://beautifulfund.org/,등록 목록 대조·접수상태 미확인
+서비스,bb4130b1c3,아름다운재단,SVC-00093,교육·생활지원 공모,,,,https://beautifulfund.org/,등록 목록 대조·접수상태 미확인
+기관,2276831255,삼성꿈장학재단,,,등록,등록,등록,https://www.sdream.or.kr/portal,필드 존재 여부
+서비스,2276831255,삼성꿈장학재단,SVC-00094,멘토링 꿈장학,,,,https://www.sdream.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,2276831255,삼성꿈장학재단,SVC-00095,SOS장학,,,,https://www.sdream.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,2276831255,삼성꿈장학재단,SVC-00096,배움터 교육지원,,,,https://www.sdream.or.kr/,등록 목록 대조·접수상태 미확인
+기관,80be817881,지파운데이션,,,등록,등록,등록,https://www.gfound.org/,필드 존재 여부
+서비스,80be817881,지파운데이션,SVC-00097,여성청소년 위생용품 지원,,,,https://www.gfound.org/,등록 목록 대조·접수상태 미확인
+서비스,80be817881,지파운데이션,SVC-00098,한부모·아동 생활지원,,,,https://www.gfound.org/,등록 목록 대조·접수상태 미확인
+기관,22c1c42731,한국해비타트,,,등록,등록,등록,https://www.habitat.or.kr/,필드 존재 여부
+서비스,22c1c42731,한국해비타트,SVC-00099,주거환경개선·집수리,,,,https://www.habitat.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,22c1c42731,한국해비타트,SVC-00100,지역주거봉사·후원연계,,,,https://www.habitat.or.kr/,등록 목록 대조·접수상태 미확인
+기관,b9afe80849,사회복지공동모금회(사랑의열매),,,등록,등록,등록,https://chest.or.kr/,필드 존재 여부
+서비스,b9afe80849,사회복지공동모금회(사랑의열매),SVC-00101,긴급지원 및 개인지원 연계,,,,https://chest.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,b9afe80849,사회복지공동모금회(사랑의열매),SVC-00102,복지기관 배분사업 공모,,,,https://chest.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,b9afe80849,사회복지공동모금회(사랑의열매),SVC-00103,지정기탁·기업사회공헌,,,,https://chest.or.kr/,등록 목록 대조·접수상태 미확인
+기관,020d4417f2,대한적십자사,,,등록,등록,등록,https://www.redcross.or.kr/main/cm/conts/contsView.do?mi=1384&contsId=1102,필드 존재 여부
+서비스,020d4417f2,대한적십자사,SVC-00104,위기가정 긴급지원,,,,https://www.redcross.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,020d4417f2,대한적십자사,SVC-00105,희망풍차 결연·생활지원,,,,https://www.redcross.or.kr/,등록 목록 대조·접수상태 미확인
+기관,0a7721774c,바보의나눔,,,등록,등록,등록,https://www.babo.or.kr/,필드 존재 여부
+서비스,0a7721774c,바보의나눔,SVC-00106,비영리기관 복지사업 공모,,,,https://www.babo.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,0a7721774c,바보의나눔,SVC-00107,취약계층 지원사업,,,,https://www.babo.or.kr/,등록 목록 대조·접수상태 미확인
+기관,9264a0fc94,희망친구 기아대책,,,등록,등록,등록,https://www.kfhi.or.kr/,필드 존재 여부
+서비스,9264a0fc94,희망친구 기아대책,SVC-00108,국내 위기아동·가정 지원,,,,https://www.kfhi.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,9264a0fc94,희망친구 기아대책,SVC-00109,아동성장·교육지원,,,,https://www.kfhi.or.kr/,등록 목록 대조·접수상태 미확인
+기관,1245907c87,한국백혈병어린이재단,,,등록,등록,등록,https://www.kclf.org/,필드 존재 여부
+서비스,1245907c87,한국백혈병어린이재단,SVC-00110,소아암 치료비 지원,,,,https://www.kclf.org/,등록 목록 대조·접수상태 미확인
+서비스,1245907c87,한국백혈병어린이재단,SVC-00111,환아·가족 심리정서 지원,,,,https://www.kclf.org/,등록 목록 대조·접수상태 미확인
+기관,90d0406e33,햇살마루도서관,,,등록,등록,등록,https://www.data.go.kr/data/15013117/standard.do,필드 존재 여부
+기관,b66a287ba5,오산아이드림센터,,,등록,등록,등록,https://osan.welinfo.kr/?board=programList,필드 존재 여부
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261102-002,11월 방송댄스(2026),,,,https://www.osanidream.or.kr/play/play_view.asp?sn=213,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261102-003,11월 롤링아트 안내(2026),,,,https://www.osanidream.or.kr/play/play_view.asp?sn=211,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261102-005,11월 아이드림극장 무료 영화상영(2026),,,,https://www.osanidream.or.kr/play/play_view.asp?sn=216,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261124-001,12월 놀이체육(2026),,,,https://www.osanidream.or.kr/play/play_list.asp,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261124-002,12월 방송댄스(2026),,,,https://www.osanidream.or.kr/play/play_list.asp,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261124-003,12월 놀이축제(2026),,,,https://www.osanidream.or.kr/play/play_list.asp,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261124-004,12월 롤링레스토랑(2026),,,,https://www.osanidream.or.kr/play/play_list.asp,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261124-005,12월 롤링창작소(2026),,,,https://www.osanidream.or.kr/play/play_list.asp,등록 목록 대조·접수상태 미확인
+서비스,b66a287ba5,오산아이드림센터,SVC-MON-20261124-006,12월 월간 만들기 체험(2026),,,,https://www.osanidream.or.kr/play/play_list.asp,등록 목록 대조·접수상태 미확인
+기관,4cd8235704,오산시육아종합지원센터,,,등록,등록,등록,https://www.gg.go.kr/contents/contents.do?ciIdx=987139&menuId=266113,필드 존재 여부
+서비스,4cd8235704,오산시육아종합지원센터,SVC-Z26-021,시간제보육,,,,https://www.osanchild.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,4cd8235704,오산시육아종합지원센터,SVC-Z26-022,장난감·도서 대여,,,,https://www.osanchild.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,4cd8235704,오산시육아종합지원센터,SVC-Z26-023,부모 전문가 상담·부모교육,,,,https://www.osanchild.or.kr/,등록 목록 대조·접수상태 미확인
+기관,216d1bb00c,오산시 중앙동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,216d1bb00c,오산시 중앙동 행정복지센터,SVC-00011,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,216d1bb00c,오산시 중앙동 행정복지센터,SVC-00012,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,216d1bb00c,오산시 중앙동 행정복지센터,SVC-00013,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,216d1bb00c,오산시 중앙동 행정복지센터,SVC-00014,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,216d1bb00c,오산시 중앙동 행정복지센터,SVC-CARE26-003,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,ba39f0ee2e,오산시 대원1동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,ba39f0ee2e,오산시 대원1동 행정복지센터,SVC-X26-112,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,ba39f0ee2e,오산시 대원1동 행정복지센터,SVC-X26-113,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,ba39f0ee2e,오산시 대원1동 행정복지센터,SVC-X26-114,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,ba39f0ee2e,오산시 대원1동 행정복지센터,SVC-X26-115,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,ba39f0ee2e,오산시 대원1동 행정복지센터,SVC-CARE26-004,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,f62657309e,오산시 대원2동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,f62657309e,오산시 대원2동 행정복지센터,SVC-X26-116,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,f62657309e,오산시 대원2동 행정복지센터,SVC-X26-117,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,f62657309e,오산시 대원2동 행정복지센터,SVC-X26-118,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,f62657309e,오산시 대원2동 행정복지센터,SVC-X26-119,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,f62657309e,오산시 대원2동 행정복지센터,SVC-CARE26-005,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,22d62d9b49,오산시 남촌동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,22d62d9b49,오산시 남촌동 행정복지센터,SVC-X26-120,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,22d62d9b49,오산시 남촌동 행정복지센터,SVC-X26-121,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,22d62d9b49,오산시 남촌동 행정복지센터,SVC-X26-122,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,22d62d9b49,오산시 남촌동 행정복지센터,SVC-X26-123,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,22d62d9b49,오산시 남촌동 행정복지센터,SVC-CARE26-006,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,1775bf2742,오산시 신장1동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,1775bf2742,오산시 신장1동 행정복지센터,SVC-X26-124,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,1775bf2742,오산시 신장1동 행정복지센터,SVC-X26-125,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,1775bf2742,오산시 신장1동 행정복지센터,SVC-X26-126,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,1775bf2742,오산시 신장1동 행정복지센터,SVC-X26-127,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,1775bf2742,오산시 신장1동 행정복지센터,SVC-CARE26-007,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,7576947f4e,오산시 신장2동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,7576947f4e,오산시 신장2동 행정복지센터,SVC-X26-128,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,7576947f4e,오산시 신장2동 행정복지센터,SVC-X26-129,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,7576947f4e,오산시 신장2동 행정복지센터,SVC-X26-130,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,7576947f4e,오산시 신장2동 행정복지센터,SVC-X26-131,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,7576947f4e,오산시 신장2동 행정복지센터,SVC-CARE26-008,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,3b1285c6ab,오산시 세마동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,3b1285c6ab,오산시 세마동 행정복지센터,SVC-X26-132,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,3b1285c6ab,오산시 세마동 행정복지센터,SVC-X26-133,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,3b1285c6ab,오산시 세마동 행정복지센터,SVC-X26-134,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,3b1285c6ab,오산시 세마동 행정복지센터,SVC-X26-135,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,3b1285c6ab,오산시 세마동 행정복지센터,SVC-CARE26-009,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,21e5888d41,오산시 초평동 행정복지센터,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,21e5888d41,오산시 초평동 행정복지센터,SVC-X26-136,기초생활보장·차상위 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,21e5888d41,오산시 초평동 행정복지센터,SVC-X26-137,긴급복지지원 상담,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,21e5888d41,오산시 초평동 행정복지센터,SVC-X26-138,맞춤형복지·통합사례관리 연계,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,21e5888d41,오산시 초평동 행정복지센터,SVC-X26-139,노인·장애인 공적돌봄 신청,,,,https://www.osan.go.kr/main.do,등록 목록 대조·접수상태 미확인
+서비스,21e5888d41,오산시 초평동 행정복지센터,SVC-CARE26-010,의료·요양 통합돌봄 신청(돌봄통합지원법),,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,3ee436e3b8,오산시 드림스타트,,,등록,등록,등록,https://www.osan.go.kr/main.do,필드 존재 여부
+서비스,3ee436e3b8,오산시 드림스타트,SVC-00016,취약계층 아동 통합사례관리,,,,https://m.bokjiro.go.kr/ssis-tem/cms/mob/news/news/1309719_1122.html,등록 목록 대조·접수상태 미확인
+서비스,3ee436e3b8,오산시 드림스타트,SVC-X26-140,아동 건강·학습·양육 자원 연계,,,,https://m.bokjiro.go.kr/ssis-tem/cms/mob/news/news/1309719_1122.html,등록 목록 대조·접수상태 미확인
+기관,44fd2c2d39,오산시사회복지협의회,,,등록,미기재,등록,https://www.gg.go.kr/bbs/boardView.do?bIdx=218024475&bsIdx=496&menuId=3261&page=1,필드 존재 여부
+서비스,44fd2c2d39,오산시사회복지협의회,SVC-X26-141,좋은이웃들·복지사각지대 자원연계 상담,,,,https://www.bokji.net/ssn/bin/13.bokji,등록 목록 대조·접수상태 미확인
+서비스,44fd2c2d39,오산시사회복지협의회,SVC-X26-142,지역 복지기관 협력·사회공헌 연결,,,,https://www.bokji.net/ssn/bin/13.bokji,등록 목록 대조·접수상태 미확인
+기관,43bb6cecb7,오산시치매안심센터,,,등록,등록,등록,https://www.osan.go.kr/ostv/cast/viewer/board.do?key=1d70d0e98c9884a631f744996476ce2989f5a89079c35e96cbd016d44babcb3e31740822049d111d,필드 존재 여부
+서비스,43bb6cecb7,오산시치매안심센터,SVC-X26-143,인지저하 검사·치매 상담,,,,https://www.osan.go.kr/ostv/cast/viewer/board.do?key=1d70d0e98c9884a631f744996476ce2989f5a89079c35e96cbd016d44babcb3e31740822049d111d,등록 목록 대조·접수상태 미확인
+서비스,43bb6cecb7,오산시치매안심센터,SVC-X26-144,치매 가족 돌봄·지역자원 연계,,,,https://www.osan.go.kr/ostv/cast/viewer/board.do?key=1d70d0e98c9884a631f744996476ce2989f5a89079c35e96cbd016d44babcb3e31740822049d111d,등록 목록 대조·접수상태 미확인
+기관,22ca867996,경기도 긴급복지 위기상담 콜센터,,,등록,등록,미기재,https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451,필드 존재 여부
+서비스,22ca867996,경기도 긴급복지 위기상담 콜센터,SVC-X26-145,복지위기 상담·지역 지원창구 연결,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451,등록 목록 대조·접수상태 미확인
+기관,a500df60f5,경기도정신건강복지센터,,,등록,등록,등록,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp,필드 존재 여부
+서비스,a500df60f5,경기도정신건강복지센터,SVC-X26-146,지역 정신건강 기관·치료지원 정보 안내,,,,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp,등록 목록 대조·접수상태 미확인
+서비스,a500df60f5,경기도정신건강복지센터,SVC-X26-147,실무자 교육·광역 정신건강 사업,,,,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp,등록 목록 대조·접수상태 미확인
+기관,02dc6168b5,경기도재활공학서비스연구지원센터,,,등록,등록,등록,https://www.atrac.or.kr/main/main.html,필드 존재 여부
+서비스,02dc6168b5,경기도재활공학서비스연구지원센터,SVC-X26-148,보조기기 상담·적합성 검토,,,,https://www.atrac.or.kr/main/main.html,등록 목록 대조·접수상태 미확인
+서비스,02dc6168b5,경기도재활공학서비스연구지원센터,SVC-X26-149,장애아동·여성장애인 등 보조기기 지원 공고,,,,https://www.atrac.or.kr/main/main.html,등록 목록 대조·접수상태 미확인
+기관,95000185ff,경기남부장애인권익옹호기관,,,등록,등록,등록,https://ggwf.gg.go.kr/wp-content/uploads/sites/30/2024/12/정책연구-2024-08_경기도-장애인권익옹호기관-운영-현황-및-개선방안.pdf,필드 존재 여부
+서비스,95000185ff,경기남부장애인권익옹호기관,SVC-X26-150,장애인 학대·경제적 착취 보호 연계,,,,https://ggwf.gg.go.kr/wp-content/uploads/sites/30/2024/12/정책연구-2024-08_경기도-장애인권익옹호기관-운영-현황-및-개선방안.pdf,등록 목록 대조·접수상태 미확인
+기관,59d5d046a2,경기도 젠더폭력 통합대응단(마주봄센터),,,등록,미기재,등록,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,필드 존재 여부
+서비스,59d5d046a2,경기도 젠더폭력 통합대응단(마주봄센터),SVC-X26-151,디지털성범죄 피해 상담·삭제지원 연계,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,등록 목록 대조·접수상태 미확인
+서비스,59d5d046a2,경기도 젠더폭력 통합대응단(마주봄센터),SVC-X26-152,스토킹·교제폭력·성착취 피해 전문 연결,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,등록 목록 대조·접수상태 미확인
+서비스,59d5d046a2,경기도 젠더폭력 통합대응단(마주봄센터),SVC-Y22-011,아동·청소년 성착취 피해대응 전문연계,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,등록 목록 대조·접수상태 미확인
+서비스,59d5d046a2,경기도 젠더폭력 통합대응단(마주봄센터),SVC-Y22-012,스토킹·교제폭력 안전주거·긴급지원,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,등록 목록 대조·접수상태 미확인
+기관,eac1ed57a3,여성긴급전화1366 경기센터,,,등록,등록,등록,https://www.gg.go.kr/contents/contents.do?ciIdx=1470&menuId=3300,필드 존재 여부
+서비스,eac1ed57a3,여성긴급전화1366 경기센터,SVC-X26-153,폭력 피해 긴급상담·피난처 연계,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1470&menuId=3300,등록 목록 대조·접수상태 미확인
+기관,8da0749d8f,경기남부해바라기센터,,,등록,등록,등록,https://www.gg.go.kr/contents/contents.do?ciIdx=1471&menuId=3301,필드 존재 여부
+서비스,8da0749d8f,경기남부해바라기센터,SVC-X26-154,폭력 피해 의료·상담·수사 지원,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1471&menuId=3301,등록 목록 대조·접수상태 미확인
+기관,677cdd6ef9,경기해바라기센터(아동),,,등록,등록,등록,https://www.gg.go.kr/contents/contents.do?ciIdx=1471&menuId=3301,필드 존재 여부
+서비스,677cdd6ef9,경기해바라기센터(아동),SVC-X26-155,아동·청소년 성폭력 피해 상담·치료 지원,,,,https://www.gg.go.kr/contents/contents.do?ciIdx=1471&menuId=3301,등록 목록 대조·접수상태 미확인
+기관,44fb6e40f6,아주대학교병원,,,등록,등록,등록,https://hosp.ajoumc.or.kr/,필드 존재 여부
+서비스,44fb6e40f6,아주대학교병원,SVC-X26-156,진료예약·전문 진료 연결,,,,https://hosp.ajoumc.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,44fb6e40f6,아주대학교병원,SVC-X26-157,진료지원·돌봄 연계 창구 확인,,,,https://hosp.ajoumc.or.kr/,등록 목록 대조·접수상태 미확인
+기관,1fbb4aaef9,한림대학교동탄성심병원,,,등록,등록,등록,https://dongtan.hallym.or.kr/,필드 존재 여부
+서비스,1fbb4aaef9,한림대학교동탄성심병원,SVC-X26-158,진료예약·전문 진료 연결,,,,https://dongtan.hallym.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,1fbb4aaef9,한림대학교동탄성심병원,SVC-X26-159,진료지원·돌봄 연계 창구 확인,,,,https://dongtan.hallym.or.kr/,등록 목록 대조·접수상태 미확인
+기관,be3601ba52,분당서울대학교병원,,,등록,등록,등록,https://www.snubh.org/index.do,필드 존재 여부
+서비스,be3601ba52,분당서울대학교병원,SVC-X26-160,진료예약·전문 진료 연결,,,,https://www.snubh.org/index.do,등록 목록 대조·접수상태 미확인
+서비스,be3601ba52,분당서울대학교병원,SVC-X26-161,진료지원·돌봄 연계 창구 확인,,,,https://www.snubh.org/index.do,등록 목록 대조·접수상태 미확인
+기관,7bd56a5349,경기도의료원 수원병원,,,등록,등록,등록,https://www.medical.or.kr/suwon/index.do,필드 존재 여부
+서비스,7bd56a5349,경기도의료원 수원병원,SVC-X26-162,진료예약·전문 진료 연결,,,,https://www.medical.or.kr/suwon/index.do,등록 목록 대조·접수상태 미확인
+서비스,7bd56a5349,경기도의료원 수원병원,SVC-X26-163,의료사회복지 상담·퇴원 후 지역 연계,,,,https://www.medical.or.kr/suwon/contentsInfo.do?brd_mgrno=0&menu_no=1159,등록 목록 대조·접수상태 미확인
+서비스,7bd56a5349,경기도의료원 수원병원,SVC-X26-164,취약계층 의료지원 상담,,,,https://www.gg.go.kr/bbs/boardView.do?bIdx=216016332&bsIdx=651&menuId=1891&page=1,등록 목록 대조·접수상태 미확인
+서비스,7bd56a5349,경기도의료원 수원병원,SVC-X26-165,장애인 구강진료 상담,,,,https://www.medical.or.kr/suwon/contentsInfo.do?brd_mgrno=0&menu_no=1163,등록 목록 대조·접수상태 미확인
+서비스,7bd56a5349,경기도의료원 수원병원,SVC-SCR-20261102-003,외국인근로자 등 의료지원 상담,,,,https://www.medical.or.kr/suwon/contentsInfo.do?menu_no=1162,등록 목록 대조·접수상태 미확인
+기관,4ad5dbe058,대한법률구조공단,,,등록,등록,등록,https://www.klac.or.kr/,필드 존재 여부
+서비스,4ad5dbe058,대한법률구조공단,SVC-X26-166,법률상담·법률구조 검토,,,,https://www.klac.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,4ad5dbe058,대한법률구조공단,SVC-SCR-20261102-002,불법사금융 피해 채무자대리인 지원,,,,https://www.korea.kr/multi/visualNewsView.do?newsId=148942971,등록 목록 대조·접수상태 미확인
+기관,d39be30c51,신용회복위원회,,,등록,등록,등록,https://edu.ccrs.or.kr/main.do,필드 존재 여부
+서비스,d39be30c51,신용회복위원회,SVC-X26-167,채무조정·상환곤란 상담,,,,https://www.kinfa.or.kr/counselingSupport/centerIntroduction.do,등록 목록 대조·접수상태 미확인
+기관,aa30852634,한국토지주택공사(LH) 마이홈,,,등록,등록,미기재,https://m.myhome.go.kr/hws/portal/main/selectSimpleSrchDataView.do,필드 존재 여부
+서비스,aa30852634,한국토지주택공사(LH) 마이홈,SVC-X26-168,공공임대·주거복지 정보 상담,,,,https://m.myhome.go.kr/hws/portal/main/selectSimpleSrchDataView.do,등록 목록 대조·접수상태 미확인
+기관,f5cda30b9e,한국사회보장정보원 복지로,,,등록,등록,미기재,https://www.bokjiro.go.kr/ssis-tbu/,필드 존재 여부
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-X26-169,복지서비스 검색·신청창구 확인,,,,https://www.bokjiro.go.kr/ssis-tbu/,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000086,(북한이탈주민) 탈북청소년 교육지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000086&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003268,가정위탁아동 상해보험료 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003268&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001072,가정폭력·성폭력 등 폭력 피해자 무료법률지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001072&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001077,가정폭력상담소 운영지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001077&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001105,가정폭력피해자 치료회복 프로그램 및 의료비지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001105&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001089,교육급여(맞춤형 급여),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001089&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003229,긴급복지 사회복지시설이용지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003229&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001162,긴급복지 연료비 및 전기요금,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001162&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001160,노숙자 등 알코올중독자 사례관리 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001160&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001060,대학생 근로장학금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001060&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00005031,발달장애인 긴급돌봄사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005031&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000064,발달장애인 부모상담지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000064&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003275,범죄피해자에 대한 경제적 지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003275&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006311,법문화교육(교육센터),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006311&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001132,생계급여(맞춤형 급여),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001132&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001076,서민금융 활성화 지원(햇살론youth 보증사업),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001076&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006312,성매매 방지 및 피해자 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006312&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001139,성매매 피해아동청소년 통합지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001139&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006302,성착취 피해 아동·청소년 퇴소자립지원수당,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006302&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001166,성폭력피해자 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001166&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000076,스포츠강좌이용권,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000076&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001146,시설 퇴소청소년 자립지원수당 지급,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001146&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006237,안부살핌 우편서비스 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006237&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001084,여성긴급전화 1366센터 운영 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001084&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006246,우수고등학교 해외유학 장학금(드림장학금),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006246&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006301,"위기청년(가족돌봄, 고립은둔) 전담 지원사업",,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006301&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001114,이주배경 청소년 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001114&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00005411,일상돌봄 서비스 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005411&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003270,입양·가정위탁아동 심리치료 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003270&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006307,자립지원 전담기관 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006307&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000100,"자산형성지원사업(희망저축계좌Ⅰ, Ⅱ)",,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000100&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006331,자살예방센터 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006331&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00004669,재외국민긴급지원비,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004669&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006316,전문기술인재장학금,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006316&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00005567,정신건강 심리상담 바우처사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005567&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003169,정신건강복지센터 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003169&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000896,중독관리통합지원센터 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000896&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001141,지역사회 청소년통합지원체계(청소년안전망),,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001141&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001070,척수장애인재활훈련지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001070&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001178,청소년 발달장애인 방과후활동서비스,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001178&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003254,청소년방과후아카데미운영지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003254&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000751,청소년복지시설 운영 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000751&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00005023,청소년부모 아동양육비 지원사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005023&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003246,청소년산모 임신·출산 의료비 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003246&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003204,청소년상담1388 온라인상담,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003204&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003236,청소년상담1388 전화상담,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003236&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00004650,청소년성문화센터설치운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004650&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003185,청소년치료재활센터 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003185&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000078,청소년특별지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000078&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001109,청소년한부모 아동양육 및 자립지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001109&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001101,폭력피해자 주거지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001101&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000948,학교 밖 청소년 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000948&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001180,학대피해아동 쉼터 설치 및 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001180&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00006284,한부모가족 공동 생활가정형(매입임대) 주거지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006284&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001112,긴급복지 교육지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001112&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003180,긴급복지 생계지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003179,긴급복지 의료지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003179&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000892,긴급복지 장제비지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000892&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00000917,긴급복지 주거지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000917&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003178,긴급복지 해산비지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003178&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001175,자립준비청년 자립수당 지급,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001175&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00005445,자립준비청년(보호종료아동) 자립정착금 지원,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005445&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003247,재난적의료비 지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003247&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00003200,청소년동반자프로그램 운영,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003200&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+서비스,f5cda30b9e,한국사회보장정보원 복지로,SVC-SSIS-WLF00001172,취업취약계층 고용지원 사업,,,,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001172&wlfareInfoReldBztpCd=01,등록 목록 대조·접수상태 미확인
+기관,652b6177a3,한국사회복지협의회,,,등록,미기재,등록,https://www.bokji.net/ssn/bin/13.bokji,필드 존재 여부
+서비스,652b6177a3,한국사회복지협의회,SVC-X26-170,좋은이웃들 지역 수행기관 연결,,,,https://www.bokji.net/ssn/bin/13.bokji,등록 목록 대조·접수상태 미확인
+서비스,652b6177a3,한국사회복지협의회,SVC-X26-171,기부식품·생활용품 이용 안내,,,,https://www.foodbank1377.org/guide/useInfo.do,등록 목록 대조·접수상태 미확인
+기관,c2b2973215,한국장애인재단,,,등록,등록,등록,https://kfpd.org/51,필드 존재 여부
+서비스,c2b2973215,한국장애인재단,SVC-X26-172,장애인 긴급지원 사업 확인,,,,https://kfpd.org/51,등록 목록 대조·접수상태 미확인
+서비스,c2b2973215,한국장애인재단,SVC-X26-173,장애인 교육·자립·단체 지원 공고,,,,https://kfpd.org/51,등록 목록 대조·접수상태 미확인
+기관,cb29012dd4,한국여성재단,,,등록,등록,등록,https://womenfund.or.kr/business,필드 존재 여부
+서비스,cb29012dd4,한국여성재단,SVC-X26-174,여성 건강·자립·양육 지원사업 확인,,,,https://womenfund.or.kr/business,등록 목록 대조·접수상태 미확인
+서비스,cb29012dd4,한국여성재단,SVC-X26-175,여성공익단체 성평등·역량 지원,,,,https://womenfund.or.kr/business,등록 목록 대조·접수상태 미확인
+기관,022356646f,함께하는 사랑밭,,,등록,등록,등록,https://www.withgo.or.kr/index.do,필드 존재 여부
+서비스,022356646f,함께하는 사랑밭,SVC-X26-176,위기가정 생계·의료지원 상담,,,,https://www.withgo.or.kr/index.do,등록 목록 대조·접수상태 미확인
+서비스,022356646f,함께하는 사랑밭,SVC-X26-177,아동·미혼모 가정 지원 연결,,,,https://www.withgo.or.kr/index.do,등록 목록 대조·접수상태 미확인
+기관,87674ec420,하트-하트재단,,,등록,등록,등록,https://www.heart-heart.org/,필드 존재 여부
+서비스,87674ec420,하트-하트재단,SVC-X26-178,희귀난치 아동·취약계층 지원사업 확인,,,,https://www.heart-heart.org/,등록 목록 대조·접수상태 미확인
+서비스,87674ec420,하트-하트재단,SVC-X26-179,발달장애인 문화·역량·자립 연결,,,,https://www.heart-heart.org/,등록 목록 대조·접수상태 미확인
+기관,17301032a4,아이들과미래재단,,,등록,등록,등록,https://www.kidsfuture.or.kr/,필드 존재 여부
+서비스,17301032a4,아이들과미래재단,SVC-X26-180,아동·청소년 재능·장학사업 확인,,,,https://www.kidsfuture.or.kr/donate/donate_submit_info.php?bp_seq=32,등록 목록 대조·접수상태 미확인
+기관,46ad991767,한국심장재단,,,등록,등록,등록,https://www.heart.or.kr/,필드 존재 여부
+서비스,46ad991767,한국심장재단,SVC-X26-181,심장병 등 치료비 지원 검토,,,,https://m.heart.or.kr/Home/medical_support,등록 목록 대조·접수상태 미확인
+기관,7fadc951d2,한국희귀·난치성질환연합회,,,등록,등록,등록,https://www.kord.or.kr/index.php,필드 존재 여부
+서비스,7fadc951d2,한국희귀·난치성질환연합회,SVC-X26-182,희귀질환 의료·생활지원 공고 확인,,,,https://www.kord.or.kr/index.php,등록 목록 대조·접수상태 미확인
+서비스,7fadc951d2,한국희귀·난치성질환연합회,SVC-X26-183,2026년 21차 의료비 및 생계비 지원사업,,,,https://www.kord.or.kr/bbs/board.php?bo_table=0601&wr_id=1714,등록 목록 대조·접수상태 미확인
+기관,osan26care001,허그맘허그인 심리상담센터 오산센터,,,등록,등록,등록,https://www.hugmomhugin.co.kr/branch/main/main.html?jijummid=osan,필드 존재 여부
+서비스,osan26care001,허그맘허그인 심리상담센터 오산센터,SVC-OSAN26-001,심리상담·발달지원 연계,,,,https://www.hugmomhugin.co.kr/branch/main/main.html?jijummid=osan,등록 목록 대조·접수상태 미확인
+기관,osan26care002,오산언어심리치료센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care002,오산언어심리치료센터,SVC-OSAN26-002,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care003,오산심리상담센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care003,오산심리상담센터,SVC-OSAN26-003,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care004,새렘아동심리발달센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care004,새렘아동심리발달센터,SVC-OSAN26-004,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care005,오산누리아동발달센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care005,오산누리아동발달센터,SVC-OSAN26-005,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care006,오산박지향아동발달센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care006,오산박지향아동발달센터,SVC-OSAN26-006,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care007,햇님아동심리발달센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care007,햇님아동심리발달센터,SVC-OSAN26-007,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care008,행복한 마음 심리상담센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care008,행복한 마음 심리상담센터,SVC-OSAN26-008,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care009,나래아동청소년발달센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care009,나래아동청소년발달센터,SVC-OSAN26-009,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care010,오산시장애아재활치료교육센터,,,미기재,등록,등록,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,필드 존재 여부
+서비스,osan26care010,오산시장애아재활치료교육센터,SVC-OSAN26-010,심리상담·발달지원 연계,,,,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,등록 목록 대조·접수상태 미확인
+기관,osan26care011,오산한국병원,,,등록,등록,등록,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEyMjIjNDEjJDEjJDgjJDgz,필드 존재 여부
+서비스,osan26care011,오산한국병원,SVC-OSAN26-011,진료·검사·치료 연계,,,,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQzNjEyMjIjNDEjJDEjJDgjJDgz,등록 목록 대조·접수상태 미확인
+기관,osan26care012,조은오산병원,,,등록,등록,등록,https://osanhospital.co.kr/,필드 존재 여부
+서비스,osan26care012,조은오산병원,SVC-OSAN26-012,진료·검사·치료 연계,,,,https://osanhospital.co.kr/,등록 목록 대조·접수상태 미확인
+기관,osan26care013,서울어린이병원,,,등록,등록,등록,https://hospital.ottl.net/%EA%B2%BD%EA%B8%B0/%EC%98%A4%EC%82%B0%EC%8B%9C/%EB%B3%91%EC%9B%90/,필드 존재 여부
+서비스,osan26care013,서울어린이병원,SVC-OSAN26-013,진료·검사·치료 연계,,,,https://hospital.ottl.net/%EA%B2%BD%EA%B8%B0/%EC%98%A4%EC%82%B0%EC%8B%9C/%EB%B3%91%EC%9B%90/,등록 목록 대조·접수상태 미확인
+기관,osan26care014,웰봄병원,,,등록,등록,등록,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQxIyQ3IyQ4OSQyNjE0ODEjNDEjJDEjJDgjJDgz,필드 존재 여부
+서비스,osan26care014,웰봄병원,SVC-OSAN26-014,진료·검사·치료 연계,,,,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQxIyQ3IyQ4OSQyNjE0ODEjNDEjJDEjJDgjJDgz,등록 목록 대조·접수상태 미확인
+기관,osan26care015,삼성본병원,,,등록,등록,등록,https://hospital.ottl.net/%EA%B2%BD%EA%B8%B0/%EC%98%A4%EC%82%B0%EC%8B%9C/%EB%B3%91%EC%9B%90/,필드 존재 여부
+서비스,osan26care015,삼성본병원,SVC-OSAN26-015,진료·검사·치료 연계,,,,https://hospital.ottl.net/%EA%B2%BD%EA%B8%B0/%EC%98%A4%EC%82%B0%EC%8B%9C/%EB%B3%91%EC%9B%90/,등록 목록 대조·접수상태 미확인
+기관,osan26care016,버팀병원,,,등록,등록,등록,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=31209581,필드 존재 여부
+서비스,osan26care016,버팀병원,SVC-OSAN26-016,진료·검사·치료 연계,,,,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=31209581,등록 목록 대조·접수상태 미확인
+기관,osan26care017,송호욱병원,,,등록,등록,등록,https://hospital.ottl.net/%EA%B2%BD%EA%B8%B0/%EC%98%A4%EC%82%B0%EC%8B%9C/%EB%B3%91%EC%9B%90/,필드 존재 여부
+서비스,osan26care017,송호욱병원,SVC-OSAN26-017,진료·검사·치료 연계,,,,https://hospital.ottl.net/%EA%B2%BD%EA%B8%B0/%EC%98%A4%EC%82%B0%EC%8B%9C/%EB%B3%91%EC%9B%90/,등록 목록 대조·접수상태 미확인
+기관,osan26care018,오산세종병원,,,미기재,등록,등록,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQxIyQzIyQ5OSQzNjEwMDIjNTEjJDEjJDIjJDgz,필드 존재 여부
+서비스,osan26care018,오산세종병원,SVC-OSAN26-018,진료·검사·치료 연계,,,,https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQxIyQzIyQ5OSQzNjEwMDIjNTEjJDEjJDIjJDgz,등록 목록 대조·접수상태 미확인
+기관,osan26care019,평안한사랑병원,,,미기재,등록,등록,https://hospitalfact.kr/clinics/%ED%8F%89%EC%95%88%ED%95%9C%EC%82%AC%EB%9E%91%EB%B3%91%EC%9B%90-9dd7483c-dae8-4e28-bbf8-377a2858f27b/,필드 존재 여부
+서비스,osan26care019,평안한사랑병원,SVC-OSAN26-019,진료·검사·치료 연계,,,,https://hospitalfact.kr/clinics/%ED%8F%89%EC%95%88%ED%95%9C%EC%82%AC%EB%9E%91%EB%B3%91%EC%9B%90-9dd7483c-dae8-4e28-bbf8-377a2858f27b/,등록 목록 대조·접수상태 미확인
+기관,osan26care020,오산신경정신병원,,,미기재,등록,등록,https://clinics.seoul.kr/gyeonggi-do/osan-si/psychiatry,필드 존재 여부
+서비스,osan26care020,오산신경정신병원,SVC-OSAN26-020,진료·검사·치료 연계,,,,https://clinics.seoul.kr/gyeonggi-do/osan-si/psychiatry,등록 목록 대조·접수상태 미확인
+기관,osan26care021,최중철정신건강의학과의원,,,미기재,등록,등록,https://clinics.seoul.kr/gyeonggi-do/osan-si/osan-dong/psychiatry,필드 존재 여부
+서비스,osan26care021,최중철정신건강의학과의원,SVC-OSAN26-021,정신건강의학과 외래 진료,,,,https://clinics.seoul.kr/gyeonggi-do/osan-si/osan-dong/psychiatry,등록 목록 대조·접수상태 미확인
+기관,osan26care022,행복주는의원,,,등록,등록,등록,https://happyosan.com/contact,필드 존재 여부
+서비스,osan26care022,행복주는의원,SVC-OSAN26-022,정신건강의학과 외래 진료,,,,https://happyosan.com/contact,등록 목록 대조·접수상태 미확인
+기관,osan26care023,오산세교정신건강의학과의원,,,미기재,등록,등록,https://clinics.seoul.kr/gyeonggi-do/osan-si/gwol-dong/psychiatry,필드 존재 여부
+서비스,osan26care023,오산세교정신건강의학과의원,SVC-OSAN26-023,정신건강의학과 외래 진료,,,,https://clinics.seoul.kr/gyeonggi-do/osan-si/gwol-dong/psychiatry,등록 목록 대조·접수상태 미확인
+기관,ORG-Y22-SPEC,화성오산교육지원청 특수교육지원센터,,,등록,등록,등록,https://goehs.kr/goehs/cm/cntnts/cntntsView.do?cntntsId=2150&mi=18070,필드 존재 여부
+서비스,ORG-Y22-SPEC,화성오산교육지원청 특수교육지원센터,SVC-Y22-001,특수교육대상자 진단평가·선정배치 안내,,,,https://goehs.kr/goehs/cm/cntnts/cntntsView.do?cntntsId=2150&mi=18070,등록 목록 대조·접수상태 미확인
+서비스,ORG-Y22-SPEC,화성오산교육지원청 특수교육지원센터,SVC-Y22-002,보조공학기기·치료지원 서비스 안내,,,,https://seoyeon-h.goehs.kr/goehs/co/cp/pageView.do?mi=18069,등록 목록 대조·접수상태 미확인
+서비스,ORG-Y22-SPEC,화성오산교육지원청 특수교육지원센터,SVC-Y22-003,순회교육·개별화교육 지원,,,,https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?deptNm=%EC%B4%88%EB%93%B1%EA%B5%90%EC%9C%A1%EC%A7%80%EC%9B%90%EA%B3%BC&mi=18196,등록 목록 대조·접수상태 미확인
+기관,ORG-Y22-EDU,경기도교육청,,,등록,등록,미기재,https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2341259,필드 존재 여부
+서비스,ORG-Y22-EDU,경기도교육청,SVC-Y22-004,대안교육 위탁기관·학업중단 예방 연계,,,,https://goe.go.kr/goe/cm/cntnts/cntntsView.do?cntntsId=1112&mi=10153,등록 목록 대조·접수상태 미확인
+서비스,ORG-Y22-EDU,경기도교육청,SVC-Y22-005,학업중단 숙려제·경기온라인학교 이음교실,,,,https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2341259,등록 목록 대조·접수상태 미확인
+서비스,ORG-Y22-EDU,경기도교육청,SVC-Y22-006,학생맞춤통합지원 학교·지역사회 협력,,,,https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105348&lev=0,등록 목록 대조·접수상태 미확인
+기관,ORG-Y22-DIDIM,국립중앙청소년디딤센터,,,등록,등록,미기재,https://youth.go.kr/youth/youth/contents/emtGhvrHlForm.yt,필드 존재 여부
+서비스,ORG-Y22-DIDIM,국립중앙청소년디딤센터,SVC-Y22-007,청소년 정서·행동 집중치료재활 과정,,,,https://www.kyci.or.kr/news/2025_12/notice03.asp,등록 목록 대조·접수상태 미확인
+서비스,ORG-Y22-DIDIM,국립중앙청소년디딤센터,SVC-Y22-008,대안교육·진로·자립 회복 과정,,,,https://youth.go.kr/youth/youth/contents/emtGhvrHlForm.yt,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-1388,청소년상담 1388,,,등록,등록,미기재,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1307645_1118.html,필드 존재 여부
+서비스,ORG-Z26-1388,청소년상담 1388,SVC-Z26-001,청소년 24시간 고민상담,,,,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1307645_1118.html,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-109,자살예방상담전화 109 · 정신건강위기상담 1577-0199,,,등록,등록,미기재,https://www.kfsp.or.kr/,필드 존재 여부
+서비스,ORG-Z26-109,자살예방상담전화 109 · 정신건강위기상담 1577-0199,SVC-Z26-002,자살예방 24시간 전화상담,,,,https://www.kfsp.or.kr/,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-129,보건복지상담센터 129,,,등록,등록,미기재,https://www.129.go.kr/,필드 존재 여부
+서비스,ORG-Z26-129,보건복지상담센터 129,SVC-Z26-003,보건복지 제도 상담·긴급지원 연결,,,,https://www.129.go.kr/,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-D4U,디지털성범죄피해자지원센터,,,등록,등록,미기재,https://www.korea.kr/news/pressReleaseView.do?newsId=156287727,필드 존재 여부
+서비스,ORG-Z26-D4U,디지털성범죄피해자지원센터,SVC-Z26-004,디지털성범죄 피해 상담·삭제지원,,,,https://d4u.stop.or.kr/,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-1342,한국마약퇴치운동본부 마약상담 1342,,,미기재,등록,미기재,https://www.dailymedi.com/news/news_view.php?wr_id=939794,필드 존재 여부
+서비스,ORG-Z26-1342,한국마약퇴치운동본부 마약상담 1342,SVC-Z26-005,마약류 24시간 익명 상담,,,,https://www.dailymedi.com/news/news_view.php?wr_id=939794,등록 목록 대조·접수상태 미확인
+서비스,ORG-Z26-1342,한국마약퇴치운동본부 마약상담 1342,SVC-Z26-006,함께한걸음센터 회복지원 연계,,,,https://m.dailypharm.com/user/news/9797,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-GMBL,경기남부도박문제예방치유센터,,,미기재,등록,등록,https://www.dhlottery.co.kr/hpns/ovmPrvnDscsnInfoView,필드 존재 여부
+서비스,ORG-Z26-GMBL,경기남부도박문제예방치유센터,SVC-Z26-007,도박문제 상담·치유,,,,https://www.dhlottery.co.kr/hpns/ovmPrvnDscsnInfoView,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-DANURI,다누리콜센터 1577-1366,,,등록,등록,미기재,https://www.mogef.go.kr/cc/dcc/cc_dcc_f001.do,필드 존재 여부
+서비스,ORG-Z26-DANURI,다누리콜센터 1577-1366,SVC-Z26-008,다문화가족 다국어 상담,,,,https://www.incheon.go.kr/ml_kr/MLKR050202,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-1389,노인학대 신고전화 1577-1389,,,미기재,등록,미기재,https://news.seoul.go.kr/welfare/archives/16277,필드 존재 여부
+서비스,ORG-Z26-1389,노인학대 신고전화 1577-1389,SVC-Z26-009,노인학대 신고·상담,,,,https://news.seoul.go.kr/welfare/archives/16277,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-8295,장애인학대 신고전화 1644-8295,,,미기재,등록,미기재,https://www.koddi.or.kr/webzine/didimdol/vol297/subpage_004.html,필드 존재 여부
+서비스,ORG-Z26-8295,장애인학대 신고전화 1644-8295,SVC-Z26-010,장애인학대 신고·상담,,,,https://www.koddi.or.kr/webzine/didimdol/vol297/subpage_004.html,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-1397,서민금융진흥원 서민금융콜센터 1397,,,미기재,등록,미기재,https://m.go.seoul.co.kr/news/2019/01/02/20190102019001,필드 존재 여부
+서비스,ORG-Z26-1397,서민금융진흥원 서민금융콜센터 1397,SVC-Z26-011,서민금융·채무 통합상담,,,,https://m.go.seoul.co.kr/news/2019/01/02/20190102019001,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-117,학교폭력 신고·상담 117,,,미기재,등록,미기재,https://hangyo.com/mobile/article.html?no=39022,필드 존재 여부
+서비스,ORG-Z26-117,학교폭력 신고·상담 117,SVC-Z26-012,학교폭력 신고·상담,,,,https://hangyo.com/mobile/article.html?no=39022,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-SMART,스마트쉼센터,,,등록,등록,미기재,https://www.iapc.or.kr/kor/index.do,필드 존재 여부
+서비스,ORG-Z26-SMART,스마트쉼센터,SVC-Z26-013,스마트폰 과의존 상담·찾아가는 상담,,,,https://newsseoul.co.kr/news/view/1065603004187755,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-HOPE,경기도 자립지원전담기관 희망너울,,,등록,등록,미기재,https://ggjarip.or.kr/,필드 존재 여부
+서비스,ORG-Z26-HOPE,경기도 자립지원전담기관 희망너울,SVC-Z26-014,자립준비청년 취업역량·멘토링 지원,,,,https://www.gg.go.kr/myggd/vol179/sub2_4.html,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-LABOR,경기도노동권익센터,,,등록,등록,등록,https://labor.gg.go.kr/,필드 존재 여부
+서비스,ORG-Z26-LABOR,경기도노동권익센터,SVC-Z26-015,임금체불·노동권익 상담,,,,https://www.hankyung.com/article/202501169612h,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-JARAM,오산시 함께자람센터(다함께돌봄),,,미기재,미기재,미기재,https://www.dailian.co.kr/news/view/1672769,필드 존재 여부
+서비스,ORG-Z26-JARAM,오산시 함께자람센터(다함께돌봄),SVC-Z26-016,초등 방과후 돌봄,,,,https://www.dailian.co.kr/news/view/1672769,등록 목록 대조·접수상태 미확인
+서비스,ORG-Z26-JARAM,오산시 함께자람센터(다함께돌봄),SVC-Z26-017,이른 아침·야간 긴급돌봄,,,,https://www.dailian.co.kr/news/view/1672769,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-SAEIL,오산여성새로일하기센터,,,등록,등록,등록,https://saeil.mogef.go.kr/hom/info/search.do?page=11,필드 존재 여부
+서비스,ORG-Z26-SAEIL,오산여성새로일하기센터,SVC-Z26-018,경력단절 여성 직업교육·취업연계,,,,https://www.work.go.kr/osan/ctrIntro/ctrWork/ctrWorkDetail.do?detCode=4&menuCd=40222,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-YH1,오산중앙청소년문화의집,,,미기재,등록,등록,https://www.data.go.kr/data/15129449/standard.do,필드 존재 여부
+서비스,ORG-Z26-YH1,오산중앙청소년문화의집,SVC-Z26-019,청소년 활동·공간 이용,,,,https://kyeonggi.com/article/20250818580249,등록 목록 대조·접수상태 미확인
+기관,ORG-Z26-YH2,꿈빛나래청소년문화의집,,,미기재,등록,등록,https://www.data.go.kr/data/15129449/standard.do,필드 존재 여부
+서비스,ORG-Z26-YH2,꿈빛나래청소년문화의집,SVC-Z26-020,청소년 활동·공간 이용,,,,https://kyeonggi.com/article/20250818580249,등록 목록 대조·접수상태 미확인
+기관,417b919cab,홀트아동복지회,,,등록,등록,미기재,https://love.holt.or.kr/support/자립지원/,필드 존재 여부
+서비스,417b919cab,홀트아동복지회,SVC-SCR-20261102-008,시설청소년·자립준비청년 자립지원,,,,https://love.holt.or.kr/support/자립지원/,등록 목록 대조·접수상태 미확인
+서비스,417b919cab,홀트아동복지회,SVC-SCR-20261102-009,미혼한부모 자녀 양육·교육물품 지원,,,,https://love.holt.or.kr/support/양육지원/,등록 목록 대조·접수상태 미확인
+서비스,417b919cab,홀트아동복지회,SVC-SCR-20261102-010,위기미혼모자 긴급지원,,,,https://love.holt.or.kr/support/양육지원/,등록 목록 대조·접수상태 미확인
+기관,ORG-N24-HOWEE,화성오산교육지원청 Wee센터,,,등록,등록,등록,https://www.goehs.kr/goehs/cm/cntnts/cntntsView.do?cntntsId=2147&mi=18023,필드 존재 여부
+서비스,ORG-N24-HOWEE,화성오산교육지원청 Wee센터,SVC-N24-001,학생 위기상담·심리검사·치료 연계,,,,https://www.goehs.kr/goehs/cm/cntnts/cntntsView.do?cntntsId=2147&mi=18023,등록 목록 대조·접수상태 미확인
+기관,ORG-N24-POLICE,오산경찰서,,,등록,등록,등록,https://ggpolice.go.kr/main/html.do?menu=HC44,필드 존재 여부
+서비스,ORG-N24-POLICE,오산경찰서,SVC-N24-006,학교전담경찰관·여성청소년 보호 연계,,,,https://www.metroseoul.co.kr/article/20261019500514,등록 목록 대조·접수상태 미확인
+서비스,ORG-N24-POLICE,오산경찰서,SVC-N25-002,폭력 피해 아동·청소년 긴급 지원(경찰청·대한적십자사·LG),,,,https://www.asiae.co.kr/article/2026062523102940607,등록 목록 대조·접수상태 미확인
+기관,ORG-N24-CCCITY,오산시립지역아동센터,,,등록,등록,등록,https://www.ion.or.kr/osancity,필드 존재 여부
+서비스,ORG-N24-CCCITY,오산시립지역아동센터,SVC-N24-007,방과 후 아동 보호·급식·학습 지원,,,,https://www.ion.or.kr/osancity,등록 목록 대조·접수상태 미확인
+기관,ORG-CARE26-NHIS,국민건강보험공단 노인장기요양보험,,,등록,등록,미기재,https://www.longtermcare.or.kr/,필드 존재 여부
+서비스,ORG-CARE26-NHIS,국민건강보험공단 노인장기요양보험,SVC-CARE26-001,장기요양 인정(등급) 신청,,,,https://www.longtermcare.or.kr/,등록 목록 대조·접수상태 미확인
+서비스,ORG-CARE26-NHIS,국민건강보험공단 노인장기요양보험,SVC-CARE26-002,통합돌봄 신청 접수·통합판정조사,,,,https://www.mohw.go.kr/menu.es?mid=a60200000000,등록 목록 대조·접수상태 미확인
+기관,ORG-N25-SWFCOURT,수원가정법원 소년부,,,등록,미기재,미기재,https://swfamily.scourt.go.kr/swfamily/intro/intro_02/task_info_02/index.html,필드 존재 여부
+서비스,ORG-N25-SWFCOURT,수원가정법원 소년부,SVC-N25-001,소년보호 통고제도(보호자·학교장·사회복지시설장 직접 통고),,,,https://swfamily.scourt.go.kr/swfamily/intro/intro_02/task_info_02/index.html,등록 목록 대조·접수상태 미확인
+기관,ORG-R25-GGSELDER,경기남부노인보호전문기관,,,등록,등록,등록,https://gg1389.or.kr/about/?act=sub4_1,필드 존재 여부
+서비스,ORG-R25-GGSELDER,경기남부노인보호전문기관,SVC-R25-001,노인학대 신고·상담·사례관리,,,,https://gg1389.or.kr/about/?act=sub4_1,등록 목록 대조·접수상태 미확인
+기관,ORG-R25-GMIS,경기도이민사회통합지원센터,,,등록,등록,등록,https://gmis.or.kr/,필드 존재 여부
+서비스,ORG-R25-GMIS,경기도이민사회통합지원센터,SVC-R25-002,이주민 고충 전화상담(경기도 이주민 SOS),,,,https://www.gg.go.kr/gmigrant/hmpg/info/help/bordSosMain.do,등록 목록 대조·접수상태 미확인
+기관,ORG-R25-MOELPT,고용노동부 평택지청,,,등록,등록,등록,https://www.moel.go.kr/local/pyeongtaek/introduce/direction/list.do,필드 존재 여부
+서비스,ORG-R25-MOELPT,고용노동부 평택지청,SVC-R25-003,노동 민원 상담(임금체불·근로조건),,,,https://www.moel.go.kr/minwon/rigion/rigion_C2.do,등록 목록 대조·접수상태 미확인
+기관,ORG-R25-SWGYDREAM,수원시 글로벌청소년드림센터,,,미기재,등록,미기재,https://www.suwon.go.kr/sw-www/sw-suwonmigrant/sw-suwonmigrant-03/sw-suwonmigrant-03-01.jsp,필드 존재 여부
+서비스,ORG-R25-SWGYDREAM,수원시 글로벌청소년드림센터,SVC-R25-004,이주배경·중도입국 청소년 교육·상담,,,,https://www.suwon.go.kr/sw-www/sw-suwonmigrant/sw-suwonmigrant-03/sw-suwonmigrant-03-01.jsp,등록 목록 대조·접수상태 미확인
+기관,ORG-R25-JARIPON,자립준비청년 상담센터(자립정보ON),,,등록,등록,미기재,https://housing.gg.go.kr/html/51503.do,필드 존재 여부
+서비스,ORG-R25-JARIPON,자립준비청년 상담센터(자립정보ON),SVC-R25-005,자립준비청년 전화·카카오톡 상담,,,,https://housing.gg.go.kr/html/51503.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWMHADULT,수원시정신건강복지센터(성인),,,등록,등록,등록,https://www.mohw.go.kr/menu.es?mid=a10706040300,필드 존재 여부
+서비스,ORG-NC25-SWMHADULT,수원시정신건강복지센터(성인),SVC-NC25-001,정신건강 상담·사례관리,,,,https://www.mohw.go.kr/menu.es?mid=a10706040300,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWMHYOUTH,수원시아동청소년정신건강복지센터,,,등록,등록,등록,https://www.mohw.go.kr/menu.es?mid=a10706040300,필드 존재 여부
+서비스,ORG-NC25-SWMHYOUTH,수원시아동청소년정신건강복지센터,SVC-NC25-002,정신건강 상담·사례관리,,,,https://www.mohw.go.kr/menu.es?mid=a10706040300,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWMHSENIOR,수원시노인정신건강복지센터,,,등록,등록,등록,https://www.mohw.go.kr/menu.es?mid=a10706040300,필드 존재 여부
+서비스,ORG-NC25-SWMHSENIOR,수원시노인정신건강복지센터,SVC-NC25-003,정신건강 상담·사례관리,,,,https://www.mohw.go.kr/menu.es?mid=a10706040300,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWMHHAPPY,수원시행복정신건강복지센터,,,등록,등록,등록,https://www.mohw.go.kr/menu.es?mid=a10706040300,필드 존재 여부
+서비스,ORG-NC25-SWMHHAPPY,수원시행복정신건강복지센터,SVC-NC25-004,정신건강 상담·사례관리,,,,https://www.mohw.go.kr/menu.es?mid=a10706040300,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-HSMH,화성시정신건강복지센터,,,등록,등록,등록,https://www.mohw.go.kr/menu.es?mid=a10706040300,필드 존재 여부
+서비스,ORG-NC25-HSMH,화성시정신건강복지센터,SVC-NC25-005,정신건강 상담·사례관리,,,,https://www.mohw.go.kr/menu.es?mid=a10706040300,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-HSMHYOUTH,화성시아동청소년정신건강복지센터,,,등록,등록,등록,https://www.mohw.go.kr/menu.es?mid=a10706040300,필드 존재 여부
+서비스,ORG-NC25-HSMHYOUTH,화성시아동청소년정신건강복지센터,SVC-NC25-006,정신건강 상담·사례관리,,,,https://www.mohw.go.kr/menu.es?mid=a10706040300,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-PTMH,평택시정신건강복지센터,,,등록,등록,등록,https://www.mohw.go.kr/menu.es?mid=a10706040300,필드 존재 여부
+서비스,ORG-NC25-PTMH,평택시정신건강복지센터,SVC-NC25-007,정신건강 상담·사례관리,,,,https://www.mohw.go.kr/menu.es?mid=a10706040300,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWYCC,수원시청소년상담복지센터,,,등록,등록,등록,https://www.data.go.kr/data/15154140/fileData.do,필드 존재 여부
+서비스,ORG-NC25-SWYCC,수원시청소년상담복지센터,SVC-NC25-008,청소년 상담·위기 개입,,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWDREAM,수원시학교밖청소년지원센터,,,등록,등록,등록,https://www.data.go.kr/data/15154140/fileData.do,필드 존재 여부
+서비스,ORG-NC25-SWDREAM,수원시학교밖청소년지원센터,SVC-NC25-009,학교 밖 청소년 지원(꿈드림),,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-HSYCC,화성시청소년상담복지센터,,,등록,등록,등록,https://www.data.go.kr/data/15154140/fileData.do,필드 존재 여부
+서비스,ORG-NC25-HSYCC,화성시청소년상담복지센터,SVC-NC25-010,청소년 상담·위기 개입,,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-HSDREAM,화성시학교밖청소년지원센터,,,등록,등록,등록,https://www.data.go.kr/data/15154140/fileData.do,필드 존재 여부
+서비스,ORG-NC25-HSDREAM,화성시학교밖청소년지원센터,SVC-NC25-011,학교 밖 청소년 지원(꿈드림),,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-PTYCC,평택시청소년상담복지센터,,,등록,등록,등록,https://www.data.go.kr/data/15154140/fileData.do,필드 존재 여부
+서비스,ORG-NC25-PTYCC,평택시청소년상담복지센터,SVC-NC25-012,청소년 상담·위기 개입,,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-PTDREAM,평택시학교밖청소년지원센터,,,등록,등록,등록,https://www.data.go.kr/data/15154140/fileData.do,필드 존재 여부
+서비스,ORG-NC25-PTDREAM,평택시학교밖청소년지원센터,SVC-NC25-013,학교 밖 청소년 지원(꿈드림),,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWSHM,수원남자단기청소년쉼터(청소년달보듬터),,,미기재,등록,등록,https://www.data.go.kr/data/3084536/fileData.do,필드 존재 여부
+서비스,ORG-NC25-SWSHM,수원남자단기청소년쉼터(청소년달보듬터),SVC-NC25-014,가정 밖 청소년 단기 보호,,,,https://www.data.go.kr/data/3084536/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWSHF,수원여자단기청소년쉼터,,,미기재,등록,등록,https://www.data.go.kr/data/3084536/fileData.do,필드 존재 여부
+서비스,ORG-NC25-SWSHF,수원여자단기청소년쉼터,SVC-NC25-015,가정 밖 청소년 단기 보호,,,,https://www.data.go.kr/data/3084536/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-PTSHM,평택남자단기청소년쉼터(청울터),,,미기재,등록,등록,https://www.data.go.kr/data/3084536/fileData.do,필드 존재 여부
+서비스,ORG-NC25-PTSHM,평택남자단기청소년쉼터(청울터),SVC-NC25-016,가정 밖 청소년 단기 보호,,,,https://www.data.go.kr/data/3084536/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-PTSHF,평택여자단기청소년쉼터,,,미기재,등록,등록,https://www.data.go.kr/data/3084536/fileData.do,필드 존재 여부
+서비스,ORG-NC25-PTSHF,평택여자단기청소년쉼터,SVC-NC25-017,가정 밖 청소년 단기 보호,,,,https://www.data.go.kr/data/3084536/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-HSSHF,화성시여자단기청소년쉼터,,,미기재,등록,등록,https://www.data.go.kr/data/3084536/fileData.do,필드 존재 여부
+서비스,ORG-NC25-HSSHF,화성시여자단기청소년쉼터,SVC-NC25-018,가정 밖 청소년 단기 보호,,,,https://www.data.go.kr/data/3084536/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERSTV,가톨릭대학교 성빈센트병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERSTV,가톨릭대학교 성빈센트병원,SVC-NC25-019,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERDSW,동수원병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERDSW,동수원병원,SVC-NC25-020,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERWILLS,윌스기념병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERWILLS,윌스기념병원,SVC-NC25-021,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERDUKSAN,수원덕산병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERDUKSAN,수원덕산병원,SVC-NC25-022,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERHWAHONG,화홍병원,,,미기재,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERHWAHONG,화홍병원,SVC-NC25-023,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERGOODM,굿모닝병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERGOODM,굿모닝병원,SVC-NC25-024,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERPTSM,평택성모병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERPTSM,평택성모병원,SVC-NC25-025,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERPARK,박병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERPARK,박병원,SVC-NC25-026,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERPAKAE,박애병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERPAKAE,박애병원,SVC-NC25-027,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERWONK,원광종합병원,,,미기재,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERWONK,원광종합병원,SVC-NC25-028,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-ERHSCJ,화성중앙종합병원,,,등록,등록,등록,https://www.data.go.kr/data/15000563/openapi.do,필드 존재 여부
+서비스,ORG-NC25-ERHSCJ,화성중앙종합병원,SVC-NC25-029,응급실 진료,,,,https://www.data.go.kr/data/15000563/openapi.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWPROB,수원보호관찰소,,,등록,등록,등록,https://www.data.go.kr/data/15060340/fileData.do,필드 존재 여부
+서비스,ORG-NC25-SWPROB,수원보호관찰소,SVC-NC25-030,보호관찰 대상 청소년·성인 상담,,,,https://www.data.go.kr/data/15060340/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-GGDREAM,경기도학교밖청소년지원센터,,,등록,등록,등록,https://www.data.go.kr/data/15154140/fileData.do,필드 존재 여부
+서비스,ORG-NC25-GGDREAM,경기도학교밖청소년지원센터,SVC-NC25-031,경기도 학교 밖 청소년 광역 지원,,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-GGDISPSY,경기 재난심리회복지원센터,,,등록,등록,등록,https://www.data.go.kr/data/15130798/fileData.do,필드 존재 여부
+서비스,ORG-NC25-GGDISPSY,경기 재난심리회복지원센터,SVC-NC25-032,재난 경험자 심리 상담,,,,https://www.data.go.kr/data/15130798/fileData.do,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-SWCPA,수원아동보호전문기관,,,미기재,미기재,미기재,https://kyeonggi.com/article/20250101580309,필드 존재 여부
+서비스,ORG-NC25-SWCPA,수원아동보호전문기관,SVC-NC25-033,피해아동 보호·가족 사례관리,,,,https://kyeonggi.com/article/20250101580309,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-HSCPA,화성시아동보호전문기관,,,미기재,미기재,미기재,https://hwaseong.goodneighbors.kr/,필드 존재 여부
+서비스,ORG-NC25-HSCPA,화성시아동보호전문기관,SVC-NC25-034,피해아동 보호·가족 사례관리,,,,https://hwaseong.goodneighbors.kr/,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-PTCPA,경기평택아동보호전문기관,,,미기재,미기재,미기재,https://kyeonggi.com/article/201509130675962,필드 존재 여부
+서비스,ORG-NC25-PTCPA,경기평택아동보호전문기관,SVC-NC25-035,피해아동 보호·가족 사례관리,,,,https://kyeonggi.com/article/201509130675962,등록 목록 대조·접수상태 미확인
