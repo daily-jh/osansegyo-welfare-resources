@@ -301,6 +301,14 @@ class PublicApiRefresh(unittest.TestCase):
         self.assertEqual(hit['서비스명'], '긴급복지지원 상담')              # '비슷한 항목 있음'으로 사람이 보게 함
         self.assertLess(sc, p.MATCH_RATIO)
 
+    def test_facility_matching_keeps_cities_separate(self):
+        org={'org_id':'osan','기관명':'오산시청소년상담복지센터','범주':'오산시','address':'경기도 오산시 오산로 1','홈페이지':''}
+        rec={'kind_of_source':'facility','source':'test','region':'gyeonggi','name':'가평군청소년상담복지센터','address':'경기도 가평군 청평면 은고개로 39','phone':'031-000-0000'}
+        result=p.compare([rec],([org],[],{}))[0]
+        self.assertEqual(result['change'],'신규 후보')
+        self.assertEqual(result['match_id'],'')
+        self.assertTrue(p.compatible_facility(dict(rec,region='osan',address='경기도 오산시 오산로 1'),org))
+
     def test_config_contract(self):
         regions = self.config['regions']
         self.assertTrue(regions['osan']['required'])

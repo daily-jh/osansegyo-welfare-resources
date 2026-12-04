@@ -1346,6 +1346,51 @@
       ],
       "note": "2026-11-25 실제 호출 확인(전국 13, 경기 3, 오산 없음). 상세기능 getTsgmYouthIndeSprtInstList(지훈 캡처).",
       "required": false
+    },
+    {
+      "id": "mogef-saeil-center",
+      "name": "성평등가족부_여성새로일하기센터 정보 서비스",
+      "label": "여성새로일하기센터",
+      "page": "https://www.data.go.kr/data/15078160/openapi.do",
+      "kind": "facility",
+      "enabled": false,
+      "endpointChecked": false,
+      "keyEnv": "DATA_GO_KR_KEY",
+      "keyParam": "ServiceKey",
+      "endpoint": "https://apis.data.go.kr/1383000/nwis/newWorkCenterService/getNewWorkCenterList",
+      "format": "json",
+      "itemPath": "item",
+      "pageParam": "pageNo",
+      "sizeParam": "numOfRows",
+      "pageSize": 100,
+      "maxPages": 5,
+      "params": {
+        "type": "json",
+        "ctpvNm": "경기"
+      },
+      "regionRuns": [
+        {
+          "region": "osan",
+          "params": {}
+        },
+        {
+          "region": "gyeonggi",
+          "params": {}
+        }
+      ],
+      "fields": {
+        "name": "nwrkCntrNm",
+        "org": "ogdporInstNm",
+        "address": "daddr",
+        "phone": "telno",
+        "sigungu": "sggNm",
+        "updated": "dataCrtrYmd"
+      },
+      "uses": [
+        "independence"
+      ],
+      "note": "2026-12-04 공식 API 명세 확인. HTTPS·인증 승인·실제 응답 구조·시도 파라미터 실호출 미검증이므로 비활성 후보. 홈페이지 필드 없음: 공식 검색 병행.",
+      "required": false
     }
   ],
   "areaTextFields": [

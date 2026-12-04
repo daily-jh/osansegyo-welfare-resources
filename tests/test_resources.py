@@ -90,6 +90,15 @@ class Resources(unittest.TestCase):
     def test_invalid_address_evidence_rejected(self):
         self.change('organizations.csv',lambda rs:rs[0].update(address='경기도 오산시 가상동 1',address_status='공식',address_source_url='',address_checked_on='2026-10-23'))
         with self.assertRaises(ValueError):b.generate()
+    def test_verified_service_links_are_separate_from_evidence(self):
+        services=b.load()[1]
+        links=b.load_verified_links(services)['SVC-Z26-018']
+        self.assertEqual({item['kind'] for item in links},{'official_guide','consultation'})
+        self.assertTrue(all(item['checked_on'] and item['source_url'] for item in links))
+        path=b.ROOT/'data/service-links.json'
+        path.write_text(json.dumps({'SVC-Z26-018':[dict(links[0],url='javascript:alert(1)')]}),encoding='utf-8')
+        with self.assertRaises(ValueError): b.generate()
+
     def test_regeneration_idempotent(self):
         first=b.generate()
         for p,v in first.items():p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(v)

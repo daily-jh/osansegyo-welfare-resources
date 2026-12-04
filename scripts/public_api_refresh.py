@@ -283,6 +283,20 @@ def best(name, rows, key, threshold=MATCH_RATIO):
     return (hit, top) if top >= threshold else (None, top)
 
 
+def facility_city(value):
+    """Extract a city/county only from a bounded Korean address or explicit region."""
+    match=re.search(r'(?:^|[\s,])([가-힣]{2,}(?:시|군))(?=[\s,]|$)',value or '')
+    return match.group(1) if match else ''
+
+
+def compatible_facility(rec, org):
+    rec_city=rec.get('city') or rec.get('sigungu') or facility_city(rec.get('address','')) or ('오산시' if rec.get('region')=='osan' else '')
+    org_city=facility_city(org.get('address','')) or ('오산시' if org.get('범주')=='오산시' else '')
+    if rec_city and org_city and rec_city!=org_city: return False
+    if rec_city and not org_city and norm(rec.get('name',''))!=norm(org.get('기관명','')): return False
+    return True
+
+
 def compare(records, db):
     orgs, services, phones = db
     out = []
@@ -305,13 +319,15 @@ def compare(records, db):
             else:
                 row['change'] = '신규 후보'
         else:
-            hit, _ = best(rec['name'], orgs, '기관명')
+            hit, _ = best(rec['name'], [o for o in orgs if compatible_facility(rec,o)], '기관명')
             if hit:
                 diffs = []
                 if rec.get('phone') and digits(rec['phone']) not in phones.get(hit['org_id'], set()):
                     diffs.append('전화')
-                if rec.get('address') and hit['address'] and norm(rec['address'])[:12] != norm(hit['address'])[:12]:
+                if rec.get('address') and (not hit['address'] or norm(rec['address'])[:12] != norm(hit['address'])[:12]):
                     diffs.append('주소')
+                if rec.get('site') and rec.get('site')!=hit.get('홈페이지',''):
+                    diffs.append('홈페이지')
                 row.update(change='정보 다름' if diffs else '기존과 일치', match_kind='organization',
                            match_id=hit['org_id'], match_name=hit['기관명'], field_diffs='|'.join(diffs))
             else:
