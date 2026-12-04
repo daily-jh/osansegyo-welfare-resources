@@ -34,8 +34,8 @@
   <script defer src="assets/program-feed.js?v=20261126-fast1"></script>
   <script defer src="assets/residence-v1.js?v=20261126-dong1"></script>
   <script defer src="assets/app.js?v=20261126-dong1"></script><script defer src="assets/resource-correction.js?v=20261111-res1"></script>
-<link rel="stylesheet" href="assets/apple-hig-refinement.css?v=20261025-hig3"><link rel="stylesheet" href="assets/apple-design-skill-v4.css?v=20261025-hig4"><link rel="stylesheet" href="assets/apple-design-v6.css?v=20261117-hm1"><link rel="stylesheet" href="assets/editorial-v7.css?v=20261117-hm1"><link rel="stylesheet" href="assets/home-tools-v8.css?v=20261125-tier5b"><link rel="stylesheet" href="assets/home-layout-v9.css?v=20261125-near2"></head><link rel="stylesheet" href="assets/residence-v1.css?v=20261126-dong1">
-<body>
+<link rel="stylesheet" href="assets/apple-hig-refinement.css?v=20261025-hig3"><link rel="stylesheet" href="assets/apple-design-skill-v4.css?v=20261025-hig4"><link rel="stylesheet" href="assets/apple-design-v6.css?v=20261117-hm1"><link rel="stylesheet" href="assets/editorial-v7.css?v=20261117-hm1"><link rel="stylesheet" href="assets/home-tools-v8.css?v=20261125-tier5b"><link rel="stylesheet" href="assets/home-layout-v9.css?v=20261125-near2"><link rel="stylesheet" href="assets/residence-v1.css?v=20261126-dong1"><link rel="stylesheet" href="assets/lucian-ui-20261204.css?v=1"><script defer src="assets/lucian-ui-20261204.js?v=1"></script></head>
+<body class="oy-lucian-resource">
   <a href="#heroSearch" class="skip-link">검색창으로 건너뛰기</a>
   <header class="site-header">
     <div class="container nav-wrap">
@@ -109,7 +109,7 @@
         </aside>
         <div class="finder-main">
           <div class="finder-bar"><button type="button" class="filter-open" id="openFilters" aria-haspopup="dialog">조건 설정<b id="filterCount" hidden></b></button><div class="results-toolbar"><div class="results-count"><span class="results-dot"></span><strong id="resultCount">0</strong>개 기관을 찾았습니다 <span id="serviceResultCount" class="result-subcount"></span></div>
-        <div class="toolbar-actions"><label class="dong-pick" title="사는 동을 고르면 관할 행정복지센터·권역 복지관을 먼저 보여 줍니다(저장하지 않음)"><span>사는 곳</span><select id="dongSelect" aria-label="사는 곳(행정동)"></select></label><label class="favorite-toggle allday-toggle"><input id="allDayOnly" type="checkbox"/><span>24시간 창구만</span></label><label class="favorite-toggle"><input id="favoritesOnly" type="checkbox"/><span>즐겨찾기만</span></label><select id="sortSelect" aria-label="정렬 기준"><option value="relevance">기본 정렬·검색 관련도</option><option value="name">기관명 가나다순</option><option value="services">조건 일치 서비스 많은 순</option></select></div></div></div>
+        <div class="toolbar-actions"><a id="luSearchReturn" class="lu-search-return" href="#keyword">검색어 수정 ↑</a><label class="dong-pick" title="사는 동을 고르면 관할 행정복지센터·권역 복지관을 먼저 보여 줍니다(저장하지 않음)"><span>사는 곳</span><select id="dongSelect" aria-label="사는 곳(행정동)"></select></label><label class="favorite-toggle allday-toggle"><input id="allDayOnly" type="checkbox"/><span>24시간 창구만</span></label><label class="favorite-toggle"><input id="favoritesOnly" type="checkbox"/><span>즐겨찾기만</span></label><select id="sortSelect" aria-label="정렬 기준"><option value="relevance">기본 정렬·검색 관련도</option><option value="name">기관명 가나다순</option><option value="services">조건 일치 서비스 많은 순</option></select></div></div></div>
           <div id="activeChips" class="active-chips" aria-label="적용된 조건"></div>
           <div id="dongNotice" class="dong-notice" hidden></div>
           <p id="loadStatus" class="load-status" role="status">검색 화면을 불러오고 있습니다. 계속 표시되면 새로고침하거나 <a href="resources.csv" download>전체 자원 CSV를 내려받아</a> 확인해 주세요.</p>

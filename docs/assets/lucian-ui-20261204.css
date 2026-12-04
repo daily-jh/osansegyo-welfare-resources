@@ -1,0 +1,45 @@
+/* Local, independently authored UI layer. Lucian Labs patterns 019, 027, 039, 042, 044, 092, 118, 121, 124.
+   No assessment logic, state persistence, external dependencies, or data changes. */
+.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment{--lu-focus:#1765bd;--lu-line:#d6e0eb;--lu-soft:#f1f6fc;--lu-ink:#163653;--lu-radius:16px}
+.oy-lucian-resource :is(a,button,input,select,summary):focus-visible,
+.oy-lucian-youth :is(a,button,input,select,summary):focus-visible,
+.oy-lucian-assessment :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--lu-focus)!important;outline-offset:3px}
+.oy-lucian-resource .search-box:focus-within{box-shadow:0 0 0 3px #b8d4f5,0 8px 24px #122b3b14}
+.oy-lucian-resource #keyword{min-width:0;font-size:16px}
+.oy-lucian-resource .lu-search-return{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:0 14px;border:1px solid var(--lu-line);border-radius:999px;background:#fff;color:var(--lu-ink);font:inherit;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.oy-lucian-resource :is(.lu-search-return,.card-call):hover{border-color:var(--lu-focus);text-decoration:underline;text-underline-offset:3px}
+.oy-lucian-resource .finder-side .category-chips button,.oy-lucian-resource .active-chip{min-height:44px}
+.oy-lucian-resource .category-chips button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px currentColor;font-weight:800}
+.oy-lucian-resource .finder-main .results-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.oy-lucian-resource .org-card{min-width:0;overflow-wrap:anywhere;border-radius:var(--lu-radius)}
+.oy-lucian-resource .org-card:focus-within{border-color:var(--lu-focus)}
+.oy-lucian-resource .empty-state:not([hidden]){border:1px dashed #91a8c0;border-radius:var(--lu-radius);padding:clamp(18px,4vw,36px);background:var(--lu-soft)}
+.oy-lucian-resource .empty-state #emptyReset{min-height:44px}
+.oy-lucian-resource .v9-dialog{max-height:calc(100dvh - 32px)}
+.oy-lucian-resource .dlg-close{min-height:44px}
+.oy-lucian-resource .sos-fab{margin-bottom:env(safe-area-inset-bottom,0px)}
+.oy-lucian-youth .lu-stage{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0;padding:10px 14px;border:1px solid var(--lu-line);border-radius:12px;background:#fff;color:var(--lu-ink);font-size:14px;line-height:1.5}
+.oy-lucian-youth .lu-stage strong{font-weight:800}
+.oy-lucian-youth .lu-stage-rail{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex:1 1 100px;max-width:220px}
+.oy-lucian-youth .lu-stage-rail i{height:6px;border-radius:4px;background:#dbe5ef}
+.oy-lucian-youth .lu-stage-rail i.is-current{background:var(--lu-focus)}
+.oy-lucian-youth .oy-nav5 button:not(:disabled){min-height:44px}
+.oy-lucian-youth .oy-nav5 button[aria-current="step"]{box-shadow:inset 0 -3px 0 var(--lu-focus);font-weight:800}
+.oy-lucian-youth .j88-result-tabs>button{min-height:44px}
+.oy-lucian-youth .j88-result-tabs>button[aria-selected="true"],.oy-lucian-youth .j88-result-tabs>button[aria-pressed="true"]{box-shadow:inset 0 -3px 0 currentColor}
+.oy-lucian-youth .welcome-steps article{min-width:0;overflow-wrap:anywhere}
+.oy-lucian-assessment .score-choice:has(input:focus-visible)>span{outline:3px solid var(--lu-focus);outline-offset:2px}
+.oy-lucian-assessment .score-choice:has(input:checked)>span{font-weight:800;box-shadow:inset 0 0 0 2px currentColor}
+.oy-lucian-assessment textarea{font-size:16px;line-height:1.7;resize:vertical}
+.oy-lucian-assessment .assessment-help>summary{min-height:44px}
+@media(max-width:600px){
+ .oy-lucian-resource .finder-main .results-grid{grid-template-columns:minmax(0,1fr)}
+ .oy-lucian-resource .toolbar-actions{min-width:0;flex-wrap:wrap}
+ .oy-lucian-resource .toolbar-actions select{max-width:100%}
+ .oy-lucian-youth .lu-stage{gap:6px 10px;padding:10px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ html:has(.oy-lucian-resource),html:has(.oy-lucian-youth),html:has(.oy-lucian-assessment){scroll-behavior:auto!important}
+ .oy-lucian-resource .lu-search-return,.oy-lucian-resource .org-card,.oy-lucian-youth .oy-nav5 button,.oy-lucian-youth .j88-result-tabs>button{transition:none!important;animation:none!important}
+}
+@media print{.lu-stage,.lu-search-return{display:none!important}}
