@@ -551,5 +551,106 @@
       "email": "cancer@kclf.org"
     },
     "note": "공식 홈페이지 기관 안내·하단 연락처 확인. 미수록 값은 이번 확인에서 대표 공개정보를 확보하지 못한 항목이며 비공개로 단정하지 않음."
+  },
+  {
+    "org_id": "ORG-Z26-SAEIL",
+    "name": "오산여성새로일하기센터",
+    "homepage": "https://www.work.go.kr/osan/ctrIntro/ctrWork/ctrWorkDetail.do?detCode=4&menuCd=40222",
+    "source_url": "https://saeil.mogef.go.kr/hom/info/search.do?page=11",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-8024-9861"
+    },
+    "note": "경기도청 별도 안내번호 031-8024-9866 (https://www.gg.go.kr/contents/contents.do?ciIdx=817&menuId=1910). 중앙 공식 목록 대표번호 우선."
+  },
+  {
+    "org_id": "90d0406e33",
+    "name": "햇살마루도서관",
+    "homepage": "https://osanlibrary.go.kr/hatsalmaru/main.do",
+    "source_url": "https://www.data.go.kr/data/15013117/standard.do",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-8036-6500"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
+  },
+  {
+    "org_id": "4cd8235704",
+    "name": "오산시육아종합지원센터",
+    "homepage": "https://www.osanchild.or.kr/",
+    "source_url": "https://www.gg.go.kr/contents/contents.do?ciIdx=987139&menuId=266113",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-374-5563"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
+  },
+  {
+    "org_id": "ORG-Z26-YH1",
+    "name": "오산중앙청소년문화의집",
+    "homepage": "",
+    "source_url": "https://www.data.go.kr/data/15129449/standard.do",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-378-1318"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
+  },
+  {
+    "org_id": "ORG-Z26-YH2",
+    "name": "꿈빛나래청소년문화의집",
+    "homepage": "",
+    "source_url": "https://www.data.go.kr/data/15129449/standard.do",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-378-3135"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
+  },
+  {
+    "org_id": "ORG-Z26-HOPE",
+    "name": "경기도 자립지원전담기관 희망너울",
+    "homepage": "https://ggjarip.or.kr/",
+    "source_url": "https://ggjarip.or.kr/",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "1566-2714",
+      "fax": "031-346-7086",
+      "email": "ggjarip@ggjarip.or.kr"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
+  },
+  {
+    "org_id": "ORG-Z26-LABOR",
+    "name": "경기도노동권익센터",
+    "homepage": "https://labor.gg.go.kr/",
+    "source_url": "https://labor.gg.go.kr/",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-8030-4541"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
+  },
+  {
+    "org_id": "ORG-Z26-SMART",
+    "name": "스마트쉼센터",
+    "homepage": "https://www.iapc.or.kr/kor/index.do",
+    "source_url": "https://www.iapc.or.kr/kor/index.do",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "1599-0075"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
+  },
+  {
+    "org_id": "ORG-N24-POLICE",
+    "name": "오산경찰서",
+    "homepage": "https://www.ggpolice.go.kr/os",
+    "source_url": "https://ggpolice.go.kr/main/html.do?menu=HC44",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-371-8348"
+    },
+    "note": "공식 공개자료에서 업무용 연락처 확인. 실제 접수 가능 여부는 미확인."
   }
 ]
