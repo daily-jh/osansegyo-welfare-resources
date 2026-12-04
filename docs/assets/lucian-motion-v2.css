@@ -1,0 +1,38 @@
+/* Lucian Labs concepts: https://lucianlabs.dev/uxui-prompt/ · independently implemented, domain-safe.
+   #008 copy, #019 chips, #027 search, #039 sliding tabs, #042 stage rail, #044 disclosure, #028 draft, #092 recovery. */
+.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment{--lu-motion:cubic-bezier(.2,.75,.25,1);--lu-time:280ms;--lu-strong:#173d60;--lu-pale:#e8f2ff}
+.oy-lucian-resource .category-chips button{transition:background-color var(--lu-time),color var(--lu-time),box-shadow var(--lu-time);display:inline-flex;align-items:center;gap:4px}
+.oy-lucian-resource .category-chips button::before{content:"✓";display:inline-block;width:0;opacity:0;overflow:hidden;transition:width var(--lu-time) var(--lu-motion),opacity var(--lu-time);font-weight:900}
+.oy-lucian-resource .category-chips button[aria-pressed=true]::before{width:16px;opacity:1}
+.oy-lucian-resource #searchForm.lu-search-open{border-color:var(--lu-focus);box-shadow:0 0 0 2px #b8d4f5;transition:box-shadow var(--lu-time)}
+.oy-lucian-resource .lu-search-suggestions:not([hidden]){display:grid;position:relative;z-index:2;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:7px;padding:12px;margin:8px 0;border:1px solid var(--lu-line);border-radius:16px;background:#fff;box-shadow:0 14px 32px #16365312;animation:lu-expand 240ms var(--lu-motion)}
+.oy-lucian-resource .lu-search-suggestions[hidden]{display:none!important}
+.lu-search-suggestions>strong,.lu-search-suggestions>p{grid-column:1/-1;font-size:13px;color:#36536d;margin:0}
+.lu-search-suggestions button,.lu-relax button{min-height:44px;border:1px solid #d6e0eb;border-radius:12px;background:#f5f8fc;color:#163653;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;cursor:pointer;font:inherit}
+.lu-search-suggestions button:hover,.lu-relax button:hover{border-color:#1765bd;background:#e8f2ff}
+.lu-search-suggestions mark{background:#d4e7ff;color:#163653;font-weight:800}
+.lu-search-suggestions small,.lu-relax b{font-size:13px;color:#174d85;white-space:nowrap}
+.lu-relax{display:grid;gap:8px;width:100%;margin:0 0 12px}
+.lu-relax>strong{font-size:15px;color:#163653}
+.lu-copied{background:#e4f4e9!important;color:#145b35!important;border-color:#247b4c!important;animation:lu-expand 200ms var(--lu-motion)}
+.oy-lucian-youth .lu-stage-rail{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(32px,1fr));gap:4px;flex:1 1 250px;max-width:330px;align-items:center}
+.oy-lucian-youth .lu-stage-rail::before,.oy-lucian-youth .lu-stage-rail::after{content:"";position:absolute;left:10%;right:10%;top:50%;height:3px;border-radius:4px;background:#dbe5ef;z-index:-1;transform:translateY(-50%)}
+.oy-lucian-youth .lu-stage-rail::after{background:#1765bd;transform:translateY(-50%) scaleX(var(--lu-progress,0));transform-origin:left;transition:transform 380ms var(--lu-motion)}
+.oy-lucian-youth .lu-stage-rail button{justify-self:center;min-width:40px;min-height:40px;border:2px solid #b6c7d9;border-radius:50%;background:#fff;color:#37516a;font-weight:800;cursor:pointer;transition:background-color var(--lu-time),box-shadow var(--lu-time),transform var(--lu-time) var(--lu-motion)}
+.oy-lucian-youth .lu-stage-rail button[aria-current=step]{background:#1765bd;color:#fff;border-color:#1765bd;box-shadow:0 0 0 4px #d9eaff;transform:scale(1.06)}
+.oy-lucian-youth .lu-stage-rail button:disabled{opacity:.65;cursor:not-allowed}
+.oy-lucian-youth .j88-result-tabs{position:relative;isolation:isolate}
+.oy-lucian-youth .j88-result-tabs>.lu-tab-pill{position:absolute;display:block;pointer-events:none;left:0;top:0;border-radius:14px;background:#e3efff;box-shadow:inset 0 0 0 2px #1765bd;transition:transform 360ms var(--lu-motion),width 360ms var(--lu-motion),height 360ms var(--lu-motion);z-index:0}
+.oy-lucian-youth .j88-result-tabs>button{position:relative;z-index:1}
+.oy-lucian-youth .j88-result-tabs>button[aria-pressed=true],.oy-lucian-youth .j88-result-tabs>button[aria-selected=true]{background:transparent!important;color:#163653!important;box-shadow:none!important;border-color:transparent!important}
+.oy-lucian-youth .j88-result-tabs>button[aria-pressed=true] :is(strong,small),.oy-lucian-youth .j88-result-tabs>button[aria-selected=true] :is(strong,small){color:#163653!important}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)>summary{position:relative;padding-right:46px;cursor:pointer;list-style:none}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)>summary::-webkit-details-marker{display:none}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)>summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e8f2ff;color:#163653;font-size:20px;transition:background-color var(--lu-time),transform var(--lu-time)}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)[open]>summary::after{content:"−";background:#173d60;color:#fff}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)[open]>:not(summary){animation:lu-expand 200ms var(--lu-motion)}
+.oy-lucian-youth textarea[data-draft]:not([readonly]){field-sizing:content;min-height:88px;max-height:480px;overflow:auto;font-size:16px;line-height:1.65;resize:vertical}
+@keyframes lu-expand{from{opacity:.45;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.oy-lucian-youth .lu-stage-rail{flex-basis:100%;max-width:none}.oy-lucian-youth .lu-stage-rail button{min-width:44px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.oy-lucian-resource .lu-search-suggestions,.oy-lucian-resource .category-chips button,.oy-lucian-resource .category-chips button::before,.lu-copied,.oy-lucian-youth .lu-stage-rail::after,.oy-lucian-youth .lu-stage-rail button,.oy-lucian-youth .lu-tab-pill,:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) details[open]>:not(summary){transition:none!important;animation:none!important}}
+@media print{.lu-search-suggestions,.lu-tab-pill{display:none!important}}
