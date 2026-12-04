@@ -60,7 +60,7 @@ CON-3ee436e3b8,organization,3ee436e3b8,시청 대표전화 경유 · 드림스�
 CON-44fd2c2d39,organization,44fd2c2d39,,,,,,대표전화,https://www.gg.go.kr/bbs/boardView.do?bIdx=218024475&bsIdx=496&menuId=3261&page=1,
 CON-43bb6cecb7,organization,43bb6cecb7,오산시 공식 안내에 기재된 치매안심센터 번호 · 방문 전 위치 확인,031-8036-6611,,,,대표전화,https://www.osan.go.kr/ostv/cast/viewer/board.do?key=1d70d0e98c9884a631f744996476ce2989f5a89079c35e96cbd016d44babcb3e31740822049d111d,2026-10-22
 CON-22ca867996,organization,22ca867996,경기도 공식 안내의 위기상담 통합 콜센터,031-120-0,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451,2026-10-22
-CON-a500df60f5,organization,a500df60f5,,,,,,대표전화,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp,
+CON-a500df60f5,organization,a500df60f5,,031-212-0435,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
 CON-02dc6168b5,organization,02dc6168b5,,,,,,대표전화,https://www.atrac.or.kr/main/main.html,
 CON-95000185ff,organization,95000185ff,,,,,,대표전화,https://ggwf.gg.go.kr/wp-content/uploads/sites/30/2024/12/정책연구-2024-08_경기도-장애인권익옹호기관-운영-현황-및-개선방안.pdf,
 CON-59d5d046a2,organization,59d5d046a2,,,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,
@@ -152,15 +152,15 @@ CON-R25-GMIS,organization,ORG-R25-GMIS,,031-853-9347,,,,대표전화,https://gmi
 CON-R25-MOELPT,organization,ORG-R25-MOELPT,,031-646-1129,,,,대표전화,https://www.moel.go.kr/local/pyeongtaek/introduce/direction/list.do,2026-11-25
 CON-R25-SWGYDREAM,organization,ORG-R25-SWGYDREAM,,031-247-1324,,,,대표전화,https://www.suwon.go.kr/sw-www/sw-suwonmigrant/sw-suwonmigrant-03/sw-suwonmigrant-03-01.jsp,2026-11-25
 CON-R25-JARIPON,organization,ORG-R25-JARIPON,,1855-2455,,,평일 09~18시,대표전화,https://housing.gg.go.kr/html/51503.do,2026-11-25
-CON-NC25-SWMHADULT,organization,ORG-NC25-SWMHADULT,,031-247-0888,,,,대표전화,https://www.mohw.go.kr/menu.es?mid=a10706040300,2026-11-25
-CON-NC25-SWMHYOUTH,organization,ORG-NC25-SWMHYOUTH,,031-242-5737,,,,대표전화,https://www.mohw.go.kr/menu.es?mid=a10706040300,2026-11-25
-CON-NC25-SWMHSENIOR,organization,ORG-NC25-SWMHSENIOR,,031-273-7511,,,,대표전화,https://www.mohw.go.kr/menu.es?mid=a10706040300,2026-11-25
-CON-NC25-SWMHHAPPY,organization,ORG-NC25-SWMHHAPPY,,031-253-5737,,,,대표전화,https://www.mohw.go.kr/menu.es?mid=a10706040300,2026-11-25
-CON-NC25-HSMH,organization,ORG-NC25-HSMH,,031-352-0175,,,,대표전화,https://www.mohw.go.kr/menu.es?mid=a10706040300,2026-11-25
-CON-NC25-HSMHYOUTH,organization,ORG-NC25-HSMHYOUTH,,031-305-1010,,,,대표전화,https://www.mohw.go.kr/menu.es?mid=a10706040300,2026-11-25
-CON-NC25-PTMH,organization,ORG-NC25-PTMH,,031-658-9818,,,,대표전화,https://www.mohw.go.kr/menu.es?mid=a10706040300,2026-11-25
-CON-NC25-SWYCC,organization,ORG-NC25-SWYCC,,031-218-0444,,,,대표전화,https://www.data.go.kr/data/15154140/fileData.do,2026-11-25
-CON-NC25-SWDREAM,organization,ORG-NC25-SWDREAM,,031-236-1317,,,,대표전화,https://www.data.go.kr/data/15154140/fileData.do,2026-11-25
+CON-NC25-SWMHADULT,organization,ORG-NC25-SWMHADULT,,031-247-0888,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
+CON-NC25-SWMHYOUTH,organization,ORG-NC25-SWMHYOUTH,,031-242-5737,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
+CON-NC25-SWMHSENIOR,organization,ORG-NC25-SWMHSENIOR,,031-273-7511,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
+CON-NC25-SWMHHAPPY,organization,ORG-NC25-SWMHHAPPY,,031-253-5737,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
+CON-NC25-HSMH,organization,ORG-NC25-HSMH,,031-352-0175,031-352-0179,hsmind365@daum.net,,대표전화,https://www.hsmind.or.kr/,2026-12-04
+CON-NC25-HSMHYOUTH,organization,ORG-NC25-HSMHYOUTH,,031-305-1010,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
+CON-NC25-PTMH,organization,ORG-NC25-PTMH,,031-658-9818,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
+CON-NC25-SWYCC,organization,ORG-NC25-SWYCC,,031-212-1318,,,,대표전화,https://www.suwon.go.kr/sw-www/deptHome/dep_edu/culture02_02/culture02_02_03.jsp,2026-12-04
+CON-NC25-SWDREAM,organization,ORG-NC25-SWDREAM,,031-236-1317,,,,대표전화,https://www.suwon.go.kr/sw-www/deptHome/dep_edu/culture02_02/culture02_02_03.jsp,2026-12-04
 CON-NC25-HSYCC,organization,ORG-NC25-HSYCC,,031-225-1318,,,,대표전화,https://www.data.go.kr/data/15154140/fileData.do,2026-11-25
 CON-NC25-HSDREAM,organization,ORG-NC25-HSDREAM,,031-278-0179,,,,대표전화,https://www.data.go.kr/data/15154140/fileData.do,2026-11-25
 CON-NC25-PTYCC,organization,ORG-NC25-PTYCC,,031-656-1383,,,,대표전화,https://www.data.go.kr/data/15154140/fileData.do,2026-11-25
@@ -182,8 +182,8 @@ CON-NC25-ERPAKAE,organization,ORG-NC25-ERPAKAE,,031-652-2121,,,,대표전화,htt
 CON-NC25-ERWONK,organization,ORG-NC25-ERWONK,,031-8077-7200,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
 CON-NC25-ERHSCJ,organization,ORG-NC25-ERHSCJ,,031-352-8114,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
 CON-NC25-GGDREAM,organization,ORG-NC25-GGDREAM,,031-253-1519,,,,대표전화,https://www.data.go.kr/data/15154140/fileData.do,2026-11-25
-CON-NC25-GGDISPSY,organization,ORG-NC25-GGDISPSY,,031-230-1624,,,,대표전화,https://www.data.go.kr/data/15130798/fileData.do,2026-11-25
-CON-NC25-SWPROB,organization,ORG-NC25-SWPROB,,,,,,대표전화,https://www.data.go.kr/data/15060340/fileData.do,2026-11-25
+CON-NC25-GGDISPSY,organization,ORG-NC25-GGDISPSY,,031-230-1636,,,,대표전화,https://safekorea.go.kr/safekorea-kor/dspo/dpsy/prsy/psychologicalRecoverySupportYard.do?menuSn=80,2026-12-04
+CON-NC25-SWPROB,organization,ORG-NC25-SWPROB,,031-8006-1400,,,,대표전화,https://www.cpo.go.kr/jsp/comm/OfficeContact.jsp,2026-12-04
 CON-NC25-SWCPA,organization,ORG-NC25-SWCPA,,,,,,대표전화,https://kyeonggi.com/article/20250101580309,2026-11-25
 CON-NC25-HSCPA,organization,ORG-NC25-HSCPA,,,,,,대표전화,https://hwaseong.goodneighbors.kr/,2026-11-25
 CON-NC25-PTCPA,organization,ORG-NC25-PTCPA,,,,,,대표전화,https://kyeonggi.com/article/201509130675962,2026-11-25

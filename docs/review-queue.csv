@@ -144,8 +144,8 @@ f62657309e,SVC-X26-119,오산시,오산시 대원2동 행정복지센터,노인�
 43bb6cecb7,SVC-X26-143,오산시,오산시치매안심센터,인지저하 검사·치매 상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/ostv/cast/viewer/board.do?key=1d70d0e98c9884a631f744996476ce2989f5a89079c35e96cbd016d44babcb3e31740822049d111d
 43bb6cecb7,SVC-X26-144,오산시,오산시치매안심센터,치매 가족 돌봄·지역자원 연계,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/ostv/cast/viewer/board.do?key=1d70d0e98c9884a631f744996476ce2989f5a89079c35e96cbd016d44babcb3e31740822049d111d
 22ca867996,SVC-X26-145,경기도,경기도 긴급복지 위기상담 콜센터,복지위기 상담·지역 지원창구 연결,실제 운영·접수 검증 필요,https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451
-a500df60f5,SVC-X26-146,경기도,경기도정신건강복지센터,지역 정신건강 기관·치료지원 정보 안내,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp
-a500df60f5,SVC-X26-147,경기도,경기도정신건강복지센터,실무자 교육·광역 정신건강 사업,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp
+a500df60f5,SVC-X26-146,경기도,경기도정신건강복지센터,지역 정신건강 기관·치료지원 정보 안내,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp
+a500df60f5,SVC-X26-147,경기도,경기도정신건강복지센터,실무자 교육·광역 정신건강 사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.mentalhealth.or.kr/MentalBusiness/BusinessContent.asp
 02dc6168b5,SVC-X26-148,경기도,경기도재활공학서비스연구지원센터,보조기기 상담·적합성 검토,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.atrac.or.kr/main/main.html
 02dc6168b5,SVC-X26-149,경기도,경기도재활공학서비스연구지원센터,장애아동·여성장애인 등 보조기기 지원 공고,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.atrac.or.kr/main/main.html
 95000185ff,SVC-X26-150,경기도,경기남부장애인권익옹호기관,장애인 학대·경제적 착취 보호 연계,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://ggwf.gg.go.kr/wp-content/uploads/sites/30/2024/12/정책연구-2024-08_경기도-장애인권익옹호기관-운영-현황-및-개선방안.pdf
@@ -462,7 +462,7 @@ ORG-NC25-ERPARK,SVC-NC25-026,경기도,박병원,응급실 진료,실제 운영�
 ORG-NC25-ERPAKAE,SVC-NC25-027,경기도,박애병원,응급실 진료,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15000563/openapi.do
 ORG-NC25-ERWONK,SVC-NC25-028,경기도,원광종합병원,응급실 진료,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15000563/openapi.do
 ORG-NC25-ERHSCJ,SVC-NC25-029,경기도,화성중앙종합병원,응급실 진료,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15000563/openapi.do
-ORG-NC25-SWPROB,SVC-NC25-030,경기도,수원보호관찰소,보호관찰 대상 청소년·성인 상담,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15060340/fileData.do
+ORG-NC25-SWPROB,SVC-NC25-030,경기도,수원보호관찰소,보호관찰 대상 청소년·성인 상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15060340/fileData.do
 ORG-NC25-GGDREAM,SVC-NC25-031,경기도,경기도학교밖청소년지원센터,경기도 학교 밖 청소년 광역 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15154140/fileData.do
 ORG-NC25-GGDISPSY,SVC-NC25-032,경기도,경기 재난심리회복지원센터,재난 경험자 심리 상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15130798/fileData.do
 ORG-NC25-SWCPA,SVC-NC25-033,경기도,수원아동보호전문기관,피해아동 보호·가족 사례관리,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://kyeonggi.com/article/20250101580309

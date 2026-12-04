@@ -124,9 +124,24 @@ def scope(o, tiers={}):
     """화면 범주(지역 범주 5단계의 이름)."""
     return TIER_LABEL[tier(o,tiers)[0]]
 
+def load_verified_links(services):
+    path=ROOT/'data/service-links.json'
+    if not path.exists(): return {}
+    links=json.loads(path.read_text(encoding='utf-8'))
+    ids={s['service_id'] for s in services}
+    if not isinstance(links,dict): raise ValueError('invalid service links registry')
+    for sid, entries in links.items():
+        if sid not in ids or not isinstance(entries,list) or not entries: raise ValueError('invalid service links reference')
+        for item in entries:
+            if not isinstance(item,dict) or set(item)!={'kind','label','url','source_url','checked_on'} or not all(isinstance(v,str) and v for v in item.values()): raise ValueError('service links require dated evidence')
+            if item['kind'] not in ['official_guide','consultation','application','notice']: raise ValueError('unknown service link kind')
+            safe_url(item['url']); safe_url(item['source_url']); date(item['checked_on'])
+    return links
+
 def generate():
     orgs,services,contacts,rounds,taxonomy=load()
     tiers=load_tiers({o['org_id']:o for o in orgs})
+    verified_links=load_verified_links(services)
     phone={c['owner_id']:c['phone'] for c in contacts if c['owner_type']=='organization' and c['note']=='대표전화'}
     om={o['org_id']:o for o in orgs}; grouped={}; flat=[]
     for o in orgs:
@@ -139,6 +154,7 @@ def generate():
         g['reviewed']=max(g['reviewed'],s['최종검토일'])
         v={'status':s['verification_status'],'date':s['verified_on'],'method':s['verification_method'],'by':s['verified_by'],'next':s['next_check_on']}
         g['services'].append({'id':s['service_id'],'name':s['서비스명'],'category':s['지원분야'],'target':s['지원대상'],'description':s['주요내용'],'method':s['신청·연계방법'],'operation':s['운영확인'],'editedOn':s['최종검토일'],'tags':{axis:s[k].split('|') if s[k] else [] for axis,k in [('target','tags_target'),('need','tags_need'),('form','tags_form'),('intake','intake_channels')]},'operationType':s['operation_type'],'localAvailable':s['local_available'],'source':s['source_url'],'verification':v,'contacts':[c for c in contacts if c['owner_type']=='service' and c['owner_id']==s['service_id']],'rounds':[r for r in rounds if r['service_id']==s['service_id']]})
+        if s['service_id'] in verified_links: g['services'][-1]['verifiedLinks']=verified_links[s['service_id']]
     output={'date':max((s['최종검토일'] for s in services),default='미확인'),'schemaVersion':2,
             'tiers':[{'id':k,'label':v,**({'cities':NEAR_CITIES} if k=='near' else {})} for k,v in TIERS],'note':'기존 자료 정리일이며, 기관·사업별 실제 운영 확인일과 다릅니다. 연계 전 최신 공식 공고를 확인해 주세요.','taxonomy':taxonomy,'organizations':list(grouped.values())}
     data=('/* © 2026 오산세교종합사회복지관 김지훈 팀장. All rights reserved. */\nwindow.WELFARE_DATA = '+json.dumps(output,ensure_ascii=False,indent=2)+';\n').encode('utf-8')

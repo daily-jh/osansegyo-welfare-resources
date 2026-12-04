@@ -1,0 +1,18 @@
+{
+  "SVC-Z26-018": [
+    {
+      "kind": "official_guide",
+      "label": "새일센터 공식 사업 안내",
+      "url": "https://www.work.go.kr/osan/ctrIntro/ctrWork/ctrWorkDetail.do?detCode=4&menuCd=40222",
+      "source_url": "https://www.work.go.kr/osan/ctrIntro/ctrWork/ctrWorkDetail.do?detCode=4&menuCd=40222",
+      "checked_on": "2026-12-04"
+    },
+    {
+      "kind": "consultation",
+      "label": "새일센터 온라인 상담 신청",
+      "url": "https://saeil.mogef.go.kr/hom/onlineCnslt/onlineCnsltAgre.do",
+      "source_url": "https://saeil.mogef.go.kr/hom/onlineCnslt/onlineCnsltAgre.do",
+      "checked_on": "2026-12-04"
+    }
+  ]
+}
