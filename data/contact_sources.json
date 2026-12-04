@@ -831,5 +831,266 @@
       "phone": "031-230-1636"
     },
     "note": "국민안전24 최신 공개 안내 전화. 기존 API 031-230-1624와 차이 있으므로 실제 연결 확인."
+  },
+  {
+    "org_id": "4ad5dbe058",
+    "name": "대한법률구조공단",
+    "homepage": "https://www.klac.or.kr/main.do",
+    "source_url": "https://moj.go.kr/cvs/2728/subview.do",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "132"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "95000185ff",
+    "name": "경기남부장애인권익옹호기관",
+    "homepage": "https://www.ggaapd.or.kr/",
+    "source_url": "https://nise.go.kr/onmam/front/M0000099/agency/list.do",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-287-1134"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "022356646f",
+    "name": "함께하는 사랑밭",
+    "homepage": "https://www.withgo.or.kr/index.do",
+    "source_url": "https://www.withgo.or.kr/etc/contact.do",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "02-2612-4400"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "87674ec420",
+    "name": "하트-하트재단",
+    "homepage": "https://www.heart-heart.org/",
+    "source_url": "https://www.heart-heart.org/",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "02-430-2000",
+      "fax": "02-404-7703"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "17301032a4",
+    "name": "아이들과미래재단",
+    "homepage": "https://www.fyf.or.kr/",
+    "source_url": "https://www.fyf.or.kr/",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "02-843-8478",
+      "fax": "02-843-8482",
+      "email": "fyf@fyf.or.kr"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "02dc6168b5",
+    "name": "경기도재활공학서비스연구지원센터",
+    "homepage": "https://www.atrac.or.kr/main/main.html",
+    "source_url": "https://www.atrac.or.kr/company/location.html",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "031-295-7363"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "c2b2973215",
+    "name": "한국장애인재단",
+    "homepage": "https://kfpd.org/index.php",
+    "source_url": "https://kfpd.org/index.php",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "02-6399-6237",
+      "fax": "02-6399-6238",
+      "email": "master@kfpd.org"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "cb29012dd4",
+    "name": "한국여성재단",
+    "homepage": "https://womenfund.or.kr/business",
+    "source_url": "https://womenfund.or.kr/contact",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "02-336-6364",
+      "fax": "02-336-6459",
+      "email": "womenfund@womenfund.or.kr"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "46ad991767",
+    "name": "한국심장재단",
+    "homepage": "https://www.heart.or.kr/",
+    "source_url": "https://www.heart.or.kr/",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "02-414-5321",
+      "fax": "02-417-4880",
+      "email": "heart@heart.or.kr"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "7fadc951d2",
+    "name": "한국희귀·난치성질환연합회",
+    "homepage": "https://www.kord.or.kr/index.php",
+    "source_url": "https://www.kord.or.kr/index.php",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "02-714-5522",
+      "fax": "02-714-9559",
+      "email": "kord2003@hanmail.net"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "f5cda30b9e",
+    "name": "한국사회보장정보원 복지로",
+    "homepage": "https://www.bokjiro.go.kr/ssis-tbu/",
+    "source_url": "https://www.bokjiro.go.kr/ssis-tbu/twatwa/wlfareNw/selectWlfareNwSubMain.do?dmMnuParam=MTWAT00081",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "1566-0313"
+    },
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "osan26care013",
+    "name": "서울어린이병원",
+    "homepage": "https://www.osanchildren.com/",
+    "source_url": "https://www.osanchildren.com/",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "osan26care014",
+    "name": "웰봄병원",
+    "homepage": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQxIyQ3IyQ4OSQyNjE0ODEjNDEjJDEjJDgjJDgz",
+    "source_url": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQxIyQ3IyQ4OSQyNjE0ODEjNDEjJDEjJDgjJDgz",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "심평원 공식 기관정보(자체 홈페이지 미확인)"
+  },
+  {
+    "org_id": "osan26care015",
+    "name": "삼성본병원",
+    "homepage": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQyIyQ3IyQwMCQyNjEyMjIjNDEjJDEjJDgjJDgz",
+    "source_url": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkOTkkMzgxOTYxIzExIyQyIyQ3IyQwMCQyNjEyMjIjNDEjJDEjJDgjJDgz",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "심평원 공식 기관정보(자체 홈페이지 미확인)"
+  },
+  {
+    "org_id": "osan26care016",
+    "name": "버팀병원",
+    "homepage": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=31209581",
+    "source_url": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=31209581",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "심평원 공식 기관정보(자체 홈페이지 미확인)"
+  },
+  {
+    "org_id": "osan26care017",
+    "name": "송호욱병원",
+    "homepage": "https://shwhospital.com/",
+    "source_url": "https://shwhospital.com/",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "ORG-NC25-ERSTV",
+    "name": "가톨릭대학교 성빈센트병원",
+    "homepage": "http://www.cmcvincent.or.kr",
+    "source_url": "https://paldal.suwon.go.kr/submain_view.asp?menuid=sub031201",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "팔달구 공식 목록 홈페이지, 직접 접속 재확인 필요"
+  },
+  {
+    "org_id": "ORG-NC25-ERDSW",
+    "name": "동수원병원",
+    "homepage": "https://www.dswhosp.co.kr/",
+    "source_url": "https://www.dswhosp.co.kr/",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "ORG-NC25-ERWILLS",
+    "name": "윌스기념병원",
+    "homepage": "http://www.allspine.com",
+    "source_url": "https://paldal.suwon.go.kr/submain_view.asp?menuid=sub031201",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "팔달구 공식 목록 홈페이지, 직접 접속 재확인 필요"
+  },
+  {
+    "org_id": "ORG-NC25-ERDUKSAN",
+    "name": "수원덕산병원",
+    "homepage": "https://www.swdeoksanmc.com/",
+    "source_url": "https://www.swdeoksanmc.com/",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "ORG-NC25-ERGOODM",
+    "name": "굿모닝병원",
+    "homepage": "https://www.goodmhospital.co.kr/app/hospital/tel.php",
+    "source_url": "https://www.goodmhospital.co.kr/app/hospital/tel.php",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "ORG-NC25-ERPTSM",
+    "name": "평택성모병원",
+    "homepage": "https://www.ptsm.co.kr/",
+    "source_url": "https://www.ptsm.co.kr/",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "기관 또는 공공기관 공식 공개자료에서 해당 항목 확인. 사업 접수 여부 미확인."
+  },
+  {
+    "org_id": "ORG-NC25-ERPARK",
+    "name": "박병원",
+    "homepage": "https://www.parkmedical.co.kr/",
+    "source_url": "https://www.parkmedical.co.kr/",
+    "checked_on": "2026-12-04",
+    "fields": {
+      "phone": "1800-6119",
+      "fax": "031-665-7300"
+    },
+    "note": "병원 공식 대표전화, 기존 031-666-2600과 구분"
+  },
+  {
+    "org_id": "ORG-NC25-ERPAKAE",
+    "name": "박애병원",
+    "homepage": "http://www.bagaehospital.com",
+    "source_url": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQ3MiQyNjEyMjIjNDEjJDEjJDQjJDgz",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "심평원 공식 목록 홈페이지, 직접 접속 재확인 필요"
+  },
+  {
+    "org_id": "ORG-NC25-ERHSCJ",
+    "name": "화성중앙종합병원",
+    "homepage": "http://www.hjhospital.co.kr",
+    "source_url": "https://www.hira.or.kr/ra/hosp/hospInfoAjax.do?ykiho=JDQ4MTYyMiM1MSMkMSMkMCMkODkkMzgxMzUxIzExIyQxIyQzIyQxMyQyNjE4MzIjNzEjJDEjJDgjJDgz",
+    "checked_on": "2026-12-04",
+    "fields": {},
+    "note": "심평원 공식 목록 홈페이지, 직접 접속 재확인 필요"
   }
 ]

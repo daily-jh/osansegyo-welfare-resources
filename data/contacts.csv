@@ -61,8 +61,8 @@ CON-44fd2c2d39,organization,44fd2c2d39,,,,,,대표전화,https://www.gg.go.kr/bb
 CON-43bb6cecb7,organization,43bb6cecb7,오산시 공식 안내에 기재된 치매안심센터 번호 · 방문 전 위치 확인,031-8036-6611,,,,대표전화,https://www.osan.go.kr/ostv/cast/viewer/board.do?key=1d70d0e98c9884a631f744996476ce2989f5a89079c35e96cbd016d44babcb3e31740822049d111d,2026-10-22
 CON-22ca867996,organization,22ca867996,경기도 공식 안내의 위기상담 통합 콜센터,031-120-0,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451,2026-10-22
 CON-a500df60f5,organization,a500df60f5,,031-212-0435,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=987035&menuId=1534188,2026-12-04
-CON-02dc6168b5,organization,02dc6168b5,,,,,,대표전화,https://www.atrac.or.kr/main/main.html,
-CON-95000185ff,organization,95000185ff,,,,,,대표전화,https://ggwf.gg.go.kr/wp-content/uploads/sites/30/2024/12/정책연구-2024-08_경기도-장애인권익옹호기관-운영-현황-및-개선방안.pdf,
+CON-02dc6168b5,organization,02dc6168b5,,031-295-7363,,,,대표전화,https://www.atrac.or.kr/company/location.html,2026-12-04
+CON-95000185ff,organization,95000185ff,,031-287-1134,,,,대표전화,https://nise.go.kr/onmam/front/M0000099/agency/list.do,2026-12-04
 CON-59d5d046a2,organization,59d5d046a2,,,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,
 CON-SVC-X26-151,service,SVC-X26-151,디지털성범죄피해자 원스톱지원센터,1544-9112,,,,공개 사업 접수창구,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,2026-10-22
 CON-eac1ed57a3,organization,eac1ed57a3,폭력 피해 긴급상담,031-1366,,,,대표전화,https://www.gg.go.kr/contents/contents.do?ciIdx=1470&menuId=3300,2026-10-22
@@ -73,18 +73,18 @@ CON-1fbb4aaef9,organization,1fbb4aaef9,병원 대표전화 · 예약·해당 부
 CON-be3601ba52,organization,be3601ba52,병원 대표전화 · 예약·해당 부서 연결,1588-3369,,,,대표전화,https://www.snubh.org/index.do,2026-10-22
 CON-7bd56a5349,organization,7bd56a5349,병원 대표전화 · 예약·해당 부서 연결,031-888-0114,,,,대표전화,https://www.medical.or.kr/suwon/index.do,2026-10-22
 CON-SVC-X26-163,service,SVC-X26-163,공공사업과 사회사업팀,031-888-0681,,,,공개 사업 접수창구,https://www.medical.or.kr/suwon/contentsInfo.do?brd_mgrno=0&menu_no=1159,2026-10-22
-CON-4ad5dbe058,organization,4ad5dbe058,,,,,,대표전화,https://www.klac.or.kr/,
+CON-4ad5dbe058,organization,4ad5dbe058,법률상담 문의,132,,,,대표전화,https://moj.go.kr/cvs/2728/subview.do,2026-12-04
 CON-d39be30c51,organization,d39be30c51,공식 안내의 상담번호,1600-5500,,,,대표전화,https://edu.ccrs.or.kr/main.do,2026-10-22
 CON-aa30852634,organization,aa30852634,LH 주거상담 콜센터,1600-1004,,,,대표전화,https://m.myhome.go.kr/hws/portal/main/selectSimpleSrchDataView.do,2026-10-22
-CON-f5cda30b9e,organization,f5cda30b9e,,,,,,대표전화,https://www.bokjiro.go.kr/ssis-tbu/,
+CON-f5cda30b9e,organization,f5cda30b9e,누리집 이용문의,1566-0313,,,,대표전화,https://www.bokjiro.go.kr/ssis-tbu/twatwa/wlfareNw/selectWlfareNwSubMain.do?dmMnuParam=MTWAT00081,2026-12-04
 CON-652b6177a3,organization,652b6177a3,,,,,,대표전화,https://www.bokji.net/ssn/bin/13.bokji,
-CON-c2b2973215,organization,c2b2973215,,,,,,대표전화,https://kfpd.org/51,
-CON-cb29012dd4,organization,cb29012dd4,,,,,,대표전화,https://womenfund.or.kr/business,
-CON-022356646f,organization,022356646f,,,,,,대표전화,https://www.withgo.or.kr/index.do,
-CON-87674ec420,organization,87674ec420,,,,,,대표전화,https://www.heart-heart.org/,
-CON-17301032a4,organization,17301032a4,,,,,,대표전화,https://www.kidsfuture.or.kr/,
-CON-46ad991767,organization,46ad991767,,,,,,대표전화,https://www.heart.or.kr/,
-CON-7fadc951d2,organization,7fadc951d2,,,,,,대표전화,https://www.kord.or.kr/index.php,
+CON-c2b2973215,organization,c2b2973215,,02-6399-6237,02-6399-6238,master@kfpd.org,,대표전화,https://kfpd.org/index.php,2026-12-04
+CON-cb29012dd4,organization,cb29012dd4,,02-336-6364,02-336-6459,womenfund@womenfund.or.kr,,대표전화,https://womenfund.or.kr/contact,2026-12-04
+CON-022356646f,organization,022356646f,,02-2612-4400,,,,대표전화,https://www.withgo.or.kr/etc/contact.do,2026-12-04
+CON-87674ec420,organization,87674ec420,,02-430-2000,02-404-7703,,,대표전화,https://www.heart-heart.org/,2026-12-04
+CON-17301032a4,organization,17301032a4,,02-843-8478,02-843-8482,fyf@fyf.or.kr,,대표전화,https://www.fyf.or.kr/,2026-12-04
+CON-46ad991767,organization,46ad991767,,02-414-5321,02-417-4880,heart@heart.or.kr,,대표전화,https://www.heart.or.kr/,2026-12-04
+CON-7fadc951d2,organization,7fadc951d2,,02-714-5522,02-714-9559,kord2003@hanmail.net,,대표전화,https://www.kord.or.kr/index.php,2026-12-04
 CON-SVC-X26-183,service,SVC-X26-183,연합회 사업지원팀,02-714-5522,,,,공개 사업 접수창구,https://www.kord.or.kr/bbs/board.php?bo_table=0601&wr_id=1714,2026-10-22
 CON-osan26care001,organization,osan26care001,,031-8068-6255,,,,대표전화,https://www.hugmomhugin.co.kr/branch/main/main.html?jijummid=osan,2026-10-23
 CON-osan26care002,organization,osan26care002,,031-377-1355,,,,대표전화,https://honeypot.slowkids.net/providers/%EA%B2%BD%EA%B8%B0%EB%8F%84/%EC%98%A4%EC%82%B0%EC%8B%9C,
@@ -177,7 +177,7 @@ CON-NC25-ERDUKSAN,organization,ORG-NC25-ERDUKSAN,,031-686-2000,,,,대표전화,h
 CON-NC25-ERHWAHONG,organization,ORG-NC25-ERHWAHONG,,031-278-0119,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
 CON-NC25-ERGOODM,organization,ORG-NC25-ERGOODM,,031-5182-7700,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
 CON-NC25-ERPTSM,organization,ORG-NC25-ERPTSM,,1800-8800,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
-CON-NC25-ERPARK,organization,ORG-NC25-ERPARK,,031-666-2600,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
+CON-NC25-ERPARK,organization,ORG-NC25-ERPARK,,1800-6119,031-665-7300,,,대표전화,https://www.parkmedical.co.kr/,2026-12-04
 CON-NC25-ERPAKAE,organization,ORG-NC25-ERPAKAE,,031-652-2121,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
 CON-NC25-ERWONK,organization,ORG-NC25-ERWONK,,031-8077-7200,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
 CON-NC25-ERHSCJ,organization,ORG-NC25-ERHSCJ,,031-352-8114,,,,대표전화,https://www.data.go.kr/data/15000563/openapi.do,2026-11-25
