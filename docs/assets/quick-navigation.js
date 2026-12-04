@@ -27,8 +27,14 @@
     }
     if (!matches.length) results.textContent = '일치하는 항목이 없습니다.';
   }
+  let returnFocus = trigger;
+  function dismiss() {
+    dialog.close();
+    returnFocus.focus({preventScroll: true});
+  }
   function open() {
     if (document.querySelector('dialog[open]')) return;
+    returnFocus = document.activeElement === document.body ? trigger : document.activeElement;
     commands = [];
     if (keyword) {
       commands.push({label: '기관·서비스 검색', run: () => keyword.focus()});
@@ -48,11 +54,17 @@
     dialog.showModal();
     input.focus();
   }
-  trigger.addEventListener('click', open);
+  trigger.addEventListener('click', () => { trigger.focus(); open(); });
   input.addEventListener('input', render);
-  dialog.querySelector('[data-close]').onclick = () => dialog.close();
+  dialog.querySelector('[data-close]').onclick = dismiss;
   dialog.addEventListener('keydown', event => {
     if (event.isComposing) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      dismiss();
+      return;
+    }
     const buttons = [...results.querySelectorAll('button')];
     if (!buttons.length) return;
     if (event.key === 'Enter' && event.target === input) {
@@ -68,7 +80,7 @@
   document.addEventListener('keydown', event => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
-      if (dialog.open) dialog.close(); else open();
+      if (dialog.open) dismiss(); else open();
     }
   });
 })();
