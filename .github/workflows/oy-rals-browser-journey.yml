@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'docs/youth-risk/**'
+      - 'docs/assets/quick-navigation.js'
+      - 'e2e/quick-navigation.cjs'
       - 'e2e/youth-ui-browser-regression.cjs'
       - 'e2e/youth-true-user-flow.cjs'
       - 'e2e/youth-review-fixes-flow.cjs'
@@ -14,6 +16,8 @@ on:
       - main
     paths:
       - 'docs/youth-risk/**'
+      - 'docs/assets/quick-navigation.js'
+      - 'e2e/quick-navigation.cjs'
       - 'e2e/youth-ui-browser-regression.cjs'
       - 'e2e/youth-true-user-flow.cjs'
       - 'e2e/youth-review-fixes-flow.cjs'
@@ -41,6 +45,8 @@ jobs:
           python3 -m http.server 8765 --bind 127.0.0.1 --directory docs > /tmp/oy-rals-http.log 2>&1 &
           sleep 2
           curl -fsS http://127.0.0.1:8765/youth-risk/ >/dev/null
+      - name: Verify quick navigation across five widths and three engines
+        run: node e2e/quick-navigation.cjs
       - name: Verify Lucian search and stage interaction contracts
         run: node e2e/lucian-motion-v2.cjs
       - name: Verify optional start, result field notes and responsive entry layout

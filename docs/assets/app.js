@@ -70,6 +70,7 @@
   // 창 아래 고정 단추: 전화 걸기 · 연계 시트에 담기(휴대폰에서 긴 서비스 목록을 내려도 늘 보인다)
   function footHTML(o){const tel=(o.phone||'').split(/[~\/,]/)[0].replace(/[^0-9+]/g,'');return `${tel?`<a class="dlg-primary dlg-call" href="tel:${esc(tel)}">전화 걸기 <small>${esc(o.phone)}</small></a>`:''}<label class="print-choice pick-chip dlg-select"><input type="checkbox" data-action="select" data-id="${o.id}" ${selected.has(o.id)?'checked':''}/> <span>연계 시트에 담기</span></label>`}
   let lastOpener=null;
+  window.addEventListener('resource-open-organization', event => openOrg(event.detail, document.querySelector('.quick-open')));
   function openOrg(id,opener){const o=all.find(x=>x.id===id),dlg=$('#orgDialog');if(!o||!dlg)return;lastOpener=opener||null;
     $('#orgDialogKicker').textContent=[(o.scope||o.level)+(o.tierCity?' '+o.tierCity:''),o.kind].filter(Boolean).join(' · ');
     $('#orgDialogTitle').innerHTML=safe(o.site)?`<a href="${esc(o.site)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ↗</a>`:esc(o.name);

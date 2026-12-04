@@ -36,3 +36,14 @@
 @media(max-width:600px){.oy-lucian-youth .lu-stage-rail{flex-basis:100%;max-width:none}.oy-lucian-youth .lu-stage-rail button{min-width:44px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){.oy-lucian-resource .lu-search-suggestions,.oy-lucian-resource .category-chips button,.oy-lucian-resource .category-chips button::before,.lu-copied,.oy-lucian-youth .lu-stage-rail::after,.oy-lucian-youth .lu-stage-rail button,.oy-lucian-youth .lu-tab-pill,:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) details[open]>:not(summary){transition:none!important;animation:none!important}}
 @media print{.lu-search-suggestions,.lu-tab-pill{display:none!important}}
+
+.quick-open {border:1px solid currentColor;border-radius:2rem;padding:.45rem .85rem;color:inherit;background:transparent;cursor:pointer}
+dialog.quick-navigation {box-sizing:border-box;width:min(32rem,94vw);max-height:80vh;overflow:auto;padding:1rem;border:1px solid #8492a2;border-radius:1rem;background:Canvas;color:CanvasText}
+.quick-navigation::backdrop {background:rgb(12 28 48 / .48)}
+.quick-navigation label {display:grid;gap:.5rem;font-weight:700}
+.quick-navigation input,.quick-navigation button {box-sizing:border-box;padding:.65rem;font:inherit}
+.quick-navigation input {width:100%}
+#quick-results {display:grid;gap:.25rem;margin:.6rem 0}
+#quick-results button {text-align:start;border:0;background:transparent;color:inherit;cursor:pointer}
+#quick-results button:is(:focus-visible,:hover) {background:Highlight;color:HighlightText}
+@media print {.quick-open,dialog.quick-navigation {display:none!important}}
