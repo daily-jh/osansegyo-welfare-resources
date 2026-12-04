@@ -115,6 +115,7 @@
   function dongView(list){if(!RES)return;if(dongSel){if(dongSel.value!==state.dong)dongSel.value=state.dong;dongSel.parentNode.classList.toggle('on',!!state.dong)}
     const box=$('#dongNotice');if(box){const n=RES.notice(state.dong,list);box.hidden=!n;box.innerHTML=n?RES.noticeHTML(n):''}
     document.querySelectorAll('a[data-dong-link]').forEach(a=>{const base=a.dataset.dongLink;a.setAttribute('href',RES.withDong(base,state.dong))})}
+  const copyTimers=new WeakMap();function markCopied(b){const prior=copyTimers.get(b);if(prior)clearTimeout(prior.timer);const label=prior?.label||b.textContent;b.textContent='✓ 복사 완료';b.classList.add('lu-copied');const timer=setTimeout(()=>{b.textContent=label;b.classList.remove('lu-copied');copyTimers.delete(b)},2200);copyTimers.set(b,{timer,label})}
   let toastTimer;function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3000)}
   $('#quickTags').innerHTML=['의료비','위기가정','청소년','장애아동','주거지원','자립','한부모'].map(q=>`<button type="button" class="quick-tag" data-query="${q}"># ${q}</button>`).join('');
   // 0건일 때: 검색어를 자료에 쓰인 말로 바꿔 볼 수 있게 바로 누를 말을 보여 준다(필터는 그대로).
@@ -122,8 +123,10 @@
     // 두 낱말 이상이면 모두 들어간 서비스만 찾으므로, 낱말 하나씩 찾아볼 수 있게 먼저 보여 준다.
     const parts=state.keyword.split(/\s+/).filter(Boolean);const solo=parts.length>1?parts.filter(w=>countWith({keyword:w})>0):[];
     const words=[...new Set([...solo,...(own.length?own:['상담','긴급복지','정신건강','주거','의료비','취업'])])].filter(w=>model.norm(w)!==model.norm(state.keyword)).slice(0,6);
-    box.innerHTML='<span>이런 말로 찾아보세요</span>'+words.map(w=>`<button type="button" class="quick-tag" data-query="${w}"># ${w}</button>`).join('');}
+    const relax=activeList().map(a=>({...a,count:countWith({[a.key]:defaults[a.key]})})).filter(a=>a.count>0).sort((a,b)=>b.count-a.count);
+    box.innerHTML=(relax.length?'<div class="lu-relax"><strong>조건 하나를 해제하면</strong>'+relax.map(a=>`<button type="button" data-lu-relax="${esc(a.key)}"><span>${esc(a.label)} 해제</span><b>${a.count}곳 →</b></button>`).join('')+'</div>':'')+'<span>이런 말로 찾아보세요</span>'+words.map(w=>`<button type="button" class="quick-tag" data-query="${esc(w)}"># ${esc(w)}</button>`).join('');}
   document.addEventListener('click',e=>{const b=e.target.closest('#emptySuggest [data-query]');if(b){state.keyword=b.dataset.query;$('#keyword').value=state.keyword;refresh()}});
+  $('#emptySuggest').addEventListener('click',e=>{const b=e.target.closest('[data-lu-relax]');if(!b)return;const k=b.dataset.luRelax;if(!activeList().some(a=>a.key===k))return;state[k]=defaults[k];if(k==='keyword')$('#keyword').value='';refresh();$('#resultCount')?.closest('.result-meta')?.scrollIntoView({block:'nearest'});$('#resultGrid').querySelector('button')?.focus({preventScroll:true})});
   $('#quickTags').addEventListener('click',e=>{const b=e.target.closest('[data-query]');if(b){state.keyword=b.dataset.query;$('#keyword').value=state.keyword;refresh()}});
   $('#searchForm').addEventListener('submit',e=>{e.preventDefault();clearTimeout(typeTimer);state.keyword=$('#keyword').value.trim();refresh()});
   // 글자를 치는 동안에는 잠깐(0.12초) 멈췄을 때 한 번만 다시 찾는다. 한글 조합 중(ㅈ→저→정)에는 조합이 끝난 뒤 찾는다(2026-11-26 입력 지연).
@@ -131,6 +134,23 @@
   $('#keyword').addEventListener('compositionstart',()=>{composing=true});
   $('#keyword').addEventListener('compositionend',()=>{composing=false;clearTimeout(typeTimer);typeTimer=setTimeout(runKeyword,120)});
   $('#keyword').addEventListener('input',()=>{clearTimeout(typeTimer);typeTimer=setTimeout(runKeyword,composing?400:120)});
+  // #027: expand recommendations beneath the permanent search entry. No search history is stored.
+  const luInput=$('#keyword'),luPanel=$('#luSearchSuggestions'),luForm=$('#searchForm');
+  if(luPanel){
+    const close=()=>{luPanel.hidden=true;luForm.classList.remove('lu-search-open');luInput.setAttribute('aria-expanded','false')};
+    const paint=()=>{if(composing)return;const q=luInput.value.trim(),base=['의료비','위기가정','청소년','장애아동','주거지원','자립','한부모'],pool=q?[...(model.suggestWords?.(q)||[]),...data.taxonomy.need.filter(w=>model.norm(w).includes(model.norm(q)))]:base;
+      const words=[...new Set(pool)].filter(w=>w&&model.norm(w)!==model.norm(q)).slice(0,8);
+      const highlight=w=>{const i=q?w.toLowerCase().indexOf(q.toLowerCase()):-1;return i<0?esc(w):esc(w.slice(0,i))+'<mark>'+esc(w.slice(i,i+q.length))+'</mark>'+esc(w.slice(i+q.length))};
+      luPanel.innerHTML='<strong>추천 검색어 · 현재 조건 기준</strong>'+words.map(w=>'<button type="button" data-lu-query="'+esc(w)+'"><span>'+highlight(w)+'</span><small>'+countWith({keyword:w})+'곳</small></button>').join('')+(words.length?'':'<p>검색 버튼으로 입력한 내용을 찾아보세요.</p>');
+      luPanel.hidden=false;luForm.classList.add('lu-search-open');luInput.setAttribute('aria-expanded','true');
+    };
+    luInput.addEventListener('focus',paint);luInput.addEventListener('input',paint);luInput.addEventListener('compositionend',paint);
+    luPanel.addEventListener('click',e=>{const b=e.target.closest('[data-lu-query]');if(!b)return;clearTimeout(typeTimer);state.keyword=b.dataset.luQuery;luInput.value=state.keyword;luInput.focus({preventScroll:true});close();refresh()});
+    const key=e=>{if(e.isComposing||composing)return;const items=[...luPanel.querySelectorAll('button')];if(e.key==='Escape'&&!luPanel.hidden){e.preventDefault();luInput.focus({preventScroll:true});close()}else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&!luPanel.hidden&&items.length){e.preventDefault();const i=items.indexOf(document.activeElement);items[i<0?(e.key==='ArrowDown'?0:items.length-1):(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()}};
+    luInput.addEventListener('keydown',key);luPanel.addEventListener('keydown',key);luForm.addEventListener('submit',close);
+    document.addEventListener('focusin',e=>{if(!luForm.contains(e.target)&&!luPanel.contains(e.target))close()});
+    document.addEventListener('pointerdown',e=>{if(!luForm.contains(e.target)&&!luPanel.contains(e.target))close()});
+  }
   $('#regionTabs').addEventListener('click',e=>{const b=e.target.closest('[data-level]');if(b){state.level=b.dataset.level;refresh()}});
   $('#categoryFilters').addEventListener('click',e=>{const b=e.target.closest('[data-need]');if(b){state.need=b.dataset.need;refresh()}});
   for(const [key,id] of Object.entries(filters))$('#'+id).addEventListener('change',e=>{state[key]=e.target.value;refresh()});
@@ -143,7 +163,7 @@
   $('#resultGrid').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id,o=all.find(o=>o.id===id);if(!o)return;
     if(b.dataset.action==='favorite'){if(favorites.has(id))favorites.delete(id);else favorites.add(id);try{localStorage.setItem(STORE,JSON.stringify([...favorites]))}catch{}render();toast(favorites.has(id)?'즐겨찾기에 추가했습니다.':'즐겨찾기에서 제외했습니다.')}
     if(b.dataset.action==='open'){openOrg(id,b)}
-    if(b.dataset.action==='share'){const u=new URL(location.href);u.hash='org='+id;try{await navigator.clipboard.writeText(u.toString());toast('기관 링크를 복사했습니다.')}catch{toast('브라우저 주소를 복사해 주세요.')}}
+    if(b.dataset.action==='share'){const u=new URL(location.href);u.hash='org='+id;try{await navigator.clipboard.writeText(u.toString());markCopied(b);toast('기관 링크를 복사했습니다.')}catch{toast('브라우저 주소를 복사해 주세요.')}}
     if(b.dataset.action==='select')toggleSelect(id,b);
   });
   function toggleSelect(id,box){if(selected.has(id))selected.delete(id);else if(selected.size<5)selected.add(id);else{box.checked=false;toast('최대 5개 기관까지 선택할 수 있습니다.');return}
@@ -151,7 +171,7 @@
   // 창 안의 버튼(즐겨찾기 제외)도 같은 동작을 쓴다. 정보 정정 알리기는 resource-correction.js가 .org-details 안에서 처리한다.
   $('#orgDialog').addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const id=b.dataset.id;
     if(b.dataset.action==='select')toggleSelect(id,b);
-    if(b.dataset.action==='share'){const u=new URL(location.href);u.search='';u.hash='org='+id;try{await navigator.clipboard.writeText(u.toString());toast('기관 링크를 복사했습니다.')}catch{toast('브라우저 주소를 복사해 주세요.')}}});
+    if(b.dataset.action==='share'){const u=new URL(location.href);u.search='';u.hash='org='+id;try{await navigator.clipboard.writeText(u.toString());markCopied(b);toast('기관 링크를 복사했습니다.')}catch{toast('브라우저 주소를 복사해 주세요.')}}});
   // 모든 창: 닫기 버튼·바깥(어두운 면) 누르기·Esc로 닫고, 연 버튼으로 초점을 돌려준다.
   document.querySelectorAll('dialog.v9-dialog').forEach(d=>{d.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===d)closeDialog(d)});
     d.addEventListener('close',()=>{if(![...document.querySelectorAll('dialog.v9-dialog')].some(x=>x.open))document.documentElement.classList.remove('dlg-lock');if(d.id==='filterDialog')dockFilters();const back=d.id==='orgDialog'?lastOpener:d._opener;if(back&&document.contains(back))back.focus({preventScroll:true});else if(d.id==='orgDialog'){const id=$('#orgDialogBody').dataset.id;$(`#org-${id} .expand-button`)?.focus({preventScroll:true})}})});

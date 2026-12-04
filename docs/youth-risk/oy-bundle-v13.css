@@ -1,4 +1,4 @@
-/* OY-RALS 메인 화면 CSS 묶음 v13 · 원본 39개 · sha 07ab01a113c1 · 직접 고치지 말고 원본을 고친 뒤 node scripts/build-youth-css.cjs */
+/* OY-RALS 메인 화면 CSS 묶음 v13 · 원본 40개 · sha a95f089a925b · 직접 고치지 말고 원본을 고친 뒤 node scripts/build-youth-css.cjs */
 /* ==== flow.css ==== */
 @font-face{font-family:SUIT;src:url(fonts/SUIT-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#263f57;font-family:SUIT,"Malgun Gothic",sans-serif}.flow-wrap{max-width:1240px;width:calc(100% - 32px);margin:auto}.flow-header{background:#fff;border-bottom:1px solid #dce5ef;padding:24px 0}.flow-header p{font-size:12px;letter-spacing:.12em;color:#5f7c99;margin:0 0 8px}.flow-header h1{font-size:28px;margin:0 0 8px}.flow-header small{font-size:15px;color:#56718b}.flow-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 10px}.flow-nav button,.flow-btn{font:inherit;cursor:pointer;border:1px solid #cadbea;background:#fff;color:#315776;border-radius:22px;padding:12px 18px;font-weight:700}.flow-nav button[aria-current=step]{background:#305e89;color:white;border-color:#305e89}.flow-nav button:disabled{color:#8b9aaa;background:#eaf0f5;cursor:default}#flowStatus{font-size:14px;line-height:1.7;color:#57708a}#stepTitle{font-size:23px;margin:24px 0 16px}.flow-frame{display:block;width:100%;height:1000px;border:0;background:#f1f5fa;overflow:hidden}.flow-frame[hidden]{display:none}.flow-bottom{display:flex;justify-content:space-between;gap:12px;margin:24px 0 40px}.flow-primary{background:#305e89;color:white;border-color:#305e89}.flow-result-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.flow-result-tabs [aria-pressed=true]{background:#dceafa}.flow-focus{border:1px solid #d6e2ef;background:#fff;border-radius:22px;padding:20px;margin:20px 0}.flow-focus h3{margin:0 0 8px;font-size:18px}.flow-focus p{font-size:14px;line-height:1.7;color:#587189}#focusChoices{display:flex;gap:12px;flex-wrap:wrap}#focusChoices label{padding:10px 13px;background:#f0f5fb;border-radius:16px;display:flex;gap:8px;align-items:center;font-size:14px}#recordVersion{font:inherit;padding:10px;border:1px solid #c2d5e7;border-radius:12px}footer.flow-footer{padding:25px 0;border-top:1px solid #d7e2ed;font-size:13px;line-height:1.8;color:#587087}footer.flow-footer a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #94bce5;outline-offset:3px}@media(max-width:650px){.flow-wrap{width:calc(100% - 20px)}.flow-header h1{font-size:24px}.flow-nav{display:grid;grid-template-columns:1fr 1fr}.flow-nav button{padding:11px 8px;font-size:13px}.flow-bottom button{font-size:14px;padding:12px}.flow-focus{padding:16px}}@media print{.flow-header,.flow-nav,.flow-bottom,.flow-footer{display:none}}
 
@@ -2544,6 +2544,46 @@ tr.region-ref td{color:#5b6573}
  .oy-lucian-resource .lu-search-return,.oy-lucian-resource .org-card,.oy-lucian-youth .oy-nav5 button,.oy-lucian-youth .j88-result-tabs>button{transition:none!important;animation:none!important}
 }
 @media print{.lu-stage,.lu-search-return{display:none!important}}
+
+/* ==== ../assets/lucian-motion-v2.css ==== */
+/* Lucian Labs concepts: https://lucianlabs.dev/uxui-prompt/ · independently implemented, domain-safe.
+   #008 copy, #019 chips, #027 search, #039 sliding tabs, #042 stage rail, #044 disclosure, #028 draft, #092 recovery. */
+.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment{--lu-motion:cubic-bezier(.2,.75,.25,1);--lu-time:280ms;--lu-strong:#173d60;--lu-pale:#e8f2ff}
+.oy-lucian-resource .category-chips button{transition:background-color var(--lu-time),color var(--lu-time),box-shadow var(--lu-time);display:inline-flex;align-items:center;gap:4px}
+.oy-lucian-resource .category-chips button::before{content:"✓";display:inline-block;width:0;opacity:0;overflow:hidden;transition:width var(--lu-time) var(--lu-motion),opacity var(--lu-time);font-weight:900}
+.oy-lucian-resource .category-chips button[aria-pressed=true]::before{width:16px;opacity:1}
+.oy-lucian-resource #searchForm.lu-search-open{border-color:var(--lu-focus);box-shadow:0 0 0 2px #b8d4f5;transition:box-shadow var(--lu-time)}
+.oy-lucian-resource .lu-search-suggestions:not([hidden]){display:grid;position:relative;z-index:2;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:7px;padding:12px;margin:8px 0;border:1px solid var(--lu-line);border-radius:16px;background:#fff;box-shadow:0 14px 32px #16365312;animation:lu-expand 240ms var(--lu-motion)}
+.oy-lucian-resource .lu-search-suggestions[hidden]{display:none!important}
+.lu-search-suggestions>strong,.lu-search-suggestions>p{grid-column:1/-1;font-size:13px;color:#36536d;margin:0}
+.lu-search-suggestions button,.lu-relax button{min-height:44px;border:1px solid #d6e0eb;border-radius:12px;background:#f5f8fc;color:#163653;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;cursor:pointer;font:inherit}
+.lu-search-suggestions button:hover,.lu-relax button:hover{border-color:#1765bd;background:#e8f2ff}
+.lu-search-suggestions mark{background:#d4e7ff;color:#163653;font-weight:800}
+.lu-search-suggestions small,.lu-relax b{font-size:13px;color:#174d85;white-space:nowrap}
+.lu-relax{display:grid;gap:8px;width:100%;margin:0 0 12px}
+.lu-relax>strong{font-size:15px;color:#163653}
+.lu-copied{background:#e4f4e9!important;color:#145b35!important;border-color:#247b4c!important;animation:lu-expand 200ms var(--lu-motion)}
+.oy-lucian-youth .lu-stage-rail{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(5,minmax(32px,1fr));gap:4px;flex:1 1 250px;max-width:330px;align-items:center}
+.oy-lucian-youth .lu-stage-rail::before,.oy-lucian-youth .lu-stage-rail::after{content:"";position:absolute;left:10%;right:10%;top:50%;height:3px;border-radius:4px;background:#dbe5ef;z-index:-1;transform:translateY(-50%)}
+.oy-lucian-youth .lu-stage-rail::after{background:#1765bd;transform:translateY(-50%) scaleX(var(--lu-progress,0));transform-origin:left;transition:transform 380ms var(--lu-motion)}
+.oy-lucian-youth .lu-stage-rail button{justify-self:center;min-width:40px;min-height:40px;border:2px solid #b6c7d9;border-radius:50%;background:#fff;color:#37516a;font-weight:800;cursor:pointer;transition:background-color var(--lu-time),box-shadow var(--lu-time),transform var(--lu-time) var(--lu-motion)}
+.oy-lucian-youth .lu-stage-rail button[aria-current=step]{background:#1765bd;color:#fff;border-color:#1765bd;box-shadow:0 0 0 4px #d9eaff;transform:scale(1.06)}
+.oy-lucian-youth .lu-stage-rail button:disabled{opacity:.65;cursor:not-allowed}
+.oy-lucian-youth .j88-result-tabs{position:relative;isolation:isolate}
+.oy-lucian-youth .j88-result-tabs>.lu-tab-pill{position:absolute;display:block;pointer-events:none;left:0;top:0;border-radius:14px;background:#e3efff;box-shadow:inset 0 0 0 2px #1765bd;transition:transform 360ms var(--lu-motion),width 360ms var(--lu-motion),height 360ms var(--lu-motion);z-index:0}
+.oy-lucian-youth .j88-result-tabs>button{position:relative;z-index:1}
+.oy-lucian-youth .j88-result-tabs>button[aria-pressed=true],.oy-lucian-youth .j88-result-tabs>button[aria-selected=true]{background:transparent!important;color:#163653!important;box-shadow:none!important;border-color:transparent!important}
+.oy-lucian-youth .j88-result-tabs>button[aria-pressed=true] :is(strong,small),.oy-lucian-youth .j88-result-tabs>button[aria-selected=true] :is(strong,small){color:#163653!important}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)>summary{position:relative;padding-right:46px;cursor:pointer;list-style:none}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)>summary::-webkit-details-marker{display:none}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)>summary::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e8f2ff;color:#163653;font-size:20px;transition:background-color var(--lu-time),transform var(--lu-time)}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)[open]>summary::after{content:"−";background:#173d60;color:#fff}
+:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) :is(.advanced-filters,.lang-guide,.intro-help,.assessment-help,.analysis-evidence,.review-math-panel)[open]>:not(summary){animation:lu-expand 200ms var(--lu-motion)}
+.oy-lucian-youth textarea[data-draft]:not([readonly]){field-sizing:content;min-height:88px;max-height:480px;overflow:auto;font-size:16px;line-height:1.65;resize:vertical}
+@keyframes lu-expand{from{opacity:.45;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.oy-lucian-youth .lu-stage-rail{flex-basis:100%;max-width:none}.oy-lucian-youth .lu-stage-rail button{min-width:44px;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.oy-lucian-resource .lu-search-suggestions,.oy-lucian-resource .category-chips button,.oy-lucian-resource .category-chips button::before,.lu-copied,.oy-lucian-youth .lu-stage-rail::after,.oy-lucian-youth .lu-stage-rail button,.oy-lucian-youth .lu-tab-pill,:is(.oy-lucian-resource,.oy-lucian-youth,.oy-lucian-assessment) details[open]>:not(summary){transition:none!important;animation:none!important}}
+@media print{.lu-search-suggestions,.lu-tab-pill{display:none!important}}
 
 /* ==== oy-entry-popups-v1.css ==== */
 /* OY-RALS 첫 화면 2차 배치와 창(팝업) — 2026-11-12. oy-entry-layout-v1.css 뒤에 읽는다.
