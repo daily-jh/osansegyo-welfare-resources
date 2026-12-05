@@ -26,3 +26,10 @@
 | 복지자원 빠른 탐색 | [046](screens/lucian-046.png) | [검색 도구](screens/resource-before.png) | [기관 검색](screens/resource-after.png) |
 | OY-RALS 빠른 탐색 | [046](screens/lucian-046.png) | [단계 표시](screens/youth-before.png) | [단계 검색](screens/youth-after.png) |
 | OY-RALS 비교 레일 | [175](screens/lucian-175.png) | 기존 환산율 막대 | [원점수 전환](screens/domain-raw.png) |
+
+### 기관 상세·연계 전 검토
+복지자원 기관 상세창에서 검색 결과 목록을 유지하고 선택 기관을 바꿀 수 있다. 768px 이상에서는 가운데 경계를 끌거나 방향키로 목록 폭을 22~48% 사이에서 조절한다. 작은 화면에서는 같은 목록을 드롭다운으로 제공한다. 빠른 탐색으로 기존 필터 밖 기관을 열면 해당 기관의 전체 사업을 표시한다.
+
+복지자원 기관 상세와 OY-RALS 지역자원연계의 기관 후보 카드에 공통 검토 항목 3개를 적용했다. 한 기관에서 한 표시는 다른 기관에 이어지지 않는다. 검토 표시는 페이지 메모리에만 두고 OY-RALS가 새 평가 데이터를 받으면 초기화한다. 의뢰·접수·제공 기록과 별개다.
+
+[014 체크리스트 원안](screens/lucian-014.png) · [101 분할 작업창 원안](screens/lucian-101.png) · [1024px 기관 상세](screens/agency-workspace.png)

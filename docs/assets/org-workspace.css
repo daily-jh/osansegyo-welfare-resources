@@ -1,0 +1,20 @@
+.org-workspace{display:flex;flex-direction:column;min-height:0;flex:1 1 auto;overflow:hidden}
+.org-switcher{display:flex;align-items:center;gap:.5rem;padding:.5rem 1rem;border-bottom:1px solid var(--lu-line)}
+.org-switcher label{flex:none;font-size:.9rem;font-weight:650}
+.org-switcher select{min-width:0;max-width:100%;font:inherit}
+.org-divider{display:none}
+@media(min-width:768px){
+ #orgDialog{width:min(1080px,94vw);height:min(82dvh,860px)}
+ .org-workspace{display:grid;grid-template-columns:minmax(0,var(--list-width,32%)) 14px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .org-switcher{display:flex;flex-direction:column;align-items:stretch;min-height:0;padding:.75rem 0 .75rem .75rem;border:0}
+ .org-switcher select{height:100%;width:100%;border:0;color:inherit;background:transparent}
+ .org-switcher option{padding:.65rem .45rem;white-space:normal}
+ .org-divider{display:block;cursor:col-resize;touch-action:none;background:linear-gradient(to right,transparent 44%,var(--lu-line) 44% 56%,transparent 56%)}
+ .org-divider:focus-visible{outline:2px solid var(--lu-focus);outline-offset:-2px}
+ .org-workspace>.dlg-body{min-width:0}
+}
+@media print{.org-switcher,.org-divider{display:none}}
+@media(min-width:768px){
+ .org-workspace #orgDialogBody{display:block}
+ .org-workspace #orgDialogBody>.institution-contact{position:static}
+}

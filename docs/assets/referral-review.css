@@ -1,0 +1,10 @@
+referral-review {display:block;margin-block:1rem}
+referral-review details {border:1px solid #cbd7e1;border-radius:.8rem;background:#fff;color:#163653;padding:.25rem .8rem}
+referral-review summary {cursor:pointer;font-weight:700;padding:.6rem 0}
+referral-review summary span {display:inline-block;margin-inline-start:.4rem;font-variant-numeric:tabular-nums;color:#17548a}
+referral-review fieldset {border:0;margin:0;padding:0 0 .5rem}
+referral-review legend {position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+referral-review label {display:flex;min-height:44px;align-items:center;gap:.6rem;cursor:pointer}
+referral-review input {width:1.2rem;height:1.2rem;accent-color:#1765bd}
+referral-review label:has(:checked) {text-decoration:line-through;color:#40566c}
+@media print {referral-review {display:none}}
