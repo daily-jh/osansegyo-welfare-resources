@@ -18,3 +18,10 @@
  .org-workspace #orgDialogBody{display:block}
  .org-workspace #orgDialogBody>.institution-contact{position:static}
 }
+
+#agencyComparison{overflow-x:auto;margin-block:1rem}
+#agencyComparison table{border-collapse:collapse;font-size:var(--wf-small);color:var(--wf-text)}
+#agencyComparison caption{text-align:left;font-weight:var(--wf-semibold);padding-block:.5rem}
+#agencyComparison th,#agencyComparison td{min-width:8rem;max-width:16rem;padding:.55rem;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-bottom:1px solid var(--lu-line)}
+#agencyComparison th{background:var(--wf-bg)}
+#agencyComparison th:first-child{position:sticky;left:0;min-width:5rem}

@@ -26,6 +26,16 @@ async function verify(engine) {
           assert.deepEqual(await ids(),before);
           assert.equal(await page.locator('[data-result-layout=list]').getAttribute('aria-pressed'),'true');
           await page.locator('[data-result-layout=cards]').click();
+          const picks=page.locator('#resultGrid [data-action=select]');
+          await picks.nth(0).check();
+          await picks.nth(1).check();
+          await page.locator('#printSheet').click();
+          const table=page.locator('#agencyComparison');
+          assert.equal(await table.locator('thead th').count(),3);
+          assert.equal(await table.locator('tbody tr').count(),6);
+          await page.locator('#printDialogList [data-unpick]').first().click();
+          assert.equal(await table.isVisible(),false);
+          await page.locator('#printDialog [data-close]').first().click();
         }
         await page.locator('.quick-open').click();
         const input = page.locator('.quick-navigation input');
