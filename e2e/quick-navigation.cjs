@@ -15,8 +15,18 @@ async function verify(engine) {
         await guide.locator('[data-next]').click();
         await guide.locator('[data-back]').click();
         await guide.locator('[data-next]').press('Escape');
+        await guide.waitFor({state:'hidden'});
         assert.equal(await guide.isVisible(),false);
         assert.ok(await startGuide.evaluate(el=>el===document.activeElement));
+        if(path==='/'){
+          const ids=()=>page.locator('#resultGrid article').evaluateAll(rows=>rows.map(row=>row.id));
+          const before=await ids();
+          await page.locator('[data-result-layout=list]').click();
+          assert.ok(before.length);
+          assert.deepEqual(await ids(),before);
+          assert.equal(await page.locator('[data-result-layout=list]').getAttribute('aria-pressed'),'true');
+          await page.locator('[data-result-layout=cards]').click();
+        }
         await page.locator('.quick-open').click();
         const input = page.locator('.quick-navigation input');
         await input.fill('없는항목000');

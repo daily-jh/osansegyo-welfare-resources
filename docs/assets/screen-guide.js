@@ -48,6 +48,12 @@
   next.onclick=()=>{if(index===active.length-1)panel.close();else {index++;show();}};
   back.onclick=()=>{if(index>0){index--;show();}};
   panel.querySelector('[data-dismiss]').onclick=()=>panel.close();
+  panel.addEventListener('keydown',event=>{
+    if(event.key==='Escape'){
+      event.preventDefault();
+      panel.close();
+    }
+  });
   panel.addEventListener('close',()=>{window.scrollTo({top:originY,behavior:'instant'});trigger.focus({preventScroll:true});});
   window.addEventListener('resize',position);
   window.addEventListener('scroll',position,{passive:true});
