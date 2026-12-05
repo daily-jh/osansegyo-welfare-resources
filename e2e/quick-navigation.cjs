@@ -8,6 +8,25 @@ async function verify(engine) {
       const page = await browser.newPage({viewport: {width, height: 900}, reducedMotion: 'reduce'});
       for (const path of ['/', '/youth-risk/']) {
         await page.goto('http://127.0.0.1:8765' + path);
+        const startGuide=page.locator('[data-screen-guide]');
+        await startGuide.click();
+        const guide=page.locator('dialog.wf-guide');
+        assert.equal(await guide.locator('small').innerText(),'1 / 3');
+        await guide.locator('[data-next]').click();
+        await guide.locator('[data-back]').click();
+        await guide.locator('[data-next]').press('Escape');
+        await guide.waitFor({state:'hidden'});
+        assert.equal(await guide.isVisible(),false);
+        assert.ok(await startGuide.evaluate(el=>el===document.activeElement));
+        if(path==='/'){
+          const ids=()=>page.locator('#resultGrid article').evaluateAll(rows=>rows.map(row=>row.id));
+          const before=await ids();
+          await page.locator('[data-result-layout=list]').click();
+          assert.ok(before.length);
+          assert.deepEqual(await ids(),before);
+          assert.equal(await page.locator('[data-result-layout=list]').getAttribute('aria-pressed'),'true');
+          await page.locator('[data-result-layout=cards]').click();
+        }
         await page.locator('.quick-open').click();
         const input = page.locator('.quick-navigation input');
         await input.fill('없는항목000');

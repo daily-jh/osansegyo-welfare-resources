@@ -47,6 +47,13 @@ async function scenario(browser,width){
   assert.equal(await page.locator('.oy-viz-radar [data-radar-index]').count(),10,'ten interactive radar nodes');
   await page.locator('.oy-viz-radar [data-radar-index="0"]').dispatchEvent('pointerover');
   assert.match(await page.locator('[data-radar-tooltip]').innerText(),/응답|점|미상/,'radar displays grounded area score');
+  const comparison=page.locator('[data-weighted-toggle]');
+  await comparison.check();
+  await page.locator('[data-radar-index="0"]').press('ArrowRight');
+  assert.match(await page.locator('[data-radar-tooltip]').innerText(),/개발형 가중치/);
+  assert.equal(await page.locator('[data-weighted-shape]').getAttribute('display'),'inline');
+  await comparison.uncheck();
+  assert.equal(await page.locator('[data-weighted-shape]').getAttribute('display'),'none');
   assert.equal(await page.locator('#oy-viz-copy-assessment').count(),1,'AI copy action present');
  assert.equal(await page.locator('.oy-viz-heatmap > div').count(),25,'25-item heatmap');
  assert.equal(await page.locator('#oy-index-visual-slot .oy-viz-scale > div').count(),5,'five-stage classification');
@@ -110,6 +117,11 @@ async function scenario(browser,width){
  await page.locator('#j88-relations details > summary').click();
  await page.locator('#j88-rel-editor [data-add-relation]').click();
  await page.locator('#j88-rel-editor [data-relation="label"]').first().fill('가상 보호자');
+ const map=page.locator('#j88-rel-svg');
+ await map.locator('[data-map-zoom]').selectOption('150');
+ assert.equal(await map.locator('svg').evaluate(svg=>svg.style.width),'150%');
+ await map.locator('[data-map-node]').filter({hasText:'가상 보호자'}).first().press('Enter');
+ assert.match(await map.locator('[data-map-info]').innerText(),/가상 보호자/);
  assert.ok(await page.locator('#j88-rel-svg svg').count(),'manual family ecosystem entry generates SVG');
  await page.screenshot({path:path.join(dir,'synthetic-stage3-'+width+'.png'),fullPage:false});
  await page.locator('#journey88 .j88-tools summary').click();
