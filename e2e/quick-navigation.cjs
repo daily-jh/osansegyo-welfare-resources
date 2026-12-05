@@ -19,7 +19,26 @@ async function verify(engine) {
         await input.press('ArrowDown');
         await page.keyboard.press('Enter');
         assert.equal(await input.isVisible(), false);
-        if (path === '/') assert.match(await page.locator('#orgDialogTitle').innerText(), /오산세교종합사회복지관/);
+        if (path === '/') {
+          assert.match(await page.locator('#orgDialogTitle').innerText(), /오산세교종합사회복지관/);
+          const checklist = page.locator('#orgDialog referral-review');
+          await checklist.locator('summary').click();
+          await checklist.locator('input').first().check();
+          const picker = page.locator('#orgResults');
+          const first = await picker.inputValue();
+          await picker.selectOption({index: 1});
+          assert.equal(await checklist.locator('summary span').innerText(), '0 / 3');
+          await picker.selectOption(first);
+          assert.equal(await checklist.locator('summary span').innerText(), '1 / 3');
+          const divider = page.locator('.org-divider');
+          assert.equal(await divider.isVisible(), width >= 768);
+          if (width >= 768) {
+            await divider.press('ArrowRight');
+            assert.equal(await divider.getAttribute('aria-valuenow'), '34');
+            await divider.press('Escape');
+            assert.equal(await divider.getAttribute('aria-valuenow'), '32');
+          }
+        }
         else assert.equal(await page.locator('[data-lu-step="1"]').getAttribute('aria-current'), 'step');
       }
       await page.close();

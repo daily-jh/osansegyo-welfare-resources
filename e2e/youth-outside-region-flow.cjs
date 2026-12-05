@@ -24,6 +24,11 @@ const answers=Array(25).fill(0);answers[0]=2;answers[5]=3;answers[7]=2;answers[1
   await page.locator('[data-oy-step="2"]').click();
   const sf=page.frameLocator('#mapArea iframe');
   await sf.locator('#serviceCards .service-card').first().waitFor({timeout:25000});
+  const review=sf.locator('#serviceCards referral-review').first();
+  await review.locator('summary').click();
+  await review.locator('input').first().check();
+  assert.equal(await review.locator('summary span').innerText(),'1 / 3');
+  await review.locator('summary').click();
   const info=await sf.locator('#serviceCards').evaluate(e=>({notice:(e.querySelector('.region-notice')||{}).innerText||'',cards:[...e.querySelectorAll('.service-card')].map(c=>({name:c.dataset.institution,ref:c.classList.contains('region-ref'),tag:(c.querySelector('.region-tag')||{}).textContent||''}))}));
   assert.match(info.notice,/수원시 거주/);assert.match(info.notice,/같은 역할을 하는 기관에 문의/);
   const firstRef=info.cards.findIndex(c=>c.ref),lastLocal=info.cards.map(c=>c.tag==='수원시 기관').lastIndexOf(true);

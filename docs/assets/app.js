@@ -66,16 +66,55 @@
     return `<article class="org-card${role==='osan-ref'||role==='near-ref'||role==='other'?' res-ref':role==='mine'||role==='local'?' res-mine':''}" id="org-${esc(o.id)}"><div class="org-upper"><div class="org-type">${RES&&state.dong?RES.tagHTML(o,state.dong):''}<span class="region-label ${cls}">${esc((o.scope||(o.level==='민간'?'전국 공공·민간':o.level))+(o.tierCity?' · '+o.tierCity.replace(/시$/,''):''))}</span><span class="type-label">${esc(o.kind)}</span>${allDay(o)?'<span class="allday-label">24시간</span>':''}</div><button class="star-button ${fav?'active':''}" data-action="favorite" data-id="${o.id}" type="button" aria-label="${esc(o.name)} 즐겨찾기 ${fav?'해제':'추가'}" aria-pressed="${fav}"><svg class="ads-icon" viewBox="0 0 24 24" width="20" height="20" fill="${fav?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg></button></div><h3 class="org-name"><button type="button" class="org-name-open" data-action="open" data-id="${o.id}" aria-haspopup="dialog">${esc(o.name)}</button></h3><p class="org-summary">${esc(o.summary)}</p><div class="tag-cloud">${svcs.slice(0,4).map(s=>`<span class="service-tag">${esc(s.name)}</span>`).join('')}${svcs.length>4?`<span class="service-tag">+${svcs.length-4}개</span>`:''}</div><div class="card-footer"><span class="service-total">${filtered()?'조건 일치':'등록'} 서비스 <strong>${svcs.length}</strong>개 / 전체 ${o.services.length}개</span><span class="card-actions">${tel?`<a class="card-call" href="tel:${esc(tel)}" aria-label="${esc(o.name)} 전화 ${esc(o.phone)}">전화</a>`:''}<button class="expand-button" data-action="open" data-id="${o.id}" type="button" aria-haspopup="dialog">사업·모집 확인 <span aria-hidden="true">→</span></button></span></div><label class="print-choice pick-chip"><input type="checkbox" data-action="select" data-id="${o.id}" ${selected.has(o.id)?'checked':''}/> <span>연계 시트에 담기</span></label></article>`;
   }
   // 기관 상세는 카드 안에서 펼치지 않고 창(dialog)으로 연다: 목록 자리를 지키고, 휴대폰에서는 화면 전체로 본다.
-  function detailHTML(o){const svcs=services(o);return `${contactHTML(o)}<div class="detail-heading">${filtered()?'조건에 일치한':'제공'} 서비스 · ${svcs.length}개${filtered()&&svcs.length<o.services.length?` <small>(전체 ${o.services.length}개 중)</small>`:''}</div>${svcs.map(serviceHTML).join('')}<div class="detail-links"><button type="button" class="share-link" data-action="share" data-id="${o.id}">기관 링크 복사 ↗</button><button type="button" class="share-link rc-open" data-action="correct" data-id="${o.id}" aria-expanded="false">정보 정정 알리기</button></div>`}
+  function detailHTML(o, useFilters=true){const svcs=useFilters?services(o):o.services;return `${contactHTML(o)}<referral-review resource-key="${esc(o.id)}"></referral-review><div class="detail-heading">${useFilters&&filtered()?'조건에 일치한':'제공'} 서비스 · ${svcs.length}개${filtered()&&svcs.length<o.services.length?` <small>(전체 ${o.services.length}개 중)</small>`:''}</div>${svcs.map(serviceHTML).join('')}<div class="detail-links"><button type="button" class="share-link" data-action="share" data-id="${o.id}">기관 링크 복사 ↗</button><button type="button" class="share-link rc-open" data-action="correct" data-id="${o.id}" aria-expanded="false">정보 정정 알리기</button></div>`}
   // 창 아래 고정 단추: 전화 걸기 · 연계 시트에 담기(휴대폰에서 긴 서비스 목록을 내려도 늘 보인다)
   function footHTML(o){const tel=(o.phone||'').split(/[~\/,]/)[0].replace(/[^0-9+]/g,'');return `${tel?`<a class="dlg-primary dlg-call" href="tel:${esc(tel)}">전화 걸기 <small>${esc(o.phone)}</small></a>`:''}<label class="print-choice pick-chip dlg-select"><input type="checkbox" data-action="select" data-id="${o.id}" ${selected.has(o.id)?'checked':''}/> <span>연계 시트에 담기</span></label>`}
   let lastOpener=null;
   window.addEventListener('resource-open-organization', event => openOrg(event.detail, document.querySelector('.quick-open')));
-  function openOrg(id,opener){const o=all.find(x=>x.id===id),dlg=$('#orgDialog');if(!o||!dlg)return;lastOpener=opener||null;
+  function openOrg(id,opener,keepList=false){const o=all.find(x=>x.id===id),dlg=$('#orgDialog');if(!o||!dlg)return;if(!keepList)lastOpener=opener||null;
+    const picker=$('#orgResults');
+    if(!keepList){
+      const matches=visible();
+      const outside=!matches.some(item=>item.id===id);
+      picker.replaceChildren(...(outside?[o,...matches]:matches).map(item=>{
+        const option=new Option(item.name,item.id);
+        if(outside && item.id===id)option.dataset.outside='true';
+        return option;
+      }));
+    }
+    picker.value=id;
     $('#orgDialogKicker').textContent=[(o.scope||o.level)+(o.tierCity?' '+o.tierCity:''),o.kind].filter(Boolean).join(' · ');
     $('#orgDialogTitle').innerHTML=safe(o.site)?`<a href="${esc(o.site)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ↗</a>`:esc(o.name);
-    $('#orgDialogBody').innerHTML=detailHTML(o);if($('#orgDialogFoot'))$('#orgDialogFoot').innerHTML=footHTML(o);$('#orgDialogBody').dataset.id=o.id;
+    $('#orgDialogBody').innerHTML=detailHTML(o,!picker.selectedOptions[0]?.dataset.outside);if($('#orgDialogFoot'))$('#orgDialogFoot').innerHTML=footHTML(o);$('#orgDialogBody').dataset.id=o.id;
     showDialog(dlg);$('#orgDialogBody').scrollTop=0;}
+  const resultPicker=$('#orgResults'), divider=$('.org-divider'), workspace=$('.org-workspace');
+  const wide=matchMedia('(min-width: 768px)');
+  function sizePicker(){resultPicker.size=wide.matches?12:1;}
+  sizePicker();
+  wide.addEventListener('change',sizePicker);
+  resultPicker.addEventListener('change',()=>openOrg(resultPicker.value,null,true));
+  function setSplit(percent){
+    const value=Math.max(22,Math.min(48,Math.round(percent)));
+    workspace.style.setProperty('--list-width',value+'%');
+    divider.setAttribute('aria-valuenow',value);
+    divider.setAttribute('aria-valuetext',value+'%');
+  }
+  divider.addEventListener('pointerdown',event=>{
+    if(event.button!==0)return;
+    divider.setPointerCapture(event.pointerId);
+    divider.focus();
+  });
+  divider.addEventListener('pointermove',event=>{
+    if(!divider.hasPointerCapture(event.pointerId))return;
+    const bounds=workspace.getBoundingClientRect();
+    setSplit(100*(event.clientX-bounds.left)/bounds.width);
+  });
+  divider.addEventListener('keydown',event=>{
+    const value=Number(divider.getAttribute('aria-valuenow'));
+    const values={ArrowLeft:value-2,ArrowRight:value+2,Home:22,End:48,Escape:32};
+    if(!(event.key in values))return;
+    event.preventDefault();event.stopPropagation();setSplit(values[event.key]);
+  });
   function showDialog(dlg){if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');document.documentElement.classList.add('dlg-lock')}
   function closeDialog(dlg){if(dlg.open){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')}}
   function render(){const list=visible();$('#statOrgs').textContent=all.filter(o=>live(o)&&o.services.length).length;$('#statServices').textContent=all.reduce((n,o)=>n+o.services.length,0);const tabLevels=[...document.querySelectorAll('#regionTabs [data-level]')].map(b=>b.dataset.level).filter(l=>l!=='전체'&&all.some(o=>!['중단','폐지'].includes(o.status)&&(o.scope||o.level)===l));if($('#statLevels')){$('#statLevels').textContent=String(tabLevels.length).padStart(2,'0');$('#statLevelNames').textContent=tabLevels.map(l=>l.replace(' ','\u00a0')).join(' · ')}$('#resultCount').textContent=list.length;$('#serviceResultCount').textContent=`· ${filtered()?'조건 일치':'등록'} 서비스 ${list.reduce((n,o)=>n+services(o).length,0)}개`;
