@@ -639,12 +639,12 @@
 서비스,ORG-NC25-GGDREAM,경기도학교밖청소년지원센터,SVC-NC25-031,경기도 학교 밖 청소년 광역 지원,,,,https://www.data.go.kr/data/15154140/fileData.do,등록 목록 대조·접수상태 미확인
 기관,ORG-NC25-GGDISPSY,경기 재난심리회복지원센터,,,등록,등록,등록,https://www.data.go.kr/data/15130798/fileData.do,필드 존재 여부
 서비스,ORG-NC25-GGDISPSY,경기 재난심리회복지원센터,SVC-NC25-032,재난 경험자 심리 상담,,,,https://www.data.go.kr/data/15130798/fileData.do,등록 목록 대조·접수상태 미확인
-기관,ORG-NC25-SWCPA,수원아동보호전문기관,,,미기재,미기재,미기재,https://kyeonggi.com/article/20250101580309,필드 존재 여부
+기관,ORG-NC25-SWCPA,수원아동보호전문기관,,,등록,등록,등록,https://goodsuwon.gcps.or.kr/gngoodsuwon/html/cd101105100/default,2026-12-05 기관 공식 오시는 길 안내 대조
 서비스,ORG-NC25-SWCPA,수원아동보호전문기관,SVC-NC25-033,피해아동 보호·가족 사례관리,,,,https://kyeonggi.com/article/20250101580309,등록 목록 대조·접수상태 미확인
-기관,ORG-NC25-HSCPA,화성시아동보호전문기관,,,미기재,미기재,미기재,https://hwaseong.goodneighbors.kr/,필드 존재 여부
+기관,ORG-NC25-HSCPA,화성시아동보호전문기관,,,등록,등록,등록,https://hwaseong.gcps.or.kr/gnhwaseong/other/cd104105100/map,2026-12-05 기관 공식 오시는 길 안내 대조
 서비스,ORG-NC25-HSCPA,화성시아동보호전문기관,SVC-NC25-034,피해아동 보호·가족 사례관리,,,,https://hwaseong.goodneighbors.kr/,등록 목록 대조·접수상태 미확인
-기관,ORG-NC25-PTCPA,경기평택아동보호전문기관,,,미기재,미기재,미기재,https://kyeonggi.com/article/201509130675962,필드 존재 여부
-서비스,ORG-NC25-PTCPA,경기평택아동보호전문기관,SVC-NC25-035,피해아동 보호·가족 사례관리,,,,https://kyeonggi.com/article/201509130675962,등록 목록 대조·접수상태 미확인
+기관,ORG-NC25-PTCPA,평택시아동보호전문기관,,,미기재,등록,등록,https://gccpa.co.kr/sub/sub03_02.php?sk2=%ED%8F%89%ED%83%9D&sw=ad,2026-12-05 경기도거점아동보호전문기관의 경기권역 목록 대조
+서비스,ORG-NC25-PTCPA,평택시아동보호전문기관,SVC-NC25-035,피해아동 보호·가족 사례관리,,,,https://kyeonggi.com/article/201509130675962,등록 목록 대조·접수상태 미확인
 모집 피드,90d0406e33,햇살마루도서관,PROGRAM-welinfo-capture-20261022-1,경기도서관X햇살마루도서…,,,,https://osan.welinfo.kr/?board=programList,운영 병합 확인·실시간 접수 미확인
 모집 피드,b66a287ba5,오산아이드림센터,PROGRAM-welinfo-capture-20261022-9,10월 놀이소식,,,,https://osan.welinfo.kr/?board=programList,운영 병합 확인·실시간 접수 미확인
 모집 피드,b66a287ba5,오산아이드림센터,PROGRAM-welinfo-capture-20261022-8,10월 롤링레스토랑,,,,https://osan.welinfo.kr/?board=programList,운영 병합 확인·실시간 접수 미확인
