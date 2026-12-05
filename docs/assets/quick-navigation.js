@@ -5,7 +5,7 @@
   const dialog = document.createElement('dialog');
   dialog.className = 'quick-navigation';
   dialog.setAttribute('aria-label', '빠른 탐색');
-  dialog.innerHTML = '<label>기능·기관 빠른 탐색<input type="search" autocomplete="off" aria-controls="quick-results"></label><div id="quick-results"></div><button type="button" data-close>닫기</button>';
+  dialog.innerHTML = '<label class="wf-floating"><input type="search" placeholder=" " autocomplete="off" aria-controls="quick-results"><span>기능·기관 빠른 탐색</span></label><div id="quick-results"></div><button type="button" data-close>닫기</button>';
   document.body.append(dialog);
   const input = dialog.querySelector('input');
   const results = dialog.querySelector('#quick-results');

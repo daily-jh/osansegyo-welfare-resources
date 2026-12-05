@@ -1,4 +1,4 @@
-/* OY-RALS 메인 화면 CSS 묶음 v13 · 원본 40개 · sha 6658d2acd018 · 직접 고치지 말고 원본을 고친 뒤 node scripts/build-youth-css.cjs */
+/* OY-RALS 메인 화면 CSS 묶음 v13 · 원본 41개 · sha c52446cf8cdb · 직접 고치지 말고 원본을 고친 뒤 node scripts/build-youth-css.cjs */
 /* ==== flow.css ==== */
 @font-face{font-family:SUIT;src:url(fonts/SUIT-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#263f57;font-family:SUIT,"Malgun Gothic",sans-serif}.flow-wrap{max-width:1240px;width:calc(100% - 32px);margin:auto}.flow-header{background:#fff;border-bottom:1px solid #dce5ef;padding:24px 0}.flow-header p{font-size:12px;letter-spacing:.12em;color:#5f7c99;margin:0 0 8px}.flow-header h1{font-size:28px;margin:0 0 8px}.flow-header small{font-size:15px;color:#56718b}.flow-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 10px}.flow-nav button,.flow-btn{font:inherit;cursor:pointer;border:1px solid #cadbea;background:#fff;color:#315776;border-radius:22px;padding:12px 18px;font-weight:700}.flow-nav button[aria-current=step]{background:#305e89;color:white;border-color:#305e89}.flow-nav button:disabled{color:#8b9aaa;background:#eaf0f5;cursor:default}#flowStatus{font-size:14px;line-height:1.7;color:#57708a}#stepTitle{font-size:23px;margin:24px 0 16px}.flow-frame{display:block;width:100%;height:1000px;border:0;background:#f1f5fa;overflow:hidden}.flow-frame[hidden]{display:none}.flow-bottom{display:flex;justify-content:space-between;gap:12px;margin:24px 0 40px}.flow-primary{background:#305e89;color:white;border-color:#305e89}.flow-result-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.flow-result-tabs [aria-pressed=true]{background:#dceafa}.flow-focus{border:1px solid #d6e2ef;background:#fff;border-radius:22px;padding:20px;margin:20px 0}.flow-focus h3{margin:0 0 8px;font-size:18px}.flow-focus p{font-size:14px;line-height:1.7;color:#587189}#focusChoices{display:flex;gap:12px;flex-wrap:wrap}#focusChoices label{padding:10px 13px;background:#f0f5fb;border-radius:16px;display:flex;gap:8px;align-items:center;font-size:14px}#recordVersion{font:inherit;padding:10px;border:1px solid #c2d5e7;border-radius:12px}footer.flow-footer{padding:25px 0;border-top:1px solid #d7e2ed;font-size:13px;line-height:1.8;color:#587087}footer.flow-footer a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #94bce5;outline-offset:3px}@media(max-width:650px){.flow-wrap{width:calc(100% - 20px)}.flow-header h1{font-size:24px}.flow-nav{display:grid;grid-template-columns:1fr 1fr}.flow-nav button{padding:11px 8px;font-size:13px}.flow-bottom button{font-size:14px;padding:12px}.flow-focus{padding:16px}}@media print{.flow-header,.flow-nav,.flow-bottom,.flow-footer{display:none}}
 
@@ -2595,6 +2595,47 @@ dialog.quick-navigation {box-sizing:border-box;width:min(32rem,94vw);max-height:
 #quick-results button {text-align:start;border:0;background:transparent;color:inherit;cursor:pointer}
 #quick-results button:is(:focus-visible,:hover) {background:Highlight;color:HighlightText}
 @media print {.quick-open,dialog.quick-navigation {display:none!important}}
+
+/* ==== ../assets/workflow-controls.css ==== */
+:root {
+ --wf-primary:#17578e; --wf-secondary:#425c73; --wf-accent:#ad521a;
+ --wf-bg:#f3f6fa; --wf-surface:#fff; --wf-text:#142d43;
+ --wf-info:#17578e; --wf-success:#246740; --wf-warning:#80530c; --wf-danger:#982f36;
+ --wf-small:.875rem; --wf-body:1rem; --wf-title:1.25rem;
+ --wf-normal:400; --wf-semibold:650; --wf-leading:1.5;
+ --wf-space-1:.25rem; --wf-space-2:.5rem; --wf-space-3:.75rem; --wf-space-4:1rem;
+ --wf-radius:.75rem; --wf-shadow:0 .5rem 2rem rgb(13 43 67 / .16);
+ --wf-layer-guide:2; --wf-duration:180ms; --wf-ease:cubic-bezier(.2,.8,.2,1);
+}
+label.wf-floating,.quick-navigation label.wf-floating {position:relative;display:block;padding-block:.4rem 0}
+.wf-floating>:is(textarea,input) {width:100%;padding:.95rem var(--wf-space-3) .55rem;min-height:46px;background:var(--wf-surface);color:var(--wf-text);font-size:var(--wf-body)}
+.wf-floating>span {position:absolute;inset-inline-start:.65rem;top:1.05rem;color:var(--wf-secondary);font-size:var(--wf-body);font-weight:var(--wf-normal);pointer-events:none;background:var(--wf-surface);padding-inline:.22rem;transition:top var(--wf-duration) var(--wf-ease),font-size var(--wf-duration) var(--wf-ease)}
+.wf-floating:has(> :is(input,textarea):is(:focus,:not(:placeholder-shown)))>span {top:-.17rem;font-size:var(--wf-small);color:var(--wf-primary);font-weight:var(--wf-semibold)}
+.wf-skeleton {display:block;height:2.5rem;margin-bottom:var(--wf-space-2);border-radius:var(--wf-radius);background:linear-gradient(100deg,#e7edf3 20%,#f7fafc 45%,#e7edf3 70%);background-size:220% 100%;animation:wf-load 1.5s ease-in-out infinite}
+@keyframes wf-load {from{background-position:100% 0}to{background-position:0 0}}
+@media(prefers-reduced-motion:reduce){.wf-skeleton,.wf-floating>span{animation:none;transition:none}}
+@media print {.wf-skeleton{display:none}}
+.wf-guide[open]{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+.wf-guide::backdrop{background:transparent}
+.wf-guide-frame{position:fixed;border:2px solid #9dd6ff;border-radius:.7rem;box-shadow:0 0 0 240vmax rgb(10 25 39 / .72);pointer-events:none}
+.wf-guide section{position:fixed;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(26rem,94vw);max-height:85dvh;overflow:auto;margin:0;padding:var(--wf-space-4);color:var(--wf-text);background:var(--wf-surface);border-radius:var(--wf-radius);box-shadow:var(--wf-shadow)}
+.wf-guide section h2,.wf-guide section p{margin:.4rem 0;line-height:var(--wf-leading)}
+.wf-guide section h2{font-size:var(--wf-title)}
+.wf-guide section footer{display:flex;gap:.5rem;justify-content:flex-end;background:transparent;color:inherit;padding:.4rem 0 0}
+.wf-guide button,[data-screen-guide]{font:inherit;border:1px solid var(--lu-line,#b4c1cf);border-radius:.6rem;background:var(--wf-surface);color:var(--wf-primary);padding:.4rem .8rem;min-height:44px;cursor:pointer}
+.wf-guide [data-next]{background:var(--wf-primary);color:white}
+.wf-guide button:disabled{color:#67717c;cursor:default}
+@media print{[data-screen-guide],dialog.wf-guide[open]{display:none!important}}
+.wf-notices{position:fixed;bottom:max(.75rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:100;display:grid;gap:.25rem;width:min(26rem,92vw);pointer-events:none}
+.wf-notice{grid-area:1/1;display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:#183945;color:#fff;border-radius:var(--wf-radius);padding:.45rem .8rem;box-shadow:var(--wf-shadow);transform-origin:bottom;pointer-events:auto}
+.wf-notice:first-child{z-index:3}.wf-notice:nth-child(2){z-index:2;transform:translateY(-8px) scale(.97)}.wf-notice:nth-child(3){transform:translateY(-16px) scale(.94)}
+.wf-notices:is(:hover,:focus-within) .wf-notice{grid-area:auto;transform:none}
+.wf-notice button{border:0;background:transparent;color:inherit;font-size:1.25rem;min-width:44px;min-height:44px;cursor:pointer}
+@media print{.wf-notices{display:none}}
+
+#oyCaseContext .wf-floating textarea {field-sizing:content;min-height:9rem;max-height:30rem;overflow-y:auto;line-height:1.55;padding:.9rem .75rem}
+#oyCaseContext textarea:placeholder-shown:not(:focus)::placeholder{color:transparent}
+@media(max-width:380px){#oyCaseContext .wf-floating>span{font-size:.82rem}}
 
 /* ==== oy-entry-popups-v1.css ==== */
 /* OY-RALS 첫 화면 2차 배치와 창(팝업) — 2026-11-12. oy-entry-layout-v1.css 뒤에 읽는다.

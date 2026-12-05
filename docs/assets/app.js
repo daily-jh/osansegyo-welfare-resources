@@ -156,7 +156,11 @@
     const box=$('#dongNotice');if(box){const n=RES.notice(state.dong,list);box.hidden=!n;box.innerHTML=n?RES.noticeHTML(n):''}
     document.querySelectorAll('a[data-dong-link]').forEach(a=>{const base=a.dataset.dongLink;a.setAttribute('href',RES.withDong(base,state.dong))})}
   const copyTimers=new WeakMap();function markCopied(b){const prior=copyTimers.get(b);if(prior)clearTimeout(prior.timer);const label=prior?.label||b.textContent;b.textContent='✓ 복사 완료';b.classList.add('lu-copied');const timer=setTimeout(()=>{b.textContent=label;b.classList.remove('lu-copied');copyTimers.delete(b)},2200);copyTimers.set(b,{timer,label})}
-  let toastTimer;function toast(msg){$('#toast').textContent=msg;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3000)}
+  function toast(msg){
+    const status=$('#toast');
+    status.textContent=msg;
+    window.WelfareStatus?.show(msg);
+  }
   $('#quickTags').innerHTML=['의료비','위기가정','청소년','장애아동','주거지원','자립','한부모'].map(q=>`<button type="button" class="quick-tag" data-query="${q}"># ${q}</button>`).join('');
   // 0건일 때: 검색어를 자료에 쓰인 말로 바꿔 볼 수 있게 바로 누를 말을 보여 준다(필터는 그대로).
   function emptySuggest(){const box=$('#emptySuggest');if(!box)return;const own=model.suggestWords?model.suggestWords(state.keyword):[];

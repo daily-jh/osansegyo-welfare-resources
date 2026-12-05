@@ -47,6 +47,13 @@ async function scenario(browser,width){
   assert.equal(await page.locator('.oy-viz-radar [data-radar-index]').count(),10,'ten interactive radar nodes');
   await page.locator('.oy-viz-radar [data-radar-index="0"]').dispatchEvent('pointerover');
   assert.match(await page.locator('[data-radar-tooltip]').innerText(),/응답|점|미상/,'radar displays grounded area score');
+  const comparison=page.locator('[data-weighted-toggle]');
+  await comparison.check();
+  await page.locator('[data-radar-index="0"]').press('ArrowRight');
+  assert.match(await page.locator('[data-radar-tooltip]').innerText(),/개발형 가중치/);
+  assert.equal(await page.locator('[data-weighted-shape]').getAttribute('display'),'inline');
+  await comparison.uncheck();
+  assert.equal(await page.locator('[data-weighted-shape]').getAttribute('display'),'none');
   assert.equal(await page.locator('#oy-viz-copy-assessment').count(),1,'AI copy action present');
  assert.equal(await page.locator('.oy-viz-heatmap > div').count(),25,'25-item heatmap');
  assert.equal(await page.locator('#oy-index-visual-slot .oy-viz-scale > div').count(),5,'five-stage classification');
