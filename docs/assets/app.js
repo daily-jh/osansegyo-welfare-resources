@@ -248,8 +248,25 @@
   $('#activeChips').addEventListener('click',e=>{const b=e.target.closest('[data-clear]');if(!b)return;const k=b.dataset.clear;if(k==='*'){reset();return}state[k]=defaults[k];if(k==='keyword')$('#keyword').value='';refresh()});
   $('#needBento')?.addEventListener('click',e=>{const b=e.target.closest('[data-bento-need]');if(!b)return;state.need=b.dataset.bentoNeed;refresh();$('#searchArea')?.scrollIntoView({block:'start'})});
   $('#clearPrint').addEventListener('click',()=>{selected.clear();render()});
-  $('#printSheet').addEventListener('click',e=>{const d=$('#printDialog');$('#printDialogList').innerHTML=all.filter(o=>selected.has(o.id)).map(o=>`<li><div><b>${esc(o.name)}</b><small>${esc(o.phone||'전화 확인 필요')} · 서비스 ${o.services.length}개</small></div><button type="button" data-unpick="${o.id}" aria-label="${esc(o.name)} 빼기">빼기</button></li>`).join('');d._opener=e.currentTarget;showDialog(d)});
-  $('#printDialogList').addEventListener('click',e=>{const b=e.target.closest('[data-unpick]');if(!b)return;selected.delete(b.dataset.unpick);b.closest('li').remove();render();if(!selected.size)closeDialog($('#printDialog'))});
+  function compareSelectedAgencies() {
+    const box=$('#agencyComparison');
+    const agencies=all.filter(org=>selected.has(org.id));
+    box.hidden=agencies.length<2;
+    if(box.hidden){box.replaceChildren();return;}
+    const fields=[
+      ['기관 유형',org=>org.kind],
+      ['담당 권역',org=>org.jurisdiction],
+      ['대표전화',org=>org.phone],
+      ['운영시간',org=>org.contact?.hours],
+      ['지원 분야',org=>[...new Set(org.services.map(s=>s.category).filter(Boolean))].join(' · ')],
+      ['연락처 확인일',org=>org.contact?.verified_on]
+    ];
+    const headings=agencies.map(org=>`<th scope="col">${esc(org.name)}</th>`).join('');
+    const rows=fields.map(([label,value])=>`<tr><th scope="row">${label}</th>${agencies.map(org=>`<td>${esc(value(org)||'미확인')}</td>`).join('')}</tr>`);
+    box.innerHTML=`<table><caption>연계 후보 ${agencies.length}곳 비교</caption><thead><tr><th scope="col">확인 항목</th>${headings}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  }
+  $('#printSheet').addEventListener('click',e=>{const d=$('#printDialog');compareSelectedAgencies();$('#printDialogList').innerHTML=all.filter(o=>selected.has(o.id)).map(o=>`<li><div><b>${esc(o.name)}</b><small>${esc(o.phone||'전화 확인 필요')} · 서비스 ${o.services.length}개</small></div><button type="button" data-unpick="${o.id}" aria-label="${esc(o.name)} 빼기">빼기</button></li>`).join('');d._opener=e.currentTarget;showDialog(d)});
+  $('#printDialogList').addEventListener('click',e=>{const b=e.target.closest('[data-unpick]');if(!b)return;selected.delete(b.dataset.unpick);b.closest('li').remove();compareSelectedAgencies();render();if(!selected.size)closeDialog($('#printDialog'))});
   $('#printNow').addEventListener('click',()=>{closeDialog($('#printDialog'));
     $('#printArea').innerHTML=`<h1>복지자원 연계 확인 시트</h1><p>출력일 ${esc(model.today())} · 기관 ${selected.size}곳 · 신청 가능 여부는 직접 확인해 주세요.</p>`+all.filter(o=>selected.has(o.id)).map(o=>`<section><h2>${esc(o.name)}</h2><p>대표전화: ${esc(o.phone||'—')}<br/>주소: ${esc(o.address||'주소 확인 필요')}<br/>팩스: ${esc(o.contact?.fax||'—')}<br/>이메일: ${esc(o.contact?.email||'—')}<br/>대표 홈페이지: ${esc(o.site||'—')}</p>${o.services.map(s=>`<p><b>${esc(s.name)}</b> · ${esc(s.target)}<br/>신청·연계: ${esc(s.method)}</p>${s.externalProgram?`<p><b>접수·안내기간</b> ${esc(s.externalProgram.periodText||[s.externalProgram.opensOn,s.externalProgram.closesOn].filter(Boolean).join(' ~ ')||'원문 확인 필요')}</p><p><small>자료 확인일 ${esc(s.externalProgram.verifiedOn)} · 출처 ${esc(s.externalProgram.sourceName||'공고 원문')}</small></p>`:''}`).join('')}<p>□ 관할·대상 확인　□ 접수기간 확인　□ 담당창구 확인　□ 이용 의사 확인</p></section>`).join('');window.print();
   });
