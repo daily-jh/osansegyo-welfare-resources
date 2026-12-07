@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "generatedAt": "2026-11-25T16:58:15+09:00",
+ "generatedAt": "2026-12-07T11:14:47+09:00",
  "note": "공공데이터포털 기관 목록 원문(오산·인근 시·경기). 운영 여부·연락처는 이용 전 기관에 확인. match_id가 있으면 복지자원 DB의 같은 기관.",
  "groups": [
   {
@@ -38,9 +38,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "정보 다름",
+     "match_id": "ORG-NC25-ERSTV",
+     "match_name": "가톨릭대학교 성빈센트병원"
     },
     {
      "name": "경기도의료원수원병원",
@@ -470,210 +470,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "1fbb4aaef9",
-     "match_name": "한림대학교동탄성심병원"
-    }
-   ]
-  },
-  {
-   "id": "hira-mental-clinic",
-   "name": "건강보험심사평가원_병원정보서비스(정신건강의학과)",
-   "label": "건강보험심사평가원_병원정보서비스(정신건강의학과)",
-   "uses": [],
-   "page": "https://www.data.go.kr/data/15001698/openapi.do",
-   "items": [
-    {
-     "name": "서울메디의원",
-     "kind": "의원",
-     "org": "",
-     "address": "경기도 오산시 남부대로 411-12, 2층 201호 (고현동)",
-     "phone": "031-611-8811",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
      "change": "신규 후보",
      "match_id": "",
      "match_name": ""
-    },
-    {
-     "name": "세교중앙내과의원",
-     "kind": "의원",
-     "org": "",
-     "address": "경기도 오산시 수청로 189, 601,602호 (금암동, 웅신아트프라자)",
-     "phone": "031-378-6543",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
-    },
-    {
-     "name": "세마그린요양병원",
-     "kind": "요양병원",
-     "org": "",
-     "address": "경기도 오산시 수목원로 606, 오산세교CL타워 5,7,8,9층 (세교동)",
-     "phone": "031-376-8830",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
-    },
-    {
-     "name": "스타트요양병원",
-     "kind": "요양병원",
-     "org": "",
-     "address": "경기도 오산시 청학로 264, W-타워 3-8층 (수청동)",
-     "phone": "031-373-1773",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
-    },
-    {
-     "name": "연세원내과의원",
-     "kind": "의원",
-     "org": "",
-     "address": "경기도 오산시 내삼미로 93, 백현프라자 3층 (수청동)",
-     "phone": "031-8077-2123",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
-    },
-    {
-     "name": "오산세교정신건강의학과의원",
-     "kind": "의원",
-     "org": "",
-     "address": "경기도 오산시 죽담1로 29, 2층 202호 (궐동)",
-     "phone": "031-831-3665",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "기존과 일치",
-     "match_id": "osan26care023",
-     "match_name": "오산세교정신건강의학과의원"
-    },
-    {
-     "name": "오산신경정신병원",
-     "kind": "정신병원",
-     "org": "",
-     "address": "경기도 오산시 가장산업동로 69-27, 가,나,다동 (궐동)",
-     "phone": "031-373-1254",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "기존과 일치",
-     "match_id": "osan26care020",
-     "match_name": "오산신경정신병원"
-    },
-    {
-     "name": "오산한국병원",
-     "kind": "종합병원",
-     "org": "",
-     "address": "경기도 오산시 밀머리로1번길 16, (원동)",
-     "phone": "031-379-8300",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "기존과 일치",
-     "match_id": "osan26care011",
-     "match_name": "오산한국병원"
-    },
-    {
-     "name": "장편한현내과의원",
-     "kind": "의원",
-     "org": "",
-     "address": "경기도 오산시 경기대로 154, 2층 220~224호 (원동)",
-     "phone": "031-373-4761",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
-    },
-    {
-     "name": "최중철정신건강의학과의원",
-     "kind": "의원",
-     "org": "",
-     "address": "경기도 오산시 역광장로 71, (오산동)",
-     "phone": "031-373-9966",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "기존과 일치",
-     "match_id": "osan26care021",
-     "match_name": "최중철정신건강의학과의원"
-    },
-    {
-     "name": "평안한사랑병원",
-     "kind": "병원",
-     "org": "",
-     "address": "경기도 오산시 수목원로 606, 오산세교CL타워 6층 (세교동)",
-     "phone": "031-372-8600",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "기존과 일치",
-     "match_id": "osan26care019",
-     "match_name": "평안한사랑병원"
-    },
-    {
-     "name": "행복주는의원",
-     "kind": "의원",
-     "org": "",
-     "address": "경기도 오산시 오산로 206, 3층 301,302호 (원동)",
-     "phone": "031-377-8274",
-     "hours": "",
-     "site": "",
-     "summary": "",
-     "target": "",
-     "region": "osan",
-     "city": "",
-     "change": "기존과 일치",
-     "match_id": "osan26care022",
-     "match_name": "행복주는의원"
     }
    ]
   },
@@ -749,9 +548,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "정보 다름",
-     "match_id": "d0f9a938bd",
-     "match_name": "오산시학교밖청소년지원센터 꿈드림"
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-GGDREAM",
+     "match_name": "경기도학교밖청소년지원센터"
     },
     {
      "name": "수원남자단기청소년쉼터(청소년달보듬터)",
@@ -765,9 +564,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-SWSHM",
+     "match_name": "수원남자단기청소년쉼터(청소년달보듬터)"
     },
     {
      "name": "수원시청소년상담복지센터",
@@ -782,8 +581,8 @@
      "region": "near",
      "city": "수원시",
      "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "match_id": "ORG-NC25-SWYCC",
+     "match_name": "수원시청소년상담복지센터"
     },
     {
      "name": "수원시학교밖청소년지원센터",
@@ -797,9 +596,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-SWDREAM",
+     "match_name": "수원시학교밖청소년지원센터"
     },
     {
      "name": "수원여자단기청소년쉼터",
@@ -813,9 +612,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-SWSHF",
+     "match_name": "수원여자단기청소년쉼터"
     },
     {
      "name": "평택시청소년상담복지센터",
@@ -829,9 +628,9 @@
      "target": "",
      "region": "near",
      "city": "평택시",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-PTYCC",
+     "match_name": "평택시청소년상담복지센터"
     },
     {
      "name": "평택시학교밖청소년지원센터",
@@ -845,9 +644,9 @@
      "target": "",
      "region": "near",
      "city": "평택시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-PTDREAM",
+     "match_name": "평택시학교밖청소년지원센터"
     },
     {
      "name": "평택여자단기청소년쉼터",
@@ -861,9 +660,9 @@
      "target": "",
      "region": "near",
      "city": "평택시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-PTSHF",
+     "match_name": "평택여자단기청소년쉼터"
     },
     {
      "name": "화성시여자단기청소년쉼터",
@@ -877,9 +676,9 @@
      "target": "",
      "region": "near",
      "city": "화성시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-HSSHF",
+     "match_name": "화성시여자단기청소년쉼터"
     },
     {
      "name": "화성시청소년상담복지센터",
@@ -893,9 +692,9 @@
      "target": "",
      "region": "near",
      "city": "화성시",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-HSYCC",
+     "match_name": "화성시청소년상담복지센터"
     },
     {
      "name": "화성시학교밖청소년지원센터",
@@ -909,9 +708,9 @@
      "target": "",
      "region": "near",
      "city": "화성시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-HSDREAM",
+     "match_name": "화성시학교밖청소년지원센터"
     },
     {
      "name": "가평군청소년상담복지센터",
@@ -925,9 +724,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "가평군학교밖청소년지원센터",
@@ -973,9 +772,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "고양시학교밖청소년지원센터",
@@ -1005,9 +804,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "과천시학교밖청소년지원센터",
@@ -1037,9 +836,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "광명시학교밖청소년지원센터",
@@ -1069,9 +868,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "광주시학교밖청소년지원센터",
@@ -1133,9 +932,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "구리시학교밖청소년지원센터",
@@ -1181,9 +980,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "군포시학교밖청소년지원센터",
@@ -1229,9 +1028,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "김포시학교밖청소년지원센터",
@@ -1357,9 +1156,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "부천시학교밖청소년지원센터",
@@ -1485,9 +1284,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "성남시학교밖청소년지원센터",
@@ -1565,9 +1364,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "시흥시학교밖청소년지원센터",
@@ -1629,9 +1428,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "안산시학교밖청소년지원센터",
@@ -1661,9 +1460,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "안성시학교밖청소년지원센터",
@@ -1741,9 +1540,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "안양시학교밖청소년지원센터",
@@ -1773,9 +1572,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "양주시학교밖청소년지원센터",
@@ -1805,9 +1604,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "양평군학교밖청소년지원센터",
@@ -1837,9 +1636,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "여주시학교밖청소년지원센터",
@@ -1869,9 +1668,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "연천군학교밖청소년지원센터",
@@ -1917,9 +1716,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "용인시학교밖청소년지원센터",
@@ -1965,9 +1764,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "의왕시학교밖청소년지원센터",
@@ -2093,9 +1892,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "이천시학교밖청소년지원센터",
@@ -2141,9 +1940,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "파주시학교밖청소년지원센터",
@@ -2173,9 +1972,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "포천시학교밖청소년지원센터",
@@ -2221,9 +2020,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "6dff4fa866",
-     "match_name": "오산시청소년상담복지센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "하남시학교밖청소년지원센터",
@@ -2280,9 +2079,9 @@
      "target": "",
      "region": "osan",
      "city": "",
-     "change": "기존과 일치",
-     "match_id": "osan26care022",
-     "match_name": "행복주는의원"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "광교호수심리상담센터",
@@ -2915,9 +2714,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-SWSHM",
+     "match_name": "수원남자단기청소년쉼터(청소년달보듬터)"
     },
     {
      "name": "수원여자단기청소년쉼터",
@@ -2931,9 +2730,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-SWSHF",
+     "match_name": "수원여자단기청소년쉼터"
     },
     {
      "name": "평택남자단기청소년쉼터(청울터)",
@@ -2947,9 +2746,9 @@
      "target": "",
      "region": "near",
      "city": "평택시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-PTSHM",
+     "match_name": "평택남자단기청소년쉼터(청울터)"
     },
     {
      "name": "평택여자단기청소년쉼터",
@@ -2963,9 +2762,9 @@
      "target": "",
      "region": "near",
      "city": "평택시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-PTSHF",
+     "match_name": "평택여자단기청소년쉼터"
     },
     {
      "name": "화성시여자단기청소년쉼터",
@@ -2979,9 +2778,9 @@
      "target": "",
      "region": "near",
      "city": "화성시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-HSSHF",
+     "match_name": "화성시여자단기청소년쉼터"
     },
     {
      "name": "고양시여자중장기청소년쉼터(에벤에셀)",
@@ -3454,7 +3253,7 @@
      "target": "",
      "region": "osan",
      "city": "",
-     "change": "기존과 일치",
+     "change": "정보 다름",
      "match_id": "ORG-Y22-SPEC",
      "match_name": "화성오산교육지원청 특수교육지원센터"
     }
@@ -3633,9 +3432,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "기존과 일치",
+     "match_id": "ORG-NC25-SWPROB",
+     "match_name": "수원보호관찰소"
     },
     {
      "name": "수원보호관찰소평택지소",
@@ -3790,9 +3589,9 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "신규 후보",
-     "match_id": "",
-     "match_name": ""
+     "change": "정보 다름",
+     "match_id": "ORG-NC25-GGDISPSY",
+     "match_name": "경기 재난심리회복지원센터"
     }
    ]
   },
@@ -4034,7 +3833,7 @@
      "target": "",
      "region": "near",
      "city": "수원시",
-     "change": "기존과 일치",
+     "change": "정보 다름",
      "match_id": "8da0749d8f",
      "match_name": "경기남부해바라기센터"
     },
@@ -4082,9 +3881,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "8da0749d8f",
-     "match_name": "경기남부해바라기센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "경기중부해바라기센터(통합)",
@@ -4098,9 +3897,9 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "정보 다름",
-     "match_id": "8da0749d8f",
-     "match_name": "경기남부해바라기센터"
+     "change": "신규 후보",
+     "match_id": "",
+     "match_name": ""
     },
     {
      "name": "경기해바라기센터(아동)",
@@ -4114,7 +3913,7 @@
      "target": "",
      "region": "gyeonggi",
      "city": "",
-     "change": "기존과 일치",
+     "change": "정보 다름",
      "match_id": "677cdd6ef9",
      "match_name": "경기해바라기센터(아동)"
     }
