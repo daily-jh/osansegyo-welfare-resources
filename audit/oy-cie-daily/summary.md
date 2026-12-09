@@ -1,4 +1,4 @@
-# OY-CIE daily audit · 2026-12-08
+# OY-CIE daily audit · 2026-12-09
 
 - UTC 00:00 / Asia/Seoul 09:00 (GitHub scheduler may delay)
 - Synthetic cases: 1024/1024 in 22 categories
