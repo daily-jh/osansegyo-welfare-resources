@@ -1,58 +1,43 @@
 ﻿change,source,region,area,name,org,match_kind,match_id,match_name,field_diffs,summary,target,theme,method,address,phone,updated,link,api_id,city,run
-정보 다름,kyci-safetynet-center,gyeonggi,youth,가평군청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,"경기도 가평군 청평면 은고개로 39, 1층 가평군청소년상담복지센터",031-582-2000,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,near,youth|school,경기도학교밖청소년지원센터,,organization,d0f9a938bd,오산시학교밖청소년지원센터 꿈드림,전화|주소,,,,,"경기도 수원시 영통구 광교로 156 (이의동) , 광교비즈니스센터 105호",031-253-1519,,,,수원시,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,고양시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 고양시 덕양구 중앙로 633번길 25 토당청소년수련관 2층,031-995-4269,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,과천시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 과천시 참마을로 9 과천시청소년수련관 1층,02-504-0924,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,광명시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 광명시 디지털로 34 1호동 1층,02-809-2000,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,광주시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 광주시 회안대로 350-17 청소년수련관 3층,031-762-2219,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,구리시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 구리시 건원대로 34번길 32-10 구리시청소년재단 3층,031-557-2000,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,군포시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 군포시 수리산로 112 (산본동) 슬기관 2층 군포시청소년상담복지센터,031-398-1277,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,김포시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 김포시 걸포로 76 중봉청소년수련관 2층,031-980-1681,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,부천시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 부천시 원미구 장말로 107 복사골문화센터 301호,032-325-3002,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,성남시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,"경기도 성남시 중원구 성남대로997번길 7, 4층(금담빌딩)",031-729-9100,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,near,youth,수원시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 수원시 팔달구 권광로 293 수원시청소년재단 희망등대센터 3층,031-218-0444,,,,수원시,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,시흥시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 시흥시 은행로 179 시흥시청소년수련관 별관 1층,031-318-7100,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,안산시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 안산시 단원구 원초로 76 (초지동) 4층,031-414-1318,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,안성시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 안성시 장기로 107 (낙원동) 4층,031-676-1318,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,안양시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 안양시 만안구 안양로 263번길 31,031-446-0242,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,양주시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,"경기도 양주시 옥정서로 254 (옥정동, 양주옥정3단지) 행복플러스어린이집 2층",031-858-1318,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,양평군청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 양평군 중앙로 33-1 양평청소년문화의집 3층,031-775-1318,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,여주시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 여주시 청심로 88 3층,031-882-8889,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,연천군청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 연천군 전곡읍 전영로 11 연천군종합복지관 2층,031-832-4452,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,용인시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 용인시 처인구 중부대로 1199 청소년수련관 4층,031-324-9300,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,의왕시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,"경기도 의왕시 안양판교로 82, 포일어울림센터 2층",031-345-4530,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,이천시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 이천시 이섭대천로 1119 (증일동) 1층 이천시청소년상담복지센터,031-8011-3120,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,파주시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 파주시 와석순환로 415 운정행복센터 6층,031-540-5300,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,near,youth,평택시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 평택시 평남로 616 청소년문화센터 4층,031-656-1383,,,,평택시,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,포천시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 포천시 소흘읍 호국로523번길 59-56 포천시청소년재단 2층,031-533-1318,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,gyeonggi,youth,하남시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 하남시 조정대로111(풍산동) 하남시청소년수련관 2층,031-790-6680,,,,,kyci-safetynet-center:gyeonggi
-정보 다름,kyci-safetynet-center,near,youth,화성시청소년상담복지센터,,organization,6dff4fa866,오산시청소년상담복지센터,전화|주소,,,,,경기도 화성시 태안로 145 (병점동) 유앤아이센터 2층 화성시청소년상담복지센터,031-225-1318,,,,화성시,kyci-safetynet-center:gyeonggi
-정보 다름,mogef-sunflower-center,gyeonggi,abuse,경기서부해바라기센터,,organization,8da0749d8f,경기남부해바라기센터,전화|주소,,,,,경기도 안산시 단원구 원포공원로 10 단원병원 신관 7층,0313648117,,,,,mogef-sunflower-center:gyeonggi
-정보 다름,mogef-sunflower-center,gyeonggi,abuse,경기중부해바라기센터(통합),,organization,8da0749d8f,경기남부해바라기센터,전화|주소,,,,,"경기도 부천시 원미구 조마루로 170, 순천향대부천병원 별관 지하2층",0326511375,,,,,mogef-sunflower-center:gyeonggi
+정보 다름,mogef-sunflower-center,gyeonggi,abuse,경기해바라기센터(아동),,organization,677cdd6ef9,경기해바라기센터(아동),홈페이지,,,,,경기도 성남시 분당구 판교로 471 한화빌딩 5층,0317081375,,,,,mogef-sunflower-center:gyeonggi
+정보 다름,nmc-emergency,gyeonggi,,분당서울대학교병원,,organization,be3601ba52,분당서울대학교병원,전화,,,,,"경기도 성남시 분당구 구미로173번길 82 (구미동, 분당서울대학교병원)",031-787-2114,,,A2100001,,nmc-emergency:gyeonggi
+정보 다름,kyci-safetynet-center,near,youth,수원시청소년상담복지센터,,organization,ORG-NC25-SWYCC,수원시청소년상담복지센터,전화,,,,,경기도 수원시 팔달구 권광로 293 수원시청소년재단 희망등대센터 3층,031-218-0444,,,,수원시,kyci-safetynet-center:gyeonggi
+정보 다름,mogef-sunflower-center,near,abuse,경기남부해바라기센터(통합),,organization,8da0749d8f,경기남부해바라기센터,홈페이지,,,,,"경기도 수원시 영통구 월드컵로 164, 아주대병원 내",0312161117,,,,수원시,mogef-sunflower-center:gyeonggi
+정보 다름,mois-disaster-psych,near,mental,경기 재난심리회복지원센터,,organization,ORG-NC25-GGDISPSY,경기 재난심리회복지원센터,전화,,,,,경기도 수원시 권선구 권광로129대한적십자사 경기지사 구호복지팀,031-230-1624,,,,수원시,mois-disaster-psych:gyeonggi
+정보 다름,nmc-emergency,near,,가톨릭대학교성빈센트병원,,organization,ORG-NC25-ERSTV,가톨릭대학교 성빈센트병원,전화,,,,,경기도 수원시 팔달구 중부대로 93 (지동),031-1577-8588,,,A2100012,수원시,nmc-emergency:near-suwon
+정보 다름,nmc-emergency,near,,아주대학교병원,,organization,44fb6e40f6,아주대학교병원,전화,,,,,경기도 수원시 영통구 월드컵로 164 (원천동),031-219-5114,,,A2100002,수원시,nmc-emergency:near-suwon
+정보 다름,nmc-emergency,near,,한림대학교동탄성심병원,,organization,1fbb4aaef9,한림대학교동탄성심병원,전화|주소,,,,,경기도 화성시 동탄구 큰재봉길 7 (석우동),031-8086-3000,,,A2100046,화성시,nmc-emergency:near-hwaseong
+정보 다름,knise-special-ed-center,osan,,화성오산특수교육지원센터,경기도화성오산교육지원청,organization,ORG-Y22-SPEC,화성오산교육지원청 특수교육지원센터,홈페이지,,,,,"경기도 오산시 성호대로 43 (오산동, 성산초등학교)",031-377-4329,,,,,knise-special-ed-center:osan
 정보 다름,knpa-police-station,osan,,오산경찰서,경기도남부경찰청,organization,ORG-N24-POLICE,오산경찰서,주소,,,,,오산시 동부대로 596,,,,,,knpa-police-station:osan
 정보 다름,kyci-safetynet-center,osan,youth|school,오산시학교밖청소년지원센터,,organization,d0f9a938bd,오산시학교밖청소년지원센터 꿈드림,전화,,,,,경기도 오산시 오산로278번길 3,070-7865-5737,,,,,kyci-safetynet-center:osan
 정보 다름,mcst-public-library,osan,,오산시립 햇살마루 도서관,,organization,90d0406e33,햇살마루도서관,주소,,,,,경기 오산시,,,,,,mcst-public-library:osan
-정보 다름,std-local-child-center,osan,,다솜지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화,29/27,,,,경기도 오산시 성호대로50번길 38,031-374-8582,2026-08-20,,,,std-local-child-center:osan
-정보 다름,std-local-child-center,osan,,대원지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화,29/29,,,,경기도 오산시 경기대로 78-12,031-373-8059,2026-08-20,,,,std-local-child-center:osan
-정보 다름,std-local-child-center,osan,,드림지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화,29/29,,,,경기도 오산시 궐리사로59번길 6-3,070-4065-1913,2026-08-20,,,,std-local-child-center:osan
-정보 다름,std-local-child-center,osan,,매홀지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화,29/29,,,,경기도 오산시 박동길 28,031-376-8488,2026-08-20,,,,std-local-child-center:osan
-정보 다름,std-local-child-center,osan,,양문지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화,29/29,,,,경기도 오산시 눕새로 22,031-375-1259,2026-08-20,,,,std-local-child-center:osan
-정보 다름,std-local-child-center,osan,,오산지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화,29/29,,,,경기도 오산시 세남로14번길 25,070-4147-6044,2026-08-20,,,,std-local-child-center:osan
-정보 다름,std-local-child-center,osan,,청호지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화,45/36,,,,경기도 오산시 청호로 63,031-663-0693,2026-08-20,,,,std-local-child-center:osan
-정보 다름,std-teen-training-fclt,osan,youth,꿈빛나래청소년문화의집,사단법인 한국청소년진흥재단,organization,ORG-Z26-YH2,꿈빛나래청소년문화의집,전화,요리창작실+동아리,,,,경기도 오산시 청학로 125,031-378-3135,2025-12-09,,,,std-teen-training-fclt:osan
-정보 다름,std-teen-training-fclt,osan,youth,오산중앙청소년문화의집,재단법인 에이치넷플러스,organization,ORG-Z26-YH1,오산중앙청소년문화의집,전화,음악연습실,,,,경기도 오산시 경기대로 307,031-378-1318,2025-12-09,,,,std-teen-training-fclt:osan
+정보 다름,std-local-child-center,osan,,다솜지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화|주소,29/27,,,,경기도 오산시 성호대로50번길 38,031-374-8582,2026-08-20,,,,std-local-child-center:osan
+정보 다름,std-local-child-center,osan,,대원지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화|주소,29/29,,,,경기도 오산시 경기대로 78-12,031-373-8059,2026-08-20,,,,std-local-child-center:osan
+정보 다름,std-local-child-center,osan,,드림지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화|주소,29/29,,,,경기도 오산시 궐리사로59번길 6-3,070-4065-1913,2026-08-20,,,,std-local-child-center:osan
+정보 다름,std-local-child-center,osan,,매홀지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화|주소,29/29,,,,경기도 오산시 박동길 28,031-376-8488,2026-08-20,,,,std-local-child-center:osan
+정보 다름,std-local-child-center,osan,,양문지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화|주소,29/29,,,,경기도 오산시 눕새로 22,031-375-1259,2026-08-20,,,,std-local-child-center:osan
+정보 다름,std-local-child-center,osan,,오산지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화|주소,29/29,,,,경기도 오산시 세남로14번길 25,070-4147-6044,2026-08-20,,,,std-local-child-center:osan
+정보 다름,std-local-child-center,osan,,청호지역아동센터,,organization,f6f1f88fda,오산시 지역아동센터,전화|주소,45/36,,,,경기도 오산시 청호로 63,031-663-0693,2026-08-20,,,,std-local-child-center:osan
+신규 후보,kyci-safetynet-center,gyeonggi,youth,가평군청소년상담복지센터,,,,,,,,,,"경기도 가평군 청평면 은고개로 39, 1층 가평군청소년상담복지센터",031-582-2000,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,가평군학교밖청소년지원센터,,,,,,,,,,경기도 가평군 청평면 은고개로 39 1층,031-582-2000,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,고양시여자중장기청소년쉼터,,,,,,,,,,경기도 고양시 일산서구 고양대로 706-37 (일산동) 센텀빌 C동 304호,031-976-1366,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,고양시청소년상담복지센터,,,,,,,,,,경기도 고양시 덕양구 중앙로 633번길 25 토당청소년수련관 2층,031-995-4269,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,고양시학교밖청소년지원센터,,,,,,,,,,경기도 고양시 덕양구 중앙로 633번길 25 토당청소년수련관 2층,031-995-4270,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,과천시청소년상담복지센터,,,,,,,,,,경기도 과천시 참마을로 9 과천시청소년수련관 1층,02-504-0924,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,과천시학교밖청소년지원센터,,,,,,,,,,"경기도 과천시 공원마을1길 54 (문원동) 3층, 두번째 샛뜨락",02-504-5505,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,광명시청소년상담복지센터,,,,,,,,,,경기도 광명시 디지털로 34 1호동 1층,02-809-2000,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,광명시학교밖청소년지원센터,,,,,,,,,,경기도 광명시 디지털로 34 노둣돌 1호동 3층,02-6677-1318,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,광주시청소년상담복지센터,,,,,,,,,,경기도 광주시 회안대로 350-17 청소년수련관 3층,031-762-2219,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,광주시학교밖청소년지원센터,,,,,,,,,,경기도 광주시 회안대로 350-17 (태전동) 4층 꿈드림,031-762-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,구리남자중장기청소년쉼터(민들레),,,,,,,,,,경기도 구리시 안골로 5 (교문동) 5층,031-568-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,구리시여자단기청소년쉼터,,,,,,,,,,경기도 구리시 안골로 32-1,031-564-7707,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,구리시청소년상담복지센터,,,,,,,,,,경기도 구리시 건원대로 34번길 32-10 구리시청소년재단 3층,031-557-2000,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,구리시학교밖청소년지원센터,,,,,,,,,,경기도 구리시 안골로 32-1 (교문동) 1층 구리시 청소년 상담복지센터 청소년 지원센터 꿈드림,031-565-1388,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,군포남자중장기청소년쉼터(하나로),,,,,,,,,,경기 군포시 군포로 789 (산본동) 온누리청소년센터 1층,031-399-7997,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,군포시청소년상담복지센터,,,,,,,,,,경기도 군포시 수리산로 112 (산본동) 슬기관 2층 군포시청소년상담복지센터,031-398-1277,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,군포시학교밖청소년지원센터,,,,,,,,,,경기도 군포시 수리산로 112 (산본동) 슬기관 2층 군포시학교밖청소년지원센터,031-399-1366,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,김포시일시청소년쉼터(이동형),,,,,,,,,,경기도 김포시 걸포로 76 김포중봉청소년수련관 3층,031-980-1604,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,김포시청소년상담복지센터,,,,,,,,,,경기도 김포시 걸포로 76 중봉청소년수련관 2층,031-980-1681,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,김포시학교밖청소년지원센터,,,,,,,,,,경기도 김포시 걸포로76 중봉청소년수련관 3층,031-980-1691,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,남양주시일시청소년쉼터,,,,,,,,,,경기도 남양주시 홍유릉로 248번길 39 다남빌딩 203호,031-591-1319,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth,남양주시청소년상담복지센터,,,,,,,,,,경기도 남양주시 다산지금로 51-47 남양주시청소년수련관 2층,031-590-8403,,,,,kyci-safetynet-center:gyeonggi
@@ -60,6 +45,7 @@
 신규 후보,kyci-safetynet-center,gyeonggi,youth,동두천시청소년상담복지센터,,,,,,,,,,경기도 동두천시 동두천로 314 (생연동) 동두천 복합문화커뮤니티센터 3층,031-861-1388,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,동두천시학교밖청소년지원센터,,,,,,,,,,경기도 동두천시 동두천로 314 (생연동) 동두천시복합문화커뮤니티센터 3층,031-865-2000,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,"부천시일시청소년쉼터(고정형, 별사탕)",,,,,,,,,,경기도 부천시 부천로54번길 9(심곡동),032-654-1318,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,부천시청소년상담복지센터,,,,,,,,,,경기도 부천시 원미구 장말로 107 복사골문화센터 301호,032-325-3002,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,부천시학교밖청소년지원센터,,,,,,,,,,경기도 부천시 경인로 92번길 33 송내어울마당 5층,032-327-2232,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,부천여자단기청소년쉼터(모퉁이),,,,,,,,,,경기도 부천시 부일로763번길 16-23 (역곡동),032-343-1880,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,성남시남자단기청소년쉼터,,,,,,,,,,경기도 성남시 수정구 위례서일로 12 우남이타워프라자8층,031-722-6260,,,,,kyci-safetynet-center:gyeonggi
@@ -67,29 +53,37 @@
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,성남시여자단기청소년쉼터,,,,,,,,,,경기도 성남시 중원구 마지로29 럭키참조은 202호,031-758-1213,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,성남시여자중장기청소년쉼터,,,,,,,,,,경기도 성남시 중원구 박석로41번길 25 (상대원동) 1층,031-758-1720,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,성남시일시청소년쉼터(고정형),,,,,,,,,,"경기도 성남시 중원구 광명로 5, 10층",031-758-1388,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,성남시청소년상담복지센터,,,,,,,,,,"경기도 성남시 중원구 성남대로997번길 7, 4층(금담빌딩)",031-729-9100,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,성남시학교밖청소년지원센터,,,,,,,,,,경기도 성남시 중원구 마지로 54 (하대원동) 2층 성남시학교밖청소년지원센터,031-729-9150,,,,,kyci-safetynet-center:gyeonggi
-신규 후보,kyci-safetynet-center,near,youth|shelter,수원남자단기청소년쉼터(청소년달보듬터),,,,,,,,,,"경기도 수원시 권선구 경수대로261(세류동, 리치타워 3층)",031-216-8353,,,,수원시,kyci-safetynet-center:gyeonggi
-신규 후보,kyci-safetynet-center,near,youth|school,수원시학교밖청소년지원센터,,,,,,,,,,경기도 수원시 팔달구 권광로 293 (인계동) 연수동 1층 학교밖청소년지원센터,031-236-1317,,,,수원시,kyci-safetynet-center:gyeonggi
-신규 후보,kyci-safetynet-center,near,youth|shelter,수원여자단기청소년쉼터,,,,,,,,,,"경기도 수원시 팔달구 행궁로 77, 3층 (송산빌딩)",031-232-7982,,,,수원시,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,시흥시남자단기청소년쉼터(꿈다락),,,,,,,,,,경기도 시흥시 시흥대로 1073번길 4-2,031-314-9072,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,시흥시여자단기청소년쉼터,,,,,,,,,,"경기도 시흥시 오동마을로33 금광빌딩 4층, 5층",031-434-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth,시흥시정왕청소년상담복지센터,,,,,,,,,,경기도 시흥시 오동마을로 33 (정왕동) 3층,031-318-7101,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,시흥시청소년상담복지센터,,,,,,,,,,경기도 시흥시 은행로 179 시흥시청소년수련관 별관 1층,031-318-7100,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,시흥시학교밖청소년지원센터,,,,,,,,,,"경기도 시흥시 정왕대로233번길 33 (정왕동) 3층, 학교밖청소년지원센터",031-404-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,안산시남자단기청소년쉼터(징검다리),,,,,,,,,,"경기도 안산시 단원구 원포공원1로 35, 제일프라자 501호",031-481-8232,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,안산시여자단기청소년쉼터,,,,,,,,,,경기도 안산시 상록구 예술대학로8길 17(월피동),031-486-0079,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,안산시청소년상담복지센터,,,,,,,,,,경기도 안산시 단원구 원초로 76 (초지동) 4층,031-414-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,안산시학교밖청소년지원센터,,,,,,,,,,경기도 안산시 단원구 원초로 76 (초지동) 4층 안산시학교밖청소년지원센터,031-364-1018,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,안성시청소년상담복지센터,,,,,,,,,,경기도 안성시 장기로 107 (낙원동) 4층,031-676-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,안성시학교밖청소년지원센터,,,,,,,,,,경기도 안성시 공도읍 공도5로 28,031-647-6151,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,안양시남자단기청소년쉼터,,,,,,,,,,"경기도 안양시 동안구 관악대로 346 (관양동, 코오롱동산타워) 상가동 401호",031-455-9182,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,안양시여자중장기청소년쉼터,,,,,,,,,,"경기도 안양시 동안구 경수대로 606, 5층(호계동, 봉성빌딩)",031-468-5141,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,"안양시일시청소년쉼터(고정형, 민들레뜨락)",,,,,,,,,,경기도 안양시 만안구 안양로 263번길 31(안양동),031-464-1388,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,안양시청소년상담복지센터,,,,,,,,,,경기도 안양시 만안구 안양로 263번길 31,031-446-0242,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,안양시학교밖청소년지원센터,,,,,,,,,,경기도 안양시 만안구 안양로 263번길 31(안양동) 1층,031-8045-5012,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,양주시청소년상담복지센터,,,,,,,,,,"경기도 양주시 옥정서로 254 (옥정동, 양주옥정3단지) 행복플러스어린이집 2층",031-858-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,양주시학교밖청소년지원센터,,,,,,,,,,경기도 양주시 고읍남로 205 양주청소년문화의집 3층,031-8082-4234,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,양평군청소년상담복지센터,,,,,,,,,,경기도 양평군 중앙로 33-1 양평청소년문화의집 3층,031-775-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,양평군학교밖청소년지원센터,,,,,,,,,,경기도 양평군 용문면 다문북길 59-7,031-770-3835,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,여주시청소년상담복지센터,,,,,,,,,,경기도 여주시 청심로 88 3층,031-882-8889,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,여주시학교밖청소년지원센터,,,,,,,,,,경기도 여주시 청심로 88 3층,031-886-0541,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,연천군청소년상담복지센터,,,,,,,,,,경기도 연천군 전곡읍 전영로 11 연천군종합복지관 2층,031-832-4452,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,연천군학교밖청소년지원센터,,,,,,,,,,경기도 연천군 연천읍 문화로 140 2층 연천군학교밖청소년지원센터,031-834-1388,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,용인남자단기청소년쉼터(푸른꿈),,,,,,,,,,경기도 용인시 수지구 문인로39번길 7(풍덕천동 667-3),031-276-0770,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,용인시청소년상담복지센터,,,,,,,,,,경기도 용인시 처인구 중부대로 1199 청소년수련관 4층,031-324-9300,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,용인시학교밖청소년지원센터,,,,,,,,,,"경기도 용인시 처인구 중부대로 1161번길 69-2, 2층",031-328-9848,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,용인여자중장기청소년쉼터(푸른꿈),,,,,,,,,,경기도 용인시 수지구 풍덕천로 189번길 4-11(풍덕천동 738-9),031-264-7733,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,의왕시청소년상담복지센터,,,,,,,,,,"경기도 의왕시 안양판교로 82, 포일어울림센터 2층",031-345-4530,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,의왕시학교밖청소년지원센터,,,,,,,,,,"경기도 의왕시 안양판교로 82, 포일어울림센터2층",031-347-1334,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,의정부시남자단기청소년쉼터,,,,,,,,,,경기 의정부시 경의로 56 (의정부동) 유풍빌딩 5층,031-829-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,의정부시여자단기청소년쉼터,,,,,,,,,,"경기도 의정부시 비우로 12, 청소년비전센터 3,4층",031-837-1318,,,,,kyci-safetynet-center:gyeonggi
@@ -97,18 +91,20 @@
 신규 후보,kyci-safetynet-center,gyeonggi,youth,의정부시청소년상담복지센터,,,,,,,,,,경기도 의정부시 의정로 27 청소년수련관 3층,031-872-1388,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,의정부시학교밖청소년지원센터,,,,,,,,,,경기도 의정부시 둔야로 9 (의정부동) 5층 학교밖청소년지원센터,031-828-9572,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,이천시여자단기청소년쉼터(나르샤),,,,,,,,,,"경기도 이천시 영창로227번길 28, 대호 2차@ 111호",031-8011-3140,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,이천시청소년상담복지센터,,,,,,,,,,경기도 이천시 이섭대천로 1119 (증일동) 1층 이천시청소년상담복지센터,031-8011-3120,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,이천시학교밖청소년지원센터,,,,,,,,,,경기도 이천시 이섭대천로 1119 (증일동) 1층,031-8011-3133,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,파주시여자단기청소년쉼터,,,,,,,,,,"경기도 파주시 와석순환로 347 (목동동, 해솔마을 2단지 월드메르디앙) 212동 103호",비어있음,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,파주시청소년상담복지센터,,,,,,,,,,경기도 파주시 와석순환로 415 운정행복센터 6층,031-540-5300,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,파주시학교밖청소년지원센터,,,,,,,,,,경기도 파주시 금릉역로 85 금릉역사 2층 파주시청소년지원센터 꿈드림,031-540-5340,,,,,kyci-safetynet-center:gyeonggi
-신규 후보,kyci-safetynet-center,near,youth|school,평택시학교밖청소년지원센터,,,,,,,,,,경기도 평택시 평남로 616 청소년문화센터 2층 꿈드림,070-4159-5482,,,,평택시,kyci-safetynet-center:gyeonggi
-신규 후보,kyci-safetynet-center,near,youth|shelter,평택여자단기청소년쉼터,,,,,,,,,,경기도 평택시 매봉산4길 26(비전동825-15),031-652-1384,,,,평택시,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,포천시청소년상담복지센터,,,,,,,,,,경기도 포천시 소흘읍 호국로523번길 59-56 포천시청소년재단 2층,031-533-1318,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,포천시학교밖청소년지원센터,,,,,,,,,,"경기도 포천시 소흘읍 호국로 523번길 59-56, 청소년교육문화센터 2층",031-540-6658,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|shelter,하남시남자중장기청소년쉼터,,,,,,,,,,"경기도 하남시 대청로 33 (신장동) 현대베스코아 1001, 1002호",031-791-1337,,,,,kyci-safetynet-center:gyeonggi
+신규 후보,kyci-safetynet-center,gyeonggi,youth,하남시청소년상담복지센터,,,,,,,,,,경기도 하남시 조정대로111(풍산동) 하남시청소년수련관 2층,031-790-6680,,,,,kyci-safetynet-center:gyeonggi
 신규 후보,kyci-safetynet-center,gyeonggi,youth|school,하남시학교밖청소년지원센터,,,,,,,,,,경기도 하남시 조정대로 111 청소년수련관 내 2층,031-760-5860,,,,,kyci-safetynet-center:gyeonggi
-신규 후보,kyci-safetynet-center,near,youth|shelter,화성시여자단기청소년쉼터,,,,,,,,,,경기도 화성시 봉담읍 매봉로 478 대호프라자 3층,031-227-7935,,,,화성시,kyci-safetynet-center:gyeonggi
-신규 후보,kyci-safetynet-center,near,youth|school,화성시학교밖청소년지원센터,,,,,,,,,,"경기도 화성시 봉담읍 효행로 212, 2층",031-278-0179,,,,화성시,kyci-safetynet-center:gyeonggi
 신규 후보,mogef-sunflower-center,gyeonggi,abuse,경기북동부해바라기센터,,,,,,,,,,경기도 의정부시 흥선로 142 의정부의료원 본관 3층,0318743117,,,,,mogef-sunflower-center:gyeonggi
 신규 후보,mogef-sunflower-center,gyeonggi,abuse,경기북서부해바라기센터(통합,,,,,,,,,,경기도 고양시 덕양구 화정로 65-1 우리프라자 5층,0318161375,,,,,mogef-sunflower-center:gyeonggi
+신규 후보,mogef-sunflower-center,gyeonggi,abuse,경기서부해바라기센터,,,,,,,,,,경기도 안산시 단원구 원포공원로 10 단원병원 신관 7층,0313648117,,,,,mogef-sunflower-center:gyeonggi
+신규 후보,mogef-sunflower-center,gyeonggi,abuse,경기중부해바라기센터(통합),,,,,,,,,,"경기도 부천시 원미구 조마루로 170, 순천향대부천병원 별관 지하2층",0326511375,,,,,mogef-sunflower-center:gyeonggi
 신규 후보,mogef-youth-indep-center,gyeonggi,youth|shelter,경기남부청소년자립지원관(이용형),,,,,,,,,,경기도 군포시 군포로 789 군포온누리청소년센터 2층,0313601824,,,,,mogef-youth-indep-center:gyeonggi
 신규 후보,mogef-youth-indep-center,gyeonggi,youth|shelter,경기북부청소년자립지원관(이용형),,,,,,,,,,경기도 의정부시 비우로 12 청소년비전센터 1층,0319281316,,,,,mogef-youth-indep-center:gyeonggi
 신규 후보,mogef-youth-indep-center,gyeonggi,youth|shelter,성남시청소년자립지원관(혼합형),,,,,,,,,,경기도 성남시 수정구 위례서일로 12 우남이타워프라자 8층 성남시청소년자립지원관,0317237942,,,,,mogef-youth-indep-center:gyeonggi
@@ -125,8 +121,6 @@
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,성남시여자단기청소년쉼터,,,,,,,,,,경기도 성남시 중원구 마지로29 럭키참조은 202호,031-758-1213,,,,,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,성남시여자중장기청소년쉼터,,,,,,,,,,경기도 성남시 중원구 박석로41번길 25 (상대원동) 1층,031-758-1720,,,,,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,성남시일시청소년쉼터(고정형),,,,,,,,,,"경기도 성남시 중원구 광명로 5, 10층",031-758-1388,,,,,mogef-youth-shelter:gyeonggi
-신규 후보,mogef-youth-shelter,near,youth|shelter,수원남자단기청소년쉼터(청소년달보듬터),,,,,,,,,,"경기도 수원시 권선구 경수대로261(세류동, 리치타워 3층)",031-216-8353,,,,수원시,mogef-youth-shelter:gyeonggi
-신규 후보,mogef-youth-shelter,near,youth|shelter,수원여자단기청소년쉼터,,,,,,,,,,"경기도 수원시 팔달구 행궁로 77, 3층 (송산빌딩)",031-232-7982,,,,수원시,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,시흥시남자단기청소년쉼터(꿈다락),,,,,,,,,,경기도 시흥시 시흥대로 1073번길 4-2,031-314-9072,,,,,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,시흥시여자단기청소년쉼터,,,,,,,,,,"경기도 시흥시 오동마을로 33, 금광빌딩 4~5층",031-434-1318,,,,,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,안산시남자단기청소년쉼터(징검다리),,,,,,,,,,"경기도 안산시 단원구 원포공원1로 35, 제일프라자 501호",031-481-8232,,,,,mogef-youth-shelter:gyeonggi
@@ -141,20 +135,21 @@
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,의정부시일시청소년쉼터(이동형),,,,,,,,,,"경기도 의정부시 신흥로 359, 5층(가능동)",031-871-1318,,,,,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,이천시여자단기청소년쉼터(나르샤),,,,,,,,,,"경기도 이천시 영창로227번길 28, 대호 2차@ 111호",031-8011-3140,,,,,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,파주시여자단기청소년쉼터,,,,,,,,,,경기도 파주시 목동동 2-117 해솔마을2단지 월드메르디앙 212-103호,031-944-0759,,,,,mogef-youth-shelter:gyeonggi
-신규 후보,mogef-youth-shelter,near,youth|shelter,평택남자단기청소년쉼터(청울터),,,,,,,,,,"경기도 평택시 현신6길 61, 301호, 302호, 303호",031-615-4630,,,,평택시,mogef-youth-shelter:gyeonggi
-신규 후보,mogef-youth-shelter,near,youth|shelter,평택여자단기청소년쉼터,,,,,,,,,,경기도 평택시 매봉산4길 26(비전동825-15),031-652-1384,,,,평택시,mogef-youth-shelter:gyeonggi
 신규 후보,mogef-youth-shelter,gyeonggi,youth|shelter,하남시남자중장기청소년쉼터,,,,,,,,,,"경기도 하남시 대청로 33 현대베스코아 10층 1001호,1002호",031-791-1337,,,,,mogef-youth-shelter:gyeonggi
-신규 후보,mogef-youth-shelter,near,youth|shelter,화성시여자단기청소년쉼터,,,,,,,,,,경기도 화성시 봉담읍 매봉로 478 대호프라자 303호,031-227-7935,,,,화성시,mogef-youth-shelter:gyeonggi
-신규 후보,mois-disaster-psych,near,mental,경기 재난심리회복지원센터,,,,,,,,,,경기도 수원시 권선구 권광로129대한적십자사 경기지사 구호복지팀,031-230-1624,,,,수원시,mois-disaster-psych:gyeonggi
-신규 후보,moj-probation-office,near,,수원보호관찰소,,,,,,,,,,경기도 수원시 팔달구 중부대로 143번길 102,,,,,수원시,moj-probation-office:gyeonggi
 신규 후보,moj-probation-office,gyeonggi,,수원보호관찰소성남지소,,,,,,,,,,경기도 성남시 중원구 성남대로 997 성남시청 서관 4층,,,,,,moj-probation-office:gyeonggi
 신규 후보,moj-probation-office,gyeonggi,,수원보호관찰소안산지소,,,,,,,,,,경기도 안산시 단원구 광덕대로 249,,,,,,moj-probation-office:gyeonggi
 신규 후보,moj-probation-office,gyeonggi,,수원보호관찰소안양지소,,,,,,,,,,경기도 안양시 동안구 시민대로 132 삼오빌딩 2층,,,,,,moj-probation-office:gyeonggi
 신규 후보,moj-probation-office,gyeonggi,,수원보호관찰소여주지소,,,,,,,,,,경기도 여주시 세종로 45번길 25,,,,,,moj-probation-office:gyeonggi
-신규 후보,moj-probation-office,near,,수원보호관찰소평택지소,,,,,,,,,,경기도 평택시 평남로 1012 재우빌딩 2~4층,,,,,평택시,moj-probation-office:gyeonggi
 신규 후보,moj-probation-office,gyeonggi,,의정부보호관찰소,,,,,,,,,,경기도 의정부시 금오로 23번길 22-52,,,,,,moj-probation-office:gyeonggi
 신규 후보,moj-probation-office,gyeonggi,,의정부보호관찰소고양지소,,,,,,,,,,경기도 고양시 일산동구 중앙로 1301,,,,,,moj-probation-office:gyeonggi
 신규 후보,moj-probation-office,gyeonggi,,인천보호관찰소부천지소,,,,,,,,,,"경기도 부천시 원미구 지봉로 53 함지빌딩 3층, 5층",,,,,,moj-probation-office:gyeonggi
+신규 후보,nmc-emergency,gyeonggi,,가톨릭대학교의정부성모병원,,,,,,,,,,"경기도 의정부시 천보로 271, 의정부성모병원 (금오동)",1661-7500,,,A2100040,,nmc-emergency:gyeonggi
+신규 후보,nmc-emergency,gyeonggi,,고려대학교의과대학부속안산병원,,,,,,,,,,경기도 안산시 단원구 적금로 123 (고잔동),031-1577-7516,,,A2100003,,nmc-emergency:gyeonggi
+신규 후보,nmc-emergency,gyeonggi,,국민건강보험공단일산병원,,,,,,,,,,"경기도 고양시 일산동구 일산로 100 (백석동,백석1동 1241외1필지 4층)",1577-0013,,,A2100033,,nmc-emergency:gyeonggi
+신규 후보,nmc-emergency,gyeonggi,,순천향대학교부속부천병원,,,,,,,,,,"경기도 부천시 원미구 조마루로 170, 부흥로 173(1층일부) (중동)",032-621-5114,,,A2100005,,nmc-emergency:gyeonggi
+신규 후보,nmc-emergency,gyeonggi,,의료법인명지의료재단명지병원,,,,,,,,,,경기도 고양시 덕양구 화수로14번길 55 (화정동),031-810-5114,,,A2100042,,nmc-emergency:gyeonggi
+신규 후보,nmc-emergency,gyeonggi,abuse,차의과학대학교분당차병원,,,,,,,,,,경기도 성남시 분당구 야탑로 59 (야탑동),031-780-5000,,,A2100030,,nmc-emergency:gyeonggi
+신규 후보,nmc-emergency,gyeonggi,,한림대학교성심병원,,,,,,,,,,경기도 안양시 동안구 관평로170번길 22 (평촌동),031-380-1500,,,A2100004,,nmc-emergency:gyeonggi
 신규 후보,ssis-national,national-care,care,긴급돌봄 지원사업,보건복지부,,,,,"질병, 부상, 주 돌봄자의 갑작스러운 부재(사망, 입원 등), 재난피해 등 돌봄 공백을 신속히 보완해 국민의 돌봄불안을 해소합니다.",,"안전·위기,보호·돌봄",,,,20240521,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005442&wlfareInfoReldBztpCd=01,WLF00005442,,ssis-national:national-care
 신규 후보,ssis-national,national-care,care,노인맞춤돌봄서비스,보건복지부,,,,,"일상생활 영위가 어려운 취약노인에게 적절한 돌봄서비스를 제공하여 안정적인 노후생활 보장, 노인의 기능·건강 유지 및 악화 예방을 지원합니다.",저소득,"생활지원,안전·위기,보호·돌봄",,,,20210903,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003191&wlfareInfoReldBztpCd=01,WLF00003191,,ssis-national:national-care
 신규 후보,ssis-national,national-care,care,노인장기요양보험 복지용구 급여,보건복지부,,,,,장기요양 수급자에게 일상생활 또는 신체활동 지원 및 인지 기능의 유지 향상에 필요한 용구를 제공합니다.,,"신체건강,생활지원",,,,20210903,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000103&wlfareInfoReldBztpCd=01,WLF00000103,,ssis-national:national-care
@@ -172,6 +167,162 @@
 신규 후보,ssis-national,national-care,care,치매검사비 지원,보건복지부,,,,,"치매조기검진을 통해 치매를 예방하고 진행을 완화하며, 이에 대한 검사비 부담을 경감합니다.",저소득,정신건강,,,,20230113,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01,WLF00005004,,ssis-national:national-care
 신규 후보,ssis-national,national-care,care,치매안심재산관리서비스 시범사업,보건복지부,,,,,"치매환자를 사기, 갈취 등 경제적 피해로부터 예방하고, 욕구필요에 맞는 재정배분을 통해 안전한 노후를 보장합니다.",저소득,"신체건강,서민금융",,,,20260605,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006303&wlfareInfoReldBztpCd=01,WLF00006303,,ssis-national:national-care
 신규 후보,ssis-national,national-care,care,특별현금급여(가족요양비),보건복지부,,,,,가족등으로부터 방문요양에 상당한 장기요양급여를 받은 때 수급자에게 특별현금급여를 지급합니다.,,"생활지원,보호·돌봄",,,,20210903,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001086&wlfareInfoReldBztpCd=01,WLF00001086,,ssis-national:national-care
+신규 후보,mohw-mind-voucher,near,mental,광교호수심리상담센터,,,,,,,,,,"경기도 수원시 영통구 법조로  25, A동 11층 10호 (하동, 광교SK뷰레이크타워)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,김은희진로&심리상담연구소,,,,,,,,,,"경기도 수원시 팔달구 고등로  51, 2층 (고등동)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,닥터오심리상담센터,,,,,,,,,,"경기도 화성시 동탄역로  124, 9층 901호 (오산동, 윤정프라자)",,,,,화성시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,,더드림아동&성인상담센터,,,,,,,,,,"경기도 화성시 동탄순환대로  127-19, 913호 (산척동)",,,,,화성시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,,더블유마인드랩상담센터,,,,,,,,,,"경기도 수원시 영통구 센트럴타운로  106, 409호 (이의동, 센트랄플라자)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,릴라심리상담연구소,,,,,,,,,,"경기도 수원시 권선구 효원로256번길  7, 1205호 (권선동, 지오베르크)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마마라 심리상담센터,,,,,,,,,,"경기도 수원시 팔달구 아주로  3, 3층 일부호 (우만동)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음공간심리상담센터,,,,,,,,,,"경기도 수원시 영통구 영통로154번길  60, 305호 (망포동, 센트럴프라자)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음달심리상담센터,,,,,,,,,,"경기도 수원시 팔달구 권광로  204, 508호 (인계동)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음언덕심리상담센터,,,,,,,,,,"경기도 수원시 영통구 덕영대로  1478 (망포동, 포레스퀘어 512호, 402호)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음오늘 심리상담센터,,,,,,,,,,"경기도 수원시 영통구 봉영로  1623, 2층 202호 (영통동, 드림피아빌딩)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음인(in)심리상담연구소,,,,,,,,,,"경기도 수원시 영통구 중부대로  250-1, 402호 (매탄동, 지희빌딩)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음자리심리상담센터,,,,,,,,,,"경기도 수원시 영통구 에듀타운로  101, 108동 309호 (이의동)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음지기 심리상담센터,,,,,,,,,,"경기도 수원시 권선구 효원로256번길  7, 1111호 (권선동, 지오베르크)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,마음풍경심리상담연구소,,,,,,,,,,"경기도 수원시 영통구 봉영로  1620, 804호 (영통동, 대우 월드마크 영통)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,박미숙 심리상담센터,,,,,,,,,,"경기도 평택시 비전5로  10, 2층 2082호 (비전동)",,,,,평택시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,세움심리상담센터,,,,,,,,,,"경기도 수원시 영통구 권선로882번길  65-30, 2층 (신동)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,심리상담센터 봄뜻,,,,,,,,,,"경기도 수원시 영통구 동수원로  316, 상가12동 2층 207호 (매탄동, 임광아파트)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,심리상담클리닉 뜨락(한국에릭번심리상담연구소),,,,,,,,,,"경기도 수원시 영통구 센트럴타운로  15, 208호 (이의동, 아이플렉스)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,,아동가족상담센터스담,,,,,,,,,,"경기도 수원시 영통구 광교중앙로248번길  7-2, D동 301호 (하동)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,,안스 마음 상담소,,,,,,,,,,"경기도 평택시 현촌1로  54, 203호 (용이동, 현촌프라자)",,,,,평택시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,어른아이 심리상담센터,,,,,,,,,,"경기도 수원시 영통구 도청로  103, 1310호 (이의동, e편한세상시티광교)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,열린심리상담센터,,,,,,,,,,"경기도 수원시 영통구 광교중앙로248번길  7-1, 704호 (하동, 오름법조프라자)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,온쉼표 정신건강의학과 의원,,,,,,,,,,"경기도 수원시 영통구 덕영대로  1541, 6층 (영통동, 송이빌딩 )",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,올웨이즈심리상담센터,,,,,,,,,,"경기도 화성시 효행로  1056, 4층 402호 (병점동, 탑프라자)",,,,,화성시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,위드인 심리상담연구소,,,,,,,,,,"경기도 수원시 영통구 센트럴타운로  107, 204동 2층 1호 (이의동, 광교 푸르지오 월드마크)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,있는그대로 심리상담센터,,,,,,,,,,"경기도 수원시 영통구 법조로  25, A동 2914호 (하동, 광교 SK VIEW Lake)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,조이어스심리상담센터,,,,,,,,,,"경기도 화성시 동탄반석로  130, 604호 (반송동, 드림프라자)",,,,,화성시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,,좋은마음정신과의원,,,,,,,,,,"경기도 수원시 장안구 대평로  86, 303호 (정자동, 화이트쇼핑몰)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,편안한 심리상담센터,,,,,,,,,,"경기도 수원시 영통구 도청로18번길  26, 3층 312호 (이의동, 힐스테이트광교중앙역)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,하이맘심리상담,,,,,,,,,,"경기도 평택시 비전5로  20-36, 7층 703호 (비전동)",,,,,평택시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,해맑은정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 정조로801번길  3, 401호 (팔달로2가, 삼광빌딩)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,허그맘 허그인 심리상담센터 평택점,,,,,,,,,,"경기도 평택시 비전5로  20-38, 6층 602호 (비전동, 에이치탑5빌딩)",,,,,평택시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,허그맘허그인동탄심리상담센터,,,,,,,,,,"경기도 화성시 동탄대로  537, 412호 (오산동, 라스플로레스)",,,,,화성시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,화담심리상담센터,,,,,,,,,,"경기도 화성시 동탄역로  156, B동 2601호 (오산동, 동탄역롯데캐슬오피스텔)",,,,,화성시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,youth,화성아동청소년상담센터,,,,,,,,,,경기도 화성시 봉담읍 상리중심상가길 30  봉담메트로 702호,,,,,화성시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,,휴먼마인드센터,,,,,,,,,,"경기도 평택시 고덕갈평5길  26, 507호 (고덕동)",,,,,평택시,mohw-mind-voucher:near
+신규 후보,mohw-mind-voucher,near,mental,희망봄 심리상담센터,,,,,,,,,,"경기도 수원시 영통구 영통로200번길  55, 201호 (영통동, 더하우스)",,,,,수원시,mohw-mind-voucher:near
+신규 후보,moj-probation-office,near,,수원보호관찰소평택지소,,,,,,,,,,경기도 평택시 평남로 1012 재우빌딩 2~4층,,,,,평택시,moj-probation-office:gyeonggi
+신규 후보,nmc-emergency,near,,동탄시티병원,,,,,,,,,,"경기도 화성시 동탄구 동탄지성로 113, 117 (반송동)",031-8015-3333,,,A2100207,화성시,nmc-emergency:near-hwaseong
+신규 후보,nmc-emergency,near,,매듭병원,,,,,,,,,,"경기도 수원시 영통구 태장로 68, 매듭병원 (망포동)",031-1800-9909,,,A2119276,수원시,nmc-emergency:near-suwon
+신규 후보,nmc-emergency,near,,성심중앙병원,,,,,,,,,,"경기도 평택시 안중읍 안현로서6길 16, 성심중앙병원",031-681-1119,,,A2100255,평택시,nmc-emergency:near-pyeongtaek
+신규 후보,nmc-emergency,near,,수원중앙병원,,,,,,,,,,경기도 수원시 권선구 권선로 654 (권선동),031-229-9777,,,A2100206,수원시,nmc-emergency:near-suwon
+신규 후보,nmc-emergency,near,,의료법인갈렌의료재단박병원,,,,,,,,,,경기도 평택시 송탄로 33 (장당동),031-666-2600,,,A2100309,평택시,nmc-emergency:near-pyeongtaek
+신규 후보,nmc-emergency,near,,의료법인녹산의료재단동수원병원,,,,,,,,,,경기도 수원시 팔달구 중부대로 165 (우만동),031-210-0114,,,A2100009,수원시,nmc-emergency:near-suwon
+신규 후보,nmc-emergency,near,,의료법인덕산의료재단수원덕산병원,,,,,,,,,,경기도 수원시 권선구 서부로 1674 (고색동),031-686-2000,,,A2121061,수원시,nmc-emergency:near-suwon
+신규 후보,nmc-emergency,near,,의료법인명인의료재단화홍병원,,,,,,,,,,경기도 수원시 권선구 호매실로90번길 98 (호매실동),031-278-0119,,,A2117135,수원시,nmc-emergency:near-suwon
+신규 후보,nmc-emergency,near,,의료법인박애의료재단박애병원,,,,,,,,,,경기도 평택시 평택2로20번길 3 (평택동),031-652-2121,,,A2100022,평택시,nmc-emergency:near-pyeongtaek
+신규 후보,nmc-emergency,near,,의료법인백송의료재단굿모닝병원,,,,,,,,,,경기도 평택시 중앙로 338 (합정동),031-5182-7700,,,A2100028,평택시,nmc-emergency:near-pyeongtaek
+신규 후보,nmc-emergency,near,,의료법인양진의료재단평택성모병원,,,,,,,,,,경기도 평택시 평택로 284 (세교동),031-1800-8800,,,A2113246,평택시,nmc-emergency:near-pyeongtaek
+신규 후보,nmc-emergency,near,,의료법인원광의료재단원광종합병원,,,,,,,,,,경기도 화성시 병점구 화산북로 21 (송산동),031-8077-7200,,,A2115699,화성시,nmc-emergency:near-hwaseong
+신규 후보,nmc-emergency,near,,의료법인은혜와감사의료재단화성중앙종합병원,,,,,,,,,,경기도 화성시 만세구 향남읍 발안로 5,031-352-8114,,,A2100018,화성시,nmc-emergency:near-hwaseong
+신규 후보,nmc-emergency,near,,의료법인청파의료재단송탄중앙병원,,,,,,,,,,경기도 평택시 오좌동길 17-16 (독곡동),031-612-7000,,,A2100301,평택시,nmc-emergency:near-pyeongtaek
+신규 후보,nmc-emergency,near,,의료법인토마스의료재단윌스기념병원,,,,,,,,,,경기도 수원시 팔달구 경수대로 437 (인계동),031-223-2233,,,A2100175,수원시,nmc-emergency:near-suwon
+신규 후보,nmc-emergency,near,,화성유일병원,,,,,,,,,,경기도 화성시 만세구 남양읍 남양로920번길 6,031-355-0119,,,A2116685,화성시,nmc-emergency:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,The(더)공감정신건강의학과의원,,,,,,,,,,"경기도 수원시 장안구 경수대로 940, 일호골든타워 314-2호 (조원동)",031-8019-8300,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,Y정신건강의학과의원,,,,,,"* 접수 마감( 12:30, 오후6시30분)
+* 수요일 : 휴무 (※ 주중 공휴일시 정상진료)",,,,"경기도 화성시 동탄구 동탄반석로 134, 302호 (반송동, 에이치원메디컬센터)",031-8015-0415,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,강지윤정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 봉영로 1612, 419호호 (영통동, 보보스프라자)",031-202-7925,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,경기정신건강의학과의원,,,,,,,,,,경기도 수원시 장안구 팔달로 211 (영화동),031-247-1135,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,고덕마음쏙소아치과의원,,,,,,,,,,"경기도 평택시 고덕로 250, 스카이에듀 6층 607호~610호 (고덕동)",031-8054-8228,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,고덕서울숲정신건강의학과의원,,,,,,,,,,"경기도 평택시 고덕중앙로 200-4, 우성고덕타워 5층 513,514호 (고덕동)",031-662-7000,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,고려힐링정신건강의학과의원,,,,,,,,,,"경기도 화성시 효행구 봉담읍 동화길 85, 307-308호",031-302-8998,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,광교굿슬립정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 도청로18번길 26, 힐스테이트광교중앙역 3층 338호~341호 (이의동)",031-216-7077,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,광교성모은정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 센트럴타운로 98, 403호 (이의동)",031-8019-9997,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,광교연세정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 센트럴타운로 106, 센트럴프라자 4층 402,403호 (이의동)",031-8004-3311,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,광교호수정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 광교중앙로 145, 광교엘포트아이파크 206호 (이의동)",031-211-3832,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,굿슬립정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 도청로18번길 26, 힐스테이트광교중앙역 3층 338호~341호 (이의동)",031-216-7077,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,기쁜마음정신건강의학과의원,,,,,,,,,,"경기도 수원시 장안구 만석로19번길 11-3, 209호 (천천동)",031-271-5007,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,김원정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 권광로 197 (인계동, 남현빌딩 403호 )",031-236-4946,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,다원정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 효원로 381, 3층 301호 (매탄동, 새롬프라자16차)",031-217-3669,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,다정정신건강의학과의원,,,,,,"2,4주 금요일 휴진",,,,"경기도 수원시 권선구 금곡로 205, 해피라움 4층 406호 (금곡동)",031-245-4545,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,닥터윤정신건강의학과의원,,,,,,"- 점심시간 13시~14시
+- 일요일, 공휴일, 5번째 토요일은 휴진",,,,"경기도 화성시 동탄구 동탄대로 495, 동탄역리치안 302호 (여울동)",031-378-7795,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,닥터최정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 권광로 181, 씨네파크 307-1호 (인계동)",031-224-8253,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,동탄삼성정신건강의학과의원,,,,,,병원 일정에 따라 수요일 휴진하는 경우가 있으니 유선 확인 바랍니다,,,,"경기도 화성시 동탄구 동탄대로19길 10, 신유메디프라자 403,404호 (오산동)",031-831-8677,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,동탄숲정신건강의학과의원,,,,,,,,,,"경기도 화성시 동탄구 동탄솔빛로 67, 성우프라자 401호 (반송동)",031-8003-7585,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,동탄정신건강의학과의원,,,,,,,,,,"경기도 화성시 동탄구 동탄순환대로 704, A동 302호 (영천동)",031-373-3739,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,드림한마음재활의학과의원,,,,,,,,,,"경기도 평택시 고덕중앙로 200-18, 307호~312호 (고덕동)",031-668-9953,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,디딤정신건강의학과의원,,,,,,,,,,"경기도 화성시 동탄구 동탄대로 489, 동탄역우성타워 801,802,803-1호 (여울동)",031-373-9904,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,라이프스타일정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 도청로66번길 6, 2층 264호 (이의동, 힐스테이트광교중앙역퍼스트)",031-215-8007,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,리지정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 도청로17번길 10, 성희프라자 205호 (이의동)",031-548-0198,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,마마라 정신건강의학과 의원,,,,,,,,,,"경기도 수원시 팔달구 아주로 3, 3층 (우만동, 대학빌딩 3층 일부(301호))",031-305-8275,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,마음나루의원,,,,,,,,,,"경기도 수원시 권선구 금곡로102번길 15, 비즈웍스 224~227호 (금곡동)",031-293-4346,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,마음담은내과의원,,,,,,,,,,"경기도 화성시 동탄구 동탄지성로 134 (능동, 한솔프라자 403호)",031-8015-3700,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,마음똑똑정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 중부대로 266-1, 2층 (매탄동)",031-214-5454,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,마음본정신건강의학과의원,,,,,,"점심시간: 13시-14시(토요일 제외)
+둘째, 넷째 목요일 휴진",,,,"경기도 화성시 동탄구 동탄대로5길 15, 그랑파샤쥬 4030~4034호 (송동)",031-378-8022,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,마음아안녕정신건강의학과의원,,,,,,토요일 홀수주 진료시간 09:00~15:00,,,,"경기도 화성시 동탄구 동탄대로 495, 동탄역리치안 406호 (여울동)",031-372-7506,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,마음톡의원,,,,,,매월 첫번째 토요일,,,,"경기도 화성시 만세구 향남읍 향남로 392, 우성메디피아 403호",031-366-3679,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,마음편한치과의원,,,,,,,,,,"경기도 평택시 용죽3로 16, 3층 301호 (용이동)",031-655-5328,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,미래정신건강의학과의원,,,,,,점심시간: 12:30~14:00,,,,"경기도 화성시 병점구 떡전골로 72-3, 4층 402호 (병점동)",031-234-7475,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,미소드림정신과의원,,,,,,,,,,"경기도 수원시 팔달구 덕영대로 923-10 (매산로1가,204호)",031-207-9200,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,바른마음치과의원,,,,,,,,,,"경기도 수원시 팔달구 화양로35번길 6 (화서동,2층)",031-256-2310,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,밝은마음정신건강의학과의원,,,,,,평일 점심 13:00 ~14:00,,,,경기도 수원시 영통구 중부대로 250-1 (매탄동),031-216-4411,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,밝은미래정신과의원,,,,,,접수마감 30분전,,,,경기도 수원시 영통구 봉영로 1569 (영통동),031-206-7753,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,밝은빛정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 덕영대로 1470, 망포역 플래티넘베이스 5층 510호 (망포동)",031-202-0007,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,밝은연세정신건강의학과의원,,,,,,,,,,"경기도 평택시 평택2로20번길 11, 2층 (평택동)",031-651-3975,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,봉담숲정신건강의학과의원,,,,,,,,,,"경기도 화성시 효행구 봉담읍 상리2길 51, 204,205호",031-295-7505,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,브리즈정신건강의학과의원,,,,,,,,,,"경기도 수원시 권선구 경수대로 330, 2층 (권선동)",031-233-7543,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,삼성공감정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 권광로 211, 동수원메디뷰 (인계동)",031-236-1275,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,새마음정신건강의학과의원,,,,,,점심시간: 13시-14시,,,,경기도 수원시 영통구 영통로 195 (망포동),031-203-0675,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,서울선정신건강의학과의원,,,,,,,,,,"경기도 화성시 동탄구 동탄원천로 163, 위너스타 4층 404호 (반송동)",03180558073,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,서울아이정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 봉영로 1605 (영통동, 모던타운 508호)",031-203-4275,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,서울이룸정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 덕영대로 1478, 망포역 포레 스퀘어 508호, 513호 (망포동)",031-203-5522,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,손정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 중부대로 11, 은파빌딩 3층 302호 (영동)",031-245-8411,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,송탄성모정신건강의학과의원,,,,,,,,,,"경기도 평택시 관광특구로 41, 용헌빌딩 201호 (서정동)",031-662-7577,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,송탄정신건강의학과의원,,,,,,,,,,"경기도 평택시 송탄공원로 72-1, 2층 (지산동)",031-666-9620,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,수원성심정신건강의학과의원,,,,,,"소아 진료, 알콜환자 진료, 모든병실 폐쇄병동
+매주 화요일:  수원시정신보건센터 교육관계로 외래진료 없습니다.
+매주 목요일:  오후1시~3시 수원구치소 왕진관계로 외래진료 없습니다.",,,,"경기도 수원시 영통구 동수원로 526, 신라빌딩 2층 (매탄동)",031-213-2548,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,수원숲정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 효원로 279, 2층 205호 (인계동)",031-548-1903,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,수원신경정신과의원,,,,,,평일 점심 12시30분~2시까지,,,,경기도 수원시 팔달구 정조로 777 (팔달로3가),031-244-5351,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,스테이정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 인계로 20, 1층 115호 (매교동)",031-221-4233,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,아름다운정신과의원,,,,,,,,,,경기도 수원시 팔달구 정조로801번길 3,031-256-1588,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,아주큰나무정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 광교호수공원로 277, 중흥에스클래스 상가 1층 46호 (원천동, 광교중흥에스클래스)",031-212-4275,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,아주큰나무정신건강의학과의원,,,,,,,,,,"경기도 화성시 동탄구 동탄대로시범길 134, 1033,1034호 (청계동, 동탄역시범반도유보라아이비파크4.0)",031-8043-2078,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,youth,엄마마음소아청소년과의원,,,,,,점심시간 12:30~14:00,,,,"경기도 수원시 장안구 장안로 226, 동신종합상가 1층 30,31,32호 (정자동)",031-271-8275,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,엘정신건강의학과의원,,,,,,,,,,"경기도 화성시 효행구 봉담읍 삼천병마로 1283, 303,304호",031-297-9110,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,연세소울정신건강의학과의원,,,,,,,,,,"경기도 수원시 장안구 대평로 80, 208호 (정자동)",031-268-8400,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,연세소울정신건강의학과의원,,,,,,,,,,"경기도 평택시 용죽5길 6-28, JEJ TOWER 6층 601호 (용이동)",031-656-0345,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,연세인정신건강의학과의원,,,,,,"점심시간 13:30~15:00   휴무일정은 2~3주전 네이버지도, 홈페이지, 블로그, 인스타그램 공지",,,,"경기도 화성시 동탄구 동탄순환대로 127-5, 우성센트럴타워 611,612호 (산척동)",031-377-6895,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,예다움정신건강의학과의원,,,,,,점심시간 13~14시,,,,"경기도 화성시 병점구 경기대로 1014, 6층 601호 (병점동, 병점프라자)",031-898-5757,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,온쉼표정신건강의학과의원,,,,,,"점심시간 13:00~14:00
+토요일은 점심시간 없이 진료합니다",,,,"경기도 수원시 영통구 덕영대로 1541, 송이빌딩 6층 (영통동)",070-7543-1911,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,울림정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 중부대로 247, 마이온프라자 302호 (우만동)",031-8007-3575,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,웰슬립마음의원,,,,,,,,,,"경기도 수원시 팔달구 권광로 181, 씨네파크 5층 505호 (인계동)",031-223-0504,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,윤정신건강의학과의원,,,,,,,,,,경기도 수원시 팔달구 중부대로 215 (우만동),031-212-5315,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,윤정신건강의학과의원,,,,,,,,,,경기도 평택시 평택2로 49 (비전동),031-652-9497,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,이용석정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 권광로 208, 4층 일부호 (인계동)",031-233-7533,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,이정식정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 덕영대로 899, 세진브론즈빌 209~210호 (매산로1가)",031-241-5525,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,장덕환정신건강의학과의원,,,,,,,,,,경기도 수원시 팔달구 정조로 775 (팔달로3가),031-247-0555,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,정진정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 인계로138번길 8, 수원인계 리슈빌S 201호 (인계동)",031-548-2565,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,좋은날정신건강의학과의원,,,,,,,,,,"경기도 화성시 동탄구 동탄순환대로 400, 우성스타시티 A동 401호 (목동)",031-8077-2401,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,좋은마음정신과의원,,,,,,,,,,경기도 수원시 장안구 대평로 86 (정자동),031-269-0033,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,지성정신건강의학과의원,,,,,,,,,,"경기도 수원시 영통구 봉영로 1606, 208호 (영통동, 미네시티)",031-202-0113,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,청담드림정신건강의학과의원,,,,,,"매주 화,목,일요일 휴진
+점심시간 13~14시",,,,"경기도 화성시 동탄구 동탄지성로 141, 아크리아 301호 (능동)",031-613-7531,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,하나정신건강의학과의원,,,,,,,,,,"경기도 평택시 평택2로20번길 14, 4층 (평택동)",031-618-2111,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,,하늘마음한의원,,,,,,,,,,"경기도 수원시 팔달구 권광로 204, 영조 아름다운나날 206,207호 (인계동)",031-237-8575,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,하모니정신건강의학과의원,,,,,,"점심시간 13~14시, 토요일 점심시간 없음",,,,"경기도 수원시 팔달구 향교로1번길 8, 204, 208호 (매산로1가)",031-242-2040,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,한마음가정의원,,,,,,,,,,"경기도 수원시 권선구 상탑로 106, 1층 (서둔동)",031-296-8904,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,한마음가정의학과의원,,,,,,"일요일,공휴일 - 휴진
+점심시간 - 13:00~14:00",,,,"경기도 수원시 장안구 이목로 24, 상가2동 202호 (정자동)",031-267-1590,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,한마음외과의원,,,,,,,,,,경기도 수원시 권선구 경수대로 321 (세류동),031-235-7766,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,한마음의원,,,,,,,,,,"경기도 화성시 효행구 비봉면 비봉로 112, 2층",031-355-3582,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,한마음의원,,,,,,,,,,"경기도 평택시 세교상가1길 6 (세교동, 개암빌딩)",031-658-7999,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,,한음한방신경정신과한의원,,,,,,,,,,"경기도 수원시 팔달구 권광로 184, 캐슬타워 306~307호 (인계동)",031-235-2333,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,,한음한방신경정신과한의원,,,,,,,,,,"경기도 화성시 동탄구 동탄오산로 86-3, 201호 (오산동)",031-373-7175,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,한음한방신경정신과한의원,,,,,,,,,,"경기도 평택시 중앙2로 13, 305호 (평택동)",031-618-7534,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,,해맑은정신과의원,,,,,,"목요일 한 달에 한 번 진료있음. 예약제 운영(치료센터: 언어, 놀이, 인지, 사회성치료 등)",,,,경기도 수원시 팔달구 정조로801번길 3,031-242-5588,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,해솔정신건강의학과의원,,,,,,토요일은 예약제 및 격주로 운영,,,,"경기도 화성시 동탄구 동탄반석로 120, 8층 803호 (반송동, 제일프라자)",031-8003-7578,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,,행복마음의원,,,,,,,,,,경기도 수원시 장안구 송원로 81 (조원동),031-253-7552,,,,수원시,nmc-hospital-osan:near-suwon
+신규 후보,nmc-hospital-osan,near,mental,혜상정신건강의학과의원,,,,,,,,,,경기도 평택시 관광특구로 18 (서정동),031-668-8883,,,,평택시,nmc-hospital-osan:near-pyeongtaek
+신규 후보,nmc-hospital-osan,near,mental,화성정신건강의학과의원,,,,,,,,,,"경기도 화성시 만세구 남양읍 시청로 109, 한국프라자 3층 302호",031-356-3333,,,,화성시,nmc-hospital-osan:near-hwaseong
+신규 후보,nmc-hospital-osan,near,mental,희망정신건강의학과의원,,,,,,,,,,"경기도 수원시 팔달구 중부대로128번길 49, 정화빌딩 3층 (인계동)",031-267-1675,,,,수원시,nmc-hospital-osan:near-suwon
 신규 후보,mcst-public-library,osan,,소리울도서관,,,,,,,,,,경기 오산시,,,,,,mcst-public-library:osan
 신규 후보,mcst-public-library,osan,,양산도서관,,,,,,,,,,경기 오산시,,,,,,mcst-public-library:osan
 신규 후보,mcst-public-library,osan,,오산시 꿈두레도서관,,,,,,,,,,경기 오산시,,,,,,mcst-public-library:osan
@@ -179,6 +330,7 @@
 신규 후보,mcst-public-library,osan,,오산시 청학도서관,,,,,,,,,,경기 오산시,,,,,,mcst-public-library:osan
 신규 후보,mcst-public-library,osan,,오산시초평도서관,,,,,,,,,,경기 오산시,,,,,,mcst-public-library:osan
 신규 후보,mohw-mind-voucher,osan,mental,온담심리상담센터,,,,,,,,,,"경기도 오산시 수목원로  590, 1006호 (세교동)",,,,,,mohw-mind-voucher:osan
+신규 후보,mohw-mind-voucher,osan,,행복주는의원,,,,,,,,,,"경기도 오산시 오산로  206, 302호 (원동)",,,,,,mohw-mind-voucher:osan
 신규 후보,nmc-hospital-osan,osan,youth,김상현소아청소년과의원,,,,,,"평일 휴게시간 13:00-14:00
 공휴일 문의 후 방문",,,,경기도 오산시 운암로 113  (오산동),031-372-1760,,,,,nmc-hospital-osan:osan
 신규 후보,nmc-hospital-osan,osan,youth,누리소아청소년과의원,,,,,,,,,,"경기도 오산시 원당로 22, 2층 221~223호 (원동)",1661-4933,,,,,nmc-hospital-osan:osan
@@ -192,4 +344,4 @@
 신규 후보,nmc-hospital-osan,osan,,한마음의원,,,,,,,,,,경기도 오산시 오산로272번길 17  (오산동),031-378-9744,,,,,nmc-hospital-osan:osan
 신규 후보,nmc-hospital-osan,osan,,한마음치과의원,,,,,,마지막 토 휴진,,,,경기도 오산시 발안로 1358,031-375-7525,,,,,nmc-hospital-osan:osan
 신규 후보,std-local-child-center,osan,,푸른학교지역아동센터,,,,,,25/25,,,,경기도 오산시 박동길 8,031-376-2589,2026-08-20,,,,std-local-child-center:osan
-신규 후보,std-teen-training-fclt,osan,youth,오산남부청소년문화의집,사단법인 오산예일,,,,,청소년동아리실,,,,경기도 오산시 오산로132번길 28-5,031-376-6283,2025-12-09,,,,std-teen-training-fclt:osan
+신규 후보,std-teen-training-fclt,osan,youth,오산남부청소년문화의집,사단법인 오산예일,,,,,청소년동아리실,,,,경기도 오산시 오산로132번길 28-5,031-376-6283,2026-11-24,,,,std-teen-training-fclt:osan
