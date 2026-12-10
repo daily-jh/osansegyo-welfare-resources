@@ -38,3 +38,6 @@
 @media (max-width:900px){.oyd-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.oyd{padding:12px}.oyd-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.oyd .oyd-btn{min-height:88px;padding:10px}}
 @media print{.oyd{break-inside:avoid;border-color:#999}.oyd-strip{grid-template-columns:repeat(3,1fr)}.oyd-print .oyd-cell{min-height:0}.oyd-ladder{break-inside:avoid}.oyd table{min-width:0}}
+/* 2026-12-10 외부 검수 반영: 점수 산식 밖의 안내(4점 단일·다영역·25번 중복·타권역) */
+.oyd-notices{display:grid;gap:6px}
+.oyd-notices p{margin:0;padding:10px 14px;border-radius:12px;border:1px solid var(--oy-check-line,#f0c98f);background:var(--oy-check-soft,#fdf1e2);color:var(--oy-check-ink,#8a4a06);font-size:.92rem;line-height:1.55;word-break:keep-all}

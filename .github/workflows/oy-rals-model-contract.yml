@@ -86,6 +86,7 @@ jobs:
           node tests/oy-deep-interpretation.cjs
           node tests/oy-safety-route.cjs
           node tests/oy-grade-lens.cjs
+          node tests/oy-gemini-review-20261210.cjs
           node tests/oy-scale-library.cjs
           node tests/oy-interpretation-hypothesis-wording.cjs
           node tests/oy-ask-model.cjs

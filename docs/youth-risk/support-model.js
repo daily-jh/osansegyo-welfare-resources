@@ -75,6 +75,10 @@ function regionRank(row,city,outside){if(city&&row&&row.regionTier==='near'&&row
 function isOsanRow(row){return !!row&&(row.regionTier==='osan'||!row.regionTier&&row['범주']==='오산시'||/^오산/.test(String(row['기관명']||'').trim()))}
 // 타권역(수원·화성·평택·기타) 거주일 때 각 후보 기관의 표시 역할: local=그 시 기관, osan-ref=오산 기관(참고·회색), shared=경기·전국 기관.
 function regionRole(row,profile){if(!outsideOsan(profile))return '';var city=nearCity(profile);if(city&&row&&row.regionTier==='near'&&row.regionCity===city)return 'local';return isOsanRow(row)?'osan-ref':'shared'}
+// 학년 연령 안내(표시만): 중·고 학년을 고르면 대상이 초등·영유아 중심으로만 적힌 기관에 '연령 기준 확인 필요'를 붙인다. 후보에서 빼지는 않는다.
+function ageNote(group,profile){var g=profile&&profile.grade;if(!/^(중|고)/.test(g||''))return '';var rows=(group&&group.services&&group.services.length?group.services:[group&&group.primary]).filter(Boolean);if(!rows.length)return '';
+ var young=/초등|영유아|미취학|유아|9세 이하/,teen=/청소년|중학|고등|중·고|중고|10대|만 ?1[3-9]|18세|학령기|전 ?연령|모든|누구나|전체/;
+ return rows.every(function(r){var t=String(r['지원대상']||'')+' '+String(r['서비스명']||'');return young.test(t)&&!teen.test(t)})?'연령 기준 확인 필요 · 초등·영유아 중심 대상':''}
 function regionTag(row,profile){var role=regionRole(row,profile);return role==='local'?nearCity(profile)+' 기관':role==='osan-ref'?'오산 기관(참고)':''}
 // 타권역 안내: 그 시 기관을 먼저 보여 주고, 같은 역할 기관을 찾지 못한 오산 기관은 예시로 이름만 들어 그 지역 안의 같은 역할 기관에 문의하도록 안내한다.
 function outsideNotice(profile,groups){if(!outsideOsan(profile))return null;var city=nearCity(profile),place=city||'거주 지역',list=groups||[];
@@ -140,10 +144,10 @@ function groupedCandidates(p,d){
  var groups=new Map();
  rows.forEach(row=>{var key=identity(row['기관명']);if(!groups.has(key))groups.set(key,{name:row['기관명'].trim(),primary:row,services:[]});var gs=groups.get(key).services;if(!(row.regionTier==='near'&&row.serviceId&&gs.some(x=>x.serviceId===row.serviceId)))gs.push(row)});
  var sp=p.student?student(p):null;
- return orderForRegion(Array.from(groups.values()).map(g=>Object.assign(g,{regionRole:regionRole(g.primary,sp),regionTag:regionTag(g.primary,sp)})),sp).slice(0,10);
+ return orderForRegion(Array.from(groups.values()).map(g=>Object.assign(g,{regionRole:regionRole(g.primary,sp),regionTag:regionTag(g.primary,sp),ageNote:ageNote(g,sp)})),sp).slice(0,10);
 }
 function candidates(p,d){return groupedCandidates(p,d).map(group=>group.primary)}
-function referrals(p){var sp=p.student?student(p):null;return orderForRegion(referralsRaw(p),sp).map(g=>Object.assign(g,{regionRole:regionRole(g.primary,sp),regionTag:regionTag(g.primary,sp)}))}
+function referrals(p){var sp=p.student?student(p):null;return orderForRegion(referralsRaw(p),sp).map(g=>Object.assign(g,{regionRole:regionRole(g.primary,sp),regionTag:regionTag(g.primary,sp),ageNote:ageNote(g,sp)}))}
 function referralsRaw(p){var groups=new Map();rank(domains(p)).filter(d=>d.sum>0).forEach(d=>groupedCandidates(p,d).forEach(g=>{var key=g.primary.orgId||identity(g.name);if(!groups.has(key))groups.set(key,{name:g.name,primary:g.primary,services:[],domainIds:[]});var v=groups.get(key);v.domainIds.push(d.i);g.services.forEach(r=>{if(!v.services.some(s=>(s.serviceId||s['서비스명'])===(r.serviceId||r['서비스명'])))v.services.push(r)})}));return Array.from(groups.values())}
 // Read-only view of the role profile a row was matched by; used to explain recommendations.
 function profileFor(row){var x=profiles.find(x=>x[0]===(row.profileName||row['기관명'])&&x[1]===(row.profileService||row['서비스명']));return x?{name:x[0],service:x[1],items:x[2].slice(),rank:x[3],reason:x[4],condition:x[5]}:null}
@@ -152,5 +156,5 @@ function companion(row){var kind=String(row&&row['기관유형']||''),name=Strin
  if(/정신건강 의료기관|정신건강의학과/.test(kind)||/정신건강의학과/.test(name))return '진료비가 걱정되면 「경기도 청(소)년 마인드케어 외래진료비 지원」(만 15~34세, 오산시정신건강복지센터 문의)과 학교 Wee의 학생마음바우처를 함께 확인합니다. 자해·자살 위험이 지금 있으면 진료 예약보다 119·가까운 응급실이 먼저입니다.';
  if(/마인드케어/.test(name))return '지원 대상이면 오산 정신건강의학과 진료기관(지역자원 연계 지도의 정신건강 영역)과 묶어 안내합니다. 진료기관의 초진 예약 가능 여부는 따로 확인합니다.';
  return ''}
-var api={orderForRegion,regionRole,regionTag,outsideNotice,isOsanRow,regionRank,nearCity,outsideOsan,NEAR_CITIES,counterparts,companion,profileFor,additional,caseChecks,welfareZones,welfareZone,welfareZoneText,dongs,student,referrals,routingResources,labels,validate,domains,rank,candidates,groupedCandidates,context,describe};if(typeof module!=='undefined')module.exports=api;else root.YouthMap=api;
+var api={ageNote,orderForRegion,regionRole,regionTag,outsideNotice,isOsanRow,regionRank,nearCity,outsideOsan,NEAR_CITIES,counterparts,companion,profileFor,additional,caseChecks,welfareZones,welfareZone,welfareZoneText,dongs,student,referrals,routingResources,labels,validate,domains,rank,candidates,groupedCandidates,context,describe};if(typeof module!=='undefined')module.exports=api;else root.YouthMap=api;
 })(typeof window!=='undefined'?window:globalThis);

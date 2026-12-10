@@ -170,8 +170,12 @@
   const dongSel=$('#dongSelect');
   if(dongSel&&RES){dongSel.innerHTML=RES.optionsHTML(state.dong,'고르지 않음');dongSel.addEventListener('change',e=>{state.dong=RES.valid(e.target.value);refresh()})}
   else if(dongSel)dongSel.closest('.dong-pick')?.setAttribute('hidden','');
+  // 내 거주지 관할 추천 기관(2026-12-10): 동을 고르면 그 동 행정복지센터·권역 복지관을 알림 아래에 따로 눌러 열 수 있게 보여 준다. 목록 정렬은 그대로.
+  function mineBox(n){if(!n||n.kind!=='dong'||!RES.role)return '';const mine=(list0=>list0)(all).filter(o=>RES.role(o,state.dong)==='mine');if(!mine.length)return '';
+    return '<div class="res-mine" aria-label="내 거주지 관할 추천 기관"><b>내 거주지 관할 추천 기관</b><span>'+mine.map(o=>'<button type="button" data-mine-open="'+esc(o.id)+'">'+esc(o.name)+'</button>').join('')+'</span></div>'}
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-mine-open]');if(b)openOrg(b.dataset.mineOpen,b)});
   function dongView(list){if(!RES)return;if(dongSel){if(dongSel.value!==state.dong)dongSel.value=state.dong;dongSel.parentNode.classList.toggle('on',!!state.dong)}
-    const box=$('#dongNotice');if(box){const n=RES.notice(state.dong,list);box.hidden=!n;box.innerHTML=n?RES.noticeHTML(n):''}
+    const box=$('#dongNotice');if(box){const n=RES.notice(state.dong,list);box.hidden=!n;box.innerHTML=n?RES.noticeHTML(n)+mineBox(n):''}
     document.querySelectorAll('a[data-dong-link]').forEach(a=>{const base=a.dataset.dongLink;a.setAttribute('href',RES.withDong(base,state.dong))})}
   const copyTimers=new WeakMap();function markCopied(b){const prior=copyTimers.get(b);if(prior)clearTimeout(prior.timer);const label=prior?.label||b.textContent;b.textContent='✓ 복사 완료';b.classList.add('lu-copied');const timer=setTimeout(()=>{b.textContent=label;b.classList.remove('lu-copied');copyTimers.delete(b)},2200);copyTimers.set(b,{timer,label})}
   function toast(msg){
@@ -278,7 +282,16 @@
     const due=svc.filter(s=>model.recheckDue&&model.recheckDue(s)).length,open=svc.filter(s=>model.applicationState(s)==='모집중').length;
     box.innerHTML=`<div class="dash-head"><h3>자료 상태 한눈에</h3><p>서비스 ${svc.length}개 기준 · 자료 정리일 ${esc(data.date||'')}</p></div><div class="dash-tiles"><div><b>${st[0].v+st[1].v}</b><span>공식 안내에 근거</span><small>그중 접수까지 확인 ${st[0].v}</small></div><div><b>${st[2].v}</b><span>출처 다시 보는 중</span><small>출처는 등록, 대조 예정</small></div><div><b>${due}</b><span>다시 볼 때 지남</span></div><div><b>${open}</b><span>지금 모집중 표시</span></div></div><div class="dash-bar" role="img" aria-label="${st.map(x=>`${x.label} ${x.v}개`).join(', ')}">${st.map(x=>`<span class="seg ${x.tone}" style="flex:${x.v}" title="${esc(x.label)} ${x.v}개 (${Math.round(x.v/n*100)}%)"></span>`).join('')}</div><ul class="dash-legend">${st.map(x=>`<li><i class="${x.tone}" aria-hidden="true"></i>${esc(x.label)} <b>${x.v}</b> <small>${Math.round(x.v/n*100)}%</small></li>`).join('')}</ul><p class="dash-note">신청 자격·접수 시기는 수시로 바뀝니다. 어느 자료든 연계 전에 기관에 전화 한 통으로 확인해 주세요.</p>`}
   function openDeepLink(){const id=location.hash.replace(/^#org=/,'');if(id==='438b636f15'){Object.assign(state,defaults);state.keyword='행정복지센터';$('#keyword').value=state.keyword;refresh();requestAnimationFrame(()=>$('#searchArea')?.scrollIntoView({block:'start'}));return;}if(!all.some(o=>o.id===id))return;Object.assign(state,defaults);$('#keyword').value='';state.limit=Math.max(8,all.findIndex(o=>o.id===id)+1);render();const el=$('#org-'+id);if(el){el.style.scrollMarginTop='96px';el.scrollIntoView({block:'start'})}openOrg(id,el?.querySelector('.expand-button'))}
+  // 연계 시트 공유(2026-12-10): 선택한 기관 ID만 주소에 담고(개인정보 없음), 선택 기관의 연락처·담당 사업을 CSV로 저장한다.
+  function sheetUrl(){const u=new URL(location.origin+location.pathname);u.searchParams.set('sheet',[...selected].join(','));return u.toString()}
+  function csvCell(v){let t=String(v==null?'':v).replace(/\r?\n/g,' ');if(/^[=+\-@\t]/.test(t))t="'"+t;return '"'+t.replace(/"/g,'""')+'"'}
+  function sheetCsv(){const head=['기관명','기관유형','대표전화','주소','홈페이지','서비스명','지원대상','신청·연계방법','확인 상태','다음 확인 예정일'];const rows=[head];
+    all.filter(o=>selected.has(o.id)).forEach(o=>{const sv=o.services&&o.services.length?o.services:[{}];sv.forEach(s=>rows.push([o.name,o.kind||o.type||'',o.phone||'',o.address||'',o.site||'',s.name||'',s.target||'',s.method||'',(s.verification&&s.verification.status)||'',(s.verification&&s.verification.next)||'']))});
+    return '\ufeff'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n')}
+  $('#sheetLink')?.addEventListener('click',async()=>{if(!selected.size)return;try{await navigator.clipboard.writeText(sheetUrl());toast('연계 시트 링크를 복사했습니다. 받는 분이 열면 같은 기관이 선택됩니다.')}catch{toast('브라우저 주소창의 링크를 직접 복사해 주세요: '+sheetUrl())}});
+  $('#sheetCsv')?.addEventListener('click',()=>{if(!selected.size)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sheetCsv()],{type:'text/csv;charset=utf-8'}));a.download='연계시트_'+model.today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('선택한 기관 '+selected.size+'곳을 CSV로 저장했습니다.')});
+  function openSharedSheet(){try{const v=new URL(location.href).searchParams.get('sheet');if(!v)return;const ids=[...new Set(v.split(',').map(x=>x.trim()).filter(x=>/^[A-Za-z0-9_-]{1,40}$/.test(x)))].filter(id=>all.some(o=>o.id===id)).slice(0,5);if(!ids.length)return;ids.forEach(id=>selected.add(id));render();$('#printCount').textContent=selected.size;$('#printSheet').disabled=false;$('#printSheet').click()}catch{}}
   readURL();
   window.ProgramFeed?.load(data).then(()=>{render();dashboard()});
-  render();dashboard();if(location.hash.startsWith('#org='))openDeepLink();window.addEventListener('hashchange',openDeepLink);
+  render();dashboard();openSharedSheet();if(location.hash.startsWith('#org='))openDeepLink();window.addEventListener('hashchange',openDeepLink);
 })();

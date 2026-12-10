@@ -19,7 +19,7 @@ panel.innerHTML='<header class="oy-ask-head"><div><small id="oy-ask-where"></sma
 '<section class="oy-ask-step"><h3>외부 AI에 묻기</h3>'+
 '<label class="oy-ask-field" id="oy-ask-task-row">작성할 문서<select id="oy-ask-task">'+Object.entries(M.TASKS).map(([k,v])=>'<option value="'+k+'">'+esc(v.label)+'</option>').join('')+'</select></label>'+
 '<label class="oy-ask-field"><span id="oy-ask-q-label">질문</span><textarea id="oy-ask-q" rows="3" maxlength="800"></textarea></label>'+
-'<div class="oy-ask-opts"><label id="oy-ask-ev-row"><input type="checkbox" id="oy-ask-evidence"> 25문항 응답도 함께 보내기</label><label id="oy-ask-narr-row" hidden><input type="checkbox" id="oy-ask-narr"> 서술기록 내용 포함</label></div>'+
+'<div class="oy-ask-opts"><label id="oy-ask-ev-row"><input type="checkbox" id="oy-ask-evidence"> 25문항 응답도 함께 보내기</label><label id="oy-ask-compact-row" hidden><input type="checkbox" id="oy-ask-compact"> 압축 (1~4점·미상만 풀어 쓰고 0점은 번호만)</label><label id="oy-ask-narr-row" hidden><input type="checkbox" id="oy-ask-narr"> 서술기록 내용 포함</label></div>'+
 '<details class="oy-ask-preview"><summary>보낼 요청문 보기 <span id="oy-ask-len"></span></summary><textarea id="oy-ask-prompt" rows="10" readonly aria-label="외부 AI 요청문"></textarea></details>'+
 '<label class="oy-ask-confirm"><input type="checkbox" id="oy-ask-ok"> 요청문에 학생을 알아볼 수 있는 정보가 없고, 소속기관의 외부 AI 이용 기준을 확인했습니다.</label>'+
 '<div class="oy-ask-open">'+Object.entries(AI).map(([k,v])=>'<button type="button" data-ask-open="'+k+'">'+v[0]+' ↗</button>').join('')+'<button type="button" data-ask-open="copy">복사만</button></div>'+
@@ -85,7 +85,7 @@ function buildPrompt(){
  if(!ctx||!payload())return '';
  try{
   return M.prompt({mode:ctx.mode,r:scaleReport(),section:ctx.key,sectionTitle:ctx.where+' · '+ctx.title,sectionText:sourceText(),
-   question:$('oy-ask-q').value,task:$('oy-ask-task').value,includeEvidence:$('oy-ask-evidence').checked,redact});
+   question:$('oy-ask-q').value,task:$('oy-ask-task').value,includeEvidence:$('oy-ask-evidence').checked,compactEvidence:$('oy-ask-evidence').checked&&!!($('oy-ask-compact')&&$('oy-ask-compact').checked),redact});
  }catch(e){status('요청문을 만들지 못했습니다: '+(e?.message||'자료 오류'));return '';}
 }
 function refresh(){
@@ -102,7 +102,7 @@ function open(next){
  $('oy-ask-chips').innerHTML=M.faqFor(doc?'report':ctx.key).map(f=>'<button type="button" data-ask-faq="'+f.id+'">'+esc(f.label)+'</button>').join('');
  $('oy-ask-found').hidden=true;
  $('oy-ask-task-row').hidden=!doc;if(doc)$('oy-ask-task').value=ctx.task||defaultTask();
- $('oy-ask-ev-row').hidden=doc;$('oy-ask-evidence').checked=false;
+ $('oy-ask-ev-row').hidden=doc;$('oy-ask-evidence').checked=false;$('oy-ask-compact').checked=false;$('oy-ask-compact-row').hidden=true;
  $('oy-ask-narr-row').hidden=!narrativePresent()||!(doc||ctx.onr);$('oy-ask-narr').checked=false;
  $('oy-ask-q-label').textContent=doc?'추가 요청 (선택)':'질문';
  $('oy-ask-q').value='';$('oy-ask-q').placeholder=doc?'예: 기관 양식 순서에 맞춰 A4 두 장 이내로':'예: 이 부분을 담임교사에게 어떻게 설명하면 좋을까요?';
@@ -127,7 +127,8 @@ $('oy-ask-chips').addEventListener('click',e=>{
  f.querySelector('h4').textContent=a.title;f.querySelector('.oy-ask-text').textContent=a.text;f.hidden=false;
  $('oy-ask-chips').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
 });
-['oy-ask-q','oy-ask-task','oy-ask-evidence','oy-ask-narr'].forEach(id=>$(id).addEventListener(id==='oy-ask-q'?'input':'change',refresh));
+['oy-ask-q','oy-ask-task','oy-ask-evidence','oy-ask-compact','oy-ask-narr'].forEach(id=>$(id).addEventListener(id==='oy-ask-q'?'input':'change',refresh));
+$('oy-ask-evidence').addEventListener('change',()=>{const on=$('oy-ask-evidence').checked;$('oy-ask-compact-row').hidden=!on;if(!on)$('oy-ask-compact').checked=false});
 
 async function copyText(text,area){
  try{await navigator.clipboard.writeText(text);return true;}

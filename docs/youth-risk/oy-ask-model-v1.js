@@ -68,7 +68,13 @@ const TASKS={
 function glance(r,chain){const s=r.summary,C=chainOf(r,chain);
  if(C){const c=C.cells;return ['사례관리 수준: '+c[3].value,'현재 안전: '+c[0].value+' ('+c[0].why+')','지원 우선순위: '+c[2].value,'핵심 어려움: '+(s.keys.join(', ')||'척도에서 두드러진 어려움 없음'),'응답 유형: '+r.code.name,'CORE 판단: '+r.title].join('\n');}
  return ['사례관리 수준: '+s.level,'현재 안전: '+s.safety,'핵심 어려움: '+(s.keys.join(', ')||'두드러진 어려움 없음'),'응답 유형: '+r.code.name,'CORE 판단: '+r.title].join('\n');}
-function evidence(r){return r.items.map(x=>x.n+'번 '+x.topic+': '+(x.value==='unknown'?'미상':x.value+'점')).join('\n');}
+function evidence(r,compact){
+ const f=x=>x.n+'번 '+x.topic+': '+(x.value==='unknown'?'미상':x.value+'점');
+ if(!compact)return r.items.map(f).join('\n');
+ /* 압축: 1~4점·미상만 풀어 쓰고 0점은 번호만 모은다(긴 요청문이 잘리는 AI용). 점수·판정은 그대로. */
+ const zero=r.items.filter(x=>x.value===0),rest=r.items.filter(x=>x.value!==0);
+ return rest.map(f).concat(zero.length?['0점 문항: '+zero.map(x=>x.n+'번').join('·')]:[]).join('\n');
+}
 
 /* opts: {mode:'section'|'document', r, section, sectionTitle, sectionText, question, task, includeEvidence, redact}
    sectionText may carry narrative-based text only when the practitioner opted in on the panel. */
@@ -87,7 +93,7 @@ function prompt(o){
   out.push('','[해석지 본문]',String(o.sectionText||D.text(r)));
  }else{
   out.push('','[지금 보고 있는 부분: '+(o.sectionTitle||'해석지')+']',String(o.sectionText||'').trim()||'(해당 부분의 내용은 서술기록에 기반해 이번 요청에서 제외했습니다.)');
-  if(o.includeEvidence)out.push('','[근거 · 25문항 응답]',evidence(r));
+  if(o.includeEvidence)out.push('','[근거 · 25문항 응답'+(o.compactEvidence?' · 압축: 0점 문항은 번호만]':']'),evidence(r,!!o.compactEvidence));
   out.push('','[질문]',q||'이 부분을 실무에 적용하려면 무엇을 더 확인하고 어떻게 개입하면 좋을지 구체적으로 알려 주세요.');
  }
  out.push('','이 요청문에는 학생 이름·연락처·주소가 들어 있지 않습니다. 답변에서도 개인을 특정하지 마세요.');

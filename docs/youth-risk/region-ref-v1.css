@@ -8,3 +8,9 @@
 .region-notice b{display:block;margin-bottom:4px;color:#173e69}
 tr.region-ref td{color:#5b6573}
 @media print{.region-ref{opacity:1;filter:none;background:#fff!important}.region-tag.osan-ref{border:1px solid #888}}
+
+/* 2026-12-10 외부 검수 반영: 연령 안내·임시 복구 안내 */
+.age-note{margin:6px 0;padding:6px 10px;border-radius:10px;background:var(--oy-check-soft,#fdf1e2);color:var(--oy-check-ink,#8a4a06);font-size:.9rem}
+.oy-draft-bar{position:sticky;top:8px;z-index:60;box-shadow:0 6px 18px rgba(24,32,43,.16);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:0 0 14px;padding:12px 16px;border-radius:14px;border:1px solid var(--oy-check-line,#f0c98f);background:var(--oy-check-soft,#fdf1e2);color:var(--oy-ink,#18202b)}
+.oy-draft-bar p{margin:0;flex:1 1 320px;font-size:.92rem;line-height:1.55;word-break:keep-all}
+.oy-draft-bar div{display:flex;gap:8px;flex-wrap:wrap}
