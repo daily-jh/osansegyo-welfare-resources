@@ -9,6 +9,9 @@ on:
       - 'e2e/youth-true-user-flow.cjs'
       - 'e2e/youth-review-fixes-flow.cjs'
       - 'e2e/youth-feedback-flow.cjs'
+      - 'e2e/oy-gemini-review-flow.cjs'
+      - 'docs/assets/app.js'
+      - 'docs/index.html'
       - 'server/youth-risk-usage/**'
       - '.github/workflows/oy-rals-browser-journey.yml'
   push:
@@ -22,6 +25,9 @@ on:
       - 'e2e/youth-true-user-flow.cjs'
       - 'e2e/youth-review-fixes-flow.cjs'
       - 'e2e/youth-feedback-flow.cjs'
+      - 'e2e/oy-gemini-review-flow.cjs'
+      - 'docs/assets/app.js'
+      - 'docs/index.html'
       - 'server/youth-risk-usage/**'
       - '.github/workflows/oy-rals-browser-journey.yml'
 permissions:
@@ -65,6 +71,8 @@ jobs:
         run: node e2e/youth-outside-region-flow.cjs
       - name: Choose a grade beside the name and read it in the scale report and 05 without changing decisions
         run: node e2e/youth-grade-lens-flow.cjs
+      - name: Restore unsaved answers after reload (no name or narrative stored) and share or export the linkage sheet
+        run: node e2e/oy-gemini-review-flow.cjs
       - name: Open 06 scale library before evaluation, fold cards, filter by grade and return with answers kept
         run: node e2e/youth-scale-library-flow.cjs
       - name: Send a private report and a review that shows only after approval, with personal information blocked

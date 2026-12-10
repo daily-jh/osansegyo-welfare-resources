@@ -120,16 +120,25 @@ function resolve(p){
   ];
   /* F2 사례회의에서 정할 것: 판정끼리 어긋나거나 사람이 확인해야 풀리는 항목을 숨기지 않고 안건으로 넘긴다. */
   const agenda=[];
+  const unkItems=ans.map((v,i)=>v==='unknown'||v==null?i+1:null).filter(Boolean);
   if(urgent)agenda.push({k:'safety',t:'안전 응답('+(safetyPos.map(n=>n+'번').join('·')||'명시 긴급')+')은 회의를 기다리지 않고 오늘 소속기관 보호 절차로 확인합니다.'});
   if(pending.length)agenda.push({k:'tier',t:'추가확인 '+pending.map(n=>n+'번').join('·')+' 답을 받은 뒤 단계와 통합사례관리 선정을 다시 판정합니다.'});
   if(safetyOpen.length)agenda.push({k:'safety',t:'안전 문항 '+safetyOpen.map(n=>n+'번').join('·')+'이 미상입니다. 직접 확인하기 전에는 안전하다고 보지 않습니다.'});
-  if(tier==null)agenda.push({k:'tier',t:'미상 문항을 확인하기 전에는 지원 우선순위 단계를 정하지 않습니다.'});
+  if(tier==null)agenda.push({k:'tier',t:'미상 문항'+(unkItems.length?'('+unkItems.map(n=>n+'번').join('·')+')':'')+'을 확인하기 전에는 지원 우선순위 단계를 정하지 않습니다.'});
+  else if(unkItems.length)agenda.push({k:'tier',t:'후속 확인 과제: 미상 '+unkItems.map(n=>n+'번').join('·')+'을 확인하면 단계와 선정을 다시 판정합니다. 지금 표시한 단계는 확인된 응답만으로 잠정 정한 것입니다.'});
   if(narrSafety.length&&!urgent)agenda.push({k:'level',t:'서술에서만 나온 '+narrSafety.join('·')+' 단서를 면담으로 확인합니다. 확인되면 보호 경로로 다시 판정합니다.'});
   /* 2026-11-03 검수 P1: 서술의 안전 단서와 같은 주제 문항의 0점이 어긋나면 어느 쪽도 지우지 않고, 확인 순서를 적는다. */
   const narrZero=narrRows.filter(x=>x.kind==='narrative'&&x.value===0);
   if(narrZero.length)agenda.push({k:'mismatch',t:'서술의 안전 단서('+[...new Set(narrZero.map(x=>x.topic))].join('·')+')와 '+[...new Set(narrZero.map(x=>x.n))].map(n=>n+'번').join('·')+' 문항 0점이 어긋납니다. 점수만 보고 안전하다고 보지 않습니다. 먼저 학생 면담으로 지금 상황을 확인하고, 확인되면 해당 문항을 다시 응답해 판정을 다시 받습니다. 다시 응답하지 않으면 그 이유를 기록합니다.'});
   if(sel.status==='review')agenda.push({k:'select',t:sel.why+'. 통합사례관리로 선정할지 사례회의에서 정합니다.'});
-  return {version:VERSION,payloadRevision:p.flowRevision,urgent,provisional,tier,level,selection:sel,pathway:path,lead,cells,agenda,five,deep,integrated:I,
+  /* 표시·안내 층(2026-12-10 외부 검수 반영): 점수·단계·선정 산식은 그대로 두고, 놓치기 쉬운 상황만 따로 알린다. */
+  const notices=[];
+  const four=ans.map((v,i)=>v===4?i+1:null).filter(Boolean);
+  if(four.length&&!urgent)notices.push({k:'single4',t:'총점이 낮아 보여도 4점(가장 심함) 문항 '+four.map(n=>n+'번').join('·')+'이 있습니다. 총점보다 이 문항의 내용을 먼저 확인하세요.'});
+  if(lvCount>=4)notices.push({k:'broad',t:'2점 이상인 영역이 '+lvCount+'개입니다. 한 영역씩 따로 보기보다 학교 학생맞춤통합지원(학맞통)과 관련 기관이 함께 보는 통합 사례회의를 권장합니다.'});
+  if(isNum(ans[24])&&ans[24]>=3&&((isNum(ans[2])&&ans[2]>=3)||(isNum(ans[3])&&ans[3]>=3)))notices.push({k:'dup25',t:'25번(온라인 성착취)과 3·4번(괴롭힘·협박)이 함께 3점 이상입니다. 같은 온라인 사건에서 이어진 것이라면 25번을 중심으로 보호 절차를 먼저 진행하세요. 점수는 각 문항 응답 그대로 두며 합산을 고치지 않습니다. 전문기관은 해바라기센터·디지털성범죄피해자지원센터를 먼저 봅니다.'});
+  try{const st=p.student||{};const dong=String(st.dong||'');if(/타권역|^(수원|화성|평택)|오산시 외|기타/.test(dong)&&dong!=='')notices.push({k:'region',t:'[관할 안내] 학교 안 지원(위클래스·교육복지·학맞통)은 오산 학교 기준으로 진행하고, 가정 생계·돌봄·긴급복지는 주민등록지 관할 행정복지센터에 먼저 문의하세요.'})}catch(_){}
+  return {version:VERSION,payloadRevision:p.flowRevision,urgent,provisional,tier,level,selection:sel,pathway:path,lead,cells,agenda,notices,five,deep,integrated:I,
     pending,safetyOpen,safetyPos,narrSafety,narrZero:narrZero.map(x=>({item:x.n,topic:x.topic})),levelOpen,versions:versions()};
 }
 
@@ -175,16 +184,17 @@ function strip(R,opt){
   const cell=c=>{const v=school&&c.plain?c.plain:c.value,w=school&&c.plainWhy?c.plainWhy:c.why;const inner='<span class="oyd-k">'+esc(c.n+' '+c.name)+'</span><span class="oyd-v">'+esc(v)+'</span><span class="oyd-why">'+esc(w)+'</span>';
     return '<li class="oyd-cell oyd-'+c.tone+(R.agenda.some(a=>a.k===c.k&&c.k!=='safety')?' oyd-flag':'')+'">'+(print?inner:'<button type="button" class="oyd-btn" data-oyd-open="'+c.k+'" aria-expanded="false">'+inner+'</button>')+'</li>';};
   const ladder=c=>'<div class="oyd-ladder" data-oyd-ladder="'+c.k+'"'+(print?'':' hidden')+'><h4>'+esc(c.n+' '+c.name)+' · 이렇게 나왔습니다</h4><div class="oyd-tw"><table><thead><tr><th>기준</th><th>이 사례</th><th>결과</th></tr></thead><tbody>'+L[c.k].map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table></div></div>';
+  const notes=R.notices&&R.notices.length?'<div class="oyd-notices" role="note">'+R.notices.map(n=>'<p data-oyd-notice="'+n.k+'">'+esc(n.t)+'</p>').join('')+'</div>':'';
   const agenda=R.agenda.length?'<div class="oyd-agenda"><b>사례회의에서 정할 것</b><ul>'+R.agenda.map(a=>'<li>'+esc(a.t)+'</li>').join('')+'</ul></div>':'';
   const canWhatIf=!print&&(R.pending.length||R.safetyOpen.length||(R.five.unknown||0)>0);
   const whatif=canWhatIf?'<details class="oyd-whatif"><summary>확인하면 결과가 어떻게 바뀌나</summary><div data-oyd-whatif><p class="oyd-muted">열면 계산합니다.</p></div></details>':'';
   const ver='<p class="oyd-ver">규칙 판본 · '+R.versions.map(([k,v])=>esc(k)+' '+esc(v)).join(' · ')+'</p>';
   return '<section class="oyd'+(school?' oyd-school':'')+(print?' oyd-print':'')+'" data-oyd aria-label="판정 경로"><header class="oyd-head"><span class="oyd-kicker">판정 경로 · 모든 화면이 같은 판정을 씁니다</span>'+(print?'':'<button type="button" class="oyd-gloss-btn" data-oyd-gloss aria-expanded="false">용어 풀이</button>')+'</header>'+
-    '<ol class="oyd-strip">'+R.cells.map(cell).join('')+'</ol>'+agenda+(print?R.cells.filter(c=>c.k!=='core').map(ladder).join(''):R.cells.map(ladder).join(''))+whatif+(print?'':'<div class="oyd-gloss" hidden>'+glossaryHtml()+'</div>')+ver+'</section>';
+    '<ol class="oyd-strip">'+R.cells.map(cell).join('')+'</ol>'+notes+agenda+(print?R.cells.filter(c=>c.k!=='core').map(ladder).join(''):R.cells.map(ladder).join(''))+whatif+(print?'':'<div class="oyd-gloss" hidden>'+glossaryHtml()+'</div>')+ver+'</section>';
 }
 function text(R,opt){
   const school=opt&&opt.audience==='school';
-  return ['[판정 경로]'].concat(R.cells.map(c=>c.n+' '+c.name+': '+(school&&c.plain?c.plain:c.value)+' ('+(school&&c.plainWhy?c.plainWhy:c.why)+')'),R.agenda.length?['사례회의에서 정할 것:'].concat(R.agenda.map(a=>'- '+a.t)):[],['규칙 판본: '+R.versions.map(([k,v])=>k+' '+v).join(' · ')]).join('\n');
+  return ['[판정 경로]'].concat(R.cells.map(c=>c.n+' '+c.name+': '+(school&&c.plain?c.plain:c.value)+' ('+(school&&c.plainWhy?c.plainWhy:c.why)+')'),(R.notices||[]).map(n=>'※ '+n.t),R.agenda.length?['사례회의에서 정할 것:'].concat(R.agenda.map(a=>'- '+a.t)):[],['규칙 판본: '+R.versions.map(([k,v])=>k+' '+v).join(' · ')]).join('\n');
 }
 
 /* F3 확인하면 결과가 어떻게 바뀌나: 추가확인 예/아니오, 미상 문항을 0점·확인 점수로 넣었을 때의 단계와 선정. */
