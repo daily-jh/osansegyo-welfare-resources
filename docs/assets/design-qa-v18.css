@@ -51,3 +51,7 @@ body>header>nav[aria-label="사이트 메뉴"] a[aria-current=page]::after{conte
 
 /* 9) 통합돌봄 길잡이 첫 단추 — '살펴보기↓' 화살표가 글자에 붙던 것 */
 .hero-actions .tu-down{margin-left:6px}
+
+/* 10) OY-RALS 단계 이동 표시가 세 겹(01~05 카드·단계 탭·1~5 숫자 막대)이던 것 — 지훈 결정(2026-12-10): 숫자 막대만 뺀다.
+       '빠른 탐색'·'화면 안내' 단추와 '현재 단계' 글은 남긴다. 단추 상태(aria-current)는 화면 밖에서 그대로 갱신된다. */
+.lu-stage .lu-stage-rail,.lu-stage .lu-stage-rail+span{display:none!important}
