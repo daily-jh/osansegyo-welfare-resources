@@ -230,7 +230,7 @@ ${H('2주 뒤 확인')}<ul class="oyp-checks"><li>${box(0)}어려움이 특정 �
   const facts=K.factN.length?K.factN.map(bl).join(''):'<p class="oyp-bl">(관찰한 사실을 기간·빈도와 함께 적습니다)</p>';
   const T3=sheet('T-3','학생맞춤통합지원 요청 교사 의견서','담임교사용 · 학교장에게 지원 요청(제10조)할 때 붙이는 의견',`
 ${tbl(null,`<tr><th>학교 · 학년 반</th><td>${line(10,'학교 학년 반')}</td><th>요청일</th><td>${line(6,'요청일')}</td></tr>`,'oyp-form')}
-${draft(fh('1. 관찰된 사실 (기간·빈도)')+facts+fh('2. 학습·학교생활에 미치는 영향')+K.high.filter(x=>[9,10,11,3,6,8].includes(x.n)).slice(0,3).map(x=>bl(x.topic+': '+(x.anchor||''))).join('')+(K.high.some(x=>[9,10,11,3,6,8].includes(x.n))?'':bl('(학습·출결에 미치는 영향을 적습니다)'))
+${draft(fh('1. 관찰된 사실 (기간·빈도)')+facts+fh('2. 학습·학교생활에 미치는 영향 (척도 응답 · 관찰로 확인해 고쳐 씁니다)')+K.high.filter(x=>[9,10,11,3,6,8].includes(x.n)).slice(0,3).map(x=>bl(x.topic+': 척도 응답 「'+String(x.anchor||'').replace(/[.。]\s*$/,'')+'」 → 수업 중 실제 모습(언제·얼마나)을 확인해 적습니다.')).join('')+(K.high.some(x=>[9,10,11,3,6,8].includes(x.n))?'':bl('(학습·출결에 미치는 영향을 적습니다)'))
  +fh('3. 선별평가 결과 요약')+bl((K.lvDomains.length?K.lvDomains.map(x=>x.name+'('+x.label+')').join(', ')+' 영역이 두드러집니다. ':'2점 이상인 영역은 없습니다. ')+(K.urgent?'안전 관련 응답이 있습니다.':'안전 관련 응답은 없습니다.'))+(K.pats[0]?bl(K.pats[0].name+'으로 해석됩니다.'):'')
  +fh('4. 학교에서 이미 한 조치')+`<p class="oyp-inline" contenteditable="false">${box(0,'학습물품 지원')} ${box(0,'급식 지원 확인')} ${box(0,'방과후 연결')} ${box(0,'보호자 상담')} ${box(0,'없음')}</p>`
  +fh('5. 요청 사항')+bl('학교 안 지원과 함께 '+(cw.lead&&/복지관|지역/.test(cw.lead)?'가정 단위 지원':'전문 지원')+'이 필요하여 학생맞춤통합지원 대상 선정 검토를 요청합니다.')

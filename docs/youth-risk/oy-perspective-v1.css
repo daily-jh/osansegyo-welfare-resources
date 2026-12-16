@@ -145,7 +145,7 @@ label.oyp-mf{display:inline-flex;margin:0;font-weight:500}
 .oyp-nowrap{white-space:nowrap}
 /* 시스템이 쓴 초안: 원고지·공문 대신 손으로 고칠 수 있는 카드 */
 .oyp-draft{font-family:var(--sys)!important;font-size:14px;line-height:1.75;background:var(--fig-bg)!important;border:0!important;border-radius:18px!important;padding:16px 18px!important;position:relative;display:grid;gap:2px}
-.oyp-draft::before{content:"초안 · 눌러서 고칠 수 있어요";justify-self:end;font-size:11.5px;font-weight:600;color:var(--g1);background:var(--acc-soft);border-radius:999px;padding:2px 10px;margin-bottom:4px}
+.oyp-draft::before{content:"초안 · 눌러서 고칠 수 있어요" / "";justify-self:end;font-size:11.5px;font-weight:600;color:var(--g1);background:var(--acc-soft);border-radius:999px;padding:2px 10px;margin-bottom:4px}
 .oyp-draft:focus{outline:2px solid var(--blue);outline-offset:2px;background:var(--card)!important}
 .oyp-draft .oyp-fh{font-family:var(--sys)!important;font-weight:700;margin-top:10px;color:var(--ink)}
 .oyp-draft .oyp-fh:first-of-type{margin-top:0}

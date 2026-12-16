@@ -95,7 +95,8 @@ function code(values,prof,patterns,valid){
    text:d.name+' 영역 한 곳에 어려움이 모여 있는 프로파일입니다. '+(p?p.loop+' 구체적으로 보면, '+leadText:leadText+' 다른 영역은 상대적으로 유지되고 있어, 이 영역부터 집중해 지원해 볼 수 있습니다.')};
  }
  const ids=top.map(d=>d.id);
- const p=patterns.find(x=>{const ds=x.items.map(n=>K.DOMAIN_OF[n-1]);return ids.every(id=>ds.includes(id))})||patterns.find(x=>x.items.some(n=>ids.includes(K.DOMAIN_OF[n-1])));
+ const p=patterns.find(x=>{const ds=x.items.map(n=>K.DOMAIN_OF[n-1]);return ids.every(id=>ds.includes(id))})||patterns.find(x=>x.items.some(n=>K.DOMAIN_OF[n-1]===ids[0]));
+ // 2026-12-16: 가장 높은 영역에 닿지 않는 패턴 이름으로 프로파일을 부르지 않습니다(안전 우선 사례가 학습 패턴으로 불리던 문제).
  const third=ranked[2];
  return {kind:'pair',domains:ids,name:p?p.name:top.map(d=>d.name).join('–')+' 동반 상승 프로파일',
   text:top.map(d=>d.name).join(' × ')+' 영역이 가장 높게 올라온 프로파일입니다. '+(p?p.loop+' 구체적으로 보면, '+leadText:leadText+' 두 영역의 어려움이 같은 시기에 나타나고 있어, 한쪽만 지원하면 다른 쪽이 회복을 붙잡는 구조가 되기 쉽습니다.')+(third?' 그다음으로 '+third.name+' 영역('+LEVELS[third.peak]+')이 뒤따릅니다.':'')};
@@ -519,8 +520,8 @@ function appendixHtml(r){
  const a=appendixRows(r);
  return '<section class="odi-appendix"><h3>근거 자료 · 문항과 점수</h3><p>본문 해석의 바탕이 된 원자료입니다. 원점수 '+esc(r.summary.total)+' · CORE 판단: '+esc(r.title)+'</p><p class="odi-muted">'+esc(r.core.reason)+'</p>'
   +'<details open><summary>영역별 점수</summary>'+t(['영역','확인 합계 / 최대','평균(0~4)','수준','미상'],a.domains)+'</details>'
+  +'<details open><summary>결정적 문항</summary>'+t(['문항','내용','응답','구분'],a.critical)+'</details>'
   +'<details><summary>25문항 응답과 점수 기준</summary>'+t(['문항','내용','응답','이 점수의 기준'],a.items)+'</details>'
-  +'<details><summary>결정적 문항</summary>'+t(['문항','내용','응답','구분'],a.critical)+'</details>'
   +'<details><summary>패턴별 근거 문항</summary>'+t(['패턴','핵심 문항','함께 본 문항'],a.patterns)+'</details>'
   +'<details><summary>재평가 기준</summary>'+t(['문항','내용','현재','다음 목표'],a.reassess)+'</details></section>';
 }
