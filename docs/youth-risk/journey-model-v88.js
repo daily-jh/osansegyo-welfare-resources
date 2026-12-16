@@ -35,7 +35,7 @@ function analyze(p){
  return {...plan,scoreBasis:{item:strongest,score:p.answers[strongest-1],meaning:scoreDetail.meaning,certainty:scoreDetail.certainty},
  action:plan.action+' 우선 확인: '+scoreDetail.action+'. '+scoreDetail.questions[0],
  outcome:plan.outcome+' 및 '+strongest+'번 응답과 관련된 실제 생활 영향 확인',
- evidence:[...plan.evidence,'우선 '+strongest+'번 '+p.answers[strongest-1]+'점 · '+scoreDetail.status]};
+ evidence:(()=>{const key=strongest+'번 '+p.answers[strongest-1]+'점',tag=key+'('+scoreDetail.status+')';return plan.evidence.includes(key)?plan.evidence.map(e=>e===key?tag:e):[...plan.evidence,tag];})()};
 });
 const specific={19:['食','필수생활 공백 확인','오늘 식사·옷·위생용품에서 실제로 부족한 것이 있는지 구체적으로 확인하고 실제 제공 가능한 지원을 연결합니다.','끼니·필수물품의 미충족 여부'],20:['住','주거 안정·환경 확인','거처의 안정성·환경·안전을 구분해 확인합니다. 보고되지 않은 체납·퇴거를 추정하지 않고 필요한 주거 지원을 문의합니다.','안전하게 머물 거처와 휴식·학습 환경의 변화'],21:['費','필요한 서비스의 비용 장벽 해소','어떤 의료·교육·생활 서비스를 비용 때문에 이용하지 못하는지 확인하고 이용 조건·지원 가능 범위를 문의합니다.','필요 서비스의 실제 접근·이용 여부']};
  plans=plans.flatMap(plan=>{if(plan.domain!==7)return [plan];const ns=[19,20,21].filter(n=>Number.isInteger(p.answers[n-1])&&p.answers[n-1]>0); /* unknown siblings remain verification items */return ns.length?ns.map(n=>({...plan,item:n,title:p.answers[n-1]==='unknown'?'추가 확인 · '+specific[n][1]:specific[n][1],evidence:[n+'번 '+(p.answers[n-1]==='unknown'?'미상 · 필요 여부 확인':p.answers[n-1]+'점')],action:specific[n][2],outcome:specific[n][3],candidates:(p.answers[n-1]==='unknown'?[]:M.groupedCandidates(p,domains[7]).filter(g=>M.describe(p,domains[7],g.primary).evidence.includes(n))).slice(0,3).map(g=>({name:g.name,service:g.primary['서비스명'],condition:M.describe(p,domains[7],g.primary).condition}))})):[plan];});
@@ -106,7 +106,7 @@ const specific={19:['食','필수생활 공백 확인','오늘 식사·옷·위�
  const cieSummary=cieActions.length?'OY-CIE 검토가설 '+cieActions.length+'건: '+cieActions.slice(0,3).map(x=>x.hypothesis+' (근거 '+(x.evidence.join('·')||'서술·미상 확인')+')').join(' '):'확인된 척도와 서술을 토대로 생활 장면과 학생 희망을 확인합니다.';
  const integrated=[...(semantic?semantic.narratives.slice(0,2):[]),...formulation.filter(x=>!x.startsWith('OY-CIE 맥락 통합검토')).slice(0,5)].filter(Boolean).join(' ')||'현재 보고된 어려움을 학생이 가장 불편한 생활 장면부터 구체화하세요. 빈도·지속기간·학교와 가정에서의 차이를 확인한 뒤, 우선 과제 한 가지를 학생과 합의하고 변화 여부를 점검합니다.';
  const sections=[
- {title:'학생 상황 요약',text:summary+' '+(priorityEvidence?'주요 검토 과제: '+priorityEvidence+'. ':'이번 응답에서 자동 계획할 어려움이 보고되지 않았습니다. ')+(context.fields.situation?'서술에 보고된 상황(독립 확인 전): '+context.fields.situation+' / ':'')+(familyEvidence?'가족·생활 관계 단서: '+familyEvidence+'. ':'')+'문항별 근거의 실제 발생시기·빈도·학생의 생활 영향과 정보원을 확인해야 합니다. 서술은 점수 또는 학대·진단 확정 근거가 아닙니다.'},
+ {title:'학생 상황 요약',text:summary+' '+(priorityEvidence?'주요 검토 과제: '+priorityEvidence.replace(/[.。]\s*$/,'')+'. ':'이번 응답에서 자동 계획할 어려움이 보고되지 않았습니다. ')+(context.fields.situation?'서술에 보고된 상황(독립 확인 전): '+context.fields.situation+' / ':'')+(familyEvidence?'가족·생활 관계 단서: '+familyEvidence+'. ':'')+'문항별 근거의 실제 발생시기·빈도·학생의 생활 영향과 정보원을 확인해야 합니다. 서술은 점수 또는 학대·진단 확정 근거가 아닙니다.'},
  {title:'현재 안전과 즉시 필요한 확인',text:decision.title+' · '+decision.safetyReview+(context.needsSafetyAttention?' 서술에 안전 관련 단서가 있어 현재 상태·접촉 안전성을 별도 확인해야 합니다.':'')},
  {title:'가족·돌봄·생활환경',text:[familyEvidence?'가족 단서: '+familyEvidence:'',relevant(['family','care','basic'])?'생활장면 근거: '+relevant(['family','care','basic']):''].filter(Boolean).join(' / ')||'가족·돌봄·생활환경의 구체적 장면은 추가 확인이 필요합니다. 가족형태·경제형편만으로 방임을 추정하지 않습니다.'},
  {title:'학습·출결·교우·정서·건강',text:relevant(['attendance','learning','peer','peerConflict','emotion','behavior','support'])||'관련 문항의 응답과 실제 생활 장면·빈도·기간을 대조해야 합니다. 진단·원인을 자동 추정하지 않습니다.'},
