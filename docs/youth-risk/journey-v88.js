@@ -133,7 +133,8 @@ function resultViews(a){
     판정 근거 띠는 결론을 내리는 04 통합사정 맨 위 한 곳에만 둔다. 다른 단계에서는 상단의 판정 한 줄(flow.js verdict)이 같은 값을 보여 준다. */
  const strip=resultTab==='integrated'?decisionStrip():'';
  const note='<p class="j88-view-note"><b>판정 근거</b> · 결론이 어떤 순서로 정해졌는지입니다. 칸을 누르면 기준 → 이 사례 → 결과가 펼쳐집니다. CORE 원점수와 공식 안전판정은 어느 단계에서도 바뀌지 않습니다.</p>';
- return (strip?'<div class="j88-basis" id="j88-basis">'+note+strip+'</div>':'')
+ /* 2026-12-17 판정 한 줄(지훈 결정): 여섯 칸 판정 근거는 접어 두고, 결론 카드의 '근거' 버튼이나 이 줄을 눌러 편다. 인쇄는 따로 펼친 띠를 쓴다. */
+ return (strip?'<details class="j88-basis j88-basis-fold" id="j88-basis"><summary><b>판정 근거</b><span>여섯 가지 기준이 이 결론을 낸 순서</span><small>펼쳐 보기</small></summary>'+note+strip+'</details>':'')
  +(resultTab==='score'?resultScorePage(a):resultTab==='narrative'?resultNarrativePage(a):resultIntegratedPage(a))
  +nextTab(resultTab);
 }

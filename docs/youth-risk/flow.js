@@ -20,11 +20,15 @@ function frame(kind,path,p){const f=document.createElement('iframe');f.title=kin
 function hasNarrative(){return Boolean(payload&&typeof payload.caseContext==='string'&&payload.caseContext.trim())}
 /* 2026-12-16 7단계 개편: 모든 결과 단계 맨 위에 판정 한 줄만 둔다. 자세한 판정 근거는 04 통합사정 한 곳에만 있다. */
 function verdict(){let v=$('oyVerdict');if(!v){v=document.createElement('div');v.id='oyVerdict';v.className='oy-verdict';v.setAttribute('role','note');const st=document.querySelector('#assessmentFlow .lu-stage')||$('flowStatus');if(st&&typeof st.after==='function')st.after(v);}
- if(!ready||stage===1||!payload||stage===2&&view==='result'&&rtab==='integrated'){v.hidden=true;return}let c=null;try{c=window.OYDecision&&window.OYDecision.forPayload(currentPayload()).cells}catch(_){c=null}if(!c){v.hidden=true;return}
+ if(!ready||stage===1||!payload||stage===2&&view==='result'&&rtab==='integrated'){v.hidden=true;return}let R=null;try{R=window.OYDecision&&window.OYDecision.forPayload(currentPayload())}catch(_){R=null}if(!R||!R.cells){v.hidden=true;return}
  const esc=t=>String(t??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]);
- /* 2026-12-16 판정 줄 강조: 문구는 그대로 두고, 판정 칸마다 이름을 붙이고 가장 높은 위험 색(위기·확인·안정)을 줄 전체에 입힌다. */
- const cells=[c[0],c[2],c[3]],tone=cells.some(x=>x&&x.tone==='risk')?'risk':cells.some(x=>x&&x.tone==='check')?'check':'ok';
- v.hidden=false;v.setAttribute('data-tone',tone);v.setAttribute('aria-label','판정 요약');v.innerHTML='<span class="oy-verdict-k"><i aria-hidden="true">'+(tone==='ok'?'✓':'!')+'</i>판정</span><dl class="oy-verdict-cells">'+cells.map(x=>{const t=x.k==='tier'&&/^(\d)단계/.exec(String(x.value||''));return '<div class="oy-verdict-cell" data-k="'+esc(x.k)+'" data-tone="'+esc(x.tone||'data')+'"'+(t?' data-tier="'+t[1]+'"':'')+'><dt>'+esc(x.name)+'</dt><dd>'+esc(x.value)+'</dd>'+(t?'<span class="oy-verdict-meter" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<i'+(i<=+t[1]?' class="on"':'')+'></i>').join('')+'</span>':'')+'</div>'}).join('')+'</dl>'+(stage===2&&view==='result'&&rtab==='integrated'?'':'<button type="button" class="oy-verdict-go" data-oy-verdict-go>판정 근거 · 04 통합사정 →</button>');
+ /* 2026-12-17 판정 한 줄(지훈 결정): 안전·지원 우선순위·개입 수준 세 칸을 늘어놓지 않고, 같은 값으로 "먼저 할 일 → 개입 수준" 한 문장과 단계 막대만 보인다.
+    여섯 가지 판정 근거(안전·CORE·우선순위·개입 수준·통합사례관리·진행체계)는 04 통합사정에서 펼쳐 본다. 값은 OYDecision이 그대로 낸다. */
+ let H=null;try{H=window.OYDecision.headline(R)}catch(_){H=null}
+ if(!H){v.hidden=true;return}
+ const tone=H.tone,t=H.tier;
+ v.hidden=false;v.setAttribute('data-tone',tone);v.setAttribute('aria-label','판정 요약');v.innerHTML='<span class="oy-verdict-k"><i aria-hidden="true">'+(tone==='ok'?'✓':'!')+'</i>판정</span><dl class="oy-verdict-cells"><div class="oy-verdict-cell oy-verdict-one" data-k="headline" data-tone="'+esc(tone)+'"'+(t?' data-tier="'+t+'"':'')+'><dt>결론</dt><dd>'+esc(H.text)+'</dd><span class="oy-verdict-sub">'+esc(H.sub)+'</span>'+(t?'<span class="oy-verdict-meter" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<i'+(i<=t?' class="on"':'')+'></i>').join('')+'</span>':'')+'</div></dl>'
++(stage===2&&view==='result'&&rtab==='integrated'?'':'<button type="button" class="oy-verdict-go" data-oy-verdict-go>판정 근거 · 04 통합사정 →</button>');
  const g=v.querySelector('[data-oy-verdict-go]');if(g)g.onclick=()=>{view='result';rtab='integrated';show(2,{scrollToStep:true});};}
 /* 단계 머리 한 줄: 이 단계가 하는 일과 앞뒤 단계를 같은 문장 틀로 잇는다(2026-12-16 통일). */
 function stepLead(){let el=$('oyStepLead');if(!el){el=document.createElement('p');el.id='oyStepLead';}if($('stepTitle').nextElementSibling!==el&&typeof $('stepTitle').after==='function')$('stepTitle').after(el);
