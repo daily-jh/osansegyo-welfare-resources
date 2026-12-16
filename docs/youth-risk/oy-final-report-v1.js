@@ -57,7 +57,10 @@ function model(p,opt){
     und='척도 응답에서는 두드러진 어려움이 적지만, '+why+' 때문에 지원 우선순위가 '+(R.tier?R.tier+'단계':'아직 미확정')+'입니다. 점수가 낮다고 안전하다고 보지 않고, 학생의 현재 상황부터 직접 확인합니다.';
   }
   const story=inc&&I.narrative&&I.narrative.story||'';const qm=story?story.match(/“([^”]+)”\s*\(([^)]+)\)/):null;
-  const lead=orgShort(R.lead),seen=new Set([lead]),parts=[],cands=[],res=resources(p);
+  // 2026-12-16: "정신건강복지센터, 학교 Wee·복지관 협력"처럼 협력 기관이 붙은 주관 문구는 주관과 협력을 나눠 씁니다("…협력 주관" 방지).
+  const leadRaw=orgShort(R.lead),lm=String(leadRaw).match(/^([^,]+),\s*(.+?)\s*협력$/);
+  const lead=lm?lm[1].trim():leadRaw,seen=new Set([lead]),parts=[],cands=[],res=resources(p);
+  if(lm)lm[2].split('·').map(x=>x.trim()).filter(Boolean).forEach(s=>{if(!seen.has(s)){seen.add(s);parts.push(s)}});
   (I.partners||d.casework.partners||[]).forEach(x=>{const s=orgShort(x);if(!seen.has(s)){seen.add(s);parts.push(s)}});
   res.forEach(r=>{const s=orgShort(r.name);if(lead==='복지관'&&/복지관$/.test(s))return;if(!seen.has(s)&&cands.length<3){seen.add(s);cands.push({s,svc:r.service})}});
   const pats=[...((d.patterns&&d.patterns.active)||[]).map(x=>({name:x.name})),...(inc?(I.newPatterns||[]).map(x=>({name:x.name})):[])];
@@ -66,13 +69,17 @@ function model(p,opt){
   const tier=R.tier;
   return {R,inc,hasNarr,urgent,tone:urgent?'r':R.agenda.length?'q':'',tier,tierName:tier?NAMES[tier-1]+(R.five&&R.five.provisional?' (잠정)':''):'단계 미확정',tierWhy:cell('tier').why,
     path:R.pathway,safety:cell('safety'),sel:cell('select'),cells:R.cells,level:R.levelOpen?{...R.level,name:'개입 수준 미확정 · 잠정 '+R.level.name}:(R.level||{}),lead,parts,cands,resources:res,
-    keys:(I.keys||d.summary.keys||[]).slice(0,3).map(t=>({t,v:scoreOf(t)})),
+    // 2026-12-16: 패턴에서 고른 어려움만 쓰면 3점 안전·강요 문항이 빠졌습니다. 안전 문항, 높은 점수 순으로 세 개를 고릅니다(판정 불변).
+    keys:(()=>{const SAFE=[1,2,7,25],its=(d.items||[]).filter(x=>typeof x.value==='number'&&x.value>=2);
+      const nOf=t=>{const x=(d.items||[]).find(y=>y.topic===t);return x?x.n:0};
+      const pool=[...new Set([...(I.keys||d.summary.keys||[]),...its.map(x=>x.topic)])].map((t,i)=>({t,v:scoreOf(t),i,s:SAFE.includes(nOf(t))}));
+      return pool.sort((a,b)=>Number(b.s&&!!b.v)-Number(a.s&&!!a.v)||(b.v==null?2:b.v)-(a.v==null?2:a.v)||a.i-b.i).slice(0,3).map(({t,v})=>({t,v}));})(),
     und,quote:qm?{t:qm[1],src:qm[2]}:null,strengths,wishes:inc?(I.wishes||[]):[],
     pat:pats[0]||null,code:d.code,first:I.first||d.summary.first||'',total:d.summary.total,
     stops:(I.plan||[]).slice(0,3).map(ph=>({h:ph.phase,rows:ph.rows||[]})).concat([{h:'재평가',rows:[{what:(R.level&&R.level.review)||'3개월마다 재사정',who:''}]}]),
     goals:(I.goals||[]).slice(0,3).map(g=>({topic:g.topic,now:scoreOf(g.topic),target:tgt(g),measure:String(g.measure||'').replace(' 등 일상 지표를 학생과 함께 정해','')})),
     agenda:R.agenda.filter(a=>!(urgent&&a.k==='safety')),meet:(I.agenda||[]).filter(a=>!/다음 점검일/.test(a)).slice(0,4),questions:(I.questions||[]).slice(0,3),
-    ladder:OD().ladders(R,false).select,profile:d.profile||[],immediate:I.immediate||'',critical:((d.critical&&d.critical.list)||[]).filter(x=>x.kind==='안전'),
+    ladder:OD().ladders(R,false).select,profile:d.profile||[],immediate:I.immediate||'',critical:((d.critical&&d.critical.list)||[]).filter(x=>x.kind==='안전'||(x.kind==='우선'&&x.n===4)),
     leadText:I.leadText||d.casework.leadText||'',adjust:inc?(I.adjust||''):'',family:I.family||'',gaps:inc&&I.narrative&&I.narrative.gaps||[],
     grade:d.grade||null,links:links(p,R),revision:p.flowRevision||'',date:opt.date||today(),opinion:String(opt.opinion||'').trim().slice(0,OP_MAX),
     ver:((R.versions||[]).find(v=>v[0]==='판정 사슬')||[])[1]||OD().VERSION};
@@ -140,7 +147,7 @@ const keyLi=k=>'<li>'+dots(k.v)+'<span><b>'+esc(k.t)+'</b>'+(k.v?'':' <span clas
 const alertHtml=k=>k.urgent?'<p class="alert"><b>오늘 할 일</b>'+esc(k.immediate||'')+k.critical.map(x=>' · '+esc(x.n+'번 '+x.topic+': '+x.action)).join('')+'</p>':'';
 const agendaHtml=k=>k.agenda.length?'<p class="qnote">'+k.agenda.map(a=>esc(a.t)).join(' ')+'</p>':'';
 const selMarks=k=>k.ladder.map(r=>{const m=/미충족/.test(r[2])?'–':/충족|공동|일치/.test(r[2])?'✓':/검토|확인|결정/.test(r[2])?'?':'–';return '<li><b>'+m+'</b>&nbsp;'+esc(String(r[0]).split(' · ')[0].replace(/\s*\(.*\)/,''))+': '+esc(r[1])+'</li>'}).join('');
-const signHtml=k=>'<div class="sign"><div>작성자</div><div>검토자</div><div>사례회의일</div><div>다음 점검일</div></div><p class="fine">25문항 응답'+(k.inc?'과 서술기록':'')+'을 OY-RALS 규칙으로 정리한 실무 참고자료이며 진단·학대 판정·위험 예측·서비스 자격 결정이 아닙니다. 공식 판정은 CORE, 지원 우선순위 5단계는 검증 전 개발지표입니다.'+(k.hasNarr&&!k.inc?' 서술 원문은 넣지 않았고 판정은 화면과 같습니다.':'')+' 판정 사슬 '+esc(k.ver)+'. 시험 운영판(2026년 12월 중순 정식 운영 예정)으로 결과값·항목이 바뀔 수 있습니다.</p>';
+const signHtml=k=>'<div class="sign"><div>작성자</div><div>검토자</div><div>사례회의일</div><div>다음 점검일</div></div><p class="fine">25문항 응답'+(k.inc?'과 서술기록':'')+'을 OY-RALS 규칙으로 정리한 실무 참고자료이며 진단·학대 판정·위험 예측·서비스 자격 결정이 아닙니다. 공식 판정은 CORE, 지원 우선순위 5단계는 검증 전 개발지표입니다.'+(k.hasNarr&&!k.inc?' 서술 원문은 넣지 않았고 판정은 화면과 같습니다.':'')+' 판정 사슬 '+esc(k.ver)+'. 시험 운영판으로 결과값·항목이 바뀔 수 있습니다.</p>';
 const goalTable=k=>k.goals.length?'<div class="tw"><table><thead><tr><th>주제</th><th>지금</th><th>다음 재평가까지</th><th>점검</th></tr></thead><tbody>'+k.goals.map(g=>'<tr><td><b>'+esc(g.topic)+'</b></td><td class="nw">'+(g.now?dots(g.now)+g.now+'점':'서술')+'</td><td>'+esc(g.target)+'</td><td>'+esc(g.measure)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="sm mut">2점 이상 영역이 없어 목표는 첫 만남에서 학생과 정합니다.</p>';
 
 function page1(k){
@@ -176,7 +183,7 @@ function extras(k){
   X.push(['rhythm','<h3 class="xh">접촉·회의·재사정 주기</h3><ul class="xrow"><li><b>접촉</b>'+esc(k.level.contact||'—')+'</li><li><b>회의</b>'+esc(k.level.meeting||'—')+'</li><li><b>재사정</b>'+esc(k.level.review||'—')+'</li></ul>']);
   if(k.resources.length)X.push(['res','<h3 class="xh">연계 자원 후보 <span>05 지역자원연계와 같은 순위 · 접수 조건은 기관에 확인</span></h3><div class="tw"><table><thead><tr><th>영역</th><th>기관</th><th>서비스</th><th>확인할 것</th></tr></thead><tbody>'+k.resources.slice(0,5).map(r=>'<tr'+(r.role==='osan-ref'?' class="region-ref"':'')+'><td>'+esc(r.domain)+'</td><td>'+(r.tag?'<span class="region-tag '+esc(r.role)+'">'+esc(r.tag)+'</span>':'')+'<b>'+esc(orgShort(r.name))+'</b></td><td>'+esc(r.service)+'</td><td>'+esc(r.cond)+(r.checked?'<br><small>'+esc(r.checked)+'</small>':'')+'</td></tr>').join('')+'</tbody></table></div>'+(k.resources.notice?'<p class="region-notice" role="note">'+esc(k.resources.notice)+'</p>':'')+srcNote(k.resources)]);
   const lk=k.links||{};
-  if(lk.school)X.push(['links','<h3 class="xh">학교 지원 연결 <span>04 교육지원청과 같은 값 · 판정 불변</span></h3><ul class="xcols">'+
+  if(lk.school)X.push(['links','<h3 class="xh">학교 지원 연결 <span>06 교육지원청과 같은 값 · 판정 불변</span></h3><ul class="xcols">'+
     (lk.school?'<li><b>학맞통 연계 '+lk.school.layer+'층</b> '+esc(lk.school.head)+(lk.school.reasons.length?' · 센터 요청 사유: '+esc(lk.school.reasons.join(', ')):'')+'</li>':'')+'</ul>']);
   if(k.inc&&k.gaps.length)X.push(['gaps','<h3 class="xh">기록 보완할 것</h3><ul class="xcols">'+k.gaps.slice(0,4).map(g=>'<li><b>'+esc(g.topic)+'</b> '+esc(g.text)+'</li>').join('')+'</ul>']);
   if(k.questions.length>2)X.push(['moreq','<h3 class="xh">추가로 물어볼 것</h3><ul>'+k.questions.slice(2).map(q=>'<li>'+esc(q.q)+(q.about?' <span class="mut">('+esc(q.about)+')</span>':'')+'</li>').join('')+'</ul>']);
@@ -238,9 +245,9 @@ function text(p,opt){
   if(k.grade){L.push('','[학년으로 읽기 · 판정 불변] '+k.grade.label+' · '+k.grade.band,k.grade.summary);if(k.grade.transition)L.push(k.grade.transition);k.grade.readings.forEach(x=>L.push('- '+x.domain+': '+x.text));L.push('근거: '+k.grade.sources.map(s=>'['+s.id+'] '+s.short).join(' · '));}
   if(k.resources.length){L.push('','[연계 자원 후보 · 접수 조건은 기관에 확인]');if(k.resources.notice)L.push(k.resources.notice);k.resources.forEach(r=>L.push('- '+r.domain+' · '+r.name+(r.tag?' ['+r.tag+']':'')+' · '+r.service+(r.cond?' · '+r.cond:'')+(r.checked?' · '+r.checked:'')));L.push(srcText(k.resources));}
   const lk=k.links||{};
-  if(lk.school)L.push('','[학맞통 연계 · 04 교육지원청과 같음] '+lk.school.layer+'층 · '+lk.school.head+(lk.school.reasons.length?' · 센터 요청 사유: '+lk.school.reasons.join(', '):''));
+  if(lk.school)L.push('','[학맞통 연계 · 06 교육지원청과 같음] '+lk.school.layer+'층 · '+lk.school.head+(lk.school.reasons.length?' · 센터 요청 사유: '+lk.school.reasons.join(', '):''));
   if(k.opinion)L.push('','[실무자 의견]',k.opinion);
-  L.push('','25문항 응답'+(k.inc?'과 서술기록':'')+'을 OY-RALS 규칙으로 정리한 실무 참고자료이며 진단·학대 판정·위험 예측·서비스 자격 결정이 아닙니다. 공식 판정은 CORE, 지원 우선순위 5단계는 검증 전 개발지표입니다.'+(k.hasNarr&&!k.inc?' 서술 원문은 넣지 않았고 판정은 화면과 같습니다.':'')+' 시험 운영판(2026년 12월 중순 정식 운영 예정)으로 결과값·항목이 바뀔 수 있습니다.');
+  L.push('','25문항 응답'+(k.inc?'과 서술기록':'')+'을 OY-RALS 규칙으로 정리한 실무 참고자료이며 진단·학대 판정·위험 예측·서비스 자격 결정이 아닙니다. 공식 판정은 CORE, 지원 우선순위 5단계는 검증 전 개발지표입니다.'+(k.hasNarr&&!k.inc?' 서술 원문은 넣지 않았고 판정은 화면과 같습니다.':'')+' 시험 운영판으로 결과값·항목이 바뀔 수 있습니다.');
   return L.join('\n');
 }
 

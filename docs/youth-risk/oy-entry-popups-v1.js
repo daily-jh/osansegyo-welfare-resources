@@ -1,7 +1,7 @@
 /* © 2026 오산세교종합사회복지관 김지훈 팀장. All rights reserved. */
 /* OY-RALS 첫 화면 창(팝업) — 2026-11-12
    첫 화면에서 평가 시작까지 길이를 줄이려고, 읽어 두면 되는 안내는 누를 때만 창으로 보여 준다.
-   · 5단계 활용 방법: #howItWorks 카드의 글을 그대로 옮겨 보여 준다(문구를 두 곳에서 따로 관리하지 않음).
+   · 7단계 활용 방법: #howItWorks 카드의 글을 그대로 옮겨 보여 준다(문구를 두 곳에서 따로 관리하지 않음).
    · 긴급 전화: 평가를 기다리지 않고 바로 걸 수 있는 번호.
    판정·점수·단계 이동 로직은 건드리지 않는다. 대상자 정보는 다루지 않는다. */
 (function(root){'use strict';
@@ -21,7 +21,7 @@ function dialog(doc,id,kicker,title,body){let d=doc.getElementById(id);
 function open(d,opener){d._opener=opener||null;if(typeof d.showModal==='function'){if(!d.open)d.showModal()}else d.setAttribute('open','')}
 function init(doc){
  const how=doc.querySelector('[data-oy-how]'),steps=doc.getElementById('howItWorks'),cap=doc.querySelector('#welcome .welcome-caption');
- const showHow=opener=>open(dialog(doc,'oyHowPop','HOW IT WORKS','5단계 활용 방법',stepsHTML(doc)+(cap?'<p class="oy-pop-note">'+esc(cap.textContent)+'</p>':'')),opener);
+ const showHow=opener=>open(dialog(doc,'oyHowPop','HOW IT WORKS','7단계 활용 방법',stepsHTML(doc)+(cap?'<p class="oy-pop-note">'+esc(cap.textContent)+'</p>':'')),opener);
  if(how&&steps)how.addEventListener('click',e=>{e.preventDefault();showHow(how)});
  if(steps){steps.classList.add('oy-steps-strip');steps.querySelectorAll('article').forEach(a=>{a.setAttribute('role','button');a.setAttribute('tabindex','0');a.setAttribute('aria-haspopup','dialog');
    a.addEventListener('click',()=>showHow(a));a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showHow(a)}})})}
