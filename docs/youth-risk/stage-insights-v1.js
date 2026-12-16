@@ -176,11 +176,11 @@ function mapViz(a,x){
 }
 function caseViz(a,x){
  const top=x.domainRows.filter(d=>d.raw>0).sort((b,c)=>c.normalized-b.normalized).slice(0,4);
- const rows=a.plans.slice(0,3).map((p,i)=>[String(i+1),p.title,(p.evidence||[]).slice(0,3).join(' · ')||'기록 문맥',p.when||'초기 개입',p.outcome||'생활 변화 추적']);
  return '<div class="oy-viz-panel"><h2>사례개념화·개입계획 · 실행 구조</h2><div class="oy-viz-path"><div>01 안전·사정</div><span>→</span><div>02 학교·학맞통 협의</div><span>→</span><div>03 복지관·전문기관 개입</div><span>→</span><div>04 재사정·종결</div></div>'+
  '<div class="oy-viz-split"><article><h3>사정 우선영역</h3>'+top.map(d=>bar(d.name,d.normalized)).join('')+'</article><article><h3>담당 체계 · 역할 분담</h3>'+
  cells(['실행주체','핵심 업무'],[['담임·학교','안전·출결·학습·교내 조정'],['교육복지','학생맞춤통합지원 및 교내외 의뢰 조정'],['사회복지관','가구·돌봄·생활환경 사정, 서비스 계획·점검'],['전문기관','해당 영역 전문지원 및 후속 개입']])+'</article></div>'+
- '<h3>추천 실행계획 · 근거 연동</h3>'+(rows.length?cells(['우선순위','개입 과제','근거','시점','성과지표'],rows)+(a.plans.length>3?'<p class="oy-viz-note">먼저 시작할 3건만 보입니다. 나머지 '+(a.plans.length-3)+'건은 서비스계획에서 펼쳐 볼 수 있습니다.</p>':''):'<p>현재 점수에서 자동으로 생성된 실행과제는 없습니다.</p>')+'</div>';
+ // 2026-12-17: 실행과제 표는 같은 화면 아래 '지원과제·현재 근거' 표(6건, 교사·사회복지사 실행 포함)와 겹쳐 뺐습니다.
+ '</div>';
 }
 function researchViz(){
  // 04 is the ask-panel collection: quick answers from the report first, then the practitioner's own AI by copy and paste.

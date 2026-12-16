@@ -141,7 +141,8 @@ function understanding(values,c,cd,patterns,str,crit){
  if(patterns[0])s.push(patterns[0].loop.split(/(?<=다\.)\s/)[0]);
  if(patterns[1])s.push('동시에 '+patterns[1].name.replace(/ 패턴$/,'')+' 흐름도 함께 나타납니다. '+patterns[1].loop.split(/(?<=다\.)\s/)[0]);
  const safety=crit.list.filter(x=>x.kind==='안전');
- if(safety.length)s.push(josa(safety.map(x=>x.topic).join(', '),'이','가')+' 응답되어 모든 지원에 앞서 현재 안전을 먼저 확인합니다.');
+ // 2026-12-17: 앞 패턴 문장이 이미 안전 확인을 말했으면 같은 말을 다시 쓰지 않습니다(바로 뒤 '가장 먼저 할 일'이 안전 면담을 다시 짚음).
+ if(safety.length&&!s.slice(1).some(t=>/안전 확인|현재 안전/.test(t)))s.push(josa(safety.map(x=>x.topic).join(', '),'이','가')+' 응답되어 모든 지원에 앞서 현재 안전을 먼저 확인합니다.');
  if(str.length)s.push(josa(str.length>1?josa(str[0].label,'과','와')+' '+str[1].label:str[0].label,'은','는')+' 이번 응답에서 어려움이 보고되지 않아, 면담에서 확인되면 지원을 시작할 발판이 됩니다.');
  // 2026-12-16: 두 패턴의 첫 개입이 같은 안전 면담이면 한 번만 씁니다.
  const firsts=[];patterns.slice(0,2).forEach(p=>{const f=p.first;if(!firsts.some(g=>g===f||(/안전 면담/.test(g)&&/안전 면담/.test(f))))firsts.push(f)});
@@ -363,7 +364,7 @@ function linkMap(S){
  // Same ramp as the radar bands: 주의 = 2구간, 상승 = 3구간, 현저 = 4구간.
  const fill=p=>p>=4?'#8a1c1c':p===3?'#c42b2b':p===2?'#e07068':'#ffffff',ink=p=>p>=3?'#ffffff':'#16273a';
  const groups={};S.edges.forEach(e=>{const k=Math.min(e.a,e.b)+'-'+Math.max(e.a,e.b);(groups[k]=groups[k]||[]).push(e.p.name)});
- let s='<svg viewBox="0 0 '+W+' '+H+'" class="odi-mapsvg" role="img" aria-label="'+esc('생활 주제 연결 지도: '+(S.edges.length?S.edges.map(e=>S.T[e.a].title+'와 '+S.T[e.b].title+'이 '+e.p.name+'으로 이어짐').join(', '):'두 주제에 걸친 패턴 없음'))+'">';
+ let s='<svg viewBox="0 0 '+W+' '+H+'" class="odi-mapsvg" role="img" aria-label="'+esc('생활 주제 연결 지도: '+(S.edges.length?S.edges.map(e=>josa(S.T[e.a].title,'과','와')+' '+josa(S.T[e.b].title,'이','가')+' '+josa(e.p.name,'으로','로')+' 이어짐').join(', '):'두 주제에 걸친 패턴 없음'))+'">';
  Object.keys(groups).forEach(k=>{const ab=k.split('-'),a=+ab[0],b=+ab[1],names=groups[k],p1=pos[a],p2=pos[b];
   s+='<g><title>'+esc(names.join(' · '))+'</title><line x1="'+p1[0]+'" y1="'+p1[1]+'" x2="'+p2[0]+'" y2="'+p2[1]+'" stroke="#1765bd" stroke-opacity=".5" stroke-width="'+(2+names.length*2.5)+'" stroke-linecap="round"/>'
    +(names.length>1?'<circle cx="'+(p1[0]+p2[0])/2+'" cy="'+(p1[1]+p2[1])/2+'" r="11" fill="#fff" stroke="#1765bd"/><text x="'+(p1[0]+p2[0])/2+'" y="'+((p1[1]+p2[1])/2+4.5)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1765bd">'+names.length+'</text>':'')+'</g>';});

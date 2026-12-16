@@ -271,7 +271,7 @@ function mountStage(e){
   cur=st.payload;
   if(area.dataset.ofrKey===key){renderPages(area);return;}area.dataset.ofrKey=key;
   const hasNarr=!!String(cur.caseContext||'').trim();if(!hasNarr)incNarr=false;
-  area.innerHTML='<div class="ofr-head"><span class="ofr-eyebrow">07 최종 보고서 · 한 사례를 A4 2쪽으로</span><p>판정·해석·연계·계획을 앞 화면과 같은 값으로 모았습니다. 화면에 보이는 쪽이 그대로 인쇄됩니다.</p></div>'+
+  area.innerHTML='<div class="ofr-head"><p>판정·해석·연계·계획을 앞 화면과 같은 값으로 모았습니다. 화면에 보이는 쪽이 그대로 인쇄됩니다.</p></div>'+
    '<div class="ofr-bar"><span class="ofr-bt">A4 2쪽 · 인쇄 미리보기</span><label class="ofr-chk"><input type="checkbox" data-ofr-inc'+(incNarr?' checked':'')+(hasNarr?'':' disabled')+'>서술기록 포함 '+(hasNarr?'(기본 제외)':'(입력 없음)')+'</label><span class="ofr-bb"><button type="button" class="ofr-primary" data-ofr-print>인쇄 · PDF 저장</button><button type="button" data-ofr-copy>TXT 복사</button></span><span class="ofr-status" role="status" data-ofr-status></span></div>'+
    '<div class="ofr-op"><label for="ofrOpinion"><b>실무자 의견</b> <small>쓰면 보고서에 바로 들어갑니다 · 판정은 바뀌지 않습니다</small></label><textarea id="ofrOpinion" maxlength="'+OP_MAX+'" rows="4" placeholder="사례회의·면담에서 판단한 내용, 학생과 보호자의 반응, 담당자 간 약속 등을 씁니다. 이름·연락처 같은 식별정보는 쓰지 않습니다."></textarea><span class="ofr-count" data-ofr-count></span></div>'+
    '<div data-ofr-pages class="ofr-pages"></div>';
