@@ -30,8 +30,10 @@ async function run(browser,w,h,tag){
  await shape.waitFor({state:'attached',timeout:15000});
  const lens=page.locator('#journey88 .odi-page-lens').first();
  await lens.waitFor({state:'attached',timeout:15000});
- const dots=page.locator('#journey88 .odi-dots [role="tab"], #journey88 .odi-dots button');
- const idx=await page.evaluate(()=>{const ps=[...document.querySelectorAll('#journey88 .odi-pagetrack > .odi-page')];return ps.findIndex(p=>p.classList.contains('odi-page-lens'))});
+ // 해석지는 한 번에 한 장만 보이므로, 이 장이 들어 있는 해석지의 넘김 점으로 장을 옮긴다.
+ const art=page.locator('#journey88 article.oy-deep-report').filter({has:page.locator('.odi-page-lens')}).first();
+ const dots=art.locator('.odi-dots [role="tab"]');
+ const idx=await art.evaluate(a=>[...a.querySelectorAll(':scope > .odi-pagetrack > .odi-page')].findIndex(p=>p.classList.contains('odi-page-lens')));
  if(await dots.count()>idx&&idx>=0){await dots.nth(idx).click().catch(()=>{});await page.waitForTimeout(700)}
  await lens.scrollIntoViewIfNeeded();await page.waitForTimeout(300);
  const btns=lens.locator('a.oxl-ref');
@@ -45,6 +47,9 @@ async function run(browser,w,h,tag){
  for(const want of ['임상심리','사례관리','가족복지','관련법','아동발달','관점 수렴','해석의 한계'])assert.ok(txt.includes(want),tag+' 02 '+want);
  assert.ok(!/\d+번|\d점/.test(txt),tag+' 02 본문에 번호·점수 없음');
  await lens.screenshot({path:path.join(out,tag+'-02-다관점교차해석.png')});
+ // 점수 프로파일 해석은 첫 장에 있으므로 첫 장으로 돌아가서 찍는다.
+ if(await dots.count()>0){await dots.nth(0).click().catch(()=>{});await page.waitForTimeout(700)}
+ await shape.waitFor({state:'visible',timeout:10000});
  await shape.scrollIntoViewIfNeeded();await shape.screenshot({path:path.join(out,tag+'-02-점수프로파일해석.png')});
 
  // 04 통합사정: 교차검토 해석과 요약.
