@@ -256,10 +256,10 @@ function deck(m){
 const goBtn=(tab,no,name)=>'<button type="button" class="oy1-go" data-oy1-go="'+tab+'">자세히 · '+no+' '+esc(name)+' <span aria-hidden="true">'+(tab==='integrated'?'↓':'→')+'</span></button>';
 /* 06 칸에서 그 역할이 이어서 볼 상단 메뉴로 간다(담임교사는 지역자원연계, 학교 쪽은 학교·교육지원청, 기관은 복지관·기관 탭). */
 const ROLE_STEP={teacher:['2','05 지역자원연계'],edu:['6','06 학교 개입방안'],team:['8','06 교육지원청 개입방안'],cwc:['3','06 기관 개입방안'],child:['3','06 기관 개입방안'],admin:['3','06 기관 개입방안']};
-/* 보는 방법: 결론(01·02) → 근거(03·04·05) → 실행(06). 칸 번호는 「자세히 보기」 탭 번호와 같다. */
-const HOW='<div class="oy1-how"><b class="oy1-how-k">보는 방법</b><ol><li><span>결론</span>안전 확인 · 지원 우선순위</li><li><span>근거</span>02 척도분석 · 03 서술기록 분석 → 통합 사정</li><li><span>실행</span>06 기관별 개입방안 · 역할별 할 일</li></ol><p>근거 칸의 「자세히」를 누르면 해당 단계로 이동하고, 통합 사정의 자세한 내용은 이 아래 판정 근거와 의견서에 이어집니다.</p></div>';
+/* 보는 방법: 결론 → 근거(02 척도분석 · 03 서술기록 분석) → 실행(06). 서술기록이 없으면 03은 건너뛴다(2026-12-16). */
+const HOW=narr=>'<div class="oy1-how"><b class="oy1-how-k">보는 방법</b><ol><li><span>결론</span>안전 확인 · 지원 우선순위</li><li><span>근거</span>'+(narr?'02 척도분석 · 03 서술기록 분석':'02 척도분석 (서술기록 없음)')+' → 통합사정</li><li><span>실행</span>06 기관별 개입방안 · 역할별 할 일</li></ol><p>근거 칸의 「자세히」를 누르면 해당 단계로 이동하고, 통합사정의 자세한 내용은 이 아래 판정 근거와 의견서에 이어집니다.</p></div>';
 /* 자세히 보기는 한 장 아래 끝에 걸친 띠 버튼 + 아래 화살표(지훈 2026-10-29). */
-const bandHtml=on=>on?'<span class="oy1-band-t">자세히 보기 접기</span><span class="oy1-band-a" aria-hidden="true">▲</span>':'<span class="oy1-band-t">자세히 보기</span><small>03 척도 해석 · 04 서술기록 분석 · 05 통합 사정의견</small><span class="oy1-band-a" aria-hidden="true">▼</span>';
+const bandHtml=on=>on?'<span class="oy1-band-t">자세히 보기 접기</span><span class="oy1-band-a" aria-hidden="true">▲</span>':'<span class="oy1-band-t">자세히 보기</span><small>02 척도분석 · 03 서술기록 분석 · 04 통합사정</small><span class="oy1-band-a" aria-hidden="true">▼</span>';
 const dutyTitle=m=>m.scope?(m.role==='teacher'?'교사':m.scope.name)+' 역할 및 지원사항':'역할 및 지원사항';
 function html(m,mode){
   const k=m.k,sc=m.scope,res=mode==='result',role=mode==='role';
@@ -271,14 +271,14 @@ function html(m,mode){
    '<div class="oy1-head"><h3 id="oy1Title">'+(role?esc(dutyTitle(m)):'핵심 결과 요약')+'</h3><p class="oy1-deck">'+esc(role?'04 통합사정의 결론을 바탕으로 이 역할이 이번 주에 할 일과 현장에서 살필 점입니다.':deck(m))+'</p>'+
    (res?'':'<p class="oy1-role">'+(sc?esc(sc.name)+' 관점으로 열었습니다. 다른 역할을 누르면 바로 그 관점으로 바뀌며, 판정은 그대로이고 역할별 할 일과 현장 노트만 바뀝니다.':'역할을 누르면 그 실무자 관점으로 다음 할 일이 맞춰집니다')+'</p>')+'</div>'+
    (res?'':'<div class="oy1-pick'+(sc?'':' oy1-pick-open')+'" role="group" aria-label="실무자 관점 바꾸기">'+roles.map(r=>'<button type="button" data-oy-role="'+r+'" aria-pressed="'+(m.role===r)+'">'+esc(SCOPE[r].name)+'</button>').join('')+'</div>')+
-   (role?'':HOW)+
+   (role?'':HOW(m.narr&&m.narr.present))+
    '<div class="oy1-grid">'+
    (role?'':'<section class="oy1-q oy1-'+m.safetyTone+'" data-oy1-card="1"><h4><i></i><em>결론</em>안전 확인 결과</h4><p class="oy1-v">'+esc(k.safety.value)+'</p><p class="oy1-why">'+esc(safetyWhy(m))+'</p>'+(m.narrNote?'<p class="oy1-narr">'+esc(m.narrNote)+'</p>':'')+(m.mismatchNote?'<p class="oy1-narr">'+esc(m.mismatchNote)+'</p>':'')+
     (m.safetyTone==='c'?'<p class="oy1-callc">'+esc(((k.R.safetyOpen||[]).length&&!(k.R.narrSafety||[]).length&&!(k.R.pending||[]).length?'모르는 안전 문항은 안전하다고 보지 않습니다.':'확인하기 전에는 안전하다고 보지 않습니다.')+' 오늘 직접 확인해 주세요.')+'</p>':'')+(k.urgent||(m.tier||0)>=5?'<p class="oy1-call">급하면 <b>112</b> · 청소년상담 <b>1388</b> · 자살예방 <b>109</b></p>':'')+(m.contacts&&m.contacts.length?contactsHtml(m.contacts):'')+'</section>'+
    '<section class="oy1-q" data-oy1-card="2"><h4><i></i><em>결론</em>지원 우선순위</h4><p class="oy1-v">'+esc(m.tier?m.tier+'단계 '+m.tierName:m.tierName)+'</p>'+tierBar+'<p class="oy1-why">'+esc(m.tier?m.tierWhy:'모르는 문항을 확인하기 전에는 단계를 정하지 않습니다.')+'</p><button type="button" class="oy1-go" data-oy1-why>'+(m.tier?'이 단계가 나온 근거':'확인하면 어떻게 바뀌는지')+' <span aria-hidden="true">↓</span></button></section>'+
    '<section class="oy1-q" data-oy1-card="3"><h4><i></i><em>근거</em>척도 · 주요 어려움 영역</h4>'+hard+goBtn('score','02','척도분석')+'</section>'+
    '<section class="oy1-q" data-oy1-card="4"><h4><i></i><em>근거</em>서술기록 분석</h4>'+narrHtml(m.narr)+(m.narr&&m.narr.present?goBtn('narrative','03','서술기록 분석'):'')+'</section>'+
-   '<section class="oy1-q oy1-int" data-oy1-card="5"><h4><i></i><em>근거 종합</em>통합 사정 · 개입 방향</h4>'+integHtml(m.integ)+goBtn('integrated','04','통합 사정의견서')+'</section>')+
+   '<section class="oy1-q oy1-int" data-oy1-card="5"><h4><i></i><em>근거 종합</em>통합사정 · 개입 방향</h4>'+integHtml(m.integ)+goBtn('integrated','04','통합 사정의견서')+'</section>')+
    (res?'':'<section class="oy1-q oy1-do" data-oy1-card="6"><h4><i></i><em>실행</em>'+esc(dutyTitle(m))+'</h4><ol class="oy1-steps">'+m.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+(ROLE_STEP[m.role]?'<button type="button" class="oy1-go" data-oy1-step="'+ROLE_STEP[m.role][0]+'">'+esc(ROLE_STEP[m.role][1])+' 메뉴로 <span aria-hidden="true">→</span></button>':goBtn('integrated','04','통합 사정의견서'))+'</section>')+
    '</div>'+
    (!res&&m.teach?teachHtml(m.teach):'')+

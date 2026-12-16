@@ -59,7 +59,7 @@ function partRoute(parts,no){return '<ol class="j88-route" aria-label="이 탭�
 function partHead(parts,id,deck,note,no){const i=parts.findIndex(p=>p[0]===id);return '<header class="j88-part" id="j88-part-'+id+'"><p class="j88-part-no">'+(no?no+'-'+(i+1):(i+1)+' / '+parts.length)+'</p><h3>'+esc(parts[i][1])+(note?' <small>'+esc(note)+'</small>':'')+'</h3>'+(deck?'<p>'+esc(deck)+'</p>':'')+'</header>';}
 function resultScorePage(a){
  const d=a.decision;
- return '<section class="j88-result-pane j88-flow" aria-label="척도 해석"><p class="j88-view-note">25문항 응답만으로 읽은 해석입니다. 서술기록까지 합친 결론과 판정 근거는 04 통합사정에서 냅니다.</p>'
+ return '<section class="j88-result-pane j88-flow" aria-label="척도 해석">'
  +partRoute(SCORE_PARTS,'02')
  +partHead(SCORE_PARTS,'read','생활 영역별로 구성한 척도 해석지입니다. 아래 넘김 막대(‹ ›)나 좌우 밀기로 장을 넘기고, 마지막 장에서 지표로 이어집니다.',null,'02')
  +scalePages(state.payload)
@@ -79,7 +79,7 @@ function resultNarrativePage(a){
  const report=narrReport('narrativeHtml',state.payload,null,{screen:true});
  if(!v?.present)return '<section class="j88-result-pane">'+(report||'<h3>서술기록 분석</h3><p>서술기록이 입력되지 않았습니다. 척도 응답만으로 위기단계와 학교·복지 개입 방향을 확인할 수 있습니다.</p>')+'</section>';
  const sections=v.paragraphs.map(p=>'<section class="j88-narrative-section"><h4>단락 '+p.number+' · '+esc(p.topic)+'</h4><p>'+esc(p.source)+'</p><div class="j88-narrative-tags"><span>연관 영역 · '+esc(p.areas.join('·')||'별도 영역 없음')+'</span><span>문항 · '+esc(p.items.map(n=>n+'번').join('·')||'별도 대응문항 없음')+'</span></div></section>').join('');
- return '<section class="j88-result-pane"><p class="j88-view-note">관찰·면담 기록을 출처·생활영역별로 읽은 분석입니다.</p>'+report
+ return '<section class="j88-result-pane">'+report
  +'<details class="j88-raw-accordion"><summary>문장 구조 분석 원자료 펼치기</summary>'
  +'<h3>단락별 생활상황</h3>'+sections
   +'<h3>영역별 서술 보강</h3>'
@@ -114,11 +114,11 @@ function stageFold(a){
  +systemOutcome(a)+'<div id="oy-integrated-visual-slot"></div></details>';
 }
 function resultIntegratedPage(a){
- return '<section class="j88-result-pane j88-flow"><p class="j88-view-note">척도 응답과 서술기록을 함께 본 의견서입니다. 단계는 위 판정 근거 ③과 같은 값입니다.</p>'
+ return '<section class="j88-result-pane j88-flow"><p class="j88-view-note">아래 의견서의 단계는 위 판정 근거 ③과 같은 값입니다.</p>'
  +partRoute(INTEGRATED_PARTS,'04')
  +partHead(INTEGRATED_PARTS,'opinion','사례개념화, 교차검토, 강점과 학생의 바람, 개입 수준과 주관기관을 정리한 의견서입니다.',null,'04')
  +narrReport('integratedHtml',state.payload,null,{screen:true})
- +partHead(INTEGRATED_PARTS,'raw','서술까지 반영한 단계 지표와 이전 모델의 원자료입니다. 검토할 때만 펼칩니다.',null,'04')
+ +partHead(INTEGRATED_PARTS,'raw',(state.payload&&typeof state.payload.caseContext==='string'&&state.payload.caseContext.trim()?'서술까지 반영한':'척도 응답으로 낸')+' 단계 지표와 이전 모델의 원자료입니다. 검토할 때만 펼칩니다.',null,'04')
  /* 2026-11-16 디자인 고도화: 단계가 판정 띠·시스템 분석 결과·통합지원 단계로 세 번 펼쳐져 있던 것을 한 줄 요약 + 접기로 줄인다.
     내용(systemOutcome, 통합 지표 칸)은 그대로 접기 안에 있어 인쇄·내보내기·시험이 같은 값을 읽는다. */
  +stageFold(a)
