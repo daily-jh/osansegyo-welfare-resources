@@ -13,13 +13,13 @@ async function shot(browser,width,mode){
  await page.route(STATS+'**',async route=>{const req=route.request();sent.push({url:req.url(),body:req.postData()});
   const cors={'Access-Control-Allow-Origin':'*','Content-Type':'application/json'};
   if(mode==='ready')await route.fulfill({status:404,headers:cors,body:'{"error":"Not found"}'});
-  else await route.fulfill({status:200,headers:cors,body:JSON.stringify({visitsToday:37,visitsTotal:12845,day:'2026-12-16',since:'2026-12-16'})});});
+  else await route.fulfill({status:200,headers:cors,body:JSON.stringify({visitsToday:37,visitsTotal:128,day:'2026-12-16',since:'2026-12-16',combinedVisitsTotal:12973,combinedSince:'2026-10-21'})});});
  await page.goto(base,{waitUntil:'domcontentloaded'});
  const box=page.locator('.site-usage');await box.waitFor();
  await page.waitForFunction(m=>{const s=document.getElementById('siteUsageStatus').textContent;return m==='ready'?/준비/.test(s):/기준/.test(s)},mode);
  assert.equal(sent.length,1,'방문은 한 번만 보냄');assert.ok(sent[0].url.endsWith('/site'),sent[0].url);
  assert.deepEqual(Object.keys(JSON.parse(sent[0].body)).sort(),['id','site']);
- if(mode==='live'){assert.equal(await page.textContent('#siteVisitsToday'),'37회');assert.equal(await page.textContent('#siteVisitsTotal'),'12,845회');}
+ if(mode==='live'){assert.equal(await page.textContent('#siteVisitsToday'),'37회');assert.equal(await page.textContent('#siteVisitsTotal'),'128회');assert.equal(await page.textContent('#siteCombinedTotal'),'12,973회');}
  else assert.equal(await page.textContent('#siteVisitsTotal'),'—');
  const usageTop=await box.evaluate(e=>e.getBoundingClientRect().top+scrollY),footTop=await page.locator('footer.site-footer').evaluate(e=>e.getBoundingClientRect().top+scrollY);
  assert.ok(usageTop<footTop,'이용현황은 꼬리말 위');

@@ -81,7 +81,9 @@ if(url.pathname==='/site'){try{
   await env.DB.prepare('INSERT OR IGNORE INTO site_events(id,site,day) VALUES(?,?,?)').bind(body.id,body.site,day).run();
  }else if(url.searchParams.get('site')!=='resources')return reply({error:'Invalid site'},400);
  const s=await env.DB.prepare("SELECT COALESCE(SUM(visits),0) AS visitsTotal, COALESCE(SUM(CASE WHEN day=? THEN visits ELSE 0 END),0) AS visitsToday, MIN(day) AS since FROM site_daily WHERE site='resources'").bind(day).first();
- return reply({...s,day,since:s.since||day});
+ const y=await env.DB.prepare('SELECT COALESCE(SUM(visits),0) AS youthVisitsTotal, MIN(day) AS youthSince FROM daily').bind().first();
+ // 두 화면 합계: 첫 화면 방문 + OY-RALS 평가 페이지 방문(각자 집계 시작일부터). 첫 화면 숫자에 섞지 않고 따로 돌려준다.
+ return reply({...s,day,since:s.since||day,combinedVisitsTotal:s.visitsTotal+y.youthVisitsTotal,combinedSince:[s.since||day,y.youthSince||day].sort()[0]});
 }catch{return reply({error:'Statistics unavailable'},503)}}
 if(url.pathname.startsWith('/feedback')){try{return await feedback(request,env,url,reply,day)}catch{return reply({error:'Feedback unavailable'},503)}}
 try {

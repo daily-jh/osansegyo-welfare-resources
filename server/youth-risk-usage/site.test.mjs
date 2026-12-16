@@ -7,4 +7,7 @@ let d=await r.json();assert.equal(d.visitsTotal,1);assert.equal(d.visitsToday,1)
 await call('/site',{site:'resources',id:crypto.randomUUID()});d=await (await call('/site?site=resources',null,'GET')).json();assert.equal(d.visitsTotal,2);
 assert.equal((await call('/site',{site:'other',id:crypto.randomUUID()})).status,400);assert.equal((await call('/site',{site:'resources',id:'x'})).status,400);assert.equal((await call('/site',{site:'resources',id:crypto.randomUUID(),q:'검색어'})).status,400);
 const y=await (await call('/',null,'GET')).json();assert.equal(y.visitsTotal,0,'평가 페이지 집계와 섞이지 않음');
-console.log('PASS: /site resources visits separate from OY-RALS');
+await call('/',{event:'visit',id:crypto.randomUUID()});await call('/',{event:'visit',id:crypto.randomUUID()});
+sqlite.prepare('INSERT INTO events VALUES(?,?,?)').run(crypto.randomUUID(),'visit','2026-10-21');
+d=await (await call('/site?site=resources',null,'GET')).json();assert.equal(d.visitsTotal,2,'첫 화면 숫자는 그대로');assert.equal(d.combinedVisitsTotal,5,'두 화면 합계');assert.equal(d.combinedSince,'2026-10-21');
+console.log('PASS: /site resources visits separate from OY-RALS, plus two-screen combined total');
