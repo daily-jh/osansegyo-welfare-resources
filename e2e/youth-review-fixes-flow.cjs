@@ -50,7 +50,8 @@ async function heavy(browser,width){
  // ① scale reading leaves the casework level to ③ and says so.
  const score=await page.locator('#journey88').innerText();
  assert.doesNotMatch(score,/사례관리 수준\n/,'no casework glance on the scale tab');
- assert.match(score,/04 통합사정에서 냅니다/,'scale step points to 04');
+ // 2026-12-16: 04를 가리키는 말은 결과 안 회색 상자가 아니라 단계 머리 한 줄(#oyStepLead) 한 곳에 있다.
+ assert.match(await page.locator('#oyStepLead').innerText(),/04 통합사정에서 냅니다/,'scale step points to 04');
  assert.doesNotMatch(score,/신호 신호/);
  // ② narrative: the threat is a safety cue.
  await page.locator('.flow-nav [data-oy-step="9"]').click();
