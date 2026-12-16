@@ -167,7 +167,7 @@ function scoreDashboard(x,p,full){
  +cells(['구성','결과','근거'],[['CORE 확인 원점수',x.raw+'/100','기존 공식 점수 유지'],['문항별 가중치',x.weighted+'/100',x.weightsVersion],['교차영역',x.crossScore+'/100','동시응답 강도'],['핵심 안전문항',x.criticalScore+'/100','Q1·Q2·Q7·Q25'],['서술 맥락',window.OYResultReadout&&p?window.OYResultReadout.narrativeLabel(x,p,true):(x.narrative===null?'미입력':x.narrative+'/100'),'현재성·부정·가정 구분']])+'</details></div>';
 }
 function mapViz(a,x){
- const top=x.domainRows.filter(d=>d.raw>0).sort((b,c)=>b.normalized-c.normalized).slice(0,3);
+ const top=x.domainRows.filter(d=>d.raw>0).sort((b,c)=>c.normalized-b.normalized).slice(0,3);
  const candidates=a.plans.flatMap(y=>(y.candidates||[]).map(c=>({n:c.name||'기관',service:c.service||'지원서비스',domain:y.title}))).filter((v,i,arr)=>arr.findIndex(y=>y.n===v.n&&y.service===v.service)===i).slice(0,8);
  return '<div class="oy-viz-panel"><h2>연계 방향 · 기관별 지원축</h2>'+
  '<div class="oy-viz-path"><div>평가 근거<br><strong>'+top.map(d=>esc(d.name)).join(' · ')+'</strong></div><span>→</span><div>학교·학맞통<br><strong>안전·학습·정서 지원</strong></div><span>→</span><div>오산 지역자원<br><strong>복지·상담·생활지원</strong></div><span>→</span><div>추적 점검<br><strong>의뢰상태·재사정</strong></div></div>'+
@@ -175,7 +175,7 @@ function mapViz(a,x){
  '<p class="oy-viz-note">기관명은 등록된 후보이며 실제 접수·서비스 제공 완료를 뜻하지 않습니다. 기존 자원연계 지도는 아래에 그대로 유지됩니다.</p></div>';
 }
 function caseViz(a,x){
- const top=x.domainRows.filter(d=>d.raw>0).sort((b,c)=>b.normalized-c.normalized).slice(0,4);
+ const top=x.domainRows.filter(d=>d.raw>0).sort((b,c)=>c.normalized-b.normalized).slice(0,4);
  const rows=a.plans.slice(0,3).map((p,i)=>[String(i+1),p.title,(p.evidence||[]).slice(0,3).join(' · ')||'기록 문맥',p.when||'초기 개입',p.outcome||'생활 변화 추적']);
  return '<div class="oy-viz-panel"><h2>사례개념화·개입계획 · 실행 구조</h2><div class="oy-viz-path"><div>01 안전·사정</div><span>→</span><div>02 학교·학맞통 협의</div><span>→</span><div>03 복지관·전문기관 개입</div><span>→</span><div>04 재사정·종결</div></div>'+
  '<div class="oy-viz-split"><article><h3>사정 우선영역</h3>'+top.map(d=>bar(d.name,d.normalized)).join('')+'</article><article><h3>담당 체계 · 역할 분담</h3>'+
