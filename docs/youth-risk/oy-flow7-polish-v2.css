@@ -227,3 +227,17 @@ dialog.quick-navigation.qn-steps::backdrop{background:rgb(12 28 48 / .42);backdr
 /* 2026-12-17 중복 정리: 02 해석지 머리의 판정 반복 줄은 바로 위 판정 요약 상자와 같아 화면에서는 숨기고 인쇄·TXT에만 남깁니다. 버튼이 하나도 없는 내보내기 줄은 이름표만 남지 않게 숨깁니다. */
 @media screen{#journey88 .odi-scope{display:none!important}}
 #journey88 .j88-top-actions:not(:has(>button)){display:none!important}
+/* 2026-12-17 판정 한 줄: 결론 문장 하나와 지원 우선순위 단계만 보인다(flow.js verdict). */
+#oyVerdict .oy-verdict-one{padding-left:4px;border-left:0}
+#oyVerdict .oy-verdict-one dd{font-size:18px!important}
+#oyVerdict .oy-verdict-one[data-tone="risk"] dd{color:var(--p2-risk)}
+#oyVerdict .oy-verdict-one[data-tone="check"] dd{color:var(--p2-check)}
+#oyVerdict .oy-verdict-one[data-tone="ok"] dd{color:var(--p2-ink)}
+#oyVerdict .oy-verdict-sub{display:block;margin-top:4px;font:600 13.5px/1.4 var(--oy7-font,inherit);color:var(--p2-muted)}
+@media (max-width:640px){
+  #oyVerdict .oy-verdict-one,#oyVerdict .oy-verdict-one:first-child{display:block;padding:2px 4px 0}
+  #oyVerdict .oy-verdict-one dt{margin:0 0 3px}
+  #oyVerdict .oy-verdict-one dd{font-size:17px!important}
+}
+/* 2026-12-17 판정 한 줄: 02 척도 해석지 머리의 "CORE 공식 판정" 줄은 맨 위 결론 한 줄과 04 판정 근거에 있어 화면에서는 숨기고, 인쇄·TXT에는 남깁니다. */
+@media screen{#journey88 .oy-deep-report:not(.onr-report) .odi-head>p{display:none!important}}

@@ -177,6 +177,17 @@ const GLOSSARY=[
 ];
 function glossaryHtml(){return '<dl class="oyd-gloss-list">'+GLOSSARY.map(([t,d])=>'<div><dt>'+esc(t)+'</dt><dd>'+esc(d)+'</dd></div>').join('')+'</dl>';}
 
+/* 2026-12-17 판정 한 줄(지훈 결정): 여섯 칸의 값은 그대로 두고, 화면 맨 위에는 "먼저 할 일 → 개입 수준" 한 문장만 보인다.
+   새 판정을 만들지 않는다. ① 안전과 ④ 개입 수준의 값을 이어 붙이고, ③ 단계는 숫자만 곁에 둔다. */
+function headline(R){
+  const c=R.cells,s=c[0],tier=c[2],lv=c[3];
+  const first=s.tone==='risk'?(/지금 바로/.test(s.value)?'지금 바로 안전 확인':'오늘 안전 확인'):s.tone==='check'?(/추가확인/.test(s.value)?'추가확인 먼저':/미상/.test(s.value)?'안전 문항 확인 먼저':'오늘 안전 확인'):'';
+  const tone=[s,tier,lv].some(x=>x.tone==='risk')?'risk':[s,tier,lv].some(x=>x.tone==='check')?'check':'ok';
+  const t=R.tier==null?null:R.tier;
+  let lvText=String(lv.value||'');if(/^미확정/.test(lvText))lvText='개입 수준은 확인 후 결정';if(first)lvText=lvText.replace(/\s*·\s*안전 확인 우선$/,'');
+  return {tone,first,level:lv.value,tier:t,text:(first?first+' → ':'')+lvText,
+    sub:t==null?'지원 우선순위 단계 미확정':'지원 우선순위 '+tier.value};
+}
 /* ③ 화면용 띠. audience 'school'은 단계 숫자 없이 이름만(지훈 결정 2026-10-27). */
 function strip(R,opt){
   opt=opt||{};const school=opt.audience==='school',print=!!opt.print;
@@ -234,6 +245,6 @@ function bind(doc){
   });
   doc.addEventListener('toggle',e=>{const d=e.target;if(!d||!d.classList||!d.classList.contains('oyd-whatif')||!d.open)return;const slot=d.querySelector('[data-oyd-whatif]');const box=d.closest('[data-oyd]');if(slot&&box&&box.__payload&&!slot.dataset.done){try{slot.innerHTML=whatIfHtml(box.__payload)}catch(_){slot.textContent='계산하지 못했습니다.'}slot.dataset.done='1';}},true);
 }
-const api=Object.freeze({VERSION,NAMES,GLOSSARY,selection,selectionFor,pathway,leadText,resolve,ladders,strip,text,whatIf,whatIfHtml,mount,bind,glossaryHtml,forPayload});
+const api=Object.freeze({VERSION,NAMES,GLOSSARY,selection,selectionFor,pathway,leadText,resolve,ladders,strip,headline,text,whatIf,whatIfHtml,mount,bind,glossaryHtml,forPayload});
 if(node)module.exports=api;else{root.OYDecision=api;if(root.document)bind(root.document);}
 })(typeof window!=='undefined'?window:globalThis);
