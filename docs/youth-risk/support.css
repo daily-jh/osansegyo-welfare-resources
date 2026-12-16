@@ -31,3 +31,18 @@ body.map-page{font-family:var(--map-font);font-size:17px;line-height:1.7;color:v
 .map-viewport svg.map-compact{min-width:0;max-width:560px;margin:0 auto}
 .map-safety .safety-contacts{margin-top:10px;padding-top:10px;border-top:1px solid #f1c4c0}.map-safety .safety-contacts>b{display:block;font-size:15px}.map-safety .safety-contacts span{font-weight:650}
 .service-companion{margin:0 0 12px;padding:10px 13px;border-radius:12px;background:#fff6ec;border:1px solid #f1d6bb;font-size:14px;line-height:1.6;color:#4a3a2a}.service-companion b{color:#9a4a18;margin-right:4px}
+/* 05 embedded in OY-RALS: the step title and lead already say what this screen is, so the page's own hero copy steps back. */
+.oy-embedded-support .map-intro .test-badge,.oy-embedded-support .map-intro h2,.oy-embedded-support .map-intro .intro-copy{display:none}
+.oy-embedded-support .map-intro .first-decision{border-top:0;margin-top:0;padding-top:0}
+.domain-chip .chip-plan{font-size:11px;font-weight:800;color:#1f6b45;background:#e3f4ea;border-radius:999px;padding:2px 7px}
+.domain-chip[aria-pressed=true] .chip-plan{background:#ffffff2e;color:#fff}
+.rec-basis li b{color:#33475c;margin-right:4px;font-variant-numeric:tabular-nums}
+.rec-basis li.is-safety b{color:#b02424}
+.service-card .referral-direction{border-top:0;margin:10px 0 0;padding:10px 13px;border-radius:14px;background:#f3f7fc;border:1px solid #e0e8f2}
+.service-card .referral-direction p:last-child{color:#33475c}
+.service-card details.card-more>summary{color:#35669e}
+.card-more-part{margin-top:14px;padding-top:12px;border-top:1px solid #edf1f6}
+.card-more-part:first-of-type{border-top:0;padding-top:4px}
+.card-more-part h5{margin:0 0 6px;font-size:13px;color:#33475c}
+.card-more-part p{font-size:13px;margin:4px 0;line-height:1.6}
+.more-links a{color:#35669e;font-weight:650}
