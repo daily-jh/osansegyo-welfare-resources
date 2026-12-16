@@ -41,6 +41,7 @@ jobs:
           node tests/near-city-routing.cjs
           node tests/resource-correction.cjs
           node tests/home-layout-v9.cjs
+          node tests/site-usage.cjs
           node tests/search-speed.cjs
           node tests/residence-parity.cjs
           node --check docs/care/care-app.js

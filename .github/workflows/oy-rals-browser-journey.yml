@@ -11,6 +11,8 @@ on:
       - 'e2e/youth-feedback-flow.cjs'
       - 'e2e/oy-gemini-review-flow.cjs'
       - 'e2e/youth-flow7-steps.cjs'
+      - 'e2e/home-usage-footer.cjs'
+      - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
       - 'docs/index.html'
       - 'server/youth-risk-usage/**'
@@ -28,6 +30,8 @@ on:
       - 'e2e/youth-feedback-flow.cjs'
       - 'e2e/oy-gemini-review-flow.cjs'
       - 'e2e/youth-flow7-steps.cjs'
+      - 'e2e/home-usage-footer.cjs'
+      - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
       - 'docs/index.html'
       - 'server/youth-risk-usage/**'
@@ -61,6 +65,8 @@ jobs:
         run: node e2e/youth-field-notes-flow.cjs
       - name: Seven result steps read right with and without a narrative, and capture each step
         run: node e2e/youth-flow7-steps.cjs
+      - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
+        run: node e2e/home-usage-footer.cjs
       - name: Verify case assessment, plan, map, PDF print on desktop and mobile
         run: node e2e/youth-ui-browser-regression.cjs
       - name: Follow the external review fixes through real clicks
@@ -96,6 +102,7 @@ jobs:
           name: synthetic-oy-rals-browser-screenshots
           path: |
             artifacts/youth-stage-browser/
+            artifacts/home-usage/
             artifacts/oy-user-route/
             artifacts/oy-final-report/
           if-no-files-found: ignore
