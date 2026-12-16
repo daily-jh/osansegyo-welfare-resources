@@ -62,4 +62,22 @@ const v = f => (read(f).match(/tools-ui-v1\.js\?v=([\w-]+)/) || [])[1];
 assert.equal(v('docs/care/index.html'), v('docs/benefit-check.html'));
 assert.notEqual(v('docs/care/index.html'), '20261125-u1');
 assert.doesNotMatch(read('docs/care/index.html'), /care-app\.js\?v=20261126-dong1/);
+// 5) 하위 페이지 메뉴 통일: 같은 7개 메뉴, 지금 화면 표시는 하나 이하
+const MENU = ['자원 찾기', '영역별 한눈에 보기', '필요한 도움으로 찾기', '복지혜택 자가점검', '통합돌봄 길잡이', '자원 공백 지도', '청소년 지원 연계 ↗'];
+const PAGES = { 'docs/care/index.html': '통합돌봄 길잡이', 'docs/service-guide.html': '필요한 도움으로 찾기', 'docs/benefit-check.html': '복지혜택 자가점검', 'docs/resource-gaps.html': '자원 공백 지도', 'docs/resource-map.html': '영역별 한눈에 보기', 'docs/public-facilities.html': null, 'docs/data-guide.html': null, 'docs/changelog.html': null, 'docs/usage-terms.html': null };
+for (const [f, cur] of Object.entries(PAGES)) {
+  const html = read(f), nav = (html.match(/<nav[^>]*aria-label="(?:사이트|주요) 메뉴">([\s\S]*?)<\/nav>/) || [])[1];
+  assert.ok(nav, f + ' 메뉴 있음');
+  const labels = [...nav.matchAll(/<a\b[^>]*>([^<]*)<\/a>/g)].map(m => m[1].trim());
+  assert.deepEqual(labels, MENU, f + ' 메뉴 항목');
+  const current = [...nav.matchAll(/<a\b[^>]*aria-current="page"[^>]*>([^<]*)<\/a>/g)].map(m => m[1].trim());
+  assert.deepEqual(current, cur ? [cur] : [], f + ' 지금 화면 표시');
+  assert.doesNotMatch(html, /함께찾는 복지자원/, f + ' 옛 이름 없음');
+}
+
+// 6) 통합돌봄 나이 기본값: 미리 고르지 않음, 안 고르면 중립 안내
+assert.doesNotMatch(read('docs/care/index.html'), /name="age" value="[^"]+" checked/);
+const noAge = M.evaluate({ age: '', yes: ['h1', 'd1'], who: 'self' });
+assert.match(noAge.scope.label, /나이를 고르지 않았습니다/);
+assert.equal(M.evaluate({ age: '', disability: 'severe', yes: ['h1'], who: 'self' }).scope.id, 'in', '심한 장애는 나이 없이도 기존 안내');
 console.log('care-subpage-polish: PASS (' + withDong.length + ' services with several dong centers)');
