@@ -72,6 +72,17 @@ if(request.method==='OPTIONS')return new Response(null,{status:204,headers});
 if(!['GET','POST'].includes(request.method))return reply({error:'Method not allowed'},405);
 const day=new Date(Date.now()+9*3600000).toISOString().slice(0,10);
 const url=new URL(request.url);
+if(url.pathname==='/site'){try{
+ if(request.method==='POST'){
+  if(!request.headers.get('Content-Type')?.startsWith('application/json'))return reply({error:'JSON required'},415);
+  const raw=await request.text();if(raw.length>200)return reply({error:'Too large'},413);
+  let body;try{body=JSON.parse(raw)}catch{return reply({error:'Invalid JSON'},400)}
+  if(!body||Object.keys(body).sort().join(',')!=='id,site'||body.site!=='resources'||typeof body.id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.id))return reply({error:'Invalid event'},400);
+  await env.DB.prepare('INSERT OR IGNORE INTO site_events(id,site,day) VALUES(?,?,?)').bind(body.id,body.site,day).run();
+ }else if(url.searchParams.get('site')!=='resources')return reply({error:'Invalid site'},400);
+ const s=await env.DB.prepare("SELECT COALESCE(SUM(visits),0) AS visitsTotal, COALESCE(SUM(CASE WHEN day=? THEN visits ELSE 0 END),0) AS visitsToday, MIN(day) AS since FROM site_daily WHERE site='resources'").bind(day).first();
+ return reply({...s,day,since:s.since||day});
+}catch{return reply({error:'Statistics unavailable'},503)}}
 if(url.pathname.startsWith('/feedback')){try{return await feedback(request,env,url,reply,day)}catch{return reply({error:'Feedback unavailable'},503)}}
 try {
 if(request.method==='POST'){

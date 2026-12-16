@@ -1,0 +1,10 @@
+import {DatabaseSync} from 'node:sqlite';import fs from 'node:fs';import assert from 'node:assert/strict';import worker from './worker.mjs';
+const sqlite=new DatabaseSync(':memory:');for(const f of ['./schema.sql','./site-schema.sql'])sqlite.exec(fs.readFileSync(new URL(f,import.meta.url),'utf8'));
+const env={DB:{prepare(sql){return {bind(...a){return {async run(){return sqlite.prepare(sql).run(...a)},async first(){return sqlite.prepare(sql).get(...a)}}}}}}};
+const o='https://daily-jh.github.io';const call=(path,body,method='POST')=>worker.fetch(new Request('https://stats.example'+path,{method,headers:{Origin:o,'Content-Type':'application/json'},...(method==='POST'?{body:JSON.stringify(body)}:{})}),env);
+const id=crypto.randomUUID();let r=await call('/site',{site:'resources',id});assert.equal(r.status,200);await call('/site',{site:'resources',id});
+let d=await r.json();assert.equal(d.visitsTotal,1);assert.equal(d.visitsToday,1);
+await call('/site',{site:'resources',id:crypto.randomUUID()});d=await (await call('/site?site=resources',null,'GET')).json();assert.equal(d.visitsTotal,2);
+assert.equal((await call('/site',{site:'other',id:crypto.randomUUID()})).status,400);assert.equal((await call('/site',{site:'resources',id:'x'})).status,400);assert.equal((await call('/site',{site:'resources',id:crypto.randomUUID(),q:'검색어'})).status,400);
+const y=await (await call('/',null,'GET')).json();assert.equal(y.visitsTotal,0,'평가 페이지 집계와 섞이지 않음');
+console.log('PASS: /site resources visits separate from OY-RALS');

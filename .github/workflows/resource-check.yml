@@ -67,6 +67,7 @@ jobs:
           node tests/site-integrity.cjs
           node --test server/youth-risk-ai/server.test.mjs
           node server/youth-risk-usage/worker.test.mjs
+          node server/youth-risk-usage/site.test.mjs
           node server/youth-risk-usage/feedback.test.mjs
           node server/youth-risk-usage/origin.test.mjs
       - name: Scheduled official URL response checks
