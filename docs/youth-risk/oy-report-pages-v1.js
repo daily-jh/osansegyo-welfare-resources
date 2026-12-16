@@ -34,7 +34,7 @@ function setup(article){
   d.setAttribute('aria-label',(i+1)+'장 '+pageTitle(p));
   d.addEventListener('click',()=>go(i));dots.append(d);
  });
- // Contents on the cover, and a "next chapter" button at the end of every page.
+ // Contents on the cover.
  const toc=article.querySelector('.odi-toc');
  if(toc)pages.forEach((p,i)=>{
   if(!i)return;
@@ -42,15 +42,7 @@ function setup(article){
   b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>';
   b.append(pageTitle(p));b.addEventListener('click',()=>go(i));toc.append(b);
  });
- pages.forEach((p,i)=>{
-  if(i===total-1)return;
-  const b=document.createElement('button');b.type='button';b.className='odi-next';
-  b.innerHTML='<span>다음 장 · '+String(i+2).padStart(2,'0')+'</span>';
-  const strong=document.createElement('b');strong.textContent=pageTitle(pages[i+1]);
-  b.firstChild.after(strong);
-  const arrow=document.createElement('i');arrow.setAttribute('aria-hidden','true');arrow.textContent='›';b.append(arrow);
-  b.addEventListener('click',()=>go(i+1));p.append(b);
- });
+ // 2026-12-17: 장마다 붙던 "다음 장" 버튼은 바로 아래 넘김 막대(›)와 같은 일을 해서 뺐습니다. 차례와 넘김 막대만 둡니다.
 
  // When a part heading follows the report (the score tab's numbers), the last page leads on to it,
  // so the reading does not stop at the final chapter.

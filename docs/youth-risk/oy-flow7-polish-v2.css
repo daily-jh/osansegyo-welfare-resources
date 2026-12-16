@@ -224,3 +224,6 @@ dialog.quick-navigation.qn-steps::backdrop{background:rgb(12 28 48 / .42);backdr
 }
 @media (prefers-reduced-motion:reduce){#assessmentFlow .flow-bottom #nextStep:hover{filter:none}}
 @media print{#assessmentFlow .flow-bottom{display:none!important}}
+/* 2026-12-17 중복 정리: 02 해석지 머리의 판정 반복 줄은 바로 위 판정 요약 상자와 같아 화면에서는 숨기고 인쇄·TXT에만 남깁니다. 버튼이 하나도 없는 내보내기 줄은 이름표만 남지 않게 숨깁니다. */
+@media screen{#journey88 .odi-scope{display:none!important}}
+#journey88 .j88-top-actions:not(:has(>button)){display:none!important}
