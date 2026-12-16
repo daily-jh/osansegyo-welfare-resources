@@ -46,6 +46,7 @@ jobs:
           node tests/residence-parity.cjs
           node --check docs/care/care-app.js
           node tests/care-integration.cjs
+          node tests/care-subpage-polish.cjs
           node --check docs/case-management/cm-app.js
           node tests/case-management.cjs
           for test in tests/youth-*.cjs; do node "$test"; done

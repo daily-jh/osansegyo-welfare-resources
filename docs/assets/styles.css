@@ -43,3 +43,5 @@ body{font-family:'SUIT Variable',-apple-system,BlinkMacSystemFont,'Apple SD Goth
 @media(max-width:490px){.institution-contact .contact-address{font-size:14px}.institution-contact .address-map-links a{font-size:12px;padding:6px 9px}}
 
 .institution-contact .address-location-note{display:block;margin:0 0 7px;font-size:12px;line-height:1.5;color:#5f7185}
+/* 하위 안내 화면 메뉴(2026-12-16): 이용안내·변경 이력·이용조건에도 같은 사이트 메뉴 */
+.sub-nav{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0;padding:10px 0;border-top:1px solid var(--line,#d9e2e4);border-bottom:1px solid var(--line,#d9e2e4);font-size:14px}.guide-page .sub-nav a,.rights-notice .sub-nav a{display:inline-flex;align-items:center;min-height:40px;text-decoration:none;font-weight:700;color:#143f51}.guide-page .sub-nav a:hover,.rights-notice .sub-nav a:hover,.sub-nav a:focus-visible{text-decoration:underline}

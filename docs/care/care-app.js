@@ -35,7 +35,17 @@
     });
     if (tab === 'map') renderMap();
   }
-  window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+  /* 탭이 바뀌면(결과의 '지원계획 초안 쓰기' 같은 화면 안 링크 포함) 탭 줄이 보이게 올려 준다.
+     숨은 칸은 브라우저가 해시로 스크롤하지 못해, 전에는 바뀐 탭의 맨 아래에 머물렀다(2026-12-16). */
+  function revealTabs() {
+    const nav = document.querySelector('.tabs');
+    if (!nav || typeof nav.getBoundingClientRect !== 'function') return;
+    if (nav.getBoundingClientRect().top < 0 || nav.getBoundingClientRect().top > window.innerHeight * 0.6) {
+      const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      nav.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+  window.addEventListener('hashchange', () => { show(location.hash.slice(1)); revealTabs(); });
 
   /* ---------- 01 법 한눈에 ---------- */
   function renderLaw() {
@@ -98,7 +108,10 @@
   function windowsList() {
     if (!W) return '';
     const rows = M.matchResources({ match: '통합돌봄 신청|통합판정조사' }, W, { dedupeOrg: true, dong: dongNow() });
-    return `<ul class="res windows">${rows.map(r => `<li${rowCls(r)}>${rowTag(r)}<span class="lv lv-${r.level === '오산시' ? 'osan' : 'other'}">${esc(r.scope && r.scope !== r.level ? r.scope : (r.level === '민간' ? '전국' : r.level))}</span><a href="../#org=${encodeURIComponent(r.orgId)}">${esc(r.org)}</a>${r.phone ? `<a class="tel" href="${telHref(r.phone)}">${esc(r.phone)}</a>` : ''}</li>`).join('')}</ul>`;
+    // 여러 동 창구가 같은 번호면 시청 대표전화를 거치는 번호다(자료 contacts.csv 비고). 같은 번호만 보이면 헷갈리므로 한 줄 덧붙인다(2026-12-16).
+    const count = {}; rows.forEach(r => { if (r.phone && /행정복지센터$/.test(r.org || '')) count[r.phone] = (count[r.phone] || 0) + 1; });
+    const shared = Object.keys(count).filter(n => count[n] > 1);
+    return `<ul class="res windows">${rows.map(r => `<li${rowCls(r)}>${rowTag(r)}<span class="lv lv-${r.level === '오산시' ? 'osan' : 'other'}">${esc(r.scope && r.scope !== r.level ? r.scope : (r.level === '민간' ? '전국' : r.level))}</span><a href="../#org=${encodeURIComponent(r.orgId)}">${esc(r.org)}</a>${r.phone ? `<a class="tel" href="${telHref(r.phone)}">${esc(r.phone)}</a>` : ''}</li>`).join('')}</ul>${shared.length ? `<p class="muted shared-tel">${shared.map(esc).join(', ')}은(는) 동 직통이 아닌 시청 대표전화입니다. 걸어서 사는 동 복지담당을 찾으면 연결해 줍니다.</p>` : ''}`;
   }
 
   function noticeBox() {
@@ -216,7 +229,10 @@
     // 사는 동을 골랐으면 내 동 창구·그 시 기관을 먼저, 타지역 거주면 오산 기관은 제공 주체로 미리 채우지 않는다.
     const first = dong ? m.find(r => r.role === 'mine' || r.role === 'local') || (RES && RES.isOutside(dong) ? m.find(r => r.role === 'shared') : null) : null;
     const osan = m.find(r => r.level === '오산시');
-    return (first || (dong && RES && RES.isOutside(dong) ? null : osan) || m[0] || {}).org || '';
+    const org = (first || (dong && RES && RES.isOutside(dong) ? null : osan) || m[0] || {}).org || '';
+    // 사는 동을 안 골랐는데 여러 동 창구 중 하나가 잡히면 특정 동 이름 대신 일반 이름을 쓴다(2026-12-16).
+    if (!dong && /동\s*행정복지센터$/.test(org) && m.filter(r => /동\s*행정복지센터$/.test(r.org || '')).length > 1) return '주소지 동 행정복지센터';
+    return org;
   }
   function addRow(serviceId) {
     const s = svcOf(serviceId);
@@ -265,7 +281,7 @@
     $('#printPlan').addEventListener('click', () => printHtml(planPrintHtml()));
   }
   function fillPlanFromCheck() {
-    if (!lastCheck) { $('#planReview').insertAdjacentHTML('afterbegin', '<p class="warn-one">먼저 「미리 살펴보기」에서 결과를 본 뒤 눌러 주세요.</p>'); return; }
+    if (!lastCheck) { if (!$('#planReview .warn-one')) $('#planReview').insertAdjacentHTML('afterbegin', '<p class="warn-one">먼저 「미리 살펴보기」에서 결과를 본 뒤 눌러 주세요.</p>'); return; }
     plan.rows = [];
     lastCheck.serviceIds.slice(0, 6).forEach(addRow);
     const picked = M.questions.filter(q => lastCheck.yesIds && lastCheck.yesIds.includes(q.id)).map(q => q.text.replace(/\.$/, ''));

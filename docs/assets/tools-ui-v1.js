@@ -50,7 +50,31 @@
         list.map(x => '<li><a href="tel:' + esc(String(x[0]).replace(/[^0-9]/g, '')) + '"><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + (x[2] ? ' · ' + esc(x[2]) : '') + '</span></a></li>').join('') + '</ul>'
     }));
     document.body.appendChild(b);
+    keepClear(b);
     return b;
+  }
+
+  /* 아래에 붙는 진행 띠(.check-bar)와 겹치면 버튼을 띠 위로 올린다(휴대폰에서 '걸친 영역' 줄을 가리던 문제, 2026-12-16). */
+  function keepClear(b) {
+    let raf = 0;
+    const run = () => {
+      raf = 0;
+      b.style.bottom = '';
+      const nat = b.getBoundingClientRect(), vh = window.innerHeight || document.documentElement.clientHeight;
+      let lift = 0;
+      document.querySelectorAll('.check-bar').forEach(bar => {
+        if (!bar.getClientRects().length) return; // 숨은 탭 안의 띠
+        const r = bar.getBoundingClientRect();
+        if (r.top < nat.bottom && r.bottom > nat.top && r.left < nat.right && r.right > nat.left) lift = Math.max(lift, Math.ceil(vh - r.top + 8));
+      });
+      if (lift) b.style.bottom = lift + 'px';
+    };
+    const later = () => { if (!raf) raf = requestAnimationFrame(run); };
+    ['scroll', 'resize'].forEach(t => window.addEventListener(t, later, { passive: true }));
+    window.addEventListener('hashchange', later);
+    document.addEventListener('click', () => setTimeout(later, 0), true);
+    document.addEventListener('change', later, true);
+    later();
   }
 
   /* 새 내용만 짧게 떠오르게(움직임 줄이기면 CSS가 끔) */
