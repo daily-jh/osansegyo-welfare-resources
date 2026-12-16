@@ -34,8 +34,10 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # 2026-12-14 실행이 15분 제한에 걸려 결과 없이 취소됨 → 작업 제한 25분, 수집 자체는 15분(900초) 한도 안에서 끝내고 결과를 남긴다.
+    timeout-minutes: 25
     env:
+      PUBLIC_API_BUDGET_SEC: '900'
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       GG_OPENAPI_KEY: ${{ secrets.GG_OPENAPI_KEY }}
     steps:
