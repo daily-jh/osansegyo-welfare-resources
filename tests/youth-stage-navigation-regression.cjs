@@ -58,13 +58,13 @@ assert.equal(events.at(-1).detail.payload.linkageReviewStatus,'연계 후보 검
 steps.get(6).onclick();
 assert.equal(events.at(-1).detail.stage,6,'School support opens without navigation lock');
 assert.equal(nodes.get('nextStep').hidden,false,'06 offers the way on to 07');
-assert.equal(nodes.get('nextStep').textContent,'07 최종보고서로 →');
+assert.equal(nodes.get('nextStep').textContent,'다음 · 07 최종보고서 →');
 steps.get(7).onclick();
 assert.equal(events.at(-1).detail.stage,7,'Final report opens as its own step');
 assert.equal(nodes.get('stepTitle').textContent,'최종보고서 · A4 2쪽');
 assert.match(nodes.get('previousStep').textContent,/06 기관별 개입방안/);
 nodes.get('previousStep').onclick();
-assert.equal(events.at(-1).detail.stage,3,'Back from 07 goes to 06 agency case management');
+assert.equal(events.at(-1).detail.stage,6,'Back from 07 returns to the 06 tab opened last');
 assert.ok(/data-oy-step="7"[^>]*><b>07<\/b><span>최종보고서/.test(html),'07 final report step in navigation');
 steps.get(8).onclick();
 assert.equal(events.at(-1).detail.stage,8,'04 education office tab opens its own step');
