@@ -11,6 +11,7 @@ on:
       - 'e2e/youth-feedback-flow.cjs'
       - 'e2e/oy-gemini-review-flow.cjs'
       - 'e2e/youth-flow7-steps.cjs'
+      - 'e2e/youth-cross-lens-flow.cjs'
       - 'e2e/home-usage-footer.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
@@ -30,6 +31,7 @@ on:
       - 'e2e/youth-feedback-flow.cjs'
       - 'e2e/oy-gemini-review-flow.cjs'
       - 'e2e/youth-flow7-steps.cjs'
+      - 'e2e/youth-cross-lens-flow.cjs'
       - 'e2e/home-usage-footer.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
@@ -65,6 +67,8 @@ jobs:
         run: node e2e/youth-field-notes-flow.cjs
       - name: Seven result steps read right with and without a narrative, and capture each step
         run: node e2e/youth-flow7-steps.cjs
+      - name: Cross-lens interpretation pages carry source buttons, captured wide and on a phone
+        run: node e2e/youth-cross-lens-flow.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
         run: node e2e/home-usage-footer.cjs
       - name: Verify case assessment, plan, map, PDF print on desktop and mobile
