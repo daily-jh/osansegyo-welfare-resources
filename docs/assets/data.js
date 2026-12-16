@@ -9161,7 +9161,7 @@ window.WELFARE_DATA = {
           "target": "5~7세 유아 및 어린이",
           "description": "2026.11.05.~11.26. 오산아이드림센터 2층 다목적실 방송댄스 프로그램. 참가비 28,000원.",
           "method": "기관 개별 프로그램 공고에서 신청·예약방법 확인(상세 접수방식 미기재).",
-          "operation": "2026-11-02 오산아이드림센터 공식 개별 프로그램 공고 확인(실제 예약 가능·잔여석 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=213",
+          "operation": "2026-11-02 오산아이드림센터 공식 개별 프로그램 공고 확인(실제 예약 가능·잔여석 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=213 · 공고 기재 운영기간(2026-11-26까지) 종료로 마감 처리(2026-12-16).",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [
@@ -9177,7 +9177,7 @@ window.WELFARE_DATA = {
             ],
             "intake": []
           },
-          "operationType": "시즌",
+          "operationType": "공모형",
           "localAvailable": "가능",
           "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=213",
           "verification": {
@@ -9185,10 +9185,21 @@ window.WELFARE_DATA = {
             "date": "2026-11-24",
             "method": "2026-11-24 오산아이드림센터 공식 공고 재열람(2026.11.5.~11.26. 운영 중)",
             "by": "자료 관리자",
-            "next": "2026-11-27"
+            "next": ""
           },
           "contacts": [],
-          "rounds": []
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261102-002",
+              "service_id": "SVC-MON-20261102-002",
+              "name": "11월 방송댄스 운영기간",
+              "opens_on": "2026-11-05",
+              "closes_on": "2026-11-26",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_view.asp?sn=213",
+              "verified_on": "2026-11-24"
+            }
+          ]
         },
         {
           "id": "SVC-MON-20261102-003",
@@ -9197,7 +9208,7 @@ window.WELFARE_DATA = {
           "target": "18개월~9세 이하(초등학교 2학년) 아동",
           "description": "2026.11.03.~11.29. 1층 롤링아트 운영. 자유놀이 이용요금 적용(정확한 금액은 기관 안내 확인).",
           "method": "기관 자유놀이 이용안내에서 예약 및 요금 확인.",
-          "operation": "2026-11-02 오산아이드림센터 공식 개별 프로그램 공고 확인(실제 예약 가능·잔여석 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=211",
+          "operation": "2026-11-02 오산아이드림센터 공식 개별 프로그램 공고 확인(실제 예약 가능·잔여석 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=211 · 공고 기재 운영기간(2026-11-29까지) 종료로 마감 처리(2026-12-16).",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [
@@ -9212,7 +9223,7 @@ window.WELFARE_DATA = {
             ],
             "intake": []
           },
-          "operationType": "시즌",
+          "operationType": "공모형",
           "localAvailable": "가능",
           "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=211",
           "verification": {
@@ -9220,10 +9231,21 @@ window.WELFARE_DATA = {
             "date": "2026-11-24",
             "method": "2026-11-24 오산아이드림센터 공식 공고 재열람(2026.11.3.~11.29. 운영 중)",
             "by": "자료 관리자",
-            "next": "2026-11-30"
+            "next": ""
           },
           "contacts": [],
-          "rounds": []
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261102-003",
+              "service_id": "SVC-MON-20261102-003",
+              "name": "11월 롤링아트 운영기간",
+              "opens_on": "2026-11-03",
+              "closes_on": "2026-11-29",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_view.asp?sn=211",
+              "verified_on": "2026-11-24"
+            }
+          ]
         },
         {
           "id": "SVC-MON-20261102-005",
@@ -9232,7 +9254,7 @@ window.WELFARE_DATA = {
           "target": "보호자를 동반한 25개월 이상 아동 중 센터 자유놀이 이용객",
           "description": "2026년 11월 오산아이드림센터 3층 아이드림극장에서 더빙 아동영화 무료 상영. 센터 자유놀이 이용객에 한하며 상영일시는 원문 일정표 확인.",
           "method": "별도 영화 인터넷 사전예약 없이 자유놀이 이용객이 현장 관람(자유놀이 예약 회차 이용규정 별도).",
-          "operation": "2026-11-02 오산아이드림센터 공식 개별 프로그램 공고 확인(실제 예약 가능·잔여석 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=216",
+          "operation": "2026-11-02 오산아이드림센터 공식 개별 프로그램 공고 확인(실제 예약 가능·잔여석 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=216 · 공고 기재 운영기간(2026-11-30까지) 종료로 마감 처리(2026-12-16).",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [
@@ -9248,7 +9270,7 @@ window.WELFARE_DATA = {
             ],
             "intake": []
           },
-          "operationType": "시즌",
+          "operationType": "공모형",
           "localAvailable": "가능",
           "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=216",
           "verification": {
@@ -9256,10 +9278,21 @@ window.WELFARE_DATA = {
             "date": "2026-11-24",
             "method": "2026-11-24 오산아이드림센터 공식 공고 재열람(11월 상영, 사전예약 없음)",
             "by": "자료 관리자",
-            "next": "2026-12-01"
+            "next": ""
           },
           "contacts": [],
-          "rounds": []
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261102-005",
+              "service_id": "SVC-MON-20261102-005",
+              "name": "11월 무료 영화상영 기간",
+              "opens_on": "2026-11-01",
+              "closes_on": "2026-11-30",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_view.asp?sn=216",
+              "verified_on": "2026-11-24"
+            }
+          ]
         },
         {
           "id": "SVC-MON-20261124-001",
@@ -11822,7 +11855,7 @@ window.WELFARE_DATA = {
       "kind": "위기복지 상담",
       "summary": "복지위기 상담·제보를 접수해 시·군 복지창구 및 필요한 자원으로 연결하는 광역 상담체계.",
       "site": "https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451",
-      "phone": "031-120-0",
+      "phone": "031-120",
       "source": "https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451",
       "scope": "경기도",
       "tier": "gyeonggi",
@@ -11877,7 +11910,7 @@ window.WELFARE_DATA = {
         "owner_type": "organization",
         "owner_id": "22ca867996",
         "dept": "경기도 공식 안내의 위기상담 통합 콜센터",
-        "phone": "031-120-0",
+        "phone": "031-120",
         "fax": "",
         "email": "",
         "hours": "",

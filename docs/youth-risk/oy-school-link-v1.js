@@ -109,7 +109,7 @@ function eduPage(p){
   +'<section class="oysl oysl-req" aria-label="센터 요청 요지"><header><span class="oysl-k">요청 준비</span><h3>센터에 보낼 요지(초안)</h3><p>학생 이름·서술 원문은 넣지 않았습니다. 학교 담당자가 고쳐서 학교 공문·내부 절차로 보냅니다.</p></header>'
   +'<pre class="oysl-pre" id="oyslReq">'+esc(text(m))+'</pre><button type="button" class="flow-btn" data-oysl-copy>요지 복사</button> <span class="oysl-muted" role="status" id="oyslCopyStatus"></span></section>'
   +'<section class="oysl oysl-contacts" aria-label="교육지원청 연락처"><header><span class="oysl-k">화성오산교육지원청 · 복지자원 DB</span><h3>함께 쓰는 교육지원청 창구</h3></header><ul>'
-  +c.map(x=>'<li><b>'+esc(x.name)+'</b> · '+esc(x.use)+(x.phone?' · <a href="tel:'+esc(x.phone.replace(/[^0-9]/g,''))+'">'+esc(x.phone)+'</a>':'')+(x.site?' · <a href="'+esc(x.site)+'" target="_blank" rel="noopener">누리집</a>':'')+'</li>').join('')
+  +c.map(x=>'<li><b>'+esc(x.name)+'</b> · '+esc(x.use)+(x.phone?' · <a href="tel:'+esc(x.phone.split(/[~\/,(]/)[0].replace(/[^0-9]/g,''))+'">'+esc(x.phone)+'</a>':'')+(x.site?' · <a href="'+esc(x.site)+'" target="_blank" rel="noopener">누리집</a>':'')+'</li>').join('')
   +'</ul><p class="oysl-muted">학생맞춤통합지원센터의 전용 전화번호는 아직 복지자원 DB에서 확인되지 않았습니다. 학교 학맞통 담당자를 거쳐 화성오산교육지원청에 요청합니다.</p></section>';
 }
 function mount(e){

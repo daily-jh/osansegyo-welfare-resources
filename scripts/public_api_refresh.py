@@ -338,7 +338,14 @@ def compare(records, db):
 
 # ---------- run ----------
 
-def run(config, root, now, fixtures=None, env=os.environ, fetcher=None, odcloud_getter=None):
+def run(config, root, now, fixtures=None, env=os.environ, fetcher=None, odcloud_getter=None, budget=None, clock=None):
+    """budget: 전체 수집에 쓸 최대 초. 한 기관 서버가 응답을 늦게 주면 작업 전체가 15분 제한에 걸려 아무것도 저장되지 않던 문제
+    (2026-12-14 실행 취소) 때문에, 한도를 넘으면 남은 수집은 '시간 한도로 건너뜀' 실패로 기록하고 지난 후보를 그대로 둔 채 결과를 쓴다."""
+    import time as _t
+    clock = clock or _t.monotonic
+    if budget is None:
+        budget = float(env.get('PUBLIC_API_BUDGET_SEC') or 0) or None
+    deadline = clock() + budget if budget else None
     status_path = root / 'docs/public-api/status.json'
     cand_path = root / 'docs/public-api/candidates.json'
     status = json.loads(status_path.read_text(encoding='utf-8')) if status_path.exists() else {'schemaVersion': 1, 'runs': {}}
@@ -357,6 +364,8 @@ def run(config, root, now, fixtures=None, env=os.environ, fetcher=None, odcloud_
             state.update(lastAttemptAt=now, source=source['name'], region=config['regions'][regionrun['region']]['label'],
                          required=bool(source.get('required') and config['regions'][regionrun['region']].get('required')))
             try:
+                if deadline is not None and clock() > deadline:
+                    raise TimeoutError('전체 수집 시간 한도를 넘어 이번 실행에서 건너뜀(지난 결과 유지)')
                 if not fixtures and not key:
                     raise ValueError(f"인증키 없음({source['keyEnv']} 비밀값 미등록)")
                 if not source.get('endpoint'):
@@ -366,6 +375,8 @@ def run(config, root, now, fixtures=None, env=os.environ, fetcher=None, odcloud_
                     state['endpoint'] = source['endpoint'].rsplit('/api/', 1)[-1]
                 items = []
                 for page in range(1, source['maxPages'] + 1):
+                    if deadline is not None and page > 1 and clock() > deadline:
+                        raise TimeoutError(f'전체 수집 시간 한도를 넘어 {page}쪽부터 건너뜀(이번 결과 저장 안 함)')
                     params = dict(source.get('params', {}))
                     params.update(regionrun.get('params', {}))
                     params[source['pageParam']] = page

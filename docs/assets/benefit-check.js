@@ -10,23 +10,31 @@ if(!D||!W){$('status').textContent='자료를 불러오지 못했습니다. 새�
 
 /* 소득 기준표(보건복지부 고시). 2026년도: 복지로 홍보소식 2025-08-08, 2027년도: 2026-07-28 중앙생활보장위원회 의결 보도(1·4인만 공개). */
 const INCOME={
- y2026:{label:'2026년',median:[2564238,4199292,5359036,6494738,7556719,8555952]},
- y2027:{label:'2027년(2026.7.28 의결)',median:{1:2736042,4:6929885}},
- rate:[['생계급여',32],['의료급여',40],['주거급여',48],['교육급여',50]],
- src2026:'https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308418_1118.html',
- src2027:'https://www.newsis.com/view/NISX20260728_0003726285'
+ y2026:{year:2026,median:[2564238,4199292,5359036,6494738,7556719,8555952],src:'https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308418_1118.html',srcLabel:'2026년 기준 출처'},
+ /* 2027년: 1·4인 금액과 급여별 선정기준은 정책브리핑(보건복지부, 2026-07-28) 원문 확인. 2·3·5·6인은 같은 날 발표된 6.70% 일률 인상과
+    계산이 맞는 2차 자료 값이라 고시 원문과 한 번 더 대조한다(2026-12-16 검수). */
+ y2027:{year:2027,median:[2736042,4480645,5718091,6929885,8063019,9129201],src:'https://www.korea.kr/news/policyNewsView.do?newsId=148968971',srcLabel:'2027년 기준 출처'},
+ rate:[['생계급여',32],['의료급여',40],['주거급여',48],['교육급여',50]]
 };
 const won=n=>Math.floor(n).toLocaleString('ko-KR');
-function incomeHtml(){
- const m=INCOME.y2026.median;
+// 선정기준 = 기준 중위소득 x 비율, 원 미만 반올림. 정책브리핑의 2027년 1인 의료급여 1,094,417원·4인 주거급여 3,326,345원이 반올림이라 맞춘다.
+const sel=(v,pct)=>Math.round(v*pct/100);
+// 해가 바뀌면(한국 시간 1월 1일) 표가 저절로 새 해 기준으로 바뀐다. 지난해 기준을 '올해'로 보여 주지 않기 위함(2026-12-16).
+const kstToday=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+function incomeYears(day=kstToday()){return day>='2027-01-01'?{now:INCOME.y2027,other:INCOME.y2026,otherIs:'past'}:{now:INCOME.y2026,other:INCOME.y2027,otherIs:'next'}}
+function incomeTable(y){return '<div class="inc-wrap"><table class="inc-table"><thead><tr><th scope="col">가구원</th><th scope="col">기준 중위소득</th>'+INCOME.rate.map(r=>'<th scope="col">'+r[0]+' '+r[1]+'%</th>').join('')+'</tr></thead><tbody>'+
+ y.median.map((v,i)=>'<tr><td>'+(i+1)+'인</td><td>'+won(v)+'</td>'+INCOME.rate.map(r=>'<td>'+won(sel(v,r[1]))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function incomeHtml(day){
+ const Y=incomeYears(day),n=Y.now,o=Y.other;
  return '<p>공공 지원 대부분은 가구원 수별 <b>기준 중위소득</b>의 몇 % 이하인지로 대상을 정합니다. 아래 금액은 한 달 기준이며, 실제 비교하는 <b>소득인정액</b>에는 재산을 소득으로 바꾼 금액이 더해집니다. 표만 보고 받을 수 없다고 판단하지 말고 동 행정복지센터에 물어보세요.</p>'+
- '<h3>2026년 기준 중위소득과 기초생활보장 선정기준(월, 원)</h3><div class="inc-wrap"><table class="inc-table"><thead><tr><th scope="col">가구원</th><th scope="col">기준 중위소득</th>'+INCOME.rate.map(r=>'<th scope="col">'+r[0]+' '+r[1]+'%</th>').join('')+'</tr></thead><tbody>'+
- m.map((v,i)=>'<tr><td>'+(i+1)+'인</td><td>'+won(v)+'</td>'+INCOME.rate.map(r=>'<td>'+won(v*r[1]/100)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+
- '<p class="muted">선정기준 금액은 기준 중위소득에 비율을 곱해 원 단위 아래를 버린 값입니다. 복지로가 밝힌 1인 생계급여 820,556원, 4인 생계급여 2,078,316원과 같습니다.</p>'+
- '<h3>2027년(내년 1월부터)</h3><p>4인 가구 기준 중위소득은 '+won(INCOME.y2027.median[4])+'원(6.7% 인상), 1인 가구는 '+won(INCOME.y2027.median[1])+'원으로 정해졌습니다. 1인 생계급여 선정기준은 '+won(INCOME.y2027.median[1]*.32)+'원, 4인은 '+won(INCOME.y2027.median[4]*.32)+'원입니다. 급여별 비율(32·40·48·50%)은 그대로입니다.</p>'+
+ '<h3>'+n.year+'년 기준 중위소득과 기초생활보장 선정기준(월, 원)</h3>'+incomeTable(n)+
+ '<p class="muted">선정기준 금액은 기준 중위소득에 비율을 곱해 원 미만을 반올림한 값입니다. 1인 생계급여 '+won(sel(n.median[0],32))+'원, 4인 생계급여 '+won(sel(n.median[3],32))+'원입니다.</p>'+
+ (Y.otherIs==='next'
+  ?'<h3>'+o.year+'년(내년 1월부터)</h3><p>4인 가구 기준 중위소득은 '+won(o.median[3])+'원(6.7% 인상), 1인 가구는 '+won(o.median[0])+'원으로 정해졌습니다. 1인 생계급여 선정기준은 '+won(sel(o.median[0],32))+'원, 4인은 '+won(sel(o.median[3],32))+'원입니다. 급여별 비율(32·40·48·50%)은 그대로입니다. 1월 1일부터 이 표가 '+o.year+'년 기준으로 바뀝니다.</p>'
+  :'<p class="muted">지난해('+o.year+'년) 4인 가구 기준 중위소득은 '+won(o.median[3])+'원, 1인 가구는 '+won(o.median[0])+'원이었습니다.</p>')+
  '<p class="muted">긴급복지, 바우처, 돌봄 서비스처럼 사업마다 다른 비율(예: 중위소득 75%, 120%, 150% 이하)을 쓰는 지원도 많습니다. 사업 안내의 기준을 따로 확인하세요.</p>';
 }
-function openIncome(){UI.open({kicker:'보건복지부 고시 · 참고용',title:'소득 기준표',wide:true,html:incomeHtml(),foot:'<a href="'+INCOME.src2026+'" target="_blank" rel="noopener noreferrer">2026년 기준 출처 ↗</a><a href="'+INCOME.src2027+'" target="_blank" rel="noopener noreferrer">2027년 기준 보도 ↗</a><button type="button" class="tu-primary" data-close>닫기</button>'})}
+function openIncome(){UI.open({kicker:'보건복지부 고시 · 참고용',title:'소득 기준표',wide:true,html:incomeHtml(),foot:[INCOME.y2026,INCOME.y2027].map(y=>'<a href="'+y.src+'" target="_blank" rel="noopener noreferrer">'+y.srcLabel+' ↗</a>').join('')+'<button type="button" class="tu-primary" data-close>닫기</button>'})}
 function openHow(){UI.open({kicker:'복지혜택 자가점검',title:'이 화면 쓰는 법',html:'<ol class="how-list"><li><b>01 누구를 위한 도움인지</b>아동·청소년·노인·장애인 같은 대상을 하나 고릅니다. 모르면 고르지 않아도 됩니다.</li><li><b>02 요즘 어려운 일</b>생활비, 집, 병원비, 돌봄처럼 어려운 일을 모두 고릅니다.</li><li><b>03 문의할 곳 보기</b>어려운 일마다 오산 서비스부터 먼저 문의할 곳을 보여 줍니다. 카드의 「자세히」를 누르면 연락처와 신청 방법이 창으로 열립니다.</li></ol><p class="muted">자격을 판정하지 않습니다. 고른 내용은 이 화면에만 있고 저장하거나 보내지 않으며, 새로고침하면 사라집니다. 상담하러 갈 때는 「상담 준비 메모 인쇄」를 쓰세요.</p>',foot:'<a class="tu-primary" href="#checkForm" data-close>자가점검 시작</a>'})}
 $('openIncome').addEventListener('click',openIncome);
 $('openHow').addEventListener('click',openHow);
@@ -54,12 +62,12 @@ let shown=[];
 function card(e){
  const i=shown.push(e)-1,phone=phoneOf(e),ref=e.role==='osan-ref'||e.role==='near-ref';
  return '<article class="card tu-lift'+(ref?' res-ref':e.role==='mine'||e.role==='local'?' res-mine':'')+'"><p>'+(RES&&e.role?RES.tagHTML(e.o,picked().dong):'')+'<span class="tag">'+esc(W.tierLabel(e))+'</span>'+(e.fit==='open'?'<span class="tag warn">대상 미분류</span>':'')+whenTag(e.checked)+'</p>'+
-  '<h3>'+esc(e.s.name)+'</h3><p><b>'+esc(e.o.name)+'</b>'+(phone?' · <a href="tel:'+esc(phone.replace(/[^0-9]/g,''))+'">'+esc(phone)+'</a>':'')+'</p>'+
+  '<h3>'+esc(e.s.name)+'</h3><p><b>'+esc(e.o.name)+'</b>'+(phone?' · <a href="tel:'+esc(phone.split(/[~\/,(]/)[0].replace(/[^0-9]/g,''))+'">'+esc(phone)+'</a>':'')+'</p>'+
   '<button type="button" class="card-open tu-press" data-card="'+i+'" aria-haspopup="dialog">자세히 <span aria-hidden="true">→</span></button></article>';
 }
 function openCard(e){
  const phone=phoneOf(e),s=e.s,cand=[s.source,e.o.site,e.o.source].find(u=>/^https:\/\/[^\s"'<>@]+$/.test(u||'')),url=cand||'';
- const rows=[['기관',esc(e.o.name)],['전화',phone?'<a href="tel:'+esc(phone.replace(/[^0-9]/g,''))+'">'+esc(phone)+'</a>':'기관 안내 확인'],['대상',esc(s.target||'자료에 적혀 있지 않음 · 기관에 문의')],['내용',esc(s.description||'')],['신청',esc(s.method||'기관에 문의')],['확인',whenTag(e.checked)]].filter(r=>r[1]);
+ const rows=[['기관',esc(e.o.name)],['전화',phone?'<a href="tel:'+esc(phone.split(/[~\/,(]/)[0].replace(/[^0-9]/g,''))+'">'+esc(phone)+'</a>':'기관 안내 확인'],['대상',esc(s.target||'자료에 적혀 있지 않음 · 기관에 문의')],['내용',esc(s.description||'')],['신청',esc(s.method||'기관에 문의')],['확인',whenTag(e.checked)]].filter(r=>r[1]);
  UI.open({kicker:W.tierLabel(e)+' · '+(e.fit==='open'?'대상 미분류':'대상 일치'),title:s.name,
   html:'<dl class="dl">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl><p class="muted">받을 수 있는지는 기관이 소득·재산·나이 같은 조건으로 확인합니다. 운영이나 접수 여부가 바뀌었을 수 있으니 이용 전 전화로 확인해 주세요.</p>',
   foot:(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>':'')+'<a href="./#org='+encodeURIComponent(e.o.id)+'">기관 전체 정보</a><button type="button" class="tu-primary" data-close>닫기</button>'});
@@ -75,7 +83,7 @@ function draw(){
  html.push('<div class="summary"><div><b>'+r.groups.length+'</b><span>살펴본 어려움</span></div><div><b>'+osan+'</b><span>오산 서비스</span></div><div><b>'+total+'</b><span>관련 서비스 전체</span></div><div><b>'+gaps+'</b><span>오산 자료가 없는 영역</span></div></div>');
  const desks=r.firstDesk;
  if(r.notice&&RES)html.push(RES.noticeHTML(r.notice));
- const tel=p=>'<a href="tel:'+esc(String(p).replace(/[^0-9]/g,''))+'">'+esc(p)+'</a>';
+ const tel=p=>'<a href="tel:'+esc(String(p).split(/[~\/,(]/)[0].replace(/[^0-9]/g,''))+'">'+esc(p)+'</a>';
  // 사는 동을 골랐으면 그 동 창구와 권역 복지관을 바로 적고, 오산 밖이면 그 지역 행정복지센터를 안내한다.
  const deskLine=r.dong&&RES&&RES.isDong(r.dong)?'<b>'+esc(r.dong)+' 행정복지센터</b>'+(desks[0]?' ('+tel(desks[0].phone)+', 시청 대표번호에서 동으로 연결)':'')+'에서 기초생활보장·긴급복지·바우처 등 공공 지원을 한 번에 상담합니다':
   r.dong&&RES?'<b>'+esc(RES.nearCity(r.dong)||'사는 지역')+'의 동 행정복지센터</b>(주민센터)에서 기초생활보장·긴급복지·바우처 등 공공 지원을 한 번에 상담합니다. 오산 행정복지센터는 오산 주민 창구라 뺐습니다':

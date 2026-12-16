@@ -149,6 +149,19 @@ class PublicApiRefresh(unittest.TestCase):
         self.assertIn('오산시 청소년 교통비 지원', {r['name'] for r in payload2['items']})
         self.assertEqual(status2['runs']['ssis-local:osan']['lastSuccessAt'], NOW)
 
+    def test_time_budget_skips_remaining_runs_and_keeps_previous(self):
+        # 2026-12-14: 느린 기관 서버 때문에 작업이 15분 제한에 걸려 아무것도 저장되지 않았다. 한도를 넘으면 남은 수집은 실패로 적고 끝낸다.
+        self.fixtures_ok()
+        status, payload, _ = p.run(self.config, self.tmp, NOW, fixtures=self.fx, env={})
+        p.write_outputs(self.tmp, status, payload)
+        ticks = iter([0, 1000] + [1000] * 500)          # 시작 직후 이미 한도(60초)를 넘긴 것처럼
+        status2, payload2, failures2 = p.run(self.config, self.tmp, '2026-12-14T09:20:00+09:00', fixtures=self.fx, env={},
+                                             budget=60, clock=lambda: next(ticks))
+        self.assertIn('ssis-local:osan', failures2)
+        self.assertIn('시간 한도', status2['runs']['ssis-local:osan']['lastError'])
+        self.assertEqual(status2['runs']['ssis-local:osan']['lastSuccessAt'], NOW)
+        self.assertIn('오산시 청소년 교통비 지원', {r['name'] for r in payload2['items']})
+
     def test_api_error_payload_is_failure_not_empty_success(self):
         self.fixtures_ok()
         self.write('ssis-local-osan-p1.xml', b'<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode>'

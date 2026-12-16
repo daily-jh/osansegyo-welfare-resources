@@ -4,7 +4,7 @@ const D=window.WELFARE_DATA,M=window.ResourceServiceGuideModel,E=window.OWR_SERV
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=x=>{try{const u=new URL(x);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
-const tel=x=>String(x||'').replace(/[^0-9+]/g,'');
+const tel=x=>String(x||'').split(/[~\/,(]/)[0].replace(/[^0-9+]/g,''); // '031-376-6193~6'처럼 범위가 붙은 번호는 첫 번호로 건다
 if(!D||!M||!Array.isArray(D.organizations)){$('status').textContent='서비스 데이터를 불러오지 못했습니다. 전체 기관 검색을 이용해 주세요.';return}
 const entries=D.organizations.flatMap(o=>(o.services||[]).map(s=>({o,s})));
 const byId=new Map(entries.map(e=>[e.s.id,e])),selected=new Set(),limit=5;
