@@ -71,3 +71,25 @@
 .odi-paren{font-weight:500;font-size:.82em;color:var(--oy-muted,#5b6878);white-space:nowrap}
 .odi-toc .odi-paren{display:block}
 .odi-scope{margin:6px 0 12px;padding:8px 12px;border-left:3px solid var(--oy-accent,#3268ae);background:rgba(50,104,174,.06);font-size:.85rem;line-height:1.5}
+/* 2026-12-16 다관점 교차 해석(oy-cross-lens-v1.js): 해석 줄마다 관련 근거로 가는 버튼 */
+.oxl-lines{list-style:none;margin:8px 0 0;padding:0}
+.oxl-lines>li{padding:12px 0;border-top:1px solid var(--odi-line,#dbe3ec)}
+.oxl-lines>li:first-child{border-top:0}
+.oxl-lines>li>p{margin:0}
+.oxl-refs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0!important}
+.oxl-refs-label{font-size:12px;font-weight:600;color:var(--odi-sub,#46586b);margin-right:2px}
+.oxl-ref{display:inline-flex;align-items:center;min-height:32px;padding:4px 12px;border-radius:999px;border:1px solid var(--odi-line,#dbe3ec);background:var(--odi-fill,#f2f5f9);color:var(--odi-accent,#1f5fa8);font-size:13px;line-height:1.3;text-decoration:none;max-width:100%}
+.oxl-ref:hover,.oxl-ref:focus-visible{border-color:var(--odi-accent,#1f5fa8);text-decoration:underline}
+.oxl-ref:focus-visible{outline:2px solid var(--odi-accent,#1f5fa8);outline-offset:2px}
+.oxl-shape-name{font-size:1.05em;font-weight:700;color:var(--odi-accent,#1f5fa8);margin:0 0 4px}
+.oxl-conv{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.oxl-conv>li{padding:10px 14px;background:var(--odi-fill,#f2f5f9);border-radius:var(--ads-radius-m,14px)}
+.oxl-conv>li>strong{margin-right:8px}
+.oxl-lens-chip{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border-radius:999px;background:#fff;border:1px solid var(--odi-line,#dbe3ec);font-size:12px;color:var(--odi-sub,#46586b)}
+.oxl-sec h3 small{font-size:.72em;font-weight:500;margin-left:6px}
+.oxl-lens{border-top:1px solid var(--odi-line,#dbe3ec);padding:8px 0}
+.oxl-lens summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.oxl-basis{font-size:13px;margin-top:16px}
+.onr-cmp-reading{margin:0 0 16px}
+@media (max-width:600px){.oxl-ref{font-size:12.5px;padding:4px 10px}.oxl-conv>li{padding:10px 12px}}
+@media print{.oxl-ref{border:0;background:none;padding:0 6px 0 0;min-height:0;color:#333}.oxl-ref::after{content:''}.oxl-lens{break-inside:avoid}.oxl-lens[open] summary,.oxl-lens summary{display:block}}

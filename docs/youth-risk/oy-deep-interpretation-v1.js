@@ -13,7 +13,9 @@ const X=node?require('./oy-cross-patterns-v1.js'):root.OYCrossPatterns;
 const GL=(()=>{try{return node?require('./oy-grade-lens-v1.js'):root.OYGradeLens}catch(_){return null}})();
 // Evidence registry is optional too: it adds the "why" lines and source list, never a score or a level.
 const EV=(()=>{try{return node?require('./oy-evidence-v1.js'):root.OYEvidence}catch(_){return null}})();
-const VERSION='1.1.0-routes-20261116';
+// Cross-lens reading is optional: it adds the multi-discipline interpretation and source buttons, never a score or a level.
+const XL=(()=>{try{return node?require('./oy-cross-lens-v1.js'):root.OYCrossLens}catch(_){return null}})();
+const VERSION='1.2.0-crosslens-20261216';
 const LEVELS=['보고 없음','경미','주의','상승','현저'];
 const SAFETY=OC.SAFETY_ITEMS,PRIORITY=[4,5,8,12,13,16,19,20];
 const NOTICE='이 해석지는 25문항 응답을 OY-RALS 규칙에 따라 풀어 쓴 실무 참고자료입니다. 문장은 응답이 가리키는 상태를 읽기 쉽게 서술한 것이며, 진단·학대 판정·위험 예측이나 서비스 자격 결정이 아닙니다. 면담과 관찰로 확인한 사실이 응답보다 우선하고, 안전 신호가 있으면 이 해석지와 관계없이 소속기관의 보호·신고 절차를 먼저 따릅니다. 0~4점 기준과 교차 패턴은 전문가 내용타당도 검토 전 개발판입니다. 공식 점수와 안전판정은 CORE(criteria.js)가 정합니다.';
@@ -82,7 +84,7 @@ function code(values,prof,patterns,valid){
  if(!ranked.length){
   const light=prof.filter(d=>d.peak===1);
   return {kind:'low',domains:[],name:light.length?'가벼운 신호 분산 프로파일':'낮은 프로파일',
-   text:light.length?'2점 이상 문항 없이 '+light.map(d=>d.name).join('·')+' 영역에서 가벼운 어려움만 보고되었습니다. 지금은 집중 개입보다 학생이 느끼는 불편을 듣고 변화를 지켜보는 단계입니다.':'확인된 모든 문항에서 어려움이 보고되지 않았습니다. 응답 타당성 항목을 함께 보고, 학생이 편하게 도움을 청할 경로를 확인해 두는 것으로 충분한 단계입니다.'};
+   text:light.length?'주의 수준 이상의 문항 없이 '+light.map(d=>d.name).join('·')+' 영역에서 가벼운 어려움만 보고되었습니다. 지금은 집중 개입보다 학생이 느끼는 불편을 듣고 변화를 지켜보는 단계입니다.':'확인된 모든 문항에서 어려움이 보고되지 않았습니다. 응답 타당성 항목을 함께 보고, 학생이 편하게 도움을 청할 경로를 확인해 두는 것으로 충분한 단계입니다.'};
  }
  const top=ranked.slice(0,2);
  const lead=top.map(d=>d.positive.filter(n=>values[n-1]>=2).sort((a,b)=>values[b-1]-values[a-1])[0]);
@@ -140,7 +142,8 @@ function understanding(values,c,cd,patterns,str,crit){
  const safety=crit.list.filter(x=>x.kind==='안전');
  if(safety.length)s.push(josa(safety.map(x=>x.topic).join(', '),'이','가')+' 응답되어 모든 지원에 앞서 현재 안전을 먼저 확인합니다.');
  if(str.length)s.push(josa(str.length>1?josa(str[0].label,'과','와')+' '+str[1].label:str[0].label,'은','는')+' 이번 응답에서 어려움이 보고되지 않아, 면담에서 확인되면 지원을 시작할 발판이 됩니다.');
- const firsts=[...new Set(patterns.slice(0,2).map(p=>p.first))];
+ // 2026-12-16: 두 패턴의 첫 개입이 같은 안전 면담이면 한 번만 씁니다.
+ const firsts=[];patterns.slice(0,2).forEach(p=>{const f=p.first;if(!firsts.some(g=>g===f||(/안전 면담/.test(g)&&/안전 면담/.test(f))))firsts.push(f)});
  s.push(firsts.length>1?'먼저, '+firsts[0]+' 이어서, '+firsts[1]:'가장 먼저 할 일: '+(firsts[0]||K.item(top[0].n).e));
  return s.join(' ');
 }
@@ -157,7 +160,8 @@ function questions(values,patterns){
  return out;
 }
 function reassess(values){
- return rankItems(values).filter(x=>x.v>=2).slice(0,6).map(x=>({n:x.n,topic:topic(x.n),now:x.v,nowText:K.item(x.n).a[x.v],target:K.item(x.n).a[x.v-1]}));
+ // 2026-12-16: 다음 목표는 한 단계 낮은 기준의 문장을 그대로 붙이면 나빠진 상태처럼 읽혀서, '한 단계 가벼운 수준'임을 밝혀 씁니다. 안전 문항은 단계가 아니라 안전 계획 이행이 목표입니다.
+ return rankItems(values).filter(x=>x.v>=2).slice(0,6).map(x=>({n:x.n,topic:topic(x.n),now:x.v,safety:SAFETY.includes(x.n),nowText:K.item(x.n).a[x.v],target:SAFETY.includes(x.n)?'안전 계획이 지켜지고, 위험이 생기면 학생이 먼저 알릴 수 있는 상태':[3,4].includes(x.n)?'피해가 멈추고, 다시 생기면 학생이 바로 알릴 어른과 경로가 정해진 상태':'한 단계 가벼운 수준으로 줄어든 상태 (기준: '+K.item(x.n).a[x.v-1]+')'}));
 }
 // Same conditions that put the five-level index at its safety-first ceiling: explicit check, confirmed current risk, or a 3-4 point safety item.
 function urgentLevel(values,c,p){return !!((p&&p.explicit)||[]).length||c.checkItems.some(n=>((p&&p.followups)||{})[n]==='yes')||SAFETY.some(n=>isNum(values[n-1])&&values[n-1]>=3)}
@@ -237,7 +241,9 @@ function casework(values,c,prof,patterns,crit,str,p){
  if(planned[0]&&!planned[0].safety)now.push({what:planned[0].first,who:pOwner(planned[0])});
  if(!now.length)now.push({what:'학생과 짧게 만나 지금 가장 힘든 일과 바라는 변화를 듣습니다.',who:'담임'});
  const short=[];
- planned.slice(1).forEach(pt=>short.push({what:pt.first,who:pOwner(pt)}));
+ // 2026-12-16: 즉시 단계에 이미 안전 면담·안전 계획이 있으면 단기에는 같은 일을 다시 쓰지 않고 그 계획의 점검을 씁니다.
+ const SAFE_RE=/안전 면담|안전 계획/,nowSafe=()=>now.some(x=>SAFE_RE.test(x.what));
+ planned.slice(1).forEach(pt=>{if(SAFE_RE.test(pt.first)&&nowSafe()){const f='함께 만든 안전 계획이 지켜지는지 주 1회 이상 학생과 점검하고, 필요하면 계획을 고칩니다.';if(!short.some(x=>x.what===f))short.push({what:f,who:pOwner(pt)})}else short.push({what:pt.first,who:pOwner(pt)})});
  ranked.slice(0,3).forEach(x=>{const t=K.item(x.n).e;if(short.length<4&&!short.some(s=>s.what===t)&&!now.some(s=>s.what===t))short.push({what:t,who:'교육복지사'})});
  now.push({what:'주관 담당자를 정하고 학생·보호자 동의와 정보 공유 범위를 확인합니다.',who:lead});
  const mid=[];
@@ -289,6 +295,7 @@ function build(p){
  // The grade reads the same responses against developmental tasks; it never feeds back into scores or levels.
  out.grade=GL&&GL.fromPayload?GL.fromPayload(p,out):null;
  out.evidence=evidenceOf(values,prof,cw);
+ out.lens=null;if(XL){try{out.lens=XL.build(p)}catch(_){out.lens=null}}
  return out;
 }
 function evidenceOf(values,prof,cw){
@@ -316,10 +323,10 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 function sections(r){
  const out=[];
  if(r.critical.list.length||r.critical.pending.length)out.push('critical');
- out.push('understanding');if(r.grade)out.push('grade');out.push('case','code','profile','detail','patterns','ecology','strengths','plan','roles','agenda','questions','consult','reassess','validity');
+ out.push('understanding');if(r.lens)out.push('shape');if(r.grade)out.push('grade');out.push('case','code','profile','detail','patterns');if(r.lens)out.push('lens');out.push('ecology','strengths','plan','roles','agenda','questions','consult','reassess','validity');
  return out;
 }
-const TITLES={critical:'우선 안전 확인',understanding:'사례개념화',grade:'학년(발달단계)으로 읽기',case:'개입 수준과 주관기관',ecology:'생태체계 사정',plan:'단계별 개입계획',agenda:'사례회의 안건',consult:'슈퍼비전·자문 의견',code:'응답 프로파일 유형',profile:'영역별 프로파일',detail:'영역별 심층 해석',patterns:'문제 유지 고리 (교차 패턴)',strengths:'강점·보호요인',roles:'직무별 실천 과제',questions:'면담 확인 질문',reassess:'재사정 지표',validity:'응답 타당도 점검'};
+const TITLES={critical:'우선 안전 확인',understanding:'사례개념화',shape:'점수 프로파일 해석',lens:'다관점 교차 해석',grade:'학년(발달단계)으로 읽기',case:'개입 수준과 주관기관',ecology:'생태체계 사정',plan:'단계별 개입계획',agenda:'사례회의 안건',consult:'슈퍼비전·자문 의견',code:'응답 프로파일 유형',profile:'영역별 프로파일',detail:'영역별 심층 해석',patterns:'문제 유지 고리 (교차 패턴)',strengths:'강점·보호요인',roles:'직무별 실천 과제',questions:'면담 확인 질문',reassess:'재사정 지표',validity:'응답 타당도 점검'};
 // Paged report. The same sections, regrouped into life themes a practitioner can page through,
 // each theme climbing from plain wording to the professional concept. Text, scores and judgements are unchanged.
 let ladderMod;
@@ -417,6 +424,7 @@ function pagedHtml(r,body,head,glance,L,opts){
  let cover=head+glance;
  if(r.critical.list.length||r.critical.pending.length)cover+=sec('critical',['먼저 안전부터','위기 사정'],body.critical());
  cover+=sec('understanding',['이 아이 이야기','사례개념화'],'<p class="odi-lead">'+esc(rest||r.understanding)+'</p>');
+ if(r.lens)cover+=sec('shape',['점수의 모양','점수 프로파일 해석'],body.shape());
  if(r.grade)cover+=sec('grade',['학년으로 읽기','발달단계 관점 · '+r.grade.label],body.grade());
  if(fig)cover+='<div class="odi-sec odi-figsec">'+fig.api.part(fig.f,'total')+'</div>';
  cover+='<section class="odi-sec odi-s-patterns"><h3>'+nm('함께 움직이는 어려움','교차 패턴·문제 유지 순환')+'</h3>'
@@ -443,6 +451,8 @@ function pagedHtml(r,body,head,glance,L,opts){
   inner+='<section class="odi-sec odi-s-theme-'+t.key+'"><h3>'+esc(t.title)+' 해석</h3>'+themeBody(r,t,L,fig)+'</section>';
   pages.push(page('theme-'+t.key,t.title,t.deck,inner,{tags,titleHtml:nm(t.title,t.term)}));
  });
+ // 2b. 2026-12-16 지훈: 임상심리·사례관리·가족복지·관련법·아동발달 관점을 교차해 읽고, 줄마다 관련 근거로 가는 버튼을 붙인다.
+ if(r.lens)pages.push(page('lens','다관점 교차 해석','같은 응답을 임상심리·사례관리·가족복지·관련 법령·아동발달 관점에서 겹쳐 읽습니다. 여러 관점이 함께 가리키는 곳이 개입의 중심입니다.',body.lens(),{titleHtml:nm('여러 전문가의 눈으로 읽기','다관점 교차 해석')}));
  // 3. What is holding, 4. the figures and terms behind it all.
  let str=sec('strengths',['잘 버티고 있는 부분','강점·보호요인'],body.strengths());
  const quiet=S.T.filter(t=>!t.active);
@@ -467,6 +477,8 @@ function html(r,opts){
  const body={
   critical:()=>(r.critical.list.length?'<ul class="odi-list">'+r.critical.list.map(x=>'<li><strong>'+esc(x.topic)+'</strong><p>'+esc(x.reading)+'</p><p class="odi-act">'+esc(x.action)+'</p></li>').join('')+'</ul>':'')+(r.critical.pending.length?'<p><strong>안전 추가확인 남음</strong> '+esc(r.critical.pending.join(', '))+'</p>':'')+(r.critical.procedure?'<p class="odi-procedure">'+esc(r.critical.procedure)+'</p>':''),
   understanding:()=>'<p class="odi-lead">'+esc(r.understanding)+'</p>',
+  shape:()=>XL&&r.lens?XL.shapeHtml(r.lens):'',
+  lens:()=>XL&&r.lens?XL.html(r.lens):'',
   grade:()=>GL&&r.grade?GL.html(r.grade):'',
   case:()=>{const w=r.casework,l=w.level;return '<p class="odi-pattern-name">'+esc(l.name)+'</p><p>'+esc(l.reason)+'</p><dl class="odi-axes"><div><dt>접촉 빈도</dt><dd>'+esc(l.contact)+'</dd></div><div><dt>사례회의</dt><dd>'+esc(l.meeting)+'</dd></div><div><dt>점검·재사정</dt><dd>'+esc(l.review)+'</dd></div>'+(w.immediate?'<div><dt>즉시 대응</dt><dd>'+esc(w.immediate)+'</dd></div>':'')+'<div><dt>주관</dt><dd>'+esc(w.lead)+'</dd></div>'+(w.partners.length?'<div><dt>협력</dt><dd>'+esc(w.partners.join(', '))+'</dd></div>':'')+'</dl><p>'+esc(w.leadText)+'</p><p><strong>보호자 참여</strong> '+esc(w.family)+'</p>'+(r.evidence&&r.evidence.level?'<p class="odi-muted odi-ev-level"><strong>근거</strong> '+esc(r.evidence.level.why+cite(r.evidence.level.ev))+' '+esc(r.evidence.level.note)+'</p>':'')},
   ecology:()=>'<div class="odi-table odi-eco"><table><thead><tr><th scope="col">수준</th><th scope="col">어려움</th><th scope="col">보고 없는 항목</th><th scope="col">연계 자원 유형</th></tr></thead><tbody>'+r.casework.ecology.map(e=>'<tr><th scope="row">'+esc(e.name)+'</th><td>'+esc(e.hard.join(', ')||'두드러진 어려움 없음')+(e.unk.length?'<br><span class="odi-muted">미상: '+esc(e.unk.join(', '))+'</span>':'')+'</td><td>'+esc(e.ok.join(', ')||'—')+'</td><td>'+esc(e.res.join(', ')||'—')+'</td></tr>').join('')+'</tbody></table></div><p class="odi-muted">구체적인 기관은 05 지역자원연계 지도에서 대상·운영을 확인해 고릅니다.</p>',
@@ -499,7 +511,7 @@ function appendixRows(r){
   items:r.items.map(x=>[x.n+'번',x.topic,x.value==='unknown'?'미상':x.value+'점',x.value==='unknown'?'미상은 0점으로 계산하지 않음':x.anchor]),
   patterns:r.patterns.active.map(p=>[p.name,p.items.map(n=>n+'번').join('·'),p.extra.length?p.extra.map(n=>n+'번').join('·'):'—']).concat(r.patterns.pending.map(p=>[p.name+' (보류)',p.items.map(n=>n+'번').join('·'),'미상 '+p.unknown.join('·')+'번'])),
   critical:r.critical.list.map(x=>[x.n?x.n+'번':'체크',x.topic,x.value===null?'—':x.value==='unknown'?'미상':x.value+'점',x.kind]),
-  reassess:r.reassess.map(x=>[x.n+'번',x.topic,x.now+'점',(x.now-1)+'점 이하'])
+  reassess:r.reassess.map(x=>[x.n+'번',x.topic,x.now+'점',x.safety?'안전 계획 이행':(x.now-1)+'점 이하'])
  };
 }
 function appendixHtml(r){
@@ -517,6 +529,8 @@ function blocks(r){
  return {
   critical:()=>[...r.critical.list.map(x=>'- '+x.topic+': '+x.reading+'\n  → '+x.action),...(r.critical.pending.length?['- 안전 추가확인 남음: '+r.critical.pending.join(', ')]:[]),...(r.critical.procedure?[r.critical.procedure]:[])],
   understanding:()=>[r.understanding],
+  shape:()=>XL&&r.lens?XL.shapeText(r.lens):[],
+  lens:()=>XL&&r.lens?XL.text(r.lens):[],
   grade:()=>GL&&r.grade?GL.text(r.grade):[],
   case:()=>{const w=r.casework,l=w.level;return [l.name,l.reason,'- 접촉 빈도: '+l.contact,'- 사례회의: '+l.meeting,'- 점검·재사정: '+l.review,...(w.immediate?['- 즉시 대응: '+w.immediate]:[]),'- 주관: '+w.lead,...(w.partners.length?['- 협력: '+w.partners.join(', ')]:[]),w.leadText,'보호자 참여: '+w.family]},
   ecology:()=>[...r.casework.ecology.map(e=>'▸ '+e.name+'\n  어려움: '+(e.hard.join(', ')||'두드러진 어려움 없음')+(e.unk.length?' (미상: '+e.unk.join(', ')+')':'')+'\n  보고 없는 항목: '+(e.ok.join(', ')||'—')+'\n  연계 자원 유형: '+(e.res.join(', ')||'—')),'구체적인 기관은 05 지역자원연계 지도에서 대상·운영을 확인해 고릅니다.'],

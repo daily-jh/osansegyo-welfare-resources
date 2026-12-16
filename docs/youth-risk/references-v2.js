@@ -19,6 +19,8 @@ function render(){
   $('evidenceCount').textContent=list.length+'건';};
  sel.addEventListener('change',draw);draw();
  $('gradeList').innerHTML=GL?GL.SOURCES.map(s=>'<li id="'+esc(s.id)+'"><p><strong>['+esc(s.id)+']</strong> '+esc(s.ref)+'</p><p class="source-use">반영 내용: '+esc(s.use)+'</p></li>').join(''):'<li>학년 해석 근거를 불러오지 못했습니다.</li>';
+ // 2026-12-16: 다관점 교차 해석(02·04)의 근거 버튼이 가리키는 X01~X16.
+ const XL=window.OYCrossLens;if($('lensList'))$('lensList').innerHTML=XL?XL.SOURCES.map(s=>'<li id="'+esc(s.id)+'"><p><strong>['+esc(s.id)+']</strong> <span class="ref-kind">'+esc(XL.KINDS[s.kind]||s.kind)+'</span></p><p>'+link(s.ref,s.url)+'</p><p class="source-use">반영 내용: '+esc(s.use)+'</p></li>').join(''):'<li>다관점 해석 근거를 불러오지 못했습니다.</li>';
  fetch('research-v1/SOURCES_19.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
   $('researchList').innerHTML=(d.sources||[]).map(s=>'<li id="'+esc(s.id)+'"><p><strong>['+esc(s.id)+']</strong> '+link(s.title,s.url)+'</p><p class="source-meta">'+esc(s.scope)+'</p></li>').join('');
  }).catch(()=>{$('researchList').innerHTML='<li><a href="research-v1/SOURCES_19.json">출처 원장(JSON) 열기</a></li>'});
