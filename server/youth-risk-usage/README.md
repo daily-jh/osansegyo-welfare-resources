@@ -38,3 +38,12 @@ OY-RALS 화면 아래 '의견 보내기'에서 두 가지를 받습니다. 같�
 6. 확인: OY-RALS 화면 아래 '의견 보내기'에서 '준비 중'이 사라지는지, 관리 화면에서 비밀번호로 불러와지는지.
 
 시험: `node feedback.test.mjs`(API), `node ../../e2e/youth-feedback-flow.cjs`(화면).
+
+
+## 복지자원 찾기 첫 화면 방문(2026-12-16 추가)
+첫 화면(docs/index.html) 아래 '사이트 이용현황'은 같은 Worker의 `/site` 경로를 씁니다. 평가 페이지 집계와 따로 셉니다.
+- 보내는 값: `{"site":"resources","id":"임시 UUID"}`뿐. 검색어·기관·쿠키·브라우저 저장소는 쓰지 않습니다.
+- 표: `site_events`, `site_daily`(기존 `events`, `daily`는 그대로).
+- 처음 한 번: `npx wrangler d1 execute osan-youth-usage --remote --file=site-schema.sql` 후 `npx wrangler deploy`.
+- 배포 전에는 첫 화면에 '준비 중' 안내만 보이고 검색에는 영향이 없습니다.
+- 시험: `node site.test.mjs`

@@ -1,12 +1,14 @@
 /* 홈 하단 이용현황: OY-RALS 평가 화면의 '사이트 이용현황'과 같은 모양 */
 .site-usage{margin:32px auto 24px;padding:18px 22px;border:1px solid #d9e3ed;border-radius:12px;background:#f6f9fc;color:#42566d;box-sizing:border-box}
 .site-usage h2{font-size:16px;margin:0 0 12px;color:#243548}
-.site-usage dl{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:12px;margin:0}
+.site-usage dl{display:grid;grid-template-columns:repeat(3,minmax(0,220px));gap:12px;margin:0}
 .site-usage dl>div{border-left:2px solid #dce6ef;padding-left:12px}
 .site-usage dt{font-size:14px}
 .site-usage dd{margin:3px 0;font-size:22px;font-weight:800;color:#194f82}
 .site-usage p,.site-usage summary{font-size:13px;line-height:1.6;word-break:keep-all}
 .site-usage summary{cursor:pointer}
+.site-usage dt small{display:block;font-size:12px;color:#6a7d91}
+.site-usage .site-usage-combined dd{color:#42566d}
 .site-usage p{margin:10px 0 0}
-@media(max-width:600px){.site-usage{margin:24px 16px 20px;width:auto}.site-usage dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.site-usage{margin:24px 16px 20px;width:auto}.site-usage dl{grid-template-columns:repeat(2,minmax(0,1fr))}.site-usage .site-usage-combined{grid-column:1/-1}}
 @media print{.site-usage{display:none}}
