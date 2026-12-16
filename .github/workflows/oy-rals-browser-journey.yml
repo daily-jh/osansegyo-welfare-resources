@@ -10,6 +10,7 @@ on:
       - 'e2e/youth-review-fixes-flow.cjs'
       - 'e2e/youth-feedback-flow.cjs'
       - 'e2e/oy-gemini-review-flow.cjs'
+      - 'e2e/youth-flow7-steps.cjs'
       - 'docs/assets/app.js'
       - 'docs/index.html'
       - 'server/youth-risk-usage/**'
@@ -26,6 +27,7 @@ on:
       - 'e2e/youth-review-fixes-flow.cjs'
       - 'e2e/youth-feedback-flow.cjs'
       - 'e2e/oy-gemini-review-flow.cjs'
+      - 'e2e/youth-flow7-steps.cjs'
       - 'docs/assets/app.js'
       - 'docs/index.html'
       - 'server/youth-risk-usage/**'
@@ -57,6 +59,8 @@ jobs:
         run: node e2e/lucian-motion-v2.cjs
       - name: Verify optional start, result field notes and responsive entry layout
         run: node e2e/youth-field-notes-flow.cjs
+      - name: Seven result steps read right with and without a narrative, and capture each step
+        run: node e2e/youth-flow7-steps.cjs
       - name: Verify case assessment, plan, map, PDF print on desktop and mobile
         run: node e2e/youth-ui-browser-regression.cjs
       - name: Follow the external review fixes through real clicks

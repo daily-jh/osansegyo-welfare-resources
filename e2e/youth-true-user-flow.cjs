@@ -28,15 +28,15 @@ async function run(browserType,name,width,full){
   }
   assert.equal(await frame.locator('input[type="radio"]:checked').count(),25,name+' all score choices checked');
   await frame.locator('#complete').click();
-  await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 [data-j88-result-tab]'))),{timeout:25000});await page.locator('#oyOnePage [data-oy1-more]').click();
-  assert.equal(await page.locator('[data-j88-result-tab="score"]').getAttribute('aria-pressed'),'true',name+' real click navigated to score');
+  await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 .j88-result-pane'))),{timeout:25000});
+  assert.equal(await page.locator('.flow-nav [data-oy-step="1"]').getAttribute('aria-pressed'),'true',name+' real click navigated to score');
   assert.equal(await page.locator('.oy-viz-radar svg').count(),1,name+' radar visible');
   assert.equal(await page.locator('.oy-viz-radar [data-radar-index]').count(),10);
   const score=await page.locator('#journey88').innerText();
   assert.match(score,/CORE|원점수|응답|5단계/);
-  await page.locator('[data-j88-result-tab="narrative"]').click();
-  assert.match(await page.locator('#journey88').innerText(),/서술기록/);
-  await page.locator('[data-j88-result-tab="integrated"]').click();
+  if(await page.locator('.flow-nav [data-oy-step="9"]').isEnabled()){await page.locator('.flow-nav [data-oy-step="9"]').click();assert.match(await page.locator('#journey88').innerText(),/서술기록/);}
+  else assert.match(await page.locator('.flow-nav [data-oy-step="9"]').innerText(),/서술 없음/,name+' 03 skipped without narrative');
+  await page.locator('.flow-nav [data-oy-step="10"]').click();
   assert.match(await page.locator('#journey88').innerText(),/종합사정/);
   await page.locator('[data-oy-step="2"]').click();
   await page.waitForFunction(()=>document.querySelector('#mapArea')?.hidden===false,null,{timeout:20000});
@@ -57,7 +57,7 @@ async function run(browserType,name,width,full){
    await page.locator('#oy-ask-answer').fill('가상 외부 AI 답변 · 실무자 검토 전');
    await page.locator('.oy-ask-close').click();
    await page.locator('[data-oy-step="1"]').click();
-   await page.locator('[data-j88-result-tab="score"]').click();
+   await page.locator('.flow-nav [data-oy-step="1"]').click();
    await page.evaluate(()=>{window.print=()=>{};});
    await page.locator('#j88-print-quick').click();
    await page.waitForFunction(()=>Boolean(document.querySelector('#j88-print-root')),{timeout:10000});
@@ -78,9 +78,9 @@ async function run(browserType,name,width,full){
    assert.equal(parsed.caseContext,undefined,'backup must omit freeform notes');
    await page.reload({waitUntil:'domcontentloaded',timeout:30000});
    await page.frameLocator('#assessmentFrame').locator('#qi0').waitFor({timeout:15000});
-   assert.equal(await page.locator('[data-j88-result-tab]').count(),0,'new page cannot retain old case in browser storage');
+   assert.equal(await page.locator('#journey88 .j88-result-pane').count(),0,'new page cannot retain old case in browser storage');
    await page.locator('#importAssessment').setInputFiles({name:'synthetic-anonymous.json',mimeType:'application/json',buffer:Buffer.from(raw)});
-   await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 [data-j88-result-tab]'))),{timeout:20000});await page.locator('#oyOnePage [data-oy1-more]').click();
+   await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 .j88-result-pane'))),{timeout:20000});
    assert.equal(await page.locator('.oy-viz-radar svg').count(),1,'imported anonymous scores recompute the case');
    assert.equal(await page.frameLocator('#assessmentFrame').locator('input[type="radio"]:checked').count(),25,'all 25 answers restored');
 

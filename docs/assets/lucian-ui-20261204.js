@@ -5,14 +5,14 @@
   if(jump)jump.addEventListener('click',e=>{const input=document.getElementById('keyword');if(!input)return;e.preventDefault();input.focus({preventScroll:true});input.scrollIntoView({block:'center',behavior:reduced()?'auto':'smooth'})});
   const nav=document.querySelector('.oy-nav5'),stage=document.getElementById('luStageLabel');
   if(nav&&stage){
-    const steps={0:1,1:2,2:3,3:4,6:4,8:4,7:5},target=[0,1,2,3,7],names=['','선별평가','결과해석','지역자원연계','기관별 개입방안','최종보고서'],rail=document.querySelector('.lu-stage-rail'),buttons=[...rail.querySelectorAll('button')];
+    const steps={0:1,1:2,9:3,10:4,2:5,3:6,6:6,8:6,7:7},target=[0,1,9,10,2,3,7],names=['','선별평가','척도분석','서술기록 분석','통합사정','지역자원연계','기관별 개입방안','최종보고서'],rail=document.querySelector('.lu-stage-rail'),buttons=[...rail.querySelectorAll('button')];
     const original=i=>nav.querySelector('[data-oy-step="'+target[i]+'"]');
     const sync=()=>{const lib=nav.querySelector('[data-oy-lib][aria-pressed="true"]'),current=nav.querySelector('[data-oy-step][aria-current="step"]'),n=lib?undefined:current?steps[current.dataset.oyStep]:undefined;
-      stage.textContent=lib?'추가자료 · 평가 단계 외':n?'현재 단계 '+n+'/5 · '+names[n]:'추가 작업 · 평가 단계 외';
-      rail.style.setProperty('--lu-progress',n?String((n-1)/4):'0');
+      stage.textContent=lib?'추가자료 · 평가 단계 외':n?'현재 단계 '+n+'/7 · '+names[n]:'추가 작업 · 평가 단계 외';
+      rail.style.setProperty('--lu-progress',n?String((n-1)/6):'0');
       buttons.forEach((b,i)=>{b.disabled=!original(i)||original(i).disabled;if(i===n-1)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')})
     };
-    buttons.forEach((b,i)=>b.addEventListener('click',()=>{const current=nav.querySelector('[data-oy-step][aria-current="step"]');const t=i===3&&[3,6,8].includes(Number(current?.dataset.oyStep))?current:original(i);if(t&&!t.disabled)t.click()}));
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>{const current=nav.querySelector('[data-oy-step][aria-current="step"]');const t=i===5&&[3,6,8].includes(Number(current?.dataset.oyStep))?current:original(i);if(t&&!t.disabled)t.click()}));
     new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['aria-current','aria-pressed','disabled']});sync();
   }
   // #039: moving selection pill, also when the existing result renderer replaces the tab DOM.

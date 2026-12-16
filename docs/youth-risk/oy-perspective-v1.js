@@ -231,9 +231,9 @@ ${H('2주 뒤 확인')}<ul class="oyp-checks"><li>${box(0)}어려움이 특정 �
   const T3=sheet('T-3','학생맞춤통합지원 요청 교사 의견서','담임교사용 · 학교장에게 지원 요청(제10조)할 때 붙이는 의견',`
 ${tbl(null,`<tr><th>학교 · 학년 반</th><td>${line(10,'학교 학년 반')}</td><th>요청일</th><td>${line(6,'요청일')}</td></tr>`,'oyp-form')}
 ${draft(fh('1. 관찰된 사실 (기간·빈도)')+facts+fh('2. 학습·학교생활에 미치는 영향')+K.high.filter(x=>[9,10,11,3,6,8].includes(x.n)).slice(0,3).map(x=>bl(x.topic+': '+(x.anchor||''))).join('')+(K.high.some(x=>[9,10,11,3,6,8].includes(x.n))?'':bl('(학습·출결에 미치는 영향을 적습니다)'))
- +fh('3. 선별평가 결과 요약')+bl((K.lvDomains.length?K.lvDomains.map(x=>x.name+'('+x.label+')').join(', ')+' 영역이 두드러짐. ':'2점 이상 영역 없음. ')+(K.urgent?'안전 관련 응답 있음.':'안전 관련 응답 없음.'))+(K.pats[0]?bl(K.pats[0].name+'으로 해석됨.'):'')
+ +fh('3. 선별평가 결과 요약')+bl((K.lvDomains.length?K.lvDomains.map(x=>x.name+'('+x.label+')').join(', ')+' 영역이 두드러집니다. ':'2점 이상인 영역은 없습니다. ')+(K.urgent?'안전 관련 응답이 있습니다.':'안전 관련 응답은 없습니다.'))+(K.pats[0]?bl(K.pats[0].name+'으로 해석됩니다.'):'')
  +fh('4. 학교에서 이미 한 조치')+`<p class="oyp-inline" contenteditable="false">${box(0,'학습물품 지원')} ${box(0,'급식 지원 확인')} ${box(0,'방과후 연결')} ${box(0,'보호자 상담')} ${box(0,'없음')}</p>`
- +fh('5. 요청 사항')+bl('학교 안 지원과 함께 '+(cw.lead&&/복지관|지역/.test(cw.lead)?'가정 단위 지원':'전문 지원')+'이 필요하여 학생맞춤통합지원 대상 선정 검토를 요청함.')
+ +fh('5. 요청 사항')+bl('학교 안 지원과 함께 '+(cw.lead&&/복지관|지역/.test(cw.lead)?'가정 단위 지원':'전문 지원')+'이 필요하여 학생맞춤통합지원 대상 선정 검토를 요청합니다.')
  +(strengths.length?fh('6. 강점')+bl(strengths[0]):''))}
 <p class="oyp-hint">원인 추정(예: 학대·방임)은 쓰지 않습니다. 관찰 사실과 학습 영향만 담는 것이 요청서의 기준입니다. ${K.src('척도','서술','해석')}</p>
 <div class="oyp-sign"><span>학생 의견 확인 ${box(0)}</span><span>보호자 상담 ${box(0)}</span><span>작성 교사 ${line(6,'작성 교사')} (서명)</span></div>`,{tone:'school'});
@@ -260,9 +260,9 @@ ${tbl(['담당','할 일','기한','확인'],[...roleT.items.slice(0,1).map(t=>[
 <p class="oyp-next">다음 점검일 ${line(8,'다음 점검일')} <span class="oyp-note">제안: ${esc(cw.level&&cw.level.meeting||'4주 안 협의')}</span></p>`,{tone:'school'});
   const edu=K.find(/교육청/).filter(r=>/학생맞춤/.test(r.svc)).slice(0,1);
   const E3=sheet('E-3','교육지원청 의뢰 요지','교육복지사용 · 학생맞춤통합지원센터에 지원을 요청할 때',`
-${draft(fh('1. 의뢰 사유')+bl((K.high.slice(0,3).map(x=>x.topic).join(', ')||'여러 영역의 어려움')+'이 함께 나타남'+(K.pats.length?'. '+K.pats.map(x=>x.name).join(', ')+'으로 해석됨.':'.'))+fh('2. 학교 조치')+bl('(학교에서 한 지원을 적습니다)')+fh('3. 요청')+bl('주관 제안: '+(cw.lead||'협의')+'. 협의 시점: '+(cw.level&&cw.level.meeting||''))+fh('4. 동의와 첨부')+bl('학생·보호자 동의서, 교사 의견서(T-3). 서술기록 원문과 문항별 응답은 첨부하지 않음.'))}
-${fig(ecoSvg(K),'학교 안팎 지원 지도: Ct를 가운데 두고 지금의 관계와 03 지도가 고른 후보를 그렸습니다. '+ecoLegend)}
-${H('03 지도가 고른 지역 후보',K.src('지도'))}<ul class="oyp-res">${[...edu,...K.mapRes.slice(0,4)].map(r=>`<li${r.role==='osan-ref'?' class="region-ref"':''}>${r.tag?`<span class="region-tag ${esc(r.role)}">${esc(r.tag)}</span>`:''}<b>${esc(r.org)}</b> · ${esc(r.svc)} ${K.verTag(r.ver)}</li>`).join('')||'<li>지도에서 후보를 고르지 못했습니다. 03 지역자원연계에서 직접 찾아 주세요.</li>'}</ul>`,{tone:'school'});
+${draft(fh('1. 의뢰 사유')+bl((K.high.slice(0,3).map(x=>x.topic).join(', ')||'여러 영역의 어려움')+'이 함께 나타납니다'+(K.pats.length?'. '+K.pats.map(x=>x.name).join(', ')+'으로 해석됩니다.':'.'))+fh('2. 학교 조치')+bl('(학교에서 한 지원을 적습니다)')+fh('3. 요청')+bl('주관 제안: '+(cw.lead||'협의')+'. 협의 시점: '+(cw.level&&cw.level.meeting||''))+fh('4. 동의와 첨부')+bl('학생·보호자 동의서, 교사 의견서(T-3). 서술기록 원문과 문항별 응답은 첨부하지 않습니다.'))}
+${fig(ecoSvg(K),'학교 안팎 지원 지도: Ct를 가운데 두고 지금의 관계와 05 지도가 고른 후보를 그렸습니다. '+ecoLegend)}
+${H('05 지도가 고른 지역 후보',K.src('지도'))}<ul class="oyp-res">${[...edu,...K.mapRes.slice(0,4)].map(r=>`<li${r.role==='osan-ref'?' class="region-ref"':''}>${r.tag?`<span class="region-tag ${esc(r.role)}">${esc(r.tag)}</span>`:''}<b>${esc(r.org)}</b> · ${esc(r.svc)} ${K.verTag(r.ver)}</li>`).join('')||'<li>지도에서 후보를 고르지 못했습니다. 05 지역자원연계에서 직접 찾아 주세요.</li>'}</ul>`,{tone:'school'});
   return {packs:[{id:'teacher',label:'담임교사',sheets:[['T-1','학생 이해 한 장',T1],['T-2','2주 관찰 기록지',T2],['T-3','지원 요청 교사 의견서',T3]]},{id:'edu',label:'교육복지사',sheets:[['E-1','선정 검토서',E1],['E-2','협의회 안건·회의록',E2],['E-3','교육지원청 의뢰 요지',E3]]}]};
 }
 
@@ -289,7 +289,7 @@ ${tbl(['준거','이 사례','근거','판단'],`
 <div class="oyp-decide" data-radio><b>판정</b>${['위기','집중','일반','단순 연계','비해당'].map(x=>box(x===pick,x)).join(' ')}<span class="oyp-note">제안: ${esc(lvl.name||'')}${multi?'':sel&&sel.status==='review'?' · 통합사례관리 선정 여부는 사례회의에서 결정':' · 선정 기준(2개 이상 기관) 미충족이면 단순 연계로 검토'}${narrCue?' · 조건: '+esc(narrCue)+' 단서가 확인되면 집중·보호경로로 재판정':''}</span></div>`,{tone:'agency',banner});
   const okText={self:'위험행동·물질 사용 없음',family:'보호자 위해 보고 없음',school:'또래 안전 유지',community:'강요·착취 없음'};
   const A1=sheet('A-1','욕구 사정 요약','사회복지관 · 생태체계로 본 위험과 보호',`
-${fig(ecoSvg(K),'생태도: Ct를 가운데 두고 가족·학교·또래와의 관계, 03 지도가 고른 연결 후보를 그렸습니다. '+ecoLegend)}
+${fig(ecoSvg(K),'생태도: Ct를 가운데 두고 가족·학교·또래와의 관계, 05 지도가 고른 연결 후보를 그렸습니다. '+ecoLegend)}
 ${H('위험요인과 보호요인',K.src('척도','서술','지도'))}
 ${tbl(['체계','위험요인','보호요인','연결할 자원'],(cw.ecology||[]).map(x=>`<tr><th>${esc(x.name)}</th><td>${esc(x.hard.join(', ')||'—')}</td><td>${esc(x.ok.length?okText[x.id]||x.ok.slice(0,2).join(', ')+' 보고 없음':'—')}${x.unk&&x.unk.length?' · 미상 '+x.unk.length:''}</td><td>${esc(x.res.slice(0,3).join(', '))}</td></tr>`).join(''))}
 ${fig(profileSvg(K),'영역 프로파일. 높이는 영역 안 가장 높은 문항 점수입니다.')}`,{tone:'agency',banner});
@@ -308,7 +308,7 @@ ${H('합의할 목표(안)')}${tbl(['영역','지금','3개월 뒤 목표','점�
 ${tbl(null,`<tr><th>회의 구분</th><td>${box(0,'내부 사례회의')} ${box(0,'통합 사례회의')}</td><th>사례번호</th><td>${line(6,'사례번호')}</td></tr><tr><th>의뢰 경로</th><td colspan="3">${line(20,'의뢰 경로')}</td></tr>`,'oyp-form')}
 ${draft(fh('1. 사례요약')+bl('인구통계: (가구 구성·보장 구분은 초기상담에서 확인)')+fh('제시된 욕구')+bl('(학생) 초기상담에서 "'+((cw.voice||[])[0]||'지금 가장 바뀌었으면 하는 일')+'"로 묻고 학생 말로 기록')+(K.factN.length?bl('(의뢰처) '+K.factN.slice(0,2).join(' / ')):'')
  +fh('합의할 목표(안)')+((cw.goals||[]).map(g=>bl(g.topic+' 완화')).join('')||bl('면담에서 정함'))
- +fh('워커 사정')+(K.pats.slice(0,2).map(x=>bl(x.name+': '+x.loop)).join('')||bl(d.understanding||''))+(narrCue?bl('기록에서 '+narrCue+'이 추정되었으나 척도 응답은 없음. 초기상담에서 사실을 확인해 판단함.'):'')
+ +fh('워커 사정')+(K.pats.slice(0,2).map(x=>bl(x.name+': '+x.loop)).join('')||bl(d.understanding||''))+(narrCue?bl('기록에서 '+narrCue+'이 추정되었으나 척도 응답은 없습니다. 초기상담에서 사실을 확인해 판단합니다.'):'')
  +fh('활용 가능 자원')+(([...K.strengthN,...(d.strengths||[]).slice(0,2).map(s=>s.label+': '+s.text)]).map(bl).join('')||bl('면담에서 확인'))
  +fh('주요 장애요인')+(K.high.slice(0,4).map(x=>bl(x.topic+': '+((d.reassess||[]).find(r=>r.n===x.n)?.nowText||x.anchor||''))).join('')||bl('2점 이상 응답 없음'))
  +fh('사정의 근거')+bl('OY-RALS 선별평가(25문항, 미상 '+K.unknown.length+')'+(K.n.present?' · 서술기록(문장 '+K.sentences.length+'개'+(K.n.glance&&K.n.glance.fit?', '+K.n.glance.fit:'')+')':''))
@@ -322,7 +322,7 @@ ${H('5. 회의 권고')}${wr(2,'회의 권고')}`,{tone:'agency'});
   const A4=sheet('A-4','서비스제공계획 및 점검표(초안)','사회복지관 · 목표와 기관은 시스템이 채우고 날짜·담당은 회의에서',`
 <p class="oyp-goal"><b>장기목표(6개월)</b> ${line(24,'장기목표')} <b>단기목표(3개월)</b> ${esc((cw.goals||[]).map(g=>g.topic).slice(0,2).join(', ')||'면담 뒤 정함')} 완화 ${K.src('해석')}</p>
 ${tbl(['개입목표','서비스명','대상','우선','시기','시작일','종료일','횟수','제공기관','담당자','점검방법','이행'],planRows+`<tr><td colspan="12">${wr(1,'추가 서비스','추가할 서비스를 적습니다')}</td></tr>`,'oyp-plan12')}
-<p class="oyp-hint">제공기관은 03 지도의 후보이며 대부분 확인 전입니다. 이용 가능 여부와 빈자리를 문의한 뒤 확정합니다. ${K.src('지도')}</p>
+<p class="oyp-hint">제공기관은 05 지도의 후보이며 대부분 확인 전입니다. 이용 가능 여부와 빈자리를 문의한 뒤 확정합니다. ${K.src('지도')}</p>
 ${H('변경 내역·사유')}${wr(1,'변경 내역·사유','')}
 <div class="oyp-sign"><span>위 계획에 동의합니다.</span><span>Ct ${line(5,'학생 서명')} (서명)</span><span>보호자 ${line(5,'보호자 서명')} (서명)</span><span>담당자 ${line(5,'담당자 서명')} (서명)</span></div>`,{tone:'agency',land:true});
 
@@ -339,7 +339,7 @@ ${H('변경 내역·사유')}${wr(1,'변경 내역·사유','')}
   const C0=sheet('C-0','아동·가족 기관 중 어디에 연결할까','아동·가족 기관 공통 · 이 사례에 맞는 기관과 순서',`
 ${tbl(['기관','하는 일','이 사례에서','판단','시트'],FIT.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td><td>${esc(r[2])}</td><td><span class="oyp-pill ${st[r[3]]}">${r[4]}</span></td><td><span class="oyp-code sm">${r[5]}</span></td></tr>`).join(''))}
 ${H('연결 순서(제안)')}<ol class="oyp-steps3"><li><b>이번 주</b>${esc(firstStep)}</li><li><b>2주 안</b>${fam.hard.length?'가족센터를 통해 보호자 상담 제안, 가구 상황 확인':'학생과 보호자에게 원하는 도움 확인'}</li><li><b>확인 결과에 따라</b>${abuseNarr.length||abuse>=1?'학대 의심이 남으면 신고, 이후 아동보호전문기관과 사례관리 역할 조정':'4주 뒤 관찰 결과로 연계 범위 조정'}</li></ol>
-<p class="oyp-hint">대상 연령·선정 기준은 기관과 해마다 다르므로 문의로 확인합니다. 기관 목록은 03 지도와 자원 DB에서 가져왔고 대부분 확인 전입니다. ${K.src('지도')}</p>`,{tone:'agency',banner});
+<p class="oyp-hint">대상 연령·선정 기준은 기관과 해마다 다르므로 문의로 확인합니다. 기관 목록은 05 지도와 자원 DB에서 가져왔고 대부분 확인 전입니다. ${K.src('지도')}</p>`,{tone:'agency',banner});
   const resLi=list=>`<ul class="oyp-res">${list.map(r=>`<li${r.role==='osan-ref'?' class="region-ref"':''}>${r.tag?`<span class="region-tag ${esc(r.role)}">${esc(r.tag)}</span>`:''}<b>${esc(r.org)}</b> · ${esc(r.svc)} ${K.verTag(r.ver)}${r.how?'<br><span class="oyp-muted">'+esc(r.how)+'</span>':''}</li>`).join('')||'<li>자원 DB에서 찾지 못했습니다.</li>'}</ul>`;
   const wk=[1,2,3,4];
   const obsC=[...(care>=1?[['석식 이용 일수','식사·돌봄']]:[]),...(care>=1?[['귀가 뒤 혼자 있는 시간','돌봄 공백']]:[]),...K.high.filter(x=>OBS[x.n]&&![16,17,18].includes(x.n)).slice(0,3).map(x=>[OBS[x.n],x.topic]),['활동 중 기분과 참여','강점 유지']];
@@ -352,7 +352,7 @@ ${H('자원 DB의 창구',K.src('지도'))}${resLi(K.find(/지역아동센터/))
   const C2=sheet('C-2','드림스타트 의뢰 전 확인','드림스타트 · 대상이 맞는지 먼저 확인',`
 <div class="oyp-sum agency"><b>대상 연령부터 확인합니다</b><span>드림스타트는 0세(임산부)부터 만 12세(초등학생 이하)까지의 취약계층 아동과 가족을 대상으로 합니다. 중·고등학생이면 본인은 대상 밖일 수 있고, 같은 가구의 동생이 있다면 가구 단위 지원 통로가 될 수 있습니다.</span></div>
 ${H('의뢰 전 확인')}<ul class="oyp-checks"><li>${box(0)}학생 나이와 오산시 드림스타트 대상 기준 ${line(8,'학생 나이')}</li><li>${box(0)}같은 가구 형제·자매 유무와 나이 ${line(10,'형제·자매')}</li><li>${box(0)}이미 드림스타트를 이용 중인지 (중복 사례관리 확인, A-0)</li><li>${box(0)}보호자 동의</li></ul>
-${H('의뢰할 때 보낼 요지')}${draft(bl((fam.hard.length?fam.hard.join(', ')+'이 확인되는 가구임.':'(가구 상황을 적습니다)'))+bl('학생은 '+(cw.lead||'담당 기관')+' 사례관리로 지원 예정이며, 대상 아동의 건강·학습·돌봄 지원과 역할 조정을 요청함.')+bl('척도 응답과 기록 원문은 보내지 않고, 사례회의에서 필요한 범위만 공유함.'))}
+${H('의뢰할 때 보낼 요지')}${draft(bl((fam.hard.length?fam.hard.join(', ')+'이 확인되는 가구입니다.':'(가구 상황을 적습니다)'))+bl('학생은 '+(cw.lead||'담당 기관')+' 사례관리로 지원 예정이며, 대상 아동의 건강·학습·돌봄 지원과 역할 조정을 요청합니다.')+bl('척도 응답과 기록 원문은 보내지 않고, 사례회의에서 필요한 범위만 공유합니다.'))}
 ${H('자원 DB의 창구',K.src('지도'))}${resLi(K.find(/드림스타트/))}`,{tone:'agency'});
   const NEG=[['식사',[16,19]],['의복·위생',[19]],['보호·감독',[16,17,2]],['교육',[9,10]],['의료',[15]]];
   const known=ks=>{const a=ks.filter(k=>(K.val(k)||0)>=1).map(k=>K.topic(k)+' '+K.val(k)+'점');const q=K.rowsN.filter(r=>ks.includes(r.n)&&r.kind!=='scale'&&r.quotes&&r.quotes[0]).map(r=>'기록: '+r.quotes[0].quote.replace(/^[^:]{1,12}:\s*/,''));return [...new Set([...a,...q])].join(' / ')||'정보 없음';};
@@ -422,8 +422,8 @@ function mountStage(e){
   const on=!!(st&&st.ready&&st.payload&&st.stage===6);area.hidden=!on;if(!on)return;
   const key=st.payload.flowRevision+'|'+(st.payload.caseContext||'').length;
   if(area.dataset.oypKey===key)return;area.dataset.oypKey=key;
-  area.innerHTML='<div class="oyp-stagehead"><span class="oyp-eyebrow">04 기관별 개입방안 · 학교</span><h2>담임교사와 교육복지사가 바로 쓰는 자료</h2><p>척도 판정·해석지·서술 분석·지역자원 지도를 학생맞춤통합지원 절차에 맞춰 정리했습니다.</p></div>'+(()=>{try{return OD().strip(OD().forPayload(st.payload),{audience:'school'})}catch(_){return ''}})()
-    /* 2026-11-25 메뉴 개편: 학맞통 세 층 경로 카드는 04 기관별 개입방안 · 교육지원청 탭(#eduArea)으로 옮기고, 여기서는 한 줄 안내만. */
+  area.innerHTML='<div class="oyp-stagehead"><span class="oyp-eyebrow">06 기관별 개입방안 · 학교</span><h2>담임교사와 교육복지사가 바로 쓰는 자료</h2><p>척도 판정·해석지·서술 분석·지역자원 지도를 학생맞춤통합지원 절차에 맞춰 정리했습니다.</p></div>'+(()=>{try{return OD().strip(OD().forPayload(st.payload),{audience:'school'})}catch(_){return ''}})()
+    /* 2026-11-25 메뉴 개편: 학맞통 세 층 경로 카드는 06 기관별 개입방안 · 교육지원청 탭(#eduArea)으로 옮기고, 여기서는 한 줄 안내만. */
     +(()=>{try{const L=root.OYSchoolLink;if(!L)return '';const m=L.build(st.payload);return '<p class="oysl-line"><b>학맞통 연계</b> '+m.head.replace(/[<>&]/g,'')+' · 단계별 담당과 센터 요청은 옆 「교육지원청」 탭에 있습니다.</p>'}catch(_){return ''}})()+render('school',st.payload);
   area.querySelectorAll('[data-oyd]').forEach(el=>{el.__payload=st.payload});
 }

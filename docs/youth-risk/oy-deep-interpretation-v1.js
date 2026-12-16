@@ -407,7 +407,8 @@ function page(key,title,deck,inner,opts){
   +(o.cover?'':'<header class="odi-open"><p class="odi-pageno"><span class="odi-page-index"></span></p><h2>'+(o.titleHtml||esc(title))+'</h2>'+(deck?'<p>'+esc(deck)+'</p>':'')+(o.tags||'')+'</header>')
   +inner+'</section>';
 }
-function pagedHtml(r,body,head,glance,L){
+function pagedHtml(r,body,head,glance,L,opts){
+ const screen=!!(opts&&opts.screen);
  const S=themeState(r,L),fig=figuresOf(r);
  const sec=(k,title,inner)=>'<section class="odi-sec odi-s-'+k+'"><h3>'+(Array.isArray(title)?nm(title[0],title[1]):esc(title))+'</h3>'+inner+'</section>';
  const first=r.understanding.split(/(?<=다\.)\s/)[0],rest=r.understanding.slice(first.length).trim();
@@ -430,6 +431,8 @@ function pagedHtml(r,body,head,glance,L){
     +'<ul class="odi-links odi-links-inner">'+inner.slice(0,4).map(p=>{const c=L.concept(p.id);return '<li><strong>'+esc(topic(p.items[0]))+' ↔ '+esc(topic(p.items[1]))+'</strong>'+esc(c?c.term:p.name)+'<br><span class="odi-pname">'+esc(p.name)+'</span></li>'}).join('')+'</ul>';})()+'</div>'
   +(r.patterns.pending.length?'<p class="odi-muted"><strong>미상 문항으로 판정 보류한 패턴</strong> '+esc(r.patterns.pending.map(p=>p.name).join(' · '))+'</p>':'')
   +'</section><nav class="odi-toc" aria-label="차례"></nav>';
+ /* 2026-12-16 7단계 화면(screen): 강점·면담 질문은 04 통합사정 한 곳에 모으고, 응답상 조용한 영역과 안전 문항 그림은 첫 장으로 옮긴다. 인쇄·TXT는 그대로. */
+ if(screen){const quiet0=S.T.filter(t=>!t.active);if(quiet0.length)cover+='<p class="odi-muted">특이 소견 없는 영역: '+esc(quiet0.map(t=>t.title).join(', '))+'</p>';if(fig)cover+='<div class="odi-sec odi-figsec">'+fig.api.part(fig.f,'safety')+'</div>';cover+='<p class="odi-next"><strong>이어지는 단계</strong> 강점·보호요인과 면담 확인 질문은 서술기록과 합쳐 04 통합사정에서 정리합니다.</p>';}
  pages.push(page('cover','사례 요약·위기 사정','현재 위기 수준, 주요 욕구, 영역 간 교차 패턴을 한 장에 요약합니다.',cover,{titleHtml:nm('사례 개요와 안전 확인','사례 요약·위기 사정')}));
  // 2. One page per life theme that this response actually raises.
  const act=S.T.filter(t=>t.active).sort((a,b)=>(b.safety.length?1:0)-(a.safety.length?1:0)||b.peak-a.peak||(b.own.length+b.linked.length)-(a.own.length+a.linked.length));
@@ -448,7 +451,7 @@ function pagedHtml(r,body,head,glance,L){
  if(fig)str+='<div class="odi-sec odi-figsec">'+fig.api.part(fig.f,'safety')+'</div>';
  // The casework level, plan, ecology and agenda are judged with the narrative in 통합 사정의견, not on the scale pages.
  str+='<p class="odi-next"><strong>연계 문서</strong> 사례관리 수준, 단계별 개입계획, 생태체계 사정, 사례회의 안건은 서술기록을 합친 통합 사정의견에서 확정합니다.</p>';
- pages.push(page('strengths','강점·보호요인','개입의 출발점이 되는 개인·환경 자원입니다. 강점 관점 면담의 도입부에서 먼저 다룹니다.',str,{titleHtml:nm('잘 버티고 있는 부분','강점·보호요인')}));
+ if(!screen)pages.push(page('strengths','강점·보호요인','개입의 출발점이 되는 개인·환경 자원입니다. 강점 관점 면담의 도입부에서 먼저 다룹니다.',str,{titleHtml:nm('잘 버티고 있는 부분','강점·보호요인')}));
  let pro='<section class="odi-sec odi-s-gloss"><h3>용어 대조표</h3><p class="odi-muted">해석지의 전문 용어와 학생·보호자 면담에서 쓸 현장 표현입니다.</p><div class="odi-table"><table><thead><tr><th scope="col">전문 용어</th><th scope="col">현장 표현</th><th scope="col">정의</th></tr></thead><tbody>'
   +L.GLOSSARY.map(g=>'<tr><th scope="row" class="odi-termcell">'+esc(g.term)+'</th><td>'+esc(g.plain)+'</td><td>'+esc(g.text)+'</td></tr>').join('')+'</tbody></table></div></section>';
  pro+=sec('code',['응답의 모양','응답 프로파일 유형'],body.code())+sec('profile',['영역별 높낮이','영역별 프로파일'],body.profile());
@@ -459,14 +462,14 @@ function pagedHtml(r,body,head,glance,L){
  return '<article class="oy-deep-report odi-paged" data-report-version="'+VERSION+'" data-pages="'+pages.length+'"><div class="odi-pagetrack">'+pages.join('')+'</div>'
   +'<footer class="odi-notice"><h3>해석 안내</h3><p>'+esc(r.notice)+'</p></footer></article>';
 }
-function html(r){
+function html(r,opts){
  const s=r.summary,ul=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
  const body={
   critical:()=>(r.critical.list.length?'<ul class="odi-list">'+r.critical.list.map(x=>'<li><strong>'+esc(x.topic)+'</strong><p>'+esc(x.reading)+'</p><p class="odi-act">'+esc(x.action)+'</p></li>').join('')+'</ul>':'')+(r.critical.pending.length?'<p><strong>안전 추가확인 남음</strong> '+esc(r.critical.pending.join(', '))+'</p>':'')+(r.critical.procedure?'<p class="odi-procedure">'+esc(r.critical.procedure)+'</p>':''),
   understanding:()=>'<p class="odi-lead">'+esc(r.understanding)+'</p>',
   grade:()=>GL&&r.grade?GL.html(r.grade):'',
   case:()=>{const w=r.casework,l=w.level;return '<p class="odi-pattern-name">'+esc(l.name)+'</p><p>'+esc(l.reason)+'</p><dl class="odi-axes"><div><dt>접촉 빈도</dt><dd>'+esc(l.contact)+'</dd></div><div><dt>사례회의</dt><dd>'+esc(l.meeting)+'</dd></div><div><dt>점검·재사정</dt><dd>'+esc(l.review)+'</dd></div>'+(w.immediate?'<div><dt>즉시 대응</dt><dd>'+esc(w.immediate)+'</dd></div>':'')+'<div><dt>주관</dt><dd>'+esc(w.lead)+'</dd></div>'+(w.partners.length?'<div><dt>협력</dt><dd>'+esc(w.partners.join(', '))+'</dd></div>':'')+'</dl><p>'+esc(w.leadText)+'</p><p><strong>보호자 참여</strong> '+esc(w.family)+'</p>'+(r.evidence&&r.evidence.level?'<p class="odi-muted odi-ev-level"><strong>근거</strong> '+esc(r.evidence.level.why+cite(r.evidence.level.ev))+' '+esc(r.evidence.level.note)+'</p>':'')},
-  ecology:()=>'<div class="odi-table odi-eco"><table><thead><tr><th scope="col">수준</th><th scope="col">어려움</th><th scope="col">보고 없는 항목</th><th scope="col">연계 자원 유형</th></tr></thead><tbody>'+r.casework.ecology.map(e=>'<tr><th scope="row">'+esc(e.name)+'</th><td>'+esc(e.hard.join(', ')||'두드러진 어려움 없음')+(e.unk.length?'<br><span class="odi-muted">미상: '+esc(e.unk.join(', '))+'</span>':'')+'</td><td>'+esc(e.ok.join(', ')||'—')+'</td><td>'+esc(e.res.join(', ')||'—')+'</td></tr>').join('')+'</tbody></table></div><p class="odi-muted">구체적인 기관은 03 지역자원연계 지도에서 대상·운영을 확인해 고릅니다.</p>',
+  ecology:()=>'<div class="odi-table odi-eco"><table><thead><tr><th scope="col">수준</th><th scope="col">어려움</th><th scope="col">보고 없는 항목</th><th scope="col">연계 자원 유형</th></tr></thead><tbody>'+r.casework.ecology.map(e=>'<tr><th scope="row">'+esc(e.name)+'</th><td>'+esc(e.hard.join(', ')||'두드러진 어려움 없음')+(e.unk.length?'<br><span class="odi-muted">미상: '+esc(e.unk.join(', '))+'</span>':'')+'</td><td>'+esc(e.ok.join(', ')||'—')+'</td><td>'+esc(e.res.join(', ')||'—')+'</td></tr>').join('')+'</tbody></table></div><p class="odi-muted">구체적인 기관은 05 지역자원연계 지도에서 대상·운영을 확인해 고릅니다.</p>',
   plan:()=>r.casework.plan.map(ph=>'<div class="odi-card"><h4>'+esc(ph.phase)+'</h4><ul>'+ph.rows.map(x=>'<li>'+esc(x.what)+' <span class="odi-who">'+esc(x.who)+'</span></li>').join('')+'</ul></div>').join('')+(r.casework.goals.length?'<h4 class="odi-sub">목표 예시</h4>'+ul(r.casework.goals.map(g=>'<strong>'+esc(g.topic)+'</strong> '+esc(g.goal)+'<br><span class="odi-muted">확인 방법: '+esc(g.measure)+'</span>')):''),
   agenda:()=>'<ol>'+r.casework.agenda.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol>',
   consult:()=>ul(r.casework.notes.map(n=>'<strong>'+esc(n.about)+'</strong> '+esc(n.text))),
@@ -483,7 +486,7 @@ function html(r){
  const glance='<section class="odi-sec odi-glance"><h3>'+nm('한눈에 보기','사례 요약')+'</h3><dl><div class="'+(s.safety==='이번 응답의 안전 신호 없음'?'':'odi-alert')+'"><dt>'+nm('현재 안전','위기 수준')+'</dt><dd>'+esc(s.safety)+'</dd></div><div><dt>'+nm('핵심 어려움','주요 욕구')+'</dt><dd>'+(s.keys.length?s.keys.map(k=>'<span class="odi-chip">'+esc(k)+'</span>').join(''):'두드러진 어려움 없음')+'</dd></div><div><dt>'+nm('첫 행동','초기 개입')+'</dt><dd>'+esc(s.first)+'</dd></div><div><dt>'+nm('해석 신뢰도','응답 타당도')+'</dt><dd>'+esc(r.validity.level)+' · '+esc(r.validity.summary)+'</dd></div>'+(r.grade?'<div><dt>'+nm('학년','발달단계')+'</dt><dd>'+esc(r.grade.label+' · '+r.grade.band)+'</dd></div>':'')+'</dl></section>';
  const head='<header class="odi-head"><span class="odi-kicker">OY-RALS 척도 심층해석</span><h2>'+esc(r.code.name)+'</h2><p>CORE 공식 판정: '+esc(r.title)+'</p></header>';
  const L=ladder();
- if(L){try{return pagedHtml(r,body,head,glance,L)}catch(_){/* fall through to the linear report */}}
+ if(L){try{return pagedHtml(r,body,head,glance,L,opts)}catch(_){/* fall through to the linear report */}}
  let h='<article class="oy-deep-report" data-report-version="'+VERSION+'">'+head+glance;
  sections(r).forEach((k,i)=>{h+='<section class="odi-sec odi-s-'+k+'"><h3><span class="odi-num">'+(i+1)+'</span>'+esc(TITLES[k])+'</h3>'+body[k]()+'</section>'});
  h+=evidenceHtml(r)+appendixHtml(r)+'<footer class="odi-notice"><h3>해석 안내</h3><p>'+esc(r.notice)+'</p></footer></article>';
@@ -516,7 +519,7 @@ function blocks(r){
   understanding:()=>[r.understanding],
   grade:()=>GL&&r.grade?GL.text(r.grade):[],
   case:()=>{const w=r.casework,l=w.level;return [l.name,l.reason,'- 접촉 빈도: '+l.contact,'- 사례회의: '+l.meeting,'- 점검·재사정: '+l.review,...(w.immediate?['- 즉시 대응: '+w.immediate]:[]),'- 주관: '+w.lead,...(w.partners.length?['- 협력: '+w.partners.join(', ')]:[]),w.leadText,'보호자 참여: '+w.family]},
-  ecology:()=>[...r.casework.ecology.map(e=>'▸ '+e.name+'\n  어려움: '+(e.hard.join(', ')||'두드러진 어려움 없음')+(e.unk.length?' (미상: '+e.unk.join(', ')+')':'')+'\n  보고 없는 항목: '+(e.ok.join(', ')||'—')+'\n  연계 자원 유형: '+(e.res.join(', ')||'—')),'구체적인 기관은 03 지역자원연계 지도에서 대상·운영을 확인해 고릅니다.'],
+  ecology:()=>[...r.casework.ecology.map(e=>'▸ '+e.name+'\n  어려움: '+(e.hard.join(', ')||'두드러진 어려움 없음')+(e.unk.length?' (미상: '+e.unk.join(', ')+')':'')+'\n  보고 없는 항목: '+(e.ok.join(', ')||'—')+'\n  연계 자원 유형: '+(e.res.join(', ')||'—')),'구체적인 기관은 05 지역자원연계 지도에서 대상·운영을 확인해 고릅니다.'],
   plan:()=>[...r.casework.plan.flatMap(ph=>['▸ '+ph.phase,...ph.rows.map(x=>'  - '+x.what+' ['+x.who+']')]),...(r.casework.goals.length?['목표 예시',...r.casework.goals.map(g=>'  - '+g.topic+': '+g.goal+'\n    확인 방법: '+g.measure)]:[])],
   agenda:()=>r.casework.agenda.map((a,i)=>(i+1)+'. '+a),
   consult:()=>r.casework.notes.map(n=>'- '+n.about+': '+n.text),

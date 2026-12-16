@@ -359,7 +359,9 @@ function integrate(p){
  return {version:VERSION,deep:r,grade:r.grade||null,narrative:nv,present:nv.present,redacted:!!nv.read.redacted,level,adjust,lead,immediate,partners,leadText:route&&route.lead?'서술의 안전 신호 때문에 오늘의 즉시 대응과 이후 사례관리 주관을 나눕니다. 오늘의 즉시 대응: '+route.immediate+'. 이후 사례관리: '+josa(route.lead.replace(/ \(.*\)$/,''),'이','가')+' 주관합니다.':w.leadText,family,keys:keyList,
   first:nSafety.length&&!/^지금 바로/.test(r.summary.first)?(imm.length?'지금 바로':'오늘 안에')+' 서술에 나온 '+nSafety.map(x=>cueName(x.topic)).join(', ')+'을 학생과 직접 안전 면담으로 확인합니다.':timed(p,r.summary.first),
   safety:r.summary.safety==='이번 응답의 안전 신호 없음'&&nSafety.length?'서술에 안전 관련 표현 · 확인 우선':r.summary.safety,
-  understanding:u.join(' '),compare:cmp,newPatterns,plan,goals,agenda,strengths,wishes,questions:[...nv.questions,...r.questions.filter(q=>!nv.questions.some(x=>x.about===q.about))].slice(0,7),notice:NOTICE};
+  understanding:u.join(' '),compare:cmp,newPatterns,plan,goals,agenda,strengths,wishes,questions:[...nv.questions,...r.questions.filter(q=>!nv.questions.some(x=>x.about===q.about))].slice(0,7),
+  /* 2026-12-16 화면용 전체 목록: 02 척도분석에서 빼낸 강점·면담 질문·학생의 목소리를 04에서 빠짐없이 보여 준다. */
+  strengthsAll:[...nv.read.strengths.map(s=>({label:'서술에 기록된 강점',text:'“'+s.quote+'”'})),...r.strengths.map(s=>({label:s.label,text:s.text}))],questionsAll:[...nv.questions,...r.questions.filter(q=>!nv.questions.some(x=>x.about===q.about))],voice:(r.casework&&r.casework.voice)||[],notice:NOTICE};
 }
 
 /* ---------- Rendering (body has no item numbers or scores; they live in the appendix) ---------- */
@@ -382,7 +384,8 @@ function sentenceAppendix(n,head){
   +'<details'+(head?'':' open')+'><summary>문장별 근거</summary>'+t(['문장','서술','출처','연결 문항·상태'],rows)+'</details>'
   +'<details><summary>척도·서술 대조표</summary>'+t(['문항','내용','척도 응답','서술','관계'],crs)+'</details></section>';
 }
-function narrativeHtml(nv){
+function narrativeHtml(nv,opts){
+ const screen=!!(opts&&opts.screen);
  if(!nv.present)return '<article class="oy-deep-report onr-report"><header class="odi-head"><span class="odi-kicker">OY-RALS 서술기록 분석</span><h2>서술기록 미입력</h2><p>서술기록이 입력되지 않았습니다. 25문항 응답만으로 척도 해석과 통합 사정의견을 확인할 수 있습니다.</p></header>'
   +sec('guide',1,'서술기록에 담으면 좋은 내용',ul(['학생이 직접 한 말 (따옴표로)','교사·보호자가 본 구체적인 장면과 빈도','학생이 바라는 변화와 받고 싶은 도움','학생의 강점, 좋아하는 사람과 활동','이미 받고 있는 지원과 담당 기관','안전과 관련해 들은 말이나 본 모습']))
   +(nv.gaps.length?sec('gaps',2,'척도 응답에 맞춰 기록할 내용',ul(nv.gaps.map(g=>'<strong>'+esc(g.topic)+'</strong> '+esc(g.text)))):'')+'</article>';
@@ -395,15 +398,16 @@ function narrativeHtml(nv){
  h+=sec('themes',++i,'생활영역별 분석',nv.themes.length?nv.themes.map(t=>'<div class="odi-domain'+(t.reported.some(n=>SAFETY.includes(n))?' odi-l4':t.reported.length?' odi-l2':'')+'"><h4>'+esc(t.name)+'<span class="odi-tag">'+esc(t.reported.length?'어려움 기록':'부인·확인 필요')+'</span></h4>'+ul(t.quotes.map(f=>esc(quoteLine(f))+(f.status!=='보고'?' <span class="odi-who">'+esc(STATUS_TEXT[f.status])+'</span>':'')))+(t.meaning.length?'<p><strong>의미</strong> '+esc(t.meaning.map(m=>m.text).join(' '))+'</p>':'')+'</div>').join(''):'<p>25문항 영역과 직접 연결되는 표현은 추출되지 않았습니다.</p>');
  const persp=Object.keys(nv.read.sources);
  h+=sec('voices',++i,'정보 출처별 관점',ul(persp.map(src=>'<strong>'+esc(src)+'</strong> '+esc(nv.read.sentences.filter(s=>s.source===src).map(s=>s.links.map(l=>l.topic+(l.status==='부인'?'(부인)':'')).join(', ')).filter(Boolean).join(', ')||'맥락 정보'))) +(persp.length===1?'<p class="odi-muted">한 가지 관점의 기록입니다. 다른 관점(학생·교사·보호자)의 기록을 더하면 해석이 균형을 갖습니다.</p>':''));
- if(nv.read.strengths.length||nv.read.wishes.length||nv.read.supports.length)h+=sec('strengths',++i,'강점·욕구·기존 지원',(nv.read.strengths.length?'<h4 class="odi-sub">강점</h4>'+ul(nv.read.strengths.map(s=>esc('“'+s.quote+'”'))):'')+(nv.read.wishes.length?'<h4 class="odi-sub">학생의 바람</h4>'+ul(nv.read.wishes.map(s=>esc('“'+s.quote+'”'))):'')+(nv.read.supports.length?'<h4 class="odi-sub">기존 지원</h4>'+ul(nv.read.supports.map(s=>esc('“'+s.quote+'”'))):''));
- h+=sec('compare',++i,'척도–서술 교차검토',cmpHtml(nv.compare)+'<p class="odi-muted">두 자료를 합친 사례개념화와 개입계획은 통합 사정의견에서 이어집니다.</p>');
+ if(!screen&&(nv.read.strengths.length||nv.read.wishes.length||nv.read.supports.length))h+=sec('strengths',++i,'강점·욕구·기존 지원',(nv.read.strengths.length?'<h4 class="odi-sub">강점</h4>'+ul(nv.read.strengths.map(s=>esc('“'+s.quote+'”'))):'')+(nv.read.wishes.length?'<h4 class="odi-sub">학생의 바람</h4>'+ul(nv.read.wishes.map(s=>esc('“'+s.quote+'”'))):'')+(nv.read.supports.length?'<h4 class="odi-sub">기존 지원</h4>'+ul(nv.read.supports.map(s=>esc('“'+s.quote+'”'))):''));
+ if(!screen)h+=sec('compare',++i,'척도–서술 교차검토',cmpHtml(nv.compare)+'<p class="odi-muted">두 자료를 합친 사례개념화와 개입계획은 통합 사정의견에서 이어집니다.</p>');
  if(nv.gaps.length)h+=sec('gaps',++i,'기록 보완 사항',ul(nv.gaps.map(g=>'<strong>'+esc(g.topic)+'</strong> '+esc(g.text))));
- if(nv.questions.length)h+=sec('questions',++i,'면담 확인 질문','<ol class="odi-q">'+nv.questions.map(x=>'<li><span>'+esc(x.about)+' · '+esc(x.why)+'</span>“'+esc(x.q)+'”</li>').join('')+'</ol>');
+ if(!screen&&nv.questions.length)h+=sec('questions',++i,'면담 확인 질문','<ol class="odi-q">'+nv.questions.map(x=>'<li><span>'+esc(x.about)+' · '+esc(x.why)+'</span>“'+esc(x.q)+'”</li>').join('')+'</ol>');
+ if(screen)h+='<p class="odi-next"><strong>이어지는 단계</strong> 강점·바람·기존 지원, 척도–서술 교차검토, 면담 확인 질문은 척도와 합쳐 04 통합사정에서 한 번에 정리합니다.</p>';
  h+=sentenceAppendix(nv)+'<footer class="odi-notice"><h3>해석 안내</h3><p>'+esc(nv.notice)+'</p></footer></article>';
  return h;
 }
 function integratedBody(I,keys){
- const r=I.deep,cmp=I.compare,B={
+ const r=I.deep,cmp=I.compare,full=!!(keys&&keys.full),B={
   critical:()=>{const n=I.narrative.read.safety;return (r.critical.list.length?'<ul class="odi-list">'+r.critical.list.map(x=>'<li><strong>'+esc(x.topic)+'</strong> <span class="odi-who">척도</span><p>'+esc(x.reading)+'</p><p class="odi-act">'+esc(x.action)+'</p></li>').join('')+'</ul>':'')+(n.length?'<ul class="odi-list">'+byTopic(n).map(g=>'<li><strong>'+esc(g.topic)+'</strong> <span class="odi-who">서술</span>'+g.quotes.map(q=>'<p>'+esc(q)+'.</p>').join('')+(r.critical.list.some(x=>x.n===g.n)?'':'<p class="odi-act">'+esc(K.item(g.n).e)+'</p>')+'</li>').join('')+'</ul>':'')+(r.critical.procedure?'<p class="odi-procedure">'+esc(r.critical.procedure)+'</p>':'<p class="odi-procedure">안전 관련 내용은 이 보고서와 관계없이 소속기관의 보호·신고 절차를 먼저 따릅니다.</p>')},
   understanding:()=>'<p class="odi-lead">'+esc(I.understanding)+'</p>',
   grade:()=>GL&&I.grade?GL.html(I.grade,{compact:!!(keys&&keys.compact)}):'',
@@ -412,9 +416,9 @@ function integratedBody(I,keys){
   case:()=>{const l=I.level;return '<p class="odi-pattern-name">'+esc(l.name)+'</p><p>'+esc(l.reason)+'</p>'+(I.adjust?'<p class="odi-advice"><strong>서술 반영</strong> '+esc(I.adjust)+'</p>':'')+'<dl class="odi-axes"><div><dt>접촉 빈도</dt><dd>'+esc(l.contact)+'</dd></div><div><dt>사례회의</dt><dd>'+esc(l.meeting)+'</dd></div><div><dt>점검·재사정</dt><dd>'+esc(l.review)+'</dd></div>'+(I.immediate?'<div><dt>즉시 대응</dt><dd>'+esc(I.immediate)+'</dd></div>':'')+'<div><dt>주관</dt><dd>'+esc(I.lead)+'</dd></div>'+(I.partners.length?'<div><dt>협력</dt><dd>'+esc(I.partners.join(', '))+'</dd></div>':'')+'</dl><p>'+esc(I.leadText)+'</p><p><strong>보호자 참여</strong> '+esc(I.family)+'</p>'},
   plan:()=>I.plan.map(ph=>'<div class="odi-card"><h4>'+esc(ph.phase)+'</h4><ul>'+ph.rows.map(x=>'<li>'+esc(x.what)+' <span class="odi-who">'+esc(x.who)+'</span></li>').join('')+'</ul></div>').join('')+(I.goals.length?'<h4 class="odi-sub">목표와 기준선</h4>'+ul(I.goals.map(g=>'<strong>'+esc(g.topic)+'</strong> '+esc(g.goal)+(g.baseline?'<br><span class="odi-muted">기준선(서술): “'+esc(g.baseline)+'”</span>':'')+'<br><span class="odi-muted">확인 방법: '+esc(g.measure)+'</span>')):''),
   agenda:()=>'<ol>'+I.agenda.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ol>',
-  strengths:()=>(I.strengths.length?ul(I.strengths.map(s=>'<strong>'+esc(s.label)+'</strong> '+esc(s.text))):'<p>첫 면담에서 학생이 잘하는 것과 좋아하는 것을 직접 물어 찾습니다.</p>')+(I.wishes.length?'<h4 class="odi-sub">학생의 바람</h4>'+ul(I.wishes.map(q=>esc('“'+q+'”'))):''),
+  strengths:()=>full?((I.strengthsAll.length?ul(I.strengthsAll.map(s=>'<strong>'+esc(s.label)+'</strong> '+esc(s.text))):'<p>첫 면담에서 학생이 잘하는 것과 좋아하는 것을 직접 물어 찾습니다.</p>')+(I.wishes.length?'<h4 class="odi-sub">학생의 바람</h4>'+ul(I.wishes.map(q=>esc('“'+q+'”'))):'')+(I.narrative.read.supports.length?'<h4 class="odi-sub">기존 지원</h4>'+ul(I.narrative.read.supports.map(x=>esc('“'+x.quote+'”'))):'')):(I.strengths.length?ul(I.strengths.map(s=>'<strong>'+esc(s.label)+'</strong> '+esc(s.text))):'<p>첫 면담에서 학생이 잘하는 것과 좋아하는 것을 직접 물어 찾습니다.</p>')+(I.wishes.length?'<h4 class="odi-sub">학생의 바람</h4>'+ul(I.wishes.map(q=>esc('“'+q+'”'))):''),
   ecology:()=>'<div class="odi-table odi-eco"><table><thead><tr><th scope="col">수준</th><th scope="col">척도에서 드러난 어려움</th><th scope="col">서술에 기록된 모습</th><th scope="col">연계 자원 유형</th></tr></thead><tbody>'+ecoRows(I).map(e=>'<tr><th scope="row">'+esc(e.name)+'</th><td>'+esc(e.hard)+'</td><td>'+esc(e.quotes)+'</td><td>'+esc(e.res)+'</td></tr>').join('')+'</tbody></table></div>',
-  questions:()=>'<ol class="odi-q">'+I.questions.map(x=>'<li><span>'+esc(x.about)+(x.why?' · '+esc(x.why):'')+'</span>“'+esc(x.q)+'”</li>').join('')+'</ol>'
+  questions:()=>full?((I.voice.length?'<h4 class="odi-sub">학생의 목소리</h4><ol class="odi-q">'+I.voice.map(q=>'<li>“'+esc(q)+'”</li>').join('')+'</ol><h4 class="odi-sub">어려움을 구체화하는 질문</h4>':'')+'<ol class="odi-q">'+I.questionsAll.map(x=>'<li><span>'+esc(x.about)+(x.why?' · '+esc(x.why):'')+'</span>“'+esc(x.q)+'”</li>').join('')+'</ol>'):'<ol class="odi-q">'+I.questions.map(x=>'<li><span>'+esc(x.about)+(x.why?' · '+esc(x.why):'')+'</span>“'+esc(x.q)+'”</li>').join('')+'</ol>'
  };
  return B;
 }
@@ -433,20 +437,26 @@ const byTopic=list=>{const m=new Map();list.forEach(f=>{if(!m.has(f.n))m.set(f.n
 const LADDERS='CORE 공식 판정은 안전 절차를 바로 밟을지, 5단계 지원 우선순위는 얼마나 서둘러 어느 범위의 기관과 움직일지, 개입 수준은 얼마나 자주 만나고 언제 사례회의를 할지를 정합니다.';
 const ITITLES={critical:'우선 안전 확인',understanding:'통합 사례개념화',grade:'학년(발달단계)으로 읽기',compare:'척도–서술 교차검토',patterns:'문제 유지 고리 (교차 패턴)',case:'개입 수준과 주관기관',ecology:'생태체계 사정',plan:'단계별 개입계획',agenda:'사례회의 안건',strengths:'강점·보호요인과 학생의 욕구',questions:'면담 확인 질문'};
 function hasCritical(I){return I.deep.critical.list.length||I.narrative.read.safety.length}
-function integratedHtml(I){
- const B=integratedBody(I),keys=(hasCritical(I)?['critical']:[]).concat(['understanding'],I.grade?['grade']:[],['compare','patterns','ecology','strengths','case','plan','agenda','questions']);
+function integratedHtml(I,opts){
+ const screen=!!(opts&&opts.screen);
+ /* 2026-12-16 7단계 화면(screen): 개입계획·사례회의 안건은 06 기관별 개입방안(복지관·기관)으로 옮기고, 척도에서만 나온 안전 신호는 02에 두어
+    서술이 더한 안전 신호가 있을 때만 여기서 다시 묶는다. 강점·면담 질문은 02·03에서 빼낸 것까지 모두 싣는다. 인쇄·TXT는 그대로. */
+ const B=integratedBody(I,screen?{full:true}:null),keys=((screen?I.narrative.read.safety.length:hasCritical(I))?['critical']:[]).concat(['understanding'],I.grade?['grade']:[],screen?['compare','patterns','ecology','strengths','case','questions']:['compare','patterns','ecology','strengths','case','plan','agenda','questions']);
  let h='<article class="oy-deep-report onr-report onr-integrated" data-report-version="'+VERSION+'"><header class="odi-head"><span class="odi-kicker">OY-RALS 통합 사정의견서 · 척도'+(I.present?'와 서술기록':'')+' 통합</span><h2>'+esc(I.level.name)+'</h2><p>CORE 공식 판정: '+esc(I.deep.title)+'</p></header>';
  h+='<section class="odi-sec odi-glance"><h3>한눈에 보기</h3><dl><div><dt>개입 수준</dt><dd>'+esc(I.level.name)+'</dd></div><div class="'+(I.safety==='이번 응답의 안전 신호 없음'?'':'odi-alert')+'"><dt>현재 안전</dt><dd>'+esc(I.safety)+'</dd></div><div><dt>핵심 과제</dt><dd>'+(I.keys.length?I.keys.map(k=>'<span class="odi-chip">'+esc(k)+'</span>').join(''):'두드러진 어려움 없음')+'</dd></div><div><dt>첫 행동</dt><dd>'+esc(I.first)+'</dd></div><div class="odi-ladders"><dt>단계 이름이 셋인 이유</dt><dd>'+esc(LADDERS)+'</dd></div><div><dt>종합 근거</dt><dd>'+esc('25문항 응답'+(I.present?' · 서술기록 '+I.narrative.glance.sentences+'문장 ('+I.narrative.glance.sources.join(', ')+')':' · 서술기록 없음'))+'</dd></div></dl></section>';
  keys.forEach((k,i)=>{h+=sec(k,i+1,ITITLES[k],B[k]())});
- h+=(I.present?sentenceAppendix(I.narrative,'근거 자료 · 문항·점수와 서술 문장'):'<section class="odi-appendix"><h3>근거 자료 · 문항·점수와 서술 문장</h3><p>원점수 '+esc(I.deep.summary.total)+' · CORE 판단: '+esc(I.deep.title)+'</p><p class="odi-muted">문항별 점수는 척도 해석의 근거 자료에서 확인합니다.</p></section>')+'<footer class="odi-notice"><h3>해석 안내</h3><p>'+esc(I.notice)+'</p></footer></article>';
+ if(screen)h+='<p class="odi-next"><strong>이어지는 단계</strong> 단계별 개입계획과 사례회의 안건은 06 기관별 개입방안 · 복지관·기관의 「개입계획 수립」·「사례회의·진행관리」에 있습니다.'+(I.present?' 문장별 근거와 척도·서술 대조표는 03 서술기록 분석 끝에 있습니다.':'')+'</p>';
+ h+=(screen&&I.present?'':(I.present?sentenceAppendix(I.narrative,'근거 자료 · 문항·점수와 서술 문장'):'<section class="odi-appendix"><h3>근거 자료 · 문항·점수와 서술 문장</h3><p>원점수 '+esc(I.deep.summary.total)+' · CORE 판단: '+esc(I.deep.title)+'</p><p class="odi-muted">문항별 점수는 척도 해석의 근거 자료에서 확인합니다.</p></section>'))+'<footer class="odi-notice"><h3>해석 안내</h3><p>'+esc(I.notice)+'</p></footer></article>';
  return h;
 }
 /* Compact blocks for the 03 case conceptualisation pages. */
 function caseHtml(I,page){
  const B=integratedBody(I,{compact:true});
- const pick=page==='서비스계획'?['plan','ecology']:page==='사례협의'?['agenda','compare','questions']:['understanding'].concat(I.grade?['grade']:[],['compare','case','strengths']);
+ /* 2026-12-16 7단계: 사례개념화·교차검토·강점·생태체계·면담 질문은 04 통합사정 한 곳에 두고, 06에는 06에만 있는 개입계획과 사례회의 안건을 둔다. */
+ if(page==='사례사정')return '<p class="j88-from04">통합 사례개념화, 척도–서술 교차검토, 강점과 학생의 바람, 개입 수준과 주관기관은 <button type="button" class="j88-link" data-j88-step="10">04 통합사정</button>에 있습니다. 여기서는 그 결론을 기관 사례관리로 옮기는 자료를 다룹니다.</p>';
+ const pick=page==='서비스계획'?['plan']:page==='사례협의'?['agenda']:['plan'];
  const head={사례사정:'통합사정 요약 · 척도와 서술기록',서비스계획:'통합 개입계획 · 척도와 서술기록',사례협의:'사례회의 준비 · 척도와 서술기록'}[page]||'통합 요약';
- if(page!=='서비스계획'&&hasCritical(I))pick.unshift('critical');
+ 
  return '<article class="oy-deep-report onr-report onr-case"><header class="odi-head"><span class="odi-kicker">OY-RALS 통합 해석 연계</span><h2>'+esc(head)+'</h2><p>'+esc(I.level.name+' · 주관 '+I.lead+(I.present?'':' · 서술기록 없음'))+'</p></header>'+pick.map((k,i)=>sec(k,i+1,ITITLES[k],B[k]())).join('')+'</article>';
 }
 /* Plain-text versions for TXT / AI prompt exports. */

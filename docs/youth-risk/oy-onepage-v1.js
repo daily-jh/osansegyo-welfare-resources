@@ -1,6 +1,6 @@
 /* OY-RALS 핵심 결과 1장 v1 — 평가를 마치면 여섯 칸(01 안전 확인 결과·02 지원 우선순위·03 척도·04 서술기록·05 통합 사정·06 역할 및 지원사항, 2026-11-25 개편)으로 한 장만 먼저 보여 주고,
    척도 해석·서술기록 분석·통합 사정의견은 「자세히 보기」 아래로 접는다(문시중 교사 의견 2026-10-28: 결과가 너무 많다, 이걸 다 해야 하나).
-   판정은 05 최종 보고서와 같은 값(OYFinalReport.model → OYDecision.forPayload)만 읽고 다시 계산하지 않는다. 서술 원문은 쓰지 않는다.
+   판정은 07 최종 보고서와 같은 값(OYFinalReport.model → OYDecision.forPayload)만 읽고 다시 계산하지 않는다. 서술 원문은 쓰지 않는다.
    역할(oy-prefs OYRole)에 따라 '다음 할 일'과 '이 역할은 여기까지'만 바뀐다. 다른 역할 메뉴는 숨기지 않고 연하게 보인다. */
 (function(root){
 'use strict';
@@ -25,14 +25,14 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const NAMES=['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응'];
 const dots=v=>'<span class="oy1-dots" role="img" aria-label="가장 높은 문항 '+v+'점">'+[1,2,3,4].map(k=>'<i class="'+(k<=v?'f':'')+'"></i>').join('')+'</span>';
 
-/* 역할별 범위. steps는 상단 메뉴 data-oy-step 값(0=01 선별평가, 1=02 결과해석, 2=03 지역자원연계, 04 기관별 개입방안: 6=학교·8=교육지원청·3=복지관·기관, 7=05 최종보고서). */
+/* 역할별 범위. steps는 상단 메뉴 data-oy-step 값(0=01 선별평가, 1=02 척도분석, 9=03 서술기록 분석, 10=04 통합사정, 2=05 지역자원연계, 06 기관별 개입방안: 6=학교·8=교육지원청·3=복지관·기관, 7=07 최종보고서). */
 const SCOPE={
-  teacher:{name:'담임교사',steps:['0','1','2'],end:'담임교사는 학생의 변화를 가장 먼저 알아차리고 연결하는 역할입니다. 이 한 장을 교육복지사(또는 Wee클래스)에게 전해 주시면 이후 지원은 학교와 기관이 함께 이어 갑니다. 가까운 기관은 03 지역자원연계에서 볼 수 있습니다.'},
-  edu:{name:'교육복지사',steps:['0','1','2','6','8'],end:'교육복지사는 학교 안 지원을 정하고 학교 밖 기관과 잇는 역할입니다. 02 결과해석과 04 기관별 개입방안의 학교·교육지원청 탭을 중심으로 보고, 학교 밖 자원은 03 지역자원연계에서 찾습니다.'},
-  team:{name:'학맞통 지원팀',steps:['0','1','6','8','7'],end:'학맞통 지원팀은 학교 안 논의에서 지원 계획과 맡을 기관을 정하는 역할입니다. 이 한 장과 04 기관별 개입방안의 교육지원청 탭, 05 최종보고서를 회의 자료로 쓰고, 근거가 더 필요하면 「자세히 보기」를 엽니다.'},
-  cwc:{name:'사회복지관 실무자',steps:['0','1','2','3','7'],end:'사회복지관은 사정부터 계획·보고서까지 사례를 이끄는 역할입니다. 01부터 05까지 전체 흐름을 쓰고, 이 한 장은 사례회의 첫 장으로 씁니다.'},
-  child:{name:'아동·가족기관 실무자',steps:['0','1','2','3','7'],end:'아동·가족기관은 가족과 돌봄 영역의 전문 지원을 맡는 역할입니다. 01부터 05까지 전체 흐름을 쓰고, 이 한 장은 사례회의 첫 장으로 씁니다.'},
-  admin:{name:'행정복지센터 실무자',steps:['0','1','2','3','7'],end:'행정복지센터는 공공 급여·서비스를 확인하고 연결하는 역할입니다. 02 결과해석과 03 지역자원연계, 04 기관별 개입방안의 복지관·기관 탭(행정복지센터 역할)을 봅니다.'}
+  teacher:{name:'담임교사',steps:['0','1','9','10','2','6'],end:'담임교사는 학생의 변화를 가장 먼저 알아차리고 연결하는 역할입니다. 이 한 장을 교육복지사(또는 Wee클래스)에게 전해 주시면 이후 지원은 학교와 기관이 함께 이어 갑니다. 가까운 기관은 05 지역자원연계에서 볼 수 있습니다.'},
+  edu:{name:'교육복지사',steps:['0','1','9','10','2','6','8'],end:'교육복지사는 학교 안 지원을 정하고 학교 밖 기관과 잇는 역할입니다. 02~04 결과와 06 기관별 개입방안의 학교·교육지원청 탭을 중심으로 보고, 학교 밖 자원은 05 지역자원연계에서 찾습니다.'},
+  team:{name:'학맞통 지원팀',steps:['0','1','9','10','6','8','7'],end:'학맞통 지원팀은 학교 안 논의에서 지원 계획과 맡을 기관을 정하는 역할입니다. 이 한 장과 06 기관별 개입방안의 교육지원청 탭, 07 최종보고서를 회의 자료로 쓰고, 근거가 더 필요하면 02 척도분석과 03 서술기록 분석을 엽니다.'},
+  cwc:{name:'사회복지관 실무자',steps:['0','1','9','10','2','3','7'],end:'사회복지관은 사정부터 계획·보고서까지 사례를 이끄는 역할입니다. 01부터 07까지 전체 흐름을 쓰고, 이 한 장은 사례회의 첫 장으로 씁니다.'},
+  child:{name:'아동·가족기관 실무자',steps:['0','1','9','10','2','3','7'],end:'아동·가족기관은 가족과 돌봄 영역의 전문 지원을 맡는 역할입니다. 01부터 07까지 전체 흐름을 쓰고, 이 한 장은 사례회의 첫 장으로 씁니다.'},
+  admin:{name:'행정복지센터 실무자',steps:['0','1','9','10','2','3','7'],end:'행정복지센터는 공공 급여·서비스를 확인하고 연결하는 역할입니다. 02~04 결과와 05 지역자원연계, 06 기관별 개입방안의 복지관·기관 탭(행정복지센터 역할)을 봅니다.'}
 };
 /* 2026-11-25 지훈: 한 장은 담임교사 관점으로 먼저 연다. 다른 역할을 누르면 바로 그 관점으로 바뀐다. 역할은 여전히 저장하지 않는다. */
 const DEFAULT_ROLE='teacher';
@@ -64,7 +64,7 @@ function narrOf(p,k){
   let g=null;try{const N=NI();g=N&&N.narrative?N.narrative(p).glance:null}catch(_){g=null}
   return {present:true,sentences:g?g.sentences:0,sources:g?g.sources.slice(0,3):[],themes:g?g.themes.slice(0,3):[],fit:g?g.fit:'',safe,zero};
 }
-/* 05 통합 사정 칸: 판정 사슬 ④⑤⑥(개입 수준·통합사례관리·진행체계)을 그대로 옮긴다. 05 최종 보고서와 같은 값. */
+/* 05 통합 사정 칸: 판정 사슬 ④⑤⑥(개입 수준·통합사례관리·진행체계)을 그대로 옮긴다. 07 최종 보고서와 같은 값. */
 function integOf(k){
   const R=k.R||{},sel=R.selection||{};
   return {level:R.levelOpen?'개입 수준 미확정':((R.level||{}).name||'—'),levelOpen:!!R.levelOpen,sel:selName(sel),met:sel.status==='met',lead:k.lead||'',path:k.path||''};
@@ -99,10 +99,10 @@ function extras(k,ans,role){
   const fam=String(k.family||'').trim();
   const B=[];const add=(h,o)=>{if((o.li&&o.li.length)||o.p||o.near&&o.near.length||o.scales&&o.scales.length)B.push({h,...o})};
   /* 2026-11-24 학맞통 연계: 교육복지사·학맞통 지원팀 한 장에 연계 층과 첫 할 일 한 블록(04 학교 지원에 전체). */
-  const addSchoolLink=()=>{try{const L=root.OYSchoolLink;if(!L)return;const m=L.build({answers:ans},k.R);B.push({h:'학맞통 연계 경로',li:[m.head,m.first,...(m.reasons.length?['교육지원청 센터 요청 사유: '+m.reasons.join(' · ')]:[])],tip:'단계별 담당과 지원 종류는 04 기관별 개입방안의 학교·교육지원청 화면 첫머리에 있습니다. 대상 선정은 학교장이 합니다.'})}catch(_){}};
+  const addSchoolLink=()=>{try{const L=root.OYSchoolLink;if(!L)return;const m=L.build({answers:ans},k.R);B.push({h:'학맞통 연계 경로',li:[m.head,m.first,...(m.reasons.length?['교육지원청 센터 요청 사유: '+m.reasons.join(' · ')]:[])],tip:'단계별 담당과 지원 종류는 06 기관별 개입방안의 학교·교육지원청 화면 첫머리에 있습니다. 대상 선정은 학교장이 합니다.'})}catch(_){}};
   const scaleTip='추가 자료 · 척도 자료실에서 개요와 공식 배포처를 봅니다. 척도 점수는 OY-RALS 판정에 더하지 않습니다.';
   const addScales=()=>add('더 확인해 볼 척도',{scales,p:scales.length?'':'현재 결과와 학교급에 맞춰 제안할 추가 척도가 없습니다. 필요하면 척도 자료실을 살펴보세요.',tip:scaleTip,library:true});
-  const nearTip='연결은 담당자와 함께 정합니다. 03 지역자원 지도에서 더 볼 수 있습니다.';
+  const nearTip='연결은 담당자와 함께 정합니다. 05 지역자원 지도에서 더 볼 수 있습니다.';
   if(role==='teacher'){
     const care=['어려움을 반 친구들 앞에서 지적하거나 묻지 않습니다.','원인(학대·방임 등)을 짐작해 학생이나 보호자에게 캐묻지 않습니다. 본 것만 적습니다.'];
     if(k.urgent)care.unshift('비밀로 해 달라는 부탁에는 "너를 지키려면 도와줄 선생님께 알려야 해"라고 말하고 약속하지 않습니다.');
@@ -119,7 +119,7 @@ function extras(k,ans,role){
   }
   if(role==='edu'){
     add('학교 안에서 할 지원',{li:roleItems(d,'교육복지사')});
-    add('담임교사에게 부탁할 관찰',{li:watch.slice(0,4),tip:'04 기관별 개입방안 · 학교의 「2주 관찰 기록지」로 함께 적습니다.'});
+    add('담임교사에게 부탁할 관찰',{li:watch.slice(0,4),tip:'06 기관별 개입방안 · 학교의 「2주 관찰 기록지」로 함께 적습니다.'});
     add('학생 면담에서 물을 것',{li:qs(true)});
     addScales();
     addSchoolLink();
@@ -222,7 +222,7 @@ function nextSteps(k,role,unknown,sel){
     else if(today)S.push('오늘 안에 교육복지사·상담교사에게 직접 알립니다'+(what?'('+what+')':'')+'. 확인할 때까지 기다리지 않습니다.');
     S.push('이 한 장을 교육복지사(또는 Wee클래스)에게 전달합니다.');
     if(unknown)S.push('모르는 문항 '+unknown+'개는 미상으로 둔 채 넘겨도 됩니다. 교육복지사가 보완합니다.');
-    if(!k.urgent&&!today&&m_hard(k))S.push('궁금하면 03 지역자원 지도에서 어려운 영역에 맞는 가까운 기관을 봅니다.');
+    if(!k.urgent&&!today&&m_hard(k))S.push('궁금하면 05 지역자원 지도에서 어려운 영역에 맞는 가까운 기관을 봅니다.');
     if(S.length<3)S.push(k.urgent||today?'학생을 혼자 두지 않고, 들은 말과 시간을 그대로 적어 둡니다.':'평소처럼 지켜보고, 달라진 점이 있으면 날짜와 함께 짧게 적어 둡니다.');
   }else if(role==='edu'){
     if(safetyFirst)S.push(safetyFirst);
@@ -231,7 +231,7 @@ function nextSteps(k,role,unknown,sel){
     if(multi)S.push('학교 밖 기관이 함께 필요합니다('+selName(sel)+'). 학맞통 지원팀·'+josa(k.lead,'과','와')+' 함께 사례회의 안건으로 올립니다.');
   }else if(role==='team'){
     if(safetyFirst)S.push(safetyFirst);
-    S.push('05 최종 보고서를 사례회의 자료로 씁니다.');
+    S.push('07 최종 보고서를 사례회의 자료로 씁니다.');
     S.push('통합사례관리: '+selName(sel)+'. 주관은 '+ro(k.lead)+' 잠정 제안합니다.');
   }else{
     if(safetyFirst)S.push(safetyFirst);
@@ -253,44 +253,44 @@ function deck(m){
 }
 /* 네 칸 제목은 질문형 대신 이름으로 붙인다: 안전 확인 결과·지원 우선순위·주요 어려움 영역·교사 역할 및 지원사항(지훈 2026-10-29). */
 /* 03·04 칸은 색 띠가 없어 해석이 없는 것처럼 보였다(지훈 2026-10-29). 칸 끝에 「자세히 알아보기 ↓」를 두어 해당 결과 탭으로 바로 내려간다. */
-const goBtn=(tab,no,name)=>'<button type="button" class="oy1-go" data-oy1-go="'+tab+'">자세히 · '+no+' '+esc(name)+' <span aria-hidden="true">↓</span></button>';
+const goBtn=(tab,no,name)=>'<button type="button" class="oy1-go" data-oy1-go="'+tab+'">자세히 · '+no+' '+esc(name)+' <span aria-hidden="true">'+(tab==='integrated'?'↓':'→')+'</span></button>';
 /* 06 칸에서 그 역할이 이어서 볼 상단 메뉴로 간다(담임교사는 지역자원연계, 학교 쪽은 학교·교육지원청, 기관은 복지관·기관 탭). */
-const ROLE_STEP={teacher:['2','지역자원연계'],edu:['6','학교 개입방안'],team:['8','교육지원청 개입방안'],cwc:['3','기관 개입방안'],child:['3','기관 개입방안'],admin:['3','기관 개입방안']};
-/* 보는 방법: 결론(01·02) → 근거(03·04·05) → 실행(06). 칸 번호는 「자세히 보기」 탭 번호와 같다. */
-const HOW='<div class="oy1-how"><b class="oy1-how-k">보는 방법</b><ol><li><span>결론</span>01 안전 · 02 우선순위</li><li><span>근거</span>03 척도 · 04 서술기록 → 05 통합 사정</li><li><span>실행</span>06 역할 및 지원사항</li></ol><p>칸의 「자세히」를 누르면 아래에서 같은 번호의 상세 분석이 열리고, 상세 분석 끝의 「다음」으로 차례대로 넘어갑니다.</p></div>';
+const ROLE_STEP={teacher:['2','05 지역자원연계'],edu:['6','06 학교 개입방안'],team:['8','06 교육지원청 개입방안'],cwc:['3','06 기관 개입방안'],child:['3','06 기관 개입방안'],admin:['3','06 기관 개입방안']};
+/* 보는 방법: 결론 → 근거(02 척도분석 · 03 서술기록 분석) → 실행(06). 서술기록이 없으면 03은 건너뛴다(2026-12-16). */
+const HOW=narr=>'<div class="oy1-how"><b class="oy1-how-k">보는 방법</b><ol><li><span>결론</span>안전 확인 · 지원 우선순위</li><li><span>근거</span>'+(narr?'02 척도분석 · 03 서술기록 분석':'02 척도분석 (서술기록 없음)')+' → 통합사정</li><li><span>실행</span>06 기관별 개입방안 · 역할별 할 일</li></ol><p>근거 칸의 「자세히」를 누르면 해당 단계로 이동하고, 통합사정의 자세한 내용은 이 아래 판정 근거와 의견서에 이어집니다.</p></div>';
 /* 자세히 보기는 한 장 아래 끝에 걸친 띠 버튼 + 아래 화살표(지훈 2026-10-29). */
-const bandHtml=on=>on?'<span class="oy1-band-t">자세히 보기 접기</span><span class="oy1-band-a" aria-hidden="true">▲</span>':'<span class="oy1-band-t">자세히 보기</span><small>03 척도 해석 · 04 서술기록 분석 · 05 통합 사정의견</small><span class="oy1-band-a" aria-hidden="true">▼</span>';
+const bandHtml=on=>on?'<span class="oy1-band-t">자세히 보기 접기</span><span class="oy1-band-a" aria-hidden="true">▲</span>':'<span class="oy1-band-t">자세히 보기</span><small>02 척도분석 · 03 서술기록 분석 · 04 통합사정</small><span class="oy1-band-a" aria-hidden="true">▼</span>';
 const dutyTitle=m=>m.scope?(m.role==='teacher'?'교사':m.scope.name)+' 역할 및 지원사항':'역할 및 지원사항';
-function html(m){
-  const k=m.k,sc=m.scope;
+function html(m,mode){
+  const k=m.k,sc=m.scope,res=mode==='result',role=mode==='role';
   const tierBar='<ol class="oy1-tier" aria-label="지원 우선순위 5단계">'+NAMES.map((n,i)=>'<li class="'+(m.tier===i+1?'on':'')+(i===4?' top':'')+'"><b>'+(i+1)+'</b><span>'+esc(n)+'</span></li>').join('')+'</ol>';
   const hard=m.hard.length?'<ul class="oy1-hard">'+m.hard.map(h=>'<li><span>'+esc(h.t)+'</span>'+dots(h.v)+'</li>').join('')+'</ul>':'<p class="oy1-muted">'+(m.k.urgent||needToday(m.k)?'2점 이상인 척도 영역은 없습니다. 단계는 01 안전 확인 결과 때문에 정해졌습니다.':'2점 이상인 영역이 없습니다. 평소처럼 지켜봅니다.')+'</p>';
   const roles=Object.keys(SCOPE);
   const today=(()=>{try{return new Date().toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})}catch(_){return ''}})();
-  return '<header class="oy1-mast"><span class="oy1-kicker">OY-RALS 핵심 결과 한 장'+(sc?' · '+esc(sc.name)+'판':'')+'</span><span class="oy1-meta">'+esc(today)+' · 실무자 확인 전 초안 · 학생 이름·서술기록 미포함</span></header>'+
-   '<div class="oy1-head"><h3 id="oy1Title">핵심 결과 요약</h3><p class="oy1-deck">'+esc(deck(m))+'</p>'+
-   '<p class="oy1-role">'+(sc?esc(sc.name)+' 관점으로 열었습니다. 다른 역할을 누르면 바로 그 관점으로 바뀌며, 판정은 그대로이고 06 역할 및 지원사항과 현장 노트만 바뀝니다.':'역할을 누르면 그 실무자 관점으로 다음 할 일이 맞춰집니다')+'</p></div>'+
-   '<div class="oy1-pick'+(sc?'':' oy1-pick-open')+'" role="group" aria-label="실무자 관점 바꾸기">'+roles.map(r=>'<button type="button" data-oy-role="'+r+'" aria-pressed="'+(m.role===r)+'">'+esc(SCOPE[r].name)+'</button>').join('')+'</div>'+
-   HOW+
+  return '<header class="oy1-mast"><span class="oy1-kicker">OY-RALS '+(role?'역할별 할 일':'핵심 결과 한 장')+(sc?' · '+esc(sc.name)+'판':'')+'</span><span class="oy1-meta">'+esc(today)+' · 실무자 확인 전 초안 · 학생 이름·서술기록 미포함</span></header>'+
+   '<div class="oy1-head"><h3 id="oy1Title">'+(role?esc(dutyTitle(m)):'핵심 결과 요약')+'</h3><p class="oy1-deck">'+esc(role?'04 통합사정의 결론을 바탕으로 이 역할이 이번 주에 할 일과 현장에서 살필 점입니다.':deck(m))+'</p>'+
+   (res?'':'<p class="oy1-role">'+(sc?esc(sc.name)+' 관점으로 열었습니다. 다른 역할을 누르면 바로 그 관점으로 바뀌며, 판정은 그대로이고 역할별 할 일과 현장 노트만 바뀝니다.':'역할을 누르면 그 실무자 관점으로 다음 할 일이 맞춰집니다')+'</p>')+'</div>'+
+   (res?'':'<div class="oy1-pick'+(sc?'':' oy1-pick-open')+'" role="group" aria-label="실무자 관점 바꾸기">'+roles.map(r=>'<button type="button" data-oy-role="'+r+'" aria-pressed="'+(m.role===r)+'">'+esc(SCOPE[r].name)+'</button>').join('')+'</div>')+
+   (role?'':HOW(m.narr&&m.narr.present))+
    '<div class="oy1-grid">'+
-   '<section class="oy1-q oy1-'+m.safetyTone+'" data-oy1-card="1"><h4><i>01</i><em>결론</em>안전 확인 결과</h4><p class="oy1-v">'+esc(k.safety.value)+'</p><p class="oy1-why">'+esc(safetyWhy(m))+'</p>'+(m.narrNote?'<p class="oy1-narr">'+esc(m.narrNote)+'</p>':'')+(m.mismatchNote?'<p class="oy1-narr">'+esc(m.mismatchNote)+'</p>':'')+
+   (role?'':'<section class="oy1-q oy1-'+m.safetyTone+'" data-oy1-card="1"><h4><i></i><em>결론</em>안전 확인 결과</h4><p class="oy1-v">'+esc(k.safety.value)+'</p><p class="oy1-why">'+esc(safetyWhy(m))+'</p>'+(m.narrNote?'<p class="oy1-narr">'+esc(m.narrNote)+'</p>':'')+(m.mismatchNote?'<p class="oy1-narr">'+esc(m.mismatchNote)+'</p>':'')+
     (m.safetyTone==='c'?'<p class="oy1-callc">'+esc(((k.R.safetyOpen||[]).length&&!(k.R.narrSafety||[]).length&&!(k.R.pending||[]).length?'모르는 안전 문항은 안전하다고 보지 않습니다.':'확인하기 전에는 안전하다고 보지 않습니다.')+' 오늘 직접 확인해 주세요.')+'</p>':'')+(k.urgent||(m.tier||0)>=5?'<p class="oy1-call">급하면 <b>112</b> · 청소년상담 <b>1388</b> · 자살예방 <b>109</b></p>':'')+(m.contacts&&m.contacts.length?contactsHtml(m.contacts):'')+'</section>'+
-   '<section class="oy1-q" data-oy1-card="2"><h4><i>02</i><em>결론</em>지원 우선순위</h4><p class="oy1-v">'+esc(m.tier?m.tier+'단계 '+m.tierName:m.tierName)+'</p>'+tierBar+'<p class="oy1-why">'+esc(m.tier?m.tierWhy:'모르는 문항을 확인하기 전에는 단계를 정하지 않습니다.')+'</p><button type="button" class="oy1-go" data-oy1-why>'+(m.tier?'이 단계가 나온 근거':'확인하면 어떻게 바뀌는지')+' <span aria-hidden="true">↓</span></button></section>'+
-   '<section class="oy1-q" data-oy1-card="3"><h4><i>03</i><em>근거</em>척도 · 주요 어려움 영역</h4>'+hard+goBtn('score','03','척도 해석')+'</section>'+
-   '<section class="oy1-q" data-oy1-card="4"><h4><i>04</i><em>근거</em>서술기록 분석</h4>'+narrHtml(m.narr)+goBtn('narrative','04','서술기록 분석')+'</section>'+
-   '<section class="oy1-q oy1-int" data-oy1-card="5"><h4><i>05</i><em>근거 종합</em>통합 사정 · 개입 방향</h4>'+integHtml(m.integ)+goBtn('integrated','05','통합 사정의견')+'</section>'+
-   '<section class="oy1-q oy1-do" data-oy1-card="6"><h4><i>06</i><em>실행</em>'+esc(dutyTitle(m))+'</h4><ol class="oy1-steps">'+m.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+(ROLE_STEP[m.role]?'<button type="button" class="oy1-go" data-oy1-step="'+ROLE_STEP[m.role][0]+'">'+esc(ROLE_STEP[m.role][1])+' 메뉴로 <span aria-hidden="true">→</span></button>':goBtn('integrated','05','통합 사정의견'))+'</section>'+
+   '<section class="oy1-q" data-oy1-card="2"><h4><i></i><em>결론</em>지원 우선순위</h4><p class="oy1-v">'+esc(m.tier?m.tier+'단계 '+m.tierName:m.tierName)+'</p>'+tierBar+'<p class="oy1-why">'+esc(m.tier?m.tierWhy:'모르는 문항을 확인하기 전에는 단계를 정하지 않습니다.')+'</p><button type="button" class="oy1-go" data-oy1-why>'+(m.tier?'이 단계가 나온 근거':'확인하면 어떻게 바뀌는지')+' <span aria-hidden="true">↓</span></button></section>'+
+   '<section class="oy1-q" data-oy1-card="3"><h4><i></i><em>근거</em>척도 · 주요 어려움 영역</h4>'+hard+goBtn('score','02','척도분석')+'</section>'+
+   '<section class="oy1-q" data-oy1-card="4"><h4><i></i><em>근거</em>서술기록 분석</h4>'+narrHtml(m.narr)+(m.narr&&m.narr.present?goBtn('narrative','03','서술기록 분석'):'')+'</section>'+
+   '<section class="oy1-q oy1-int" data-oy1-card="5"><h4><i></i><em>근거 종합</em>통합사정 · 개입 방향</h4>'+integHtml(m.integ)+goBtn('integrated','04','통합 사정의견서')+'</section>')+
+   (res?'':'<section class="oy1-q oy1-do" data-oy1-card="6"><h4><i></i><em>실행</em>'+esc(dutyTitle(m))+'</h4><ol class="oy1-steps">'+m.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+(ROLE_STEP[m.role]?'<button type="button" class="oy1-go" data-oy1-step="'+ROLE_STEP[m.role][0]+'">'+esc(ROLE_STEP[m.role][1])+' 메뉴로 <span aria-hidden="true">→</span></button>':goBtn('integrated','04','통합 사정의견서'))+'</section>')+
    '</div>'+
-   (m.teach?teachHtml(m.teach):'')+
-   (sc?'<blockquote class="oy1-end"><p>'+esc(sc.end)+'</p><cite>'+esc(sc.name)+'의 역할</cite></blockquote>':'')+
+   (!res&&m.teach?teachHtml(m.teach):'')+
+   (!res&&sc?'<blockquote class="oy1-end"><p>'+esc(sc.end)+'</p><cite>'+esc(sc.name)+'의 역할</cite></blockquote>':'')+
    '<div class="oy1-actions">'+(m.role==='teacher'?'<button type="button" class="flow-btn flow-primary" data-oy1-pass aria-expanded="false" aria-controls="oy1Pass">교육복지사에게 전달하기</button>':'')+
    '<button type="button" class="flow-btn'+(m.role==='teacher'?'':' flow-primary')+'" data-oy1-print>이 한 장 인쇄 · PDF</button>'+
    '<button type="button" class="flow-btn oy1-check" data-oy1-check>이 결과가 맞나요? · 검토 의견</button>'+
    (m.scope&&m.scope.steps.includes('2')?'<button type="button" class="flow-btn oy1-map" data-oy1-map>지역자원 지도 보기</button>':'')+
    '</div>'+
    (m.role==='teacher'?'<div class="oy1-pass" id="oy1Pass" hidden><p><b>전달 방법 두 가지</b> 어느 쪽이든 학생 이름과 서술기록은 들어가지 않습니다.</p><ol><li><button type="button" class="flow-btn" data-oy1-print>한 장 인쇄해서 건네기</button></li><li><button type="button" class="flow-btn" data-oy1-json>응답 파일(JSON) 저장해서 보내기</button> <small>교육복지사가 「JSON 불러오기」로 열면 이어서 보완할 수 있습니다.</small></li></ol></div>':'')+
-   '<p class="oy1-foot">판정은 05 최종 보고서·04 판정 띠와 같은 값입니다. 이 한 장은 시스템이 낸 초안이며 실무자 판단을 대신하지 않습니다.</p>'+
-   '<button type="button" class="flow-btn oy1-more oy1-band" data-oy1-more aria-expanded="false" aria-controls="journey88">'+bandHtml(false)+'</button>';
+   '<p class="oy1-foot">판정은 04 통합사정의 판정 근거·07 최종보고서와 같은 값입니다. 이 한 장은 시스템이 낸 초안이며 실무자 판단을 대신하지 않습니다.</p>'+
+   (mode?'':'<button type="button" class="flow-btn oy1-more oy1-band" data-oy1-more aria-expanded="false" aria-controls="journey88">'+bandHtml(false)+'</button>');
 }
 function narrHtml(n){
   if(!n.present)return '<p class="oy1-v oy1-v-s">서술기록 없음</p><p class="oy1-why">척도 응답만으로 판정했습니다. 관찰·면담 기록을 01 선별평가에 더하면 척도와 대조한 분석이 이 칸에 채워집니다.</p>';
@@ -348,16 +348,21 @@ function setFold(on){const f=flow();if(f)f.classList.toggle('oy1-fold',on);const
 function render(){
   const doc=root.document;let box=doc.getElementById('oyOnePage');
   navMine(roleNow());
-  const on=!!(cur&&cur.ready&&cur.payload&&cur.stage===2&&cur.view!=='map');
-  if(!on){if(box)box.hidden=true;const f=flow();if(f)f.classList.remove('oy1-fold');return;}
-  if(!box){box=doc.createElement('section');box.id='oyOnePage';box.className='oy1';box.setAttribute('aria-labelledby','oy1Title');const j=doc.getElementById('journey88');(j&&j.parentNode?j.parentNode.insertBefore(box,j):flow().prepend(box));}
-  let m;try{m=model(cur.payload,roleNow())}catch(e){box.hidden=true;setFold(false);return;}
+  /* 2026-12-16 7단계(지훈 선택): 한 장의 결론(안전·우선순위·척도·서술·통합 칸)은 04 통합사정 맨 위에,
+     역할 칸·현장 노트·메모는 06 기관별 개입방안 · 학교 맨 위에 둔다. 같은 상자를 단계에 따라 옮겨 그린다. */
+  const res=!!(cur&&cur.ready&&cur.payload&&cur.stage===2&&cur.view!=='map'&&cur.resultTab==='integrated'),role=!!(cur&&cur.ready&&cur.payload&&cur.stage===6);
+  const f0=flow();if(f0)f0.classList.remove('oy1-fold');
+  if(!res&&!role){if(box)box.hidden=true;return;}
+  if(!box){box=doc.createElement('section');box.id='oyOnePage';box.className='oy1';box.setAttribute('aria-labelledby','oy1Title');}
+  const anchor=res?doc.getElementById('journey88'):doc.getElementById('schoolArea');
+  if(anchor&&anchor.parentNode&&anchor.previousElementSibling!==box)anchor.parentNode.insertBefore(box,anchor);else if(!box.parentNode)flow().prepend(box);
+  box.classList.toggle('oy1-mode-role',role);box.classList.toggle('oy1-mode-result',res);
+  let m;try{m=model(cur.payload,roleNow())}catch(e){box.hidden=true;return;}
   const oldMemo=box.querySelector('#oy1Memo');
   if(oldMemo&&box.__memoKey)memos.set(box.__memoKey,oldMemo.value);
-  box.hidden=false;box.innerHTML=html(m);box.__model=m;
+  box.hidden=false;box.innerHTML=html(m,res?'result':'role');box.__model=m;
   box.__memoKey=String(cur.payload.flowRevision)+':'+m.role;
   const newMemo=box.querySelector('#oy1Memo');if(newMemo)newMemo.value=memos.get(box.__memoKey)||'';
-  setFold(!open[cur.payload.flowRevision]);
 }
 /* A4 한 장(여백 14mm → 688×1017px)에 맞는 가장 큰 배율을 찾는다. 화면 규칙으로 재므로 인쇄 때는 조금 더 여유가 생긴다. */
 function fitA4(el){
@@ -395,9 +400,9 @@ function bind(doc){
     const t=e.target&&e.target.closest?e.target:null;if(!t)return;
     if(t.closest('[data-oy-role]')){notesOpen=true;const selected=t.closest('[data-oy-role]').dataset.oyRole;const inResult=!!t.closest('#oyOnePage');setTimeout(()=>{render();if(inResult){const b=doc.querySelector('#oyOnePage [data-oy-role="'+selected+'"]');if(b)b.focus({preventScroll:true});}},0);return;}
     const more=t.closest('[data-oy1-more]');if(more&&cur){const rev=cur.payload.flowRevision;open[rev]=!open[rev];setFold(!open[rev]);if(open[rev]){const j=doc.getElementById('journey88');j&&j.scrollIntoView({behavior:'smooth',block:'start'});}return;}
-    const go=t.closest('[data-oy1-go]');if(go&&cur){open[cur.payload.flowRevision]=true;setFold(false);const tb=doc.querySelector('#journey88 [data-j88-result-tab="'+go.dataset.oy1Go+'"]');if(tb&&tb.getAttribute('aria-pressed')!=='true')tb.click();const j=doc.querySelector('#journey88 .j88-result-tabs')||doc.getElementById('journey88');j&&j.scrollIntoView({behavior:'smooth',block:'start'});return;}
+    const go=t.closest('[data-oy1-go]');if(go&&cur){const to=go.dataset.oy1Go;if(to==='integrated'&&cur.stage===2){const j=doc.getElementById('journey88');j&&j.scrollIntoView({behavior:'smooth',block:'start'});return;}const n=doc.querySelector('.flow-nav [data-oy-step="'+({score:'1',narrative:'9',integrated:'10'})[to]+'"]');if(n&&!n.disabled)n.click();return;}
     /* 02 칸 → 판정 근거 띠의 ③ 지원 우선순위를 펼쳐 보여 준다. 단계 미확정이면 '확인하면 결과가 어떻게 바뀌나'도 함께 연다. */
-    if(t.closest('[data-oy1-why]')&&cur){open[cur.payload.flowRevision]=true;setFold(false);const basis=doc.getElementById('j88-basis')||doc.getElementById('journey88');if(basis){if(basis.tagName==='DETAILS')basis.open=true;const b=basis.querySelector('[data-oyd-open="tier"]');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();const w=basis.querySelector('details.oyd-whatif'),mm=doc.getElementById('oyOnePage').__model;if(w&&mm&&!mm.tier)w.open=true;basis.scrollIntoView({behavior:'smooth',block:'start'});}return;}
+    if(t.closest('[data-oy1-why]')&&cur){const basis=doc.getElementById('j88-basis')||doc.getElementById('journey88');if(basis){if(basis.tagName==='DETAILS')basis.open=true;const b=basis.querySelector('[data-oyd-open="tier"]');if(b&&b.getAttribute('aria-expanded')!=='true')b.click();const w=basis.querySelector('details.oyd-whatif'),mm=doc.getElementById('oyOnePage').__model;if(w&&mm&&!mm.tier)w.open=true;basis.scrollIntoView({behavior:'smooth',block:'start'});}return;}
     if(t.closest('[data-oy1-library]')){const L=LIB();if(L&&L.open)L.open(doc);return;}
     const sc=t.closest('[data-oy1-scale]');if(sc){const L=LIB();if(L&&L.open){L.open(doc);const c=doc.getElementById('osl-'+sc.dataset.oy1Scale);if(c){c.hidden=false;const g=c.closest('.osl-group');if(g)g.hidden=false;c.open=true;setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),120);}}return;}
     if(t.closest('[data-oy1-check]')){askReview(doc);return;}

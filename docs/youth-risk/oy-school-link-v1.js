@@ -70,7 +70,7 @@ function build(p,given){
   :'2점 이상 영역이 없어 지금은 관찰을 이어 가고, 변화가 보이면 다시 평가합니다.';
  const materials=[
   ['기초학력진단검사 결과','학교 보유 자료 · 이 시스템에는 없음'],
-  ['담임·교과교사 의견','04 기관별 개입방안 · 학교 T-3 교사 의견서로 정리'],
+  ['담임·교과교사 의견','06 기관별 개입방안 · 학교 T-3 교사 의견서로 정리'],
   ['보호자 상담 결과',abuse?'보호자가 학대 의심 대상이면 상담·동의 요청 전에 아동보호 절차를 먼저 확인':'보호자 상담 뒤 적음'],
   ['OY-RALS 결과','참고 자료 · 선정 기준을 대신하지 않음']
  ];
@@ -98,13 +98,13 @@ function text(m){
   ...(m.reasons.length?['교육지원청 센터 요청 사유: '+m.reasons.join(' · ')]:[]),
   ...m.supports.map(s=>'- '+s.area+': '+s.kind+' / 학교 안 '+s.school+' / 학교 밖 '+s.outside),m.consent].join('\n');
 }
-/* 04 기관별 개입방안 · 교육지원청(stage 8). 연락처는 복지자원 DB(window.WELFARE_DATA)에서 읽고, DB에 없는 센터 번호는 만들지 않는다. */
+/* 06 기관별 개입방안 · 교육지원청(stage 8). 연락처는 복지자원 DB(window.WELFARE_DATA)에서 읽고, DB에 없는 센터 번호는 만들지 않는다. */
 const EDU_ORGS=[['ORG-N24-HOWEE','위기상담·심리검사·치료 연계'],['ORG-Y22-SPEC','특수교육 진단·선정배치·치료지원'],['ORG-Y22-EDU','학업중단 예방·대안교육 위탁']];
 function contacts(){let D=root.WELFARE_DATA;try{D=D||root.document.getElementById('assessmentFrame').contentWindow.WELFARE_DATA}catch(_){}const orgs=D&&Array.isArray(D.organizations)?D.organizations:[];
  return EDU_ORGS.map(([id,use])=>{const o=orgs.find(x=>x.id===id);return o?{name:o.name,use,phone:o.phone||'',site:o.site||''}:null}).filter(Boolean);}
 function eduPage(p){
  const m=build(p),c=contacts();
- return '<div class="oyp-stagehead"><span class="oyp-eyebrow">04 기관별 개입방안 · 교육지원청</span><h2>교육지원청 학생맞춤통합지원센터 연계</h2><p>학교만으로 어려운 사안(가정 내 학대, 의료적 개입, 지역사회 돌봄 연계 등)은 학교가 교육지원청 학생맞춤통합지원센터에 심층 진단과 자원 연계를 요청합니다. 2026년부터 학교가 교육(지원)청에 요청하는 창구가 이 센터로 모였습니다.</p></div>'
+ return '<div class="oyp-stagehead"><span class="oyp-eyebrow">06 기관별 개입방안 · 교육지원청</span><h2>교육지원청 학생맞춤통합지원센터 연계</h2><p>학교만으로 어려운 사안(가정 내 학대, 의료적 개입, 지역사회 돌봄 연계 등)은 학교가 교육지원청 학생맞춤통합지원센터에 심층 진단과 자원 연계를 요청합니다. 2026년부터 학교가 교육(지원)청에 요청하는 창구가 이 센터로 모였습니다.</p></div>'
   +html(m)
   +'<section class="oysl oysl-req" aria-label="센터 요청 요지"><header><span class="oysl-k">요청 준비</span><h3>센터에 보낼 요지(초안)</h3><p>학생 이름·서술 원문은 넣지 않았습니다. 학교 담당자가 고쳐서 학교 공문·내부 절차로 보냅니다.</p></header>'
   +'<pre class="oysl-pre" id="oyslReq">'+esc(text(m))+'</pre><button type="button" class="flow-btn" data-oysl-copy>요지 복사</button> <span class="oysl-muted" role="status" id="oyslCopyStatus"></span></section>'
