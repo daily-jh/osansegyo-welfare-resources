@@ -1,4 +1,4 @@
-/* OY-RALS 메인 화면 CSS 묶음 v13 · 원본 42개 · sha 296001be43c8 · 직접 고치지 말고 원본을 고친 뒤 node scripts/build-youth-css.cjs */
+/* OY-RALS 메인 화면 CSS 묶음 v13 · 원본 43개 · sha 9d29aa754eb7 · 직접 고치지 말고 원본을 고친 뒤 node scripts/build-youth-css.cjs */
 /* ==== flow.css ==== */
 @font-face{font-family:SUIT;src:url(fonts/SUIT-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}*{box-sizing:border-box}body{margin:0;background:#f1f5fa;color:#263f57;font-family:SUIT,"Malgun Gothic",sans-serif}.flow-wrap{max-width:1240px;width:calc(100% - 32px);margin:auto}.flow-header{background:#fff;border-bottom:1px solid #dce5ef;padding:24px 0}.flow-header p{font-size:12px;letter-spacing:.12em;color:#5f7c99;margin:0 0 8px}.flow-header h1{font-size:28px;margin:0 0 8px}.flow-header small{font-size:15px;color:#56718b}.flow-nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 10px}.flow-nav button,.flow-btn{font:inherit;cursor:pointer;border:1px solid #cadbea;background:#fff;color:#315776;border-radius:22px;padding:12px 18px;font-weight:700}.flow-nav button[aria-current=step]{background:#305e89;color:white;border-color:#305e89}.flow-nav button:disabled{color:#8b9aaa;background:#eaf0f5;cursor:default}#flowStatus{font-size:14px;line-height:1.7;color:#57708a}#stepTitle{font-size:23px;margin:24px 0 16px}.flow-frame{display:block;width:100%;height:1000px;border:0;background:#f1f5fa;overflow:hidden}.flow-frame[hidden]{display:none}.flow-bottom{display:flex;justify-content:space-between;gap:12px;margin:24px 0 40px}.flow-primary{background:#305e89;color:white;border-color:#305e89}.flow-result-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.flow-result-tabs [aria-pressed=true]{background:#dceafa}.flow-focus{border:1px solid #d6e2ef;background:#fff;border-radius:22px;padding:20px;margin:20px 0}.flow-focus h3{margin:0 0 8px;font-size:18px}.flow-focus p{font-size:14px;line-height:1.7;color:#587189}#focusChoices{display:flex;gap:12px;flex-wrap:wrap}#focusChoices label{padding:10px 13px;background:#f0f5fb;border-radius:16px;display:flex;gap:8px;align-items:center;font-size:14px}#recordVersion{font:inherit;padding:10px;border:1px solid #c2d5e7;border-radius:12px}footer.flow-footer{padding:25px 0;border-top:1px solid #d7e2ed;font-size:13px;line-height:1.8;color:#587087}footer.flow-footer a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #94bce5;outline-offset:3px}@media(max-width:650px){.flow-wrap{width:calc(100% - 20px)}.flow-header h1{font-size:24px}.flow-nav{display:grid;grid-template-columns:1fr 1fr}.flow-nav button{padding:11px 8px;font-size:13px}.flow-bottom button{font-size:14px;padding:12px}.flow-focus{padding:16px}}@media print{.flow-header,.flow-nav,.flow-bottom,.flow-footer{display:none}}
 
@@ -2718,6 +2718,70 @@ body>header>nav[aria-label="사이트 메뉴"] a[aria-current=page]::after{conte
 /* 10) OY-RALS 단계 이동 표시가 세 겹(01~05 카드·단계 탭·1~5 숫자 막대)이던 것 — 지훈 결정(2026-12-10): 숫자 막대만 뺀다.
        '빠른 탐색'·'화면 안내' 단추와 '현재 단계' 글은 남긴다. 단추 상태(aria-current)는 화면 밖에서 그대로 갱신된다. */
 .lu-stage .lu-stage-rail,.lu-stage .lu-stage-rail+span{display:none!important}
+
+/* ==== oy-flow7-v1.css ==== */
+/* OY-RALS 결과 7단계 통일 층 v1 (2026-12-16, 지훈 요청)
+   02 척도분석 → 03 서술기록 분석 → 04 통합사정 → 05 지역자원연계 → 06 기관별 개입방안 → 07 최종보고서가
+   한 문서처럼 읽히도록 글꼴·크기·색만 맞춘다. 새 디자인 방향은 넣지 않고 기존 SUIT·남색 기조를 따른다.
+   A4 인쇄 지면(.ofr-sheet, 한 장 인쇄본)과 그림 안 글자(svg)는 건드리지 않는다. 마지막 층이라 앞 층의 !important를 이길 때만 !important를 쓴다. */
+#assessmentFlow{
+  --oy7-font:SUIT,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  --oy7-ink:#16273a;      /* 제목 */
+  --oy7-text:#213c50;     /* 본문 */
+  --oy7-muted:#4a6176;    /* 보조 설명 */
+  --oy7-line:#dbe3ec;     /* 구분선 */
+  --oy7-navy:#1d5fae;     /* 단계 표시 */
+  --oy7-h2:25px;--oy7-h3:20px;--oy7-h4:17px;--oy7-body:16px;--oy7-small:14.5px;--oy7-table:15px;
+}
+
+/* 1. 한 글꼴: 학교 자료(oyp)와 그림 설명이 시스템 글꼴로 따로 놀던 것을 SUIT로 맞춘다. */
+#assessmentFlow .oyp,#assessmentFlow .oy-scale-figures,#assessmentFlow .oysl{--sys:var(--oy7-font)}
+#assessmentFlow :is(#journey88,#oyOnePage,#schoolArea,#eduArea,#focusPanel,#linkageReviewPanel,#oyVerdict) :is(h2,h3,h4,h5,p,li,dt,dd,td,th,summary,button,label,figcaption,small){font-family:var(--oy7-font)!important}
+
+/* 2. 단계 머리: 제목 아래 한 줄로 이 단계가 하는 일과 앞뒤 단계를 잇는다. */
+#oyStepLead{margin:-6px 0 18px;max-width:72ch;font-size:var(--oy7-body);line-height:1.65;color:var(--oy7-muted);word-break:keep-all}
+#oyStepLead b{color:var(--oy7-ink);font-weight:700}
+
+/* 3. 판정 한 줄: 모든 결과 단계 맨 위. 값만 보여 주고 근거는 04에 있다. */
+#oyVerdict{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px;padding:10px 14px;border:1px solid var(--oy7-line);border-left:4px solid var(--oy7-navy);border-radius:12px;background:#fff;font-size:15px;line-height:1.5;color:var(--oy7-text)}
+#oyVerdict[hidden]{display:none}
+#oyVerdict .oy-verdict-k{font-weight:800;color:var(--oy7-navy);margin-right:2px}
+#oyVerdict>span:not(.oy-verdict-k){font-weight:700;color:var(--oy7-ink)}
+#oyVerdict>span:not(.oy-verdict-k)+span:not(.oy-verdict-k)::before{content:"";display:inline-block;width:1px;height:.9em;margin:0 10px 0 0;background:var(--oy7-line);vertical-align:-1px}
+#oyVerdict .oy-verdict-go{margin-left:auto;padding:6px 12px;border:1px solid var(--oy7-line);border-radius:999px;background:#f5f8fc;color:var(--oy7-navy);font:600 14px/1.3 var(--oy7-font);cursor:pointer}
+#oyVerdict .oy-verdict-go:hover{background:#eaf1fa}
+#oyVerdict .oy-verdict-go:focus-visible{outline:3px solid #8cb4e8;outline-offset:2px}
+
+/* 4. 제목 크기 한 줄 세우기: 문서 제목 25 · 절 제목 20 · 소제목 17. */
+#assessmentFlow :is(#journey88 .odi-head h2,#journey88 .odi-open h2,#journey88 .j88-heading h2,#schoolArea .oyp-stagehead h2,#eduArea h2){font-size:var(--oy7-h2)!important;line-height:1.35!important;font-weight:750!important;color:var(--oy7-ink)!important;letter-spacing:-.01em}
+#assessmentFlow :is(#journey88 .odi-sec>h3,#journey88 .j88-part h3,#journey88 .j88-formulation>h3,#journey88 .odi-appendix>h3,#journey88 .odi-notice>h3,#schoolArea .oyp-sheet h3,#eduArea h3,#focusPanel>h3,#linkageReviewPanel>h3){font-size:var(--oy7-h3)!important;line-height:1.4!important;font-weight:700!important;color:var(--oy7-ink)!important}
+#assessmentFlow :is(#journey88 .odi-sec h4,#journey88 .odi-card>h4,#journey88 .odi-domain>h4,#schoolArea .oyp-sheet h4,#eduArea h4){font-size:var(--oy7-h4)!important;line-height:1.45!important;font-weight:700!important}
+
+/* 5. 본문 16 · 보조 14.5 · 표 15. 학교 자료의 14px 본문을 다른 단계와 같게 올린다. */
+#assessmentFlow :is(#journey88 .oy-deep-report,#journey88 .j88-result-pane,#journey88 .j88-formulation,#schoolArea .oyp-sheet,#eduArea .oysl) :is(p,li,dd){font-size:var(--oy7-body);line-height:1.7}
+#assessmentFlow :is(#journey88,#schoolArea,#eduArea) :is(td,th){font-size:var(--oy7-table)!important;line-height:1.6}
+#assessmentFlow :is(#journey88,#schoolArea,#eduArea) :is(.odi-muted,.j88-view-note,.oyp-hint){font-size:var(--oy7-small)!important;color:var(--oy7-muted)!important}
+#assessmentFlow #schoolArea .oyp-sheet{font-size:var(--oy7-body)}
+
+/* 6. 단계 사이 연결: 「이어지는 단계」 문장과 다음 단계 버튼을 같은 모양으로. */
+#assessmentFlow .odi-next,#assessmentFlow .j88-from04{margin:18px 0 0;padding:12px 16px;border-radius:12px;background:#f3f7fc;border:1px solid var(--oy7-line);font-size:var(--oy7-small);line-height:1.65;color:var(--oy7-text)}
+#assessmentFlow .odi-next strong{color:var(--oy7-navy);margin-right:6px}
+#assessmentFlow .j88-link{padding:0;border:0;background:none;color:var(--oy7-navy);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+/* 7. 상단 메뉴 7칸: 서술기록이 없으면 03은 「생략」으로 흐리게 둔다(번호는 그대로). */
+#assessmentFlow .flow-nav.oy-nav7{grid-template-columns:.85fr 1fr 1.1fr 1fr 1.05fr 2.4fr .9fr .85fr!important}
+#assessmentFlow .oy-nav7>button.oy-nav-skip{opacity:.62;border-style:dashed!important}
+#assessmentFlow .oy-nav7>button.oy-nav-skip small{font-style:normal}
+@media (max-width:1100px){#assessmentFlow .flow-nav.oy-nav7{grid-template-columns:repeat(4,minmax(0,1fr))!important}#assessmentFlow .oy-nav7 .oy-nav-group{grid-column:span 2}}
+@media (max-width:640px){#assessmentFlow .flow-nav.oy-nav7{grid-template-columns:repeat(2,minmax(0,1fr))!important}#assessmentFlow .oy-nav7 .oy-nav-group{grid-column:1/-1}#oyVerdict .oy-verdict-go{margin-left:0}}
+
+/* 8. 한 장 결론 모드(04)와 역할 모드(06): 번호 칸을 비우고 자리만 지킨다. */
+#oyOnePage .oy1-q h4 i:empty{display:none}
+#oyOnePage.oy1-mode-role .oy1-grid{grid-template-columns:minmax(0,1fr)}
+#oyOnePage.oy1-mode-result{margin-bottom:18px}
+#focusPanel .linkage-review-buttons{margin-top:14px}
+
+@media print{#oyVerdict,#oyStepLead{display:none!important}}
 
 /* ==== oy-entry-popups-v1.css ==== */
 /* OY-RALS 첫 화면 2차 배치와 창(팝업) — 2026-11-12. oy-entry-layout-v1.css 뒤에 읽는다.

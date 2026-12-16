@@ -35,7 +35,7 @@ async function run(browser,width,grade){
  await page.waitForFunction(()=>document.querySelector('[data-oy-step="7"]')?.disabled===false,{timeout:25000});
  await page.waitForFunction(()=>document.querySelector('#journey88 .oy-deep-report'),{timeout:20000});
  const scale=await page.evaluate(()=>document.querySelector('#journey88').innerText);
- await page.locator('[data-oy-step="3"]').click();
+ await page.locator('.flow-nav [data-oy-step="10"]').click();
  await page.waitForFunction(()=>document.querySelectorAll('#journey88 [data-oyd] .oyd-v').length===6,{timeout:20000});
  const chain=await page.$$eval('#journey88 [data-oyd] .oyd-v',v=>v.map(x=>x.textContent.trim()));
  await page.locator('[data-oy-step="7"]').click();

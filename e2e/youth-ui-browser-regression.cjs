@@ -15,20 +15,24 @@ async function scenario(browser,width){
  await page.frameLocator('#assessmentFrame').locator('body').waitFor({timeout:15000});
  const frame=page.frame({url:/assessment.html/});assert.ok(frame,'assessment iframe should exist');
  await frame.evaluate(p=>window.parent.postMessage({type:'youth-flow-complete-v1',payload:p},location.origin),payload);
- await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 [data-j88-result-tab]'))),{timeout:15000});await page.locator('#oyOnePage [data-oy1-more]').click();
+ await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 .j88-result-pane'))),{timeout:15000});
  /* 핵심 결과 한 장이 먼저, 자세한 결과는 「자세히 보기」로 펼친다(oy-onepage-v1, 2026-10-28). */
- assert.equal(await page.locator('#oyOnePage .oy1-q').count(),6,'one-page result shows six cards first (2026-11-25: 03 척도·04 서술기록·05 통합 사정 분리)');
+ assert.equal(await page.locator('#oyOnePage').count(),0,'02 척도분석에는 한 장 없음(2026-12-16: 04 맨 위)');
+ await page.locator('.flow-nav [data-oy-step="10"]').click();await page.locator('#oyOnePage').waitFor({state:'visible'});
+ assert.equal(await page.locator('#oyOnePage .oy1-q').count(),5,'04 한 장은 다섯 칸(역할 칸은 06 학교)');
+ await page.locator('.flow-nav [data-oy-step="1"]').click();await page.locator('#journey88 .j88-result-pane').first().waitFor({state:'visible'});
  assert.equal(await page.locator('#resultTools').count(),0,'post-score feature box removed');
- assert.equal(await page.locator('.j88-result-tabs > button').count(),3,'three large result tabs');
- assert.doesNotMatch(await page.locator('.j88-result-tabs').innerText(),/[①②③]/,'result tabs carry no circled numbers');
+ assert.equal(await page.locator('.j88-result-tabs').count(),0,'7단계: 결과 안 탭 대신 상단 02·03·04');
+ assert.equal(await page.locator('.flow-nav [data-oy-step="1"],.flow-nav [data-oy-step="9"],.flow-nav [data-oy-step="10"]').count(),3,'02 척도분석·03 서술기록 분석·04 통합사정 메뉴');
+ assert.doesNotMatch(await page.locator('.flow-nav').innerText(),/[①②③]/,'menu carries no circled numbers');
  assert.equal(await page.locator('#journey88').isVisible(),true,'stage 2 interpretation visible');
   assert.equal(await page.locator('#cie-flow-v32').count(),0,'retired CIE question panel absent');
   assert.ok(await page.locator('#journey88 .oy-ask-btn').count()>=5,'AI ask buttons on interpretation sections');
   assert.equal(await page.locator('#journey88 .oy-ask-doc').count(),1,'one report-level AI button');
   assert.equal(await page.locator('#oy-external-handoff').count(),0,'bottom handoff panel replaced by ask panel');
- assert.equal(await page.locator('.flow-nav [data-oy-step]').count(),7,'01~05 steps with three agency tabs under 04');
+ assert.equal(await page.locator('.flow-nav [data-oy-step]').count(),9,'01~07 steps with three agency tabs under 06');
  assert.equal(await page.locator('.flow-nav [data-oy-step="4"], .flow-nav [data-oy-step="5"]').count(),0,'AI workshop and records steps retired');
- assert.equal(await page.locator('[data-j88-result-tab="score"]').getAttribute('aria-pressed'),'true','quantitative first');
+ assert.equal(await page.locator('.flow-nav [data-oy-step="1"]').getAttribute('aria-pressed'),'true','quantitative first');
   assert.equal(await page.locator('.j88-raw-accordion').first().getAttribute('open'),null,'raw scores closed initially');
  assert.equal(await page.locator('#oy-index-visual-slot .oy-viz-dashboard').count(),1,'five-level integrated dashboard visible');
  assert.equal(await page.locator('#oy-index-visual-slot .oy-viz-more').getAttribute('open'),null,'bars and cross responses start folded under the stage card');
@@ -65,9 +69,9 @@ async function scenario(browser,width){
  assert.match(await page.locator('#j88-print-root').innerText(),/10개 영역별 응답 점수/,'score PDF retains raw-only view');
  await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
 
- await page.locator('[data-j88-result-tab="narrative"]').click();
- assert.match(await page.locator('#journey88').innerText(),/서술기록이 입력되지 않았습니다/,'empty narrative is explicit');
- await page.locator('[data-j88-result-tab="integrated"]').click();
+ assert.equal(await page.locator('.flow-nav [data-oy-step="9"]').isDisabled(),true,'03 서술기록 분석 skipped without narrative');
+ assert.match(await page.locator('.flow-nav [data-oy-step="9"]').innerText(),/서술 없음/,'empty narrative is explicit');
+ await page.locator('.flow-nav [data-oy-step="10"]').click();
  // the older model's assessment stays inside its accordion (it used to spill out below it)
  assert.ok(!(await page.locator('#journey88').innerText()).includes('종합사정 및 지원 방향'),'older assessment folded');
  await page.locator('#journey88 .j88-raw-accordion > summary').click();

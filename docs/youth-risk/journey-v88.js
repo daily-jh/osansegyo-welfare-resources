@@ -23,8 +23,8 @@ function interpretation(a){return core(a)+caseBrief(a)+semanticPanel(a)+'<div cl
 // The map is read for this stage: name it, and what kind of linkage that stage asks for.
 function mapSummary(a){let x=null;try{x=window.OYFiveLevelIndex?.analyze(state.payload)}catch(_){}
  const stage=x&&x.tier?'<p class="j88-map-stage"><span>지원 우선순위</span><strong>제'+x.tier+'단계 '+esc(x.label)+'</strong><em>'+esc(x.action)+'</em></p>':'';
- return stage+'<p class="j88-map-intro">지원영역과 기관을 지도에서 확인한 뒤 하단의 <strong>연계 검토 완료 → 04 기관별 개입방안</strong> 버튼으로 넘어갑니다. 학교·교육지원청 담당자는 위쪽 04 기관별 개입방안의 학교·교육지원청 탭을 이용합니다.</p>';}
-// 2026-11-26 지훈: 03 자원연계 지도 아래 공공 API 블록(공공 지원사업·공공데이터 기관 목록)은 지도 본 기능과 겹쳐 뺐다. 모듈(oy-public-benefits-v1·oy-public-facilities-v1)은 05 최종 보고서가 계속 쓴다.
+ return stage+'<p class="j88-map-intro">지원영역과 기관을 지도에서 확인한 뒤 하단의 <strong>연계 검토 완료 → 06 기관별 개입방안</strong> 버튼으로 넘어갑니다. 학교·교육지원청 담당자는 위쪽 06 기관별 개입방안의 학교·교육지원청 탭을 이용합니다.</p>';}
+// 2026-11-26 지훈: 03 자원연계 지도 아래 공공 API 블록(공공 지원사업·공공데이터 기관 목록)은 지도 본 기능과 겹쳐 뺐다. 모듈(oy-public-benefits-v1·oy-public-facilities-v1)은 07 최종 보고서가 계속 쓴다.
 function caseBrief(a){const engine=window.OYCIESemanticV2;let f;try{f=engine.formulate(state.payload.answers)}catch(_){return '';}const evidence=engine.evidenceAssessment(state.payload.answers),primary=f.scored.filter(x=>x.value>=2).slice(0,4),safety=f.base.safety,co=f.intersections.filter(x=>x.combined>=0.42).slice(0,2);const summary=primary.length?'학생은 '+primary.slice(0,3).map(x=>x.topic+' '+x.value+'점').join(', ')+' 이는 우선 사정할 영역을 뜻하며, 사건의 발생 여부와 실제 생활 영향은 학생과 확인해야 합니다.':'이번 응답에서 뚜렷한 어려움은 보고되지 않았습니다. 실제 생활에서의 불편이나 미확인 사항이 없는지 확인해야 합니다.';const link=co.length?'함께 보고된 어려움으로 '+co.map(x=>x.meaning).join(', ')+'이 있습니다. 두 상황의 발생 시점과 생활 영향이 연결되는지는 아직 확인되지 않았습니다.':'';const urgent=safety.length?'안전 관련 '+safety.map(x=>x.id+'번 '+x.topic).join(', ')+' 응답이 있어 현재 안전한 환경과 보호 필요를 먼저 확인합니다.':'';const questions=primary.slice(0,3).map(x=>x.verify[0]).filter(Boolean);return '<section class="j88-formulation"><h3>학생의 상황과 지원 방향</h3><p>'+esc(summary)+'</p>'+(link?'<p>'+esc(link)+'</p>':'')+(urgent?'<p><strong>안전 확인:</strong> '+esc(urgent)+'</p>':'')+'<p><strong>우선 확인:</strong> '+esc([...new Set(questions)].join(' · ')||'학생이 실제 경험하는 어려움')+'과 학생이 원하는 도움, 이미 연결된 지지자를 면담으로 확인합니다.</p>'+(evidence.developmental.cases.length?'<section class="j88-development"><h3>청소년 발달·생활환경에 따른 사례 해석</h3><p>'+esc(evidence.developmental.summary)+'</p>'+table(['살펴볼 상황','학생의 생활 맥락','면담에서 확인','지원 방향'],evidence.developmental.cases.slice(0,4).map(x=>[x.label,x.development+' '+x.interpretation,x.verify,x.support]))+'<p>위 해석은 연구의 일반 원칙을 적용한 사정 가설이며, 학대·진단·인과관계가 확정된 것은 아닙니다.</p></section>':'')+(evidence.combinations.pairs.length?'<details><summary>문항 간 점수 조합 해석 ('+evidence.combinations.pairCount+'개)</summary>'+table(['함께 보고된 문항','해석','우선 확인'],evidence.combinations.pairs.slice(0,20).map(x=>[x.a+'번 '+x.scores[0]+'점 · '+x.b+'번 '+x.scores[1]+'점',x.meaning,x.verify]))+'<p>동시 응답은 인과관계나 검증된 위험확률을 의미하지 않습니다. 전체 조합은 입력 시 계산하며, 상위 20개를 표시합니다.</p></details>':'')+(evidence.multiDomain.length?'<p><strong>함께 확인할 상황:</strong> '+esc(evidence.multiDomain.slice(0,2).map(x=>x.label+' — '+x.verification).join(' / '))+'</p>':'')+(evidence.alternatives.length?'<p><strong>다른 설명 가능성:</strong> '+esc(evidence.alternatives.slice(0,2).join(' '))+'</p>':'')+(f.unknown.length?'<p><strong>미확인 문항:</strong> '+esc(f.unknown.map(x=>x.id+'번').join(', '))+'은 0점으로 처리하지 않습니다.</p>':'')+'<details><summary>문항별 해석·우선검토 근거</summary>'+table(['문항','응답','점수별 의미','확인 방향','보조 영향값'],f.scored.map(x=>[x.id+'번 '+x.topic,x.value+'점',x.meaning,x.scoreAction,x.impact.toFixed(2)]))+'<p>'+esc(f.assumptions)+'</p></details></section>';}
 function kCarrMarkup(a){const k=a.kCarr;if(!k||k.abstain)return '';return '<details class="j88-formulation"><summary>서술형 사례분석 · 추가 확인</summary><p>'+esc(k.situationOverview||'')+'</p><p>'+esc(k.integratedJudgment||'')+'</p><h4>상담에서 확인할 질문</h4><ol>'+((k.nextQuestions||[]).slice(0,5).map(q=>'<li>'+esc(q)+'</li>').join(''))+'</ol><p>서술에 기반한 미확인 가설이며 공식 점수·안전판정과 별개입니다.</p></details>';}
 function reviewGuide(a,kind){const e=window.OYCIESemanticV2;let v;try{v=e.interpret(state.payload.answers)}catch(_){return '';}const top=v.ranked.slice(0,4);if(kind==='사례사정')return '<section class="j88-formulation"><h3>사정에서 먼저 확인할 내용</h3>'+caseBrief(a)+'<ol>'+top.map(x=>'<li><strong>'+esc(x.topic)+'</strong>: '+esc(x.meaning)+'. '+esc(x.verify.join(' / '))+'</li>').join('')+'</ol><p>응답은 학생이 경험한 사실을 확정하지 않습니다. 면담으로 확인된 내용과 미확인 가설을 구분해 기록합니다.</p></section>';if(kind==='사례협의')return '<section class="j88-formulation"><h3>회의에서 결정해야 할 사항</h3><p>현재 안전을 먼저 확인하고, 학생의 희망과 실제 생활 영향을 근거로 우선과제 1~3개를 선정합니다. 아래 자동 제안은 회의 결정이 아닙니다.</p><ol>'+top.slice(0,3).map(x=>'<li>'+esc(x.topic)+' — '+esc(x.verify[0])+' 확인 후 담당자·확인일 지정</li>').join('')+'</ol></section>';if(kind==='서비스계획')return '<section class="j88-formulation"><h3>학생에게 필요한 변화를 목표로 설정하세요</h3><p>서비스 횟수보다 학생의 일상이 어떻게 달라질지를 목표로 삼습니다. 기준선·학생 동의·담당·점검일을 정하고, 안전 확인이 필요한 경우 즉시 보호를 우선합니다.</p><ol>'+top.slice(0,3).map(x=>'<li>'+esc(x.topic)+' — '+esc(x.verify[0])+' 확인 → 학생과 합의한 지원 → 변화 점검</li>').join('')+'</ol></section>';return '';}
@@ -35,7 +35,7 @@ function reviewGuide(a,kind){const e=window.OYCIESemanticV2;let v;try{v=e.interp
 // Exports without the narrative still carry its safety signal types (no wording).
 function privatePayload(p){return window.OYNarrativeInterpretation?.redact?window.OYNarrativeInterpretation.redact(p):{...p,caseContext:''}}
 function narrativeSafetyLine(){const s=window.OYNarrativeInterpretation?.safetySummary?.(state.payload);return s&&s.safety.length?'서술기록: 안전 관련 표현 있음('+s.safety.map(x=>x.topic).join(', ')+') — 이 결과지는 점수만 반영합니다. 원문은 화면에서, 서술을 함께 반영한 단계는 통합 사정의견에서 확인하고 오늘 안에 직접 안전 면담을 합니다.':''}
-function narrReport(kind,p,page){const N=window.OYNarrativeInterpretation;if(!N||!p)return '';try{if(kind==='narrativeHtml'||kind==='narrativeText')return N[kind](N.narrative(p));return N[kind](N.integrate(p),page);}catch(_){return '';}}
+function narrReport(kind,p,page,opts){const N=window.OYNarrativeInterpretation;if(!N||!p)return '';try{if(kind==='narrativeHtml'||kind==='narrativeText')return N[kind](N.narrative(p),opts);return N[kind](N.integrate(p),page||opts);}catch(_){return '';}}
 // The paged report already places each figure next to the text it explains; print the separate set only without it.
 function scorePrint(p){const d=deepReport('html',p);return (/odi-paged/.test(d)?'':figures('html',p))+d;}
 function figures(kind,p){const F=window.OYScaleFigures;if(!F||!p)return '';try{return F[kind](F.build(p));}catch(_){return '';}}
@@ -44,27 +44,27 @@ function figures(kind,p){const F=window.OYScaleFigures;if(!F||!p)return '';try{r
 /* 2026-11-24 결과 페이지 개편: 영역별 점수와 25문항 표는 해석지 근거 자료·원점수 부분에 두 번 나오던 것을 원점수 부분 한 곳으로 모은다.
    해석지 TXT·인쇄본(scorePrint, deepReport text)은 그대로 둔다. */
 const MOVED_RAW=/<details(?: open)?><summary>(?:영역별 점수|25문항 응답과 점수 기준)<\/summary>[\s\S]*?<\/details>/g;
-function scalePages(p){const deep=deepReport('html',p).replace(MOVED_RAW,'');return (deep.indexOf('odi-paged')>=0?'':figures('html',p))+deep;}
+function scalePages(p){const deep=deepReport('html',p,{screen:true}).replace(MOVED_RAW,'');return (deep.indexOf('odi-paged')>=0?'':figures('html',p))+deep;}
 function rawRows(p){const M=window.OYDeepInterpretation;try{return M&&M.appendixRows?M.appendixRows(M.build(p)):null}catch(_){return null}}
 /* 해석지는 25문항 점수만 읽는다. 서술·안전 기준으로 판정이 달라질 수 있어 첫머리에 전체 판정(판정 사슬 ①③④)을 한 줄로 밝힌다(가상 1,200사례 P1-4). */
-function scopeLine(p){try{const R=window.OYDecision&&window.OYDecision.forPayload(p);if(!R)return '';const c=R.cells;return '점수만 본 해석입니다 · 전체 판정은 '+c[2].value+' · 개입 수준 '+c[3].value+' · 안전 '+c[0].value+' (04 판정 띠와 같은 값)';}catch(_){return '';}}
-function deepReport(kind,p){const M=window.OYDeepInterpretation;if(!M||!p)return '';try{const out=M[kind](M.build(p)),line=scopeLine(p);if(!line||!out)return out;return kind==='text'?'['+line+']\n'+out:out.replace(/(<\/header>)/,'$1<p class="odi-scope">'+esc(line)+'</p>');}catch(_){return '';}}
+function scopeLine(p){try{const R=window.OYDecision&&window.OYDecision.forPayload(p);if(!R)return '';const c=R.cells;return '점수만 본 해석입니다 · 전체 판정은 '+c[2].value+' · 개입 수준 '+c[3].value+' · 안전 '+c[0].value+' (04 통합사정 판정 근거와 같은 값)';}catch(_){return '';}}
+function deepReport(kind,p,opts){const M=window.OYDeepInterpretation;if(!M||!p)return '';try{const out=M[kind](M.build(p),opts),line=scopeLine(p);if(!line||!out)return out;return kind==='text'?'['+line+']\n'+out:out.replace(/(<\/header>)/,'$1<p class="odi-scope">'+esc(line)+'</p>');}catch(_){return '';}}
 // Each result tab reads as one document: a short route at the top and the same part heading over every block,
 // so the paged report, the numbers and the raw scores follow one another instead of standing apart.
 const SCORE_PARTS=[['read','해석지 읽기','해석지'],['numbers','숫자로 보기 · 통합지원 5단계와 지표','숫자로 보기'],['raw','원점수 · 25문항 응답','원점수']];
 const INTEGRATED_PARTS=[['opinion','통합 사정의견서','사정의견서'],['raw','단계 지표와 분석 근거','근거 자료']];
 // 2026-11-25: 탭 안 순서 번호도 한 장의 칸 번호를 이어 받는다(03-1 해석지 · 03-2 숫자 · 03-3 원점수).
-const TAB_NO={score:'03',narrative:'04',integrated:'05'};
+const TAB_NO={score:'02',narrative:'03',integrated:'04'};
 function partRoute(parts,no){return '<ol class="j88-route" aria-label="이 탭의 읽는 순서">'+parts.map((p,i)=>'<li><button type="button" data-j88-part="'+p[0]+'"><b>'+(no?no+'-':'')+(i+1)+'</b><span>'+esc(p[2])+'</span></button></li>').join('')+'</ol>';}
 function partHead(parts,id,deck,note,no){const i=parts.findIndex(p=>p[0]===id);return '<header class="j88-part" id="j88-part-'+id+'"><p class="j88-part-no">'+(no?no+'-'+(i+1):(i+1)+' / '+parts.length)+'</p><h3>'+esc(parts[i][1])+(note?' <small>'+esc(note)+'</small>':'')+'</h3>'+(deck?'<p>'+esc(deck)+'</p>':'')+'</header>';}
 function resultScorePage(a){
  const d=a.decision;
- return '<section class="j88-result-pane j88-flow" aria-label="척도 해석"><p class="j88-view-note">25문항 응답만으로 읽은 해석입니다. 서술기록까지 합친 개입 수준과 계획은 통합 사정의견에서 정합니다.</p>'
- +partRoute(SCORE_PARTS,'03')
- +partHead(SCORE_PARTS,'read','생활 영역별로 구성한 척도 해석지입니다. 아래 넘김 막대(‹ ›)나 좌우 밀기로 장을 넘기고, 마지막 장에서 지표로 이어집니다.',null,'03')
+ return '<section class="j88-result-pane j88-flow" aria-label="척도 해석"><p class="j88-view-note">25문항 응답만으로 읽은 해석입니다. 서술기록까지 합친 결론과 판정 근거는 04 통합사정에서 냅니다.</p>'
+ +partRoute(SCORE_PARTS,'02')
+ +partHead(SCORE_PARTS,'read','생활 영역별로 구성한 척도 해석지입니다. 아래 넘김 막대(‹ ›)나 좌우 밀기로 장을 넘기고, 마지막 장에서 지표로 이어집니다.',null,'02')
  +scalePages(state.payload)
- +partHead(SCORE_PARTS,'numbers','10개 영역을 그래프로 봅니다. 단계 판정은 위 판정 근거 ③에 한 번만 둡니다.','개발형 보조지표','03')+'<div id="oy-index-visual-slot"></div>'
- +partHead(SCORE_PARTS,'raw','CORE 원점수와 문항별 응답입니다. 필요할 때 펼쳐 확인합니다.',null,'03')
+ +partHead(SCORE_PARTS,'numbers','10개 영역을 그래프로 봅니다. 단계 판정은 04 통합사정의 판정 근거 ③에 한 번만 둡니다.','개발형 보조지표','02')+'<div id="oy-index-visual-slot"></div>'
+ +partHead(SCORE_PARTS,'raw','CORE 원점수와 문항별 응답입니다. 필요할 때 펼쳐 확인합니다.',null,'02')
  +'<details class="j88-raw-accordion"><summary>원점수 · 25문항 상세 결과 펼치기</summary><div class="j88-metrics"><article><small>CORE 원점수</small><strong>'+esc(d.incomplete?'판정 보류':d.knownTotal+' / 100')+'</strong><span>미상 '+d.unknownItems.length+'개는 0점 처리하지 않습니다.</span></article>'
  +'<article><small>확인한 문항</small><strong>'+d.knownCount+' / 25</strong><span>미상·응답별 확인 상태 구분</span></article>'
  +'<article><small>3~4점 응답</small><strong>'+a.high.length+'개</strong><span>높은 개별 응답만 집계</span></article></div>'
@@ -76,7 +76,7 @@ function resultScorePage(a){
 }
 function resultNarrativePage(a){
  const v=window.OYNarrativeStructure?.interpret(state.payload);
- const report=narrReport('narrativeHtml',state.payload);
+ const report=narrReport('narrativeHtml',state.payload,null,{screen:true});
  if(!v?.present)return '<section class="j88-result-pane">'+(report||'<h3>서술기록 분석</h3><p>서술기록이 입력되지 않았습니다. 척도 응답만으로 위기단계와 학교·복지 개입 방향을 확인할 수 있습니다.</p>')+'</section>';
  const sections=v.paragraphs.map(p=>'<section class="j88-narrative-section"><h4>단락 '+p.number+' · '+esc(p.topic)+'</h4><p>'+esc(p.source)+'</p><div class="j88-narrative-tags"><span>연관 영역 · '+esc(p.areas.join('·')||'별도 영역 없음')+'</span><span>문항 · '+esc(p.items.map(n=>n+'번').join('·')||'별도 대응문항 없음')+'</span></div></section>').join('');
  return '<section class="j88-result-pane"><p class="j88-view-note">관찰·면담 기록을 출처·생활영역별로 읽은 분석입니다.</p>'+report
@@ -115,10 +115,10 @@ function stageFold(a){
 }
 function resultIntegratedPage(a){
  return '<section class="j88-result-pane j88-flow"><p class="j88-view-note">척도 응답과 서술기록을 함께 본 의견서입니다. 단계는 위 판정 근거 ③과 같은 값입니다.</p>'
- +partRoute(INTEGRATED_PARTS,'05')
- +partHead(INTEGRATED_PARTS,'opinion','개입 수준, 주관기관, 개입계획을 정리한 의견서입니다.',null,'05')
- +narrReport('integratedHtml',state.payload)
- +partHead(INTEGRATED_PARTS,'raw','서술까지 반영한 단계 지표와 이전 모델의 원자료입니다. 검토할 때만 펼칩니다.')
+ +partRoute(INTEGRATED_PARTS,'04')
+ +partHead(INTEGRATED_PARTS,'opinion','사례개념화, 교차검토, 강점과 학생의 바람, 개입 수준과 주관기관을 정리한 의견서입니다.',null,'04')
+ +narrReport('integratedHtml',state.payload,null,{screen:true})
+ +partHead(INTEGRATED_PARTS,'raw','서술까지 반영한 단계 지표와 이전 모델의 원자료입니다. 검토할 때만 펼칩니다.',null,'04')
  /* 2026-11-16 디자인 고도화: 단계가 판정 띠·시스템 분석 결과·통합지원 단계로 세 번 펼쳐져 있던 것을 한 줄 요약 + 접기로 줄인다.
     내용(systemOutcome, 통합 지표 칸)은 그대로 접기 안에 있어 인쇄·내보내기·시험이 같은 값을 읽는다. */
  +stageFold(a)
@@ -129,25 +129,21 @@ function resultIntegratedPage(a){
  +'</details></section>';
 }
 function resultViews(a){
- const menu=[['score','척도 해석','25문항 응답으로 읽은 해석'],['narrative','서술기록 분석','관찰·면담 기록을 문장별로'],['integrated','통합 사정의견','척도와 서술을 함께 본 종합']];
- /* 읽는 순서(2026-11-16 검수): 핵심 결과 한 장(결론) → 판정 경로(근거) → 세 탭(풀이). 판정 경로는 통합 사정의견 탭 안에만 있어
-    척도 해석부터 읽는 사람은 단계가 왜 나왔는지 보지 못했다. 세 탭 위에 한 번만 둔다. 값은 그대로(OYDecision.forPayload). */
- const strip=decisionStrip();
- /* 2026-11-24 결과 페이지 개편: 척도 판정 띠가 서술기록·통합 탭 머리에도 그대로 붙어 있어 읽을 때마다 척도 결과가 반복됐다.
-    척도 해석 탭에서만 펼쳐 두고, 다른 두 탭에서는 판정 값 한 줄로 접는다(내용·값은 같은 DOM, 펼치면 그대로). */
- const note='<p class="j88-view-note"><b>판정 근거</b> · 위 한 장의 결론이 어떤 순서로 정해졌는지입니다. 칸을 누르면 기준 → 이 사례 → 결과가 펼쳐집니다. 아래 세 탭은 이 판정을 풀어 쓴 자료이며, CORE 원점수와 공식 안전판정은 어느 탭에서도 바뀌지 않습니다.</p>';
- return (strip?(resultTab==='score'?'<div class="j88-basis" id="j88-basis">'+note+strip+'</div>'
-  :'<details class="j88-basis j88-basis-fold" id="j88-basis"><summary><b>판정 근거</b><span>'+esc(basisLine())+'</span><small>펼치기</small></summary>'+note+strip+'</details>'):'')
- +'<nav class="j88-tabs j88-result-tabs" aria-label="척도 평가 결과별 분석">'+menu.map(([id,label,sub])=>'<button type="button" data-j88-result-tab="'+id+'" aria-pressed="'+(id===resultTab)+'"><strong><i class="j88-tab-no">'+TAB_NO[id]+'</i>'+label+'</strong><small>'+sub+'</small></button>').join('')+'</nav>'
+ /* 2026-12-16 7단계 개편(지훈): 02 척도분석 · 03 서술기록 분석 · 04 통합사정이 상단 메뉴의 단계가 되었다. 결과 안의 탭 줄은 두지 않고,
+    판정 근거 띠는 결론을 내리는 04 통합사정 맨 위 한 곳에만 둔다. 다른 단계에서는 상단의 판정 한 줄(flow.js verdict)이 같은 값을 보여 준다. */
+ const strip=resultTab==='integrated'?decisionStrip():'';
+ const note='<p class="j88-view-note"><b>판정 근거</b> · 결론이 어떤 순서로 정해졌는지입니다. 칸을 누르면 기준 → 이 사례 → 결과가 펼쳐집니다. CORE 원점수와 공식 안전판정은 어느 단계에서도 바뀌지 않습니다.</p>';
+ return (strip?'<div class="j88-basis" id="j88-basis">'+note+strip+'</div>':'')
  +(resultTab==='score'?resultScorePage(a):resultTab==='narrative'?resultNarrativePage(a):resultIntegratedPage(a))
  +nextTab(resultTab);
 }
 /* 2026-11-25 넘김 방향: 탭 끝에서 다음 번호로 이어 간다(03 → 04 → 05 → 한 장의 06). 위로 다시 올라가 탭을 찾지 않아도 된다. */
 function nextTab(id){
- const N={score:['narrative','04','서술기록 분석'],narrative:['integrated','05','통합 사정의견'],integrated:['role','06','역할 및 지원사항']}[id],P={narrative:['score','03','척도 해석'],integrated:['narrative','04','서술기록 분석']}[id];
+ const narr=!!(state.payload&&typeof state.payload.caseContext==='string'&&state.payload.caseContext.trim());
+ const N={score:narr?['9','03','서술기록 분석']:['10','04','통합사정'],narrative:['10','04','통합사정'],integrated:['2','05','지역자원연계']}[id],P={narrative:['1','02','척도분석'],integrated:narr?['9','03','서술기록 분석']:['1','02','척도분석']}[id];
  if(!N)return '';
- return '<nav class="j88-nexttab" aria-label="다음 분석으로">'+(P?'<button type="button" class="j88-nt-prev" data-j88-next="'+P[0]+'"><span>이전 · '+P[1]+'</span><b>'+esc(P[2])+'</b></button>':'<span></span>')
-  +'<button type="button" class="j88-nt-next" data-j88-next="'+N[0]+'"><span>다음 · '+N[1]+'</span><b>'+esc(N[2])+'</b><i aria-hidden="true">'+(N[0]==='role'?'↑':'→')+'</i></button></nav>';
+ return '<nav class="j88-nexttab" aria-label="다음 단계로">'+(P?'<button type="button" class="j88-nt-prev" data-j88-step="'+P[0]+'"><span>이전 · '+P[1]+'</span><b>'+esc(P[2])+'</b></button>':'<span></span>')
+  +'<button type="button" class="j88-nt-next" data-j88-step="'+N[0]+'"><span>다음 · '+N[1]+'</span><b>'+esc(N[2])+'</b><i aria-hidden="true">→</i></button></nav>';
 }
 
 function caseJudgment(a){
@@ -192,10 +188,10 @@ function forms(a){const tabs='<div class="j88-tabs" role="group" aria-label="사
  planTables(a)+
  '<div class="j88-case-next"><button type="button" class="flow-btn flow-primary" data-case-to-record>서비스제공계획·점검표 작성 (기관별 실무자료) →</button></div>';
  if(tab==='AI 연구·지원설계')body=caseBrief(a)+'<section class="j88-cie-handoff"><h3>OY-CIE · 지원계획 연구 작업실</h3><p>현재 평가의 근거를 OY-CIE 자체 엔진으로 질문하고 후속 분석하는 선택 기능입니다. 생성형 GPT가 아니라 자체 규칙·검색 기반 추론이며 결과는 담당자 확인 전 가설입니다.</p><h4>1. 현재 근거와 우선 검토</h4>'+core(a)+table(['해석 가설','문항 근거','확인 질문'],a.cieActions.slice(0,5).map(x=>[x.hypothesis,x.evidence.join(' · ')||'서술·미상 확인',x.verification]))+'<h4>2. 지원계획 설계 요청</h4><p>학생 희망·지원 장벽·질문을 정리한 뒤 OY-CIE 대화형 연구실에서 추가 질문을 이어가세요.</p>'+field('researchWish','학생이 원하는 변화 · 직접 확인된 내용','',true)+field('researchBarrier','지원이 어려운 실제 장벽 · 확인된 사실','',true)+field('researchQuestion','AI에 심화 검토를 요청할 핵심 질문','',true)+'<h4>3. 계획을 결정하기 전에</h4><p>학생 동의·현재 안전·기존 지원·기관 접수조건을 확인하고, 목표의 기준선·담당·점검일을 합의합니다. AI의 답변은 시스템에 자동 반영되지 않습니다.</p><div class="j88-buttons"><button type="button" class="flow-btn flow-primary" data-j88-lab>OY-CIE 연구 분석 실행 ↗</button></div><p>연구 분석 실행은 현재 25문항과 안전 확인 정보만 별도 작업실로 전달합니다. 서술·이름·작성 메모는 자동 전송하지 않습니다. 연구 작업실은 질문과 답변을 대화 형태로 표시합니다. 입력된 질문은 외부 GPT로 전송되지 않습니다.</p><p><a href="cie-lab-v32/" target="_blank" rel="noopener noreferrer">OY-CIE 연구 작업실 자세히 보기 ↗</a></p></section>';
- if(tab==='기관별 실무자료')return tabs+decisionStrip()+'<p class="j88-map-intro">복지관·아동가족기관·행정복지센터가 이 사례를 받았을 때 바로 쓰는 자료입니다. 화면에서 누르거나 적고, 필요한 묶음만 출력합니다. 적은 내용은 저장되지 않습니다.</p><div id="j88-persp-slot"></div>';
+ if(tab==='기관별 실무자료')return tabs+'<p class="j88-map-intro">복지관·아동가족기관·행정복지센터가 이 사례를 받았을 때 바로 쓰는 자료입니다. 화면에서 누르거나 적고, 필요한 묶음만 출력합니다. 적은 내용은 저장되지 않습니다.</p><div id="j88-persp-slot"></div>';
  const unresolved=a.pendingDomains?.length?'<details><summary>미상 응답만 있는 영역 · 실행계획과 분리 ('+a.pendingDomains.length+'개)</summary>'+table(['영역','추가 확인할 문항','상태'],a.pendingDomains.map(d=>[d.name,d.unknownItems.map(n=>n+'번').join(' · '),'확인 전 · 지원 불필요로 단정하지 않음']))+'</details>':'';
   const integrated=['사례사정','서비스계획','사례협의'].includes(tab)?narrReport('caseHtml',state.payload,tab):'';
-  return tabs+decisionStrip()+integrated+unresolved+body+'<p>이 화면은 실무자 검토용 초안입니다. 실제 면담·회의 결정·서비스 제공 여부를 확인하고, 새로고침 전 PDF로 저장하세요. 작성 메모와 선택 서술은 별도 동의 없이 기본 출력에 포함되지 않습니다.</p>';}
+  return tabs+integrated+unresolved+body+'<p>이 화면은 실무자 검토용 초안입니다. 실제 면담·회의 결정·서비스 제공 여부를 확인하고, 새로고침 전 PDF로 저장하세요. 작성 메모와 선택 서술은 별도 동의 없이 기본 출력에 포함되지 않습니다.</p>';}
 function renderContent(){if(!state?.ready||!state.payload||state.stage===1||state.stage===5||state.stage===6||state.stage===7||state.stage===8){box.hidden=true;return;}box.hidden=false;const a=window.OYModelGateway?.analyze?window.OYModelGateway.analyze(state.payload):OYJourney.analyze(state.payload);if(!relations)relations=OYRelations.seed(a);box.innerHTML=(state.stage===2?'':'<div class="j88-heading"><span>OY-RALS · '+esc(stageName())+'</span><h2>'+(state.stage===3?'기관 사례관리 · 사례개념화·개입계획':'사례기록·모니터링')+'</h2></div>')+'<div id="j88-content">'+(state.stage===2?(state.view==='map'?mapSummary(a):resultViews(a)):state.stage===3?forms(a):'<p>아래에서 실제 상담·계획 조정·변화 점검을 기록합니다. 기록을 수정하면 AI 요청문을 다시 생성해 주세요. 평가·결과 해석·지원연계는 기록 작성 없이 이용할 수 있습니다.</p>')+'</div>'+((state.stage===2&&state.view==='result'&&resultTab==='integrated'||state.stage===3)?kCarrMarkup(a):'')+(state.stage===2||state.stage===3?'<div class="j88-top-actions"><button type="button" class="flow-btn flow-primary" id="j88-print-quick">현재 결과 PDF · 인쇄</button><button type="button" class="flow-btn" id="j88-integrated-quick">통합 사례보고서 PDF</button></div>':'')+'<details class="j88-tools"><summary>결과 저장 · 개인 AI로 더 살펴보기</summary><label>원하는 결과 서식<select id="j88-format"><option>현재 페이지 결과지</option><option>기관 사례보고서</option><option>사례협의 회의안</option><option>서비스계획서</option><option>기관 의뢰서</option></select></label><label>추가 서식 요구사항<textarea id="j88-instructions" rows="2" maxlength="2000" placeholder="예: 기관 양식의 항목 순서, 표 구성, 분량"></textarea></label><label><input type="checkbox" id="j88-context"> 서술 기반 심화 해석·원문·작성 메모 포함 (기본 제외)</label><button class="flow-btn" id="j88-prepare">AI 요청문 미리보기</button><textarea id="j88-prompt" rows="9" readonly aria-label="AI 요청문 미리보기"></textarea><label><input type="checkbox" id="j88-permission"> 요청문의 개인정보와 소속기관의 외부 AI 이용 기준을 확인했습니다.</label><div class="j88-buttons"><button class="flow-btn" data-ai="copy" disabled>요청문 복사</button><button class="flow-btn" data-ai="chatgpt" disabled>복사 + ChatGPT 열기 ↗</button><button class="flow-btn" data-ai="claude" disabled>복사 + Claude 열기 ↗</button><button class="flow-btn" data-ai="gemini" disabled>복사 + Gemini 열기 ↗</button></div><p>AI 페이지를 연 뒤 직접 붙여넣어 주세요. 로그인된 대화나 AI 답변을 이 사이트가 자동으로 읽지는 않습니다.</p><div class="j88-buttons"><button class="flow-btn" id="j88-print">현재 화면 인쇄·PDF 저장</button><button class="flow-btn" id="j88-download">현재 결과 TXT 저장</button><button class="flow-btn flow-primary" id="j88-integrated">통합보고서 인쇄·PDF 저장</button></div><p>PDF는 브라우저 인쇄에서 ‘PDF로 저장’을 선택합니다. 요청하신 기관 서식으로 재작성하려면 AI에 실제 양식을 함께 제공해 주세요.</p><p id="j88-status" role="status"></p></details>';
  box.querySelectorAll('[data-oyd]').forEach(el=>{el.__payload=state.payload});
  const ps=$('j88-persp-slot');if(ps){if(!persp||persp.dataset.rev!==String(revision)){persp=document.createElement('div');persp.className='j88-persp';persp.dataset.rev=String(revision);persp.innerHTML=window.OYPerspective?window.OYPerspective.render('agency',state.payload):'<p>기관별 실무자료를 불러오지 못했습니다. 새로고침 후 다시 열어 주세요.</p>';}ps.replaceWith(persp);}
@@ -203,6 +199,7 @@ function renderContent(){if(!state?.ready||!state.payload||state.stage===1||stat
  box.querySelectorAll('[data-draft]').forEach(el=>{const remember=()=>{drafts[el.dataset.draft]=el.value;invalidate();};el.addEventListener('input',remember);if(el.tagName==='SELECT')el.addEventListener('change',remember);});
  box.querySelectorAll('[data-j88-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.j88Tab;render();box.querySelector('[data-j88-tab][aria-pressed="true"]').focus({preventScroll:true});});
  box.querySelectorAll('[data-j88-result-tab]').forEach(b=>b.onclick=()=>{resultTab=b.dataset.j88ResultTab;render();window.OYStageInsights?.render(state);box.querySelector('.j88-result-pane')?.classList.add('j88-enter');box.querySelector('[data-j88-result-tab][aria-pressed="true"]')?.focus({preventScroll:true});});
+ box.querySelectorAll('[data-j88-step]').forEach(b=>b.onclick=()=>{const n=document.querySelector('.flow-nav [data-oy-step="'+b.dataset.j88Step+'"]');if(n&&!n.disabled)n.click();});
  box.querySelectorAll('[data-j88-next]').forEach(b=>b.onclick=()=>{const to=b.dataset.j88Next;if(to==='role'){const c=document.querySelector('#oyOnePage [data-oy1-card="6"]');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.classList.remove('oy1-flash');void c.offsetWidth;c.classList.add('oy1-flash');}return;}resultTab=to;render();window.OYStageInsights?.render(state);box.querySelector('.j88-result-pane')?.classList.add('j88-enter');const t=box.querySelector('.j88-result-tabs');t&&t.scrollIntoView({behavior:'smooth',block:'start'});box.querySelector('[data-j88-result-tab][aria-pressed="true"]')?.focus({preventScroll:true});});
  box.querySelectorAll('[data-j88-part]').forEach(b=>b.onclick=()=>box.querySelector('#j88-part-'+b.dataset.j88Part)?.scrollIntoView({behavior:'smooth',block:'start'}));
  box.querySelector('[data-j88-lab]')?.addEventListener('click',()=>{const lab=window.open('cie-lab-v32/?from=assessment','_blank');if(!lab){alert('팝업이 차단되었습니다. 브라우저에서 새 창을 허용해 주세요.');return;}const answers=state.payload.answers.slice();const followups={...state.payload.followups};const explicit=Array.isArray(state.payload.explicit)?state.payload.explicit.slice():[];const handler=e=>{if(e.origin!==location.origin||e.source!==lab||e.data?.type!=='oy-cie-lab-ready')return;window.removeEventListener('message',handler);lab.postMessage({type:'oy-cie-assessment-handoff',answers,followups,explicit},location.origin);};window.addEventListener('message',handler);});
@@ -300,6 +297,6 @@ document.addEventListener('click',inspectRelation);
 document.addEventListener('focusin',inspectRelation);
 document.addEventListener('keydown',inspectRelation);
 window.OYJourneyUI={exportSnapshot:()=>({revision,drafts:{...drafts},draftLabels:{...draftLabels},relations:relations?relations.map(n=>({...n})):[]})};
- window.addEventListener('oy-journey-view',e=>{state=e.detail;if(state.payload?.flowRevision!==revision){drafts={};draftLabels={};relations=null;resultTab='score';tab='사례사정';revision=state.payload?.flowRevision;}render();});
+ window.addEventListener('oy-journey-view',e=>{state=e.detail;if(state.payload?.flowRevision!==revision){drafts={};draftLabels={};relations=null;resultTab='score';tab='사례사정';revision=state.payload?.flowRevision;}if(state.resultTab)resultTab=state.resultTab;render();});
 })();
 

@@ -5,7 +5,7 @@ const source=fs.readFileSync(path.join(__dirname,'../docs/youth-risk/flow.js'),'
 const html=fs.readFileSync(path.join(__dirname,'../docs/youth-risk/index.html'),'utf8');
 const props=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 class Element{
- constructor(name='div'){this.name=name;this.id=name;this.hidden=false;this.disabled=false;this.style={};this.value='';this.attrs={};this.children=[];this.classList={add(){},remove(){}};this.files=[];this.contentWindow={postMessage(){}};}
+ constructor(name='div'){this.name=name;this.id=name;this.hidden=false;this.disabled=false;this.style={};this.value='';this.attrs={};this.children=[];this.classList={add(){},remove(){},toggle(){}};this.files=[];this.contentWindow={postMessage(){}};}
  setAttribute(k,v){this.attrs[k]=v;}
  getAttribute(k){return this.attrs[k]}
  append(x){this.children.push(x)}
@@ -20,7 +20,8 @@ class Element{
 }
 const nodes=new Map(props.map(id=>[id,new Element(id)]));nodes.get('recordVersion').value='';
 // 2026-11-25 menu: 01 screening(0) · 02 result(1) · 03 local resources(2) · 04 by agency: school(6)·education office(8)·welfare/agency(3) · 05 final report(7).
-const steps=new Map([0,1,2,6,8,3,7].map(v=>{const a=new Element('step'+v);a.dataset={oyStep:String(v)};return [v,a];}));
+// 2026-12-16 7단계: 02 척도분석(1) · 03 서술기록 분석(9) · 04 통합사정(10) · 05 지역자원연계(2) · 06 학교(6)·교육지원청(8)·복지관(3) · 07 최종보고서(7).
+const steps=new Map([0,1,9,10,2,6,8,3,7].map(v=>{const a=new Element('step'+v);a.dataset={oyStep:String(v)};return [v,a];}));
 const extra=new Element('flow-data-tools');
 const document={
  baseURI:'https://example.test/youth-risk/',
@@ -56,15 +57,15 @@ assert.match(result.textContent,/지원연계 지도 검토는 미완료/);
 assert.equal(events.at(-1).detail.payload.linkageReviewStatus,'연계 후보 검토 전');
 steps.get(6).onclick();
 assert.equal(events.at(-1).detail.stage,6,'School support opens without navigation lock');
-assert.equal(nodes.get('nextStep').hidden,false,'04 offers the way on to 05');
-assert.equal(nodes.get('nextStep').textContent,'05 최종 보고서로 →');
+assert.equal(nodes.get('nextStep').hidden,false,'06 offers the way on to 07');
+assert.equal(nodes.get('nextStep').textContent,'07 최종보고서로 →');
 steps.get(7).onclick();
 assert.equal(events.at(-1).detail.stage,7,'Final report opens as its own step');
-assert.equal(nodes.get('stepTitle').textContent,'최종 보고서 · A4 2쪽');
-assert.match(nodes.get('previousStep').textContent,/04 기관별 개입방안/);
+assert.equal(nodes.get('stepTitle').textContent,'최종보고서 · A4 2쪽');
+assert.match(nodes.get('previousStep').textContent,/06 기관별 개입방안/);
 nodes.get('previousStep').onclick();
-assert.equal(events.at(-1).detail.stage,3,'Back from 05 goes to 04 agency case management');
-assert.ok(/data-oy-step="7"[^>]*><b>05<\/b><span>최종보고서/.test(html),'05 final report step in navigation');
+assert.equal(events.at(-1).detail.stage,3,'Back from 07 goes to 06 agency case management');
+assert.ok(/data-oy-step="7"[^>]*><b>07<\/b><span>최종보고서/.test(html),'07 final report step in navigation');
 steps.get(8).onclick();
 assert.equal(events.at(-1).detail.stage,8,'04 education office tab opens its own step');
 assert.equal(nodes.get('nextStep').hidden,false,'education office offers the way on to 05');

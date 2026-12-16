@@ -29,8 +29,8 @@ async function evaluate(page,frame,c){
  if(c.narrative)await frame.locator('#oyCaseContextText').fill(c.narrative);
  await frame.locator('#complete').click();
  await page.waitForFunction(()=>document.querySelector('[data-oy-step="7"]')?.disabled===false,{timeout:25000});
- // The decision chain as 04 agency case management shows it.
- await page.locator('[data-oy-step="3"]').click();
+ // The decision chain as 04 통합사정 shows it (2026-12-16: the only place the chain is drawn).
+ await page.locator('[data-oy-step="10"]').click();
  await page.waitForFunction(()=>document.querySelectorAll('#journey88 [data-oyd] .oyd-v').length===6,{timeout:20000});
  const chain=await page.$$eval('#journey88 [data-oyd] .oyd-v',v=>v.map(x=>x.textContent.trim()));
  await page.locator('[data-oy-step="7"]').click();
@@ -41,8 +41,8 @@ async function check(browser,id){
  const c=cases.find(x=>x.id===id);
  const {page,frame,errors}=await open(browser,1280);
  const chain=await evaluate(page,frame,c);
- assert.equal(await page.locator('#journey88').isHidden(),true,'04 tools do not show on 05');
- assert.equal(await page.locator('#stepTitle').innerText(),'최종 보고서 · A4 2쪽');
+ assert.equal(await page.locator('#journey88').isHidden(),true,'04 tools do not show on 07');
+ assert.equal(await page.locator('#stepTitle').innerText(),'최종보고서 · A4 2쪽');
  const read=()=>page.evaluate(()=>{const reps=[...document.querySelectorAll('#finalReportArea .ofr-sheet .ofr-rep')];
    return {n:reps.length,over:reps.map(r=>r.scrollHeight-r.clientHeight),text:reps.map(r=>r.innerText).join('\n'),cells:[...document.querySelectorAll('#finalReportArea .ofr-pg1 .nb.jd text.b')].map(t=>t.textContent)}});
  let r=await read();

@@ -19,7 +19,7 @@ async function open(browser,width){
  return {page,frame,errors};
 }
 async function answer(frame,set){for(let i=0;i<25;i++)await frame.locator('#qi'+i+' input[type="radio"][value="'+(set[i+1]??0)+'"]').check({force:true,timeout:12000});}
-async function complete(page,frame){await frame.locator('#complete').click();await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 [data-j88-result-tab]'))),{timeout:25000});await page.locator('#oyOnePage [data-oy1-more]').click();
+async function complete(page,frame){await frame.locator('#complete').click();await page.waitForFunction(()=>(document.querySelector('[data-oy-step="2"]')?.disabled===false&&document.getElementById('journey88')?.hidden===false&&Boolean(document.querySelector('#journey88 .j88-result-pane'))),{timeout:25000});
  const rails=page.locator('.oy-domain-comparison');
  await rails.locator('xpath=parent::details').locator(':scope > summary').click();
  const select=rails.locator('select'), label=rails.locator('[data-domain-rail] .oy-viz-bar-meta span').first();
@@ -50,10 +50,10 @@ async function heavy(browser,width){
  // ① scale reading leaves the casework level to ③ and says so.
  const score=await page.locator('#journey88').innerText();
  assert.doesNotMatch(score,/사례관리 수준\n/,'no casework glance on the scale tab');
- assert.match(score,/통합 사정의견에서 정합니다/,'scale tab points to ③');
+ assert.match(score,/04 통합사정에서 냅니다/,'scale step points to 04');
  assert.doesNotMatch(score,/신호 신호/);
  // ② narrative: the threat is a safety cue.
- await page.locator('[data-j88-result-tab="narrative"]').click();
+ await page.locator('.flow-nav [data-oy-step="9"]').click();
  assert.match(await page.locator('#journey88').innerText(),/촬영물|협박/,'narrative shows the image threat');
  // Service plan: the owed safety check leads, three rows show, the rest is folded.
  const plan=await servicePlan(page);

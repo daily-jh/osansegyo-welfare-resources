@@ -1,4 +1,4 @@
-/* OY-RALS 05 최종 보고서 v1: 한 사례의 판정·해석·연계·계획을 A4 2쪽으로 압축한다.
+/* OY-RALS 07 최종 보고서 v1: 한 사례의 판정·해석·연계·계획을 A4 2쪽으로 압축한다.
    판정(①안전 ~ ⑥진행체계)은 OYDecision.forPayload가 낸 화면 값만 읽고 다시 계산하지 않는다.
    서술기록을 빼고 출력해도 판정은 화면과 같고, 서술 원문·인용·서술 분석 문장만 뺀다(지훈 결정 2026-10-27).
    화면: PC는 인쇄 미리보기처럼 A4 쪽(다른 결과 화면과 같은 폭까지 비율대로 키움, 2026-11-16), 휴대폰(640px 이하)은 읽기 화면. 인쇄·PDF는 언제나 A4 2쪽.
@@ -12,7 +12,7 @@ const OD=()=>need('oy-decision-v1.js','OYDecision');
 const YM=()=>{try{return need('support-model.js','YouthMap')}catch(_){return null}};
 /* 2026-11-25 전체 검수: 04 교육지원청(학맞통 연계 층)과 03 공공 지원사업 연결이 05에 빠져 화면끼리 내용이 달랐다. 두 모듈 값을 그대로 읽어 한 블록으로 싣는다(다시 계산하지 않음, 판정 불변). */
 const SL=()=>{try{return need('oy-school-link-v1.js','OYSchoolLink')}catch(_){return null}};
-/* 2026-11-26 지훈: 03 지도 아래 공공 API 블록(공공 지원사업·공공데이터 기관)을 지도와 겹쳐 뺐고, 05에서도 같이 뺐다. 학맞통 연계 층만 싣는다. */
+/* 2026-11-26 지훈: 05 지도 아래 공공 API 블록(공공 지원사업·공공데이터 기관)을 지도와 겹쳐 뺐고, 05에서도 같이 뺐다. 학맞통 연계 층만 싣는다. */
 function links(p,R){
   let school=null;
   try{const L=SL();if(L){const m=L.build(p,R);if(m&&m.layer>0)school={layer:m.layer,head:m.head,first:m.first,reasons:(m.reasons||[]).slice(0,3)}}}catch(_){}
@@ -158,7 +158,7 @@ function page1(k){
 }
 function page2(k){
   return '<header class="mast pad mast2"><h1>근거와 점검</h1><p>회의·재평가용'+(k.revision?' · 평가 '+esc(k.revision)+'차':'')+'</p></header>'+
-   '<figure class="band pad band0"><h3>그림 3 · 역할별 흐름도 · 지금 이 사례가 어디쯤인가</h3>'+laneDiagram(k)+'<figcaption class="xs mut">가로는 시기, 세로는 맡는 곳입니다. 강조한 칸이 지금 할 일이며, 얇은 선이 계획의 순서입니다. 한 칸에는 맡는 곳별 첫 할 일만 넣었고, 전체 계획은 04 기관별 개입방안에 있습니다.</figcaption></figure>'+
+   '<figure class="band pad band0"><h3>그림 3 · 역할별 흐름도 · 지금 이 사례가 어디쯤인가</h3>'+laneDiagram(k)+'<figcaption class="xs mut">가로는 시기, 세로는 맡는 곳입니다. 강조한 칸이 지금 할 일이며, 얇은 선이 계획의 순서입니다. 한 칸에는 맡는 곳별 첫 할 일만 넣었고, 전체 계획은 06 기관별 개입방안에 있습니다.</figcaption></figure>'+
    '<div class="p2 pad"><section><h3>통합사례관리 선정</h3><p class="big">'+esc(k.sel.value)+'</p><ul>'+selMarks(k)+'</ul></section>'+
     '<section><h3>사례회의에서 정할 것</h3><ul>'+k.agenda.map(a=>'<li><b>'+esc(a.t)+'</b></li>').join('')+k.meet.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul></section>'+
     '<section><h3>다음 면담에서 물을 것</h3><ul>'+k.questions.slice(0,2).map(q=>'<li>'+esc(q.q)+'</li>').join('')+'</ul></section></div>'+
@@ -174,7 +174,7 @@ function extras(k){
   if(k.strengths.length)X.push(['strength','<h3 class="xh">강점 · 지원의 발판</h3><ul class="xcols">'+k.strengths.slice(0,4).map(s=>'<li><b>'+esc(s.label)+'</b> '+esc(s.text)+'</li>').join('')+'</ul>']);
   if(k.family)X.push(['family','<h3 class="xh">보호자와 함께하기</h3><p>'+esc(k.family)+'</p>']);
   X.push(['rhythm','<h3 class="xh">접촉·회의·재사정 주기</h3><ul class="xrow"><li><b>접촉</b>'+esc(k.level.contact||'—')+'</li><li><b>회의</b>'+esc(k.level.meeting||'—')+'</li><li><b>재사정</b>'+esc(k.level.review||'—')+'</li></ul>']);
-  if(k.resources.length)X.push(['res','<h3 class="xh">연계 자원 후보 <span>03 지역자원연계와 같은 순위 · 접수 조건은 기관에 확인</span></h3><div class="tw"><table><thead><tr><th>영역</th><th>기관</th><th>서비스</th><th>확인할 것</th></tr></thead><tbody>'+k.resources.slice(0,5).map(r=>'<tr'+(r.role==='osan-ref'?' class="region-ref"':'')+'><td>'+esc(r.domain)+'</td><td>'+(r.tag?'<span class="region-tag '+esc(r.role)+'">'+esc(r.tag)+'</span>':'')+'<b>'+esc(orgShort(r.name))+'</b></td><td>'+esc(r.service)+'</td><td>'+esc(r.cond)+(r.checked?'<br><small>'+esc(r.checked)+'</small>':'')+'</td></tr>').join('')+'</tbody></table></div>'+(k.resources.notice?'<p class="region-notice" role="note">'+esc(k.resources.notice)+'</p>':'')+srcNote(k.resources)]);
+  if(k.resources.length)X.push(['res','<h3 class="xh">연계 자원 후보 <span>05 지역자원연계와 같은 순위 · 접수 조건은 기관에 확인</span></h3><div class="tw"><table><thead><tr><th>영역</th><th>기관</th><th>서비스</th><th>확인할 것</th></tr></thead><tbody>'+k.resources.slice(0,5).map(r=>'<tr'+(r.role==='osan-ref'?' class="region-ref"':'')+'><td>'+esc(r.domain)+'</td><td>'+(r.tag?'<span class="region-tag '+esc(r.role)+'">'+esc(r.tag)+'</span>':'')+'<b>'+esc(orgShort(r.name))+'</b></td><td>'+esc(r.service)+'</td><td>'+esc(r.cond)+(r.checked?'<br><small>'+esc(r.checked)+'</small>':'')+'</td></tr>').join('')+'</tbody></table></div>'+(k.resources.notice?'<p class="region-notice" role="note">'+esc(k.resources.notice)+'</p>':'')+srcNote(k.resources)]);
   const lk=k.links||{};
   if(lk.school)X.push(['links','<h3 class="xh">학교 지원 연결 <span>04 교육지원청과 같은 값 · 판정 불변</span></h3><ul class="xcols">'+
     (lk.school?'<li><b>학맞통 연계 '+lk.school.layer+'층</b> '+esc(lk.school.head)+(lk.school.reasons.length?' · 센터 요청 사유: '+esc(lk.school.reasons.join(', ')):'')+'</li>':'')+'</ul>']);
@@ -264,7 +264,7 @@ function mountStage(e){
   cur=st.payload;
   if(area.dataset.ofrKey===key){renderPages(area);return;}area.dataset.ofrKey=key;
   const hasNarr=!!String(cur.caseContext||'').trim();if(!hasNarr)incNarr=false;
-  area.innerHTML='<div class="ofr-head"><span class="ofr-eyebrow">05 최종 보고서 · 한 사례를 A4 2쪽으로</span><p>판정·해석·연계·계획을 앞 화면과 같은 값으로 모았습니다. 화면에 보이는 쪽이 그대로 인쇄됩니다.</p></div>'+
+  area.innerHTML='<div class="ofr-head"><span class="ofr-eyebrow">07 최종 보고서 · 한 사례를 A4 2쪽으로</span><p>판정·해석·연계·계획을 앞 화면과 같은 값으로 모았습니다. 화면에 보이는 쪽이 그대로 인쇄됩니다.</p></div>'+
    '<div class="ofr-bar"><span class="ofr-bt">A4 2쪽 · 인쇄 미리보기</span><label class="ofr-chk"><input type="checkbox" data-ofr-inc'+(incNarr?' checked':'')+(hasNarr?'':' disabled')+'>서술기록 포함 '+(hasNarr?'(기본 제외)':'(입력 없음)')+'</label><span class="ofr-bb"><button type="button" class="ofr-primary" data-ofr-print>인쇄 · PDF 저장</button><button type="button" data-ofr-copy>TXT 복사</button></span><span class="ofr-status" role="status" data-ofr-status></span></div>'+
    '<div class="ofr-op"><label for="ofrOpinion"><b>실무자 의견</b> <small>쓰면 보고서에 바로 들어갑니다 · 판정은 바뀌지 않습니다</small></label><textarea id="ofrOpinion" maxlength="'+OP_MAX+'" rows="4" placeholder="사례회의·면담에서 판단한 내용, 학생과 보호자의 반응, 담당자 간 약속 등을 씁니다. 이름·연락처 같은 식별정보는 쓰지 않습니다."></textarea><span class="ofr-count" data-ofr-count></span></div>'+
    '<div data-ofr-pages class="ofr-pages"></div>';

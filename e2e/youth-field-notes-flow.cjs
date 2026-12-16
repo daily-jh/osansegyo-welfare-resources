@@ -25,16 +25,29 @@ const out=path.join(__dirname,'../artifacts/field-notes');fs.mkdirSync(out,{recu
   const frame=page.frameLocator('#assessmentFrame');
   for(let i=0;i<25;i++)await frame.locator('#qi'+i+' input[type="radio"][value="'+(i===6?3:0)+'"]').check({force:true});
   await frame.locator('#complete').click();
+  /* 7단계(2026-12-16): 한 장 결과는 04 통합사정 맨 위, 역할 카드·현장 노트는 06 학교. */
+  await page.locator('#journey88 .j88-result-pane').first().waitFor({state:'visible'});
+  assert.equal(await page.locator('#oyOnePage').count(),0,'02 척도분석에는 한 장이 없음');
+  await page.locator('.flow-nav [data-oy-step="10"]').click();
   await page.locator('#oyOnePage').waitFor({state:'visible'});
-  assert.equal(await page.locator('#oyOnePage .oy1-notes').evaluate(x=>x.open),true,'first result notes open');
-  const original=await page.locator('#oyOnePage .oy1-q').nth(1).innerText();
+  assert.equal(await page.locator('#oyOnePage .oy1-notes,#oyOnePage [data-oy-role]').count(),0,'04 한 장에는 역할 선택·현장 노트 없음');
+  await page.locator('#oyOnePage').screenshot({path:path.join(out,'result04-'+width+'.png')});
+  await page.locator('#oyOnePage [data-oy1-why]').click();
+  await page.locator('#j88-basis [data-oyd-ladder="tier"]').waitFor({state:'visible'});
+  assert.equal(await page.locator('#journey88 [data-oyd]').count(),1,'one decision basis');
+  assert.ok(await page.evaluate(()=>!!(document.getElementById('j88-basis').compareDocumentPosition(document.querySelector('#journey88 .j88-result-pane'))&Node.DOCUMENT_POSITION_FOLLOWING)),'basis comes before the integrated pane');
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'open basis ladder has no overflow');
+  await page.locator('.flow-nav [data-oy-step="6"]').click();
+  await page.locator('#oyOnePage .oy1-notes').waitFor({state:'visible'});
+  assert.equal(await page.locator('#oyOnePage .oy1-notes').evaluate(x=>x.open),true,'first role notes open');
+  const original=await page.locator('#oyOnePage').evaluate(x=>x.__model.tier+'/'+x.__model.tierName);
   await page.locator('#oy1Memo').fill('가상 검수 메모');
   await page.locator('#oyOnePage .oy1-notes summary').click();
   for(const role of ['edu','team','cwc','child','admin','teacher']){
    await page.locator('#oyOnePage [data-oy-role="'+role+'"]').click();
    await page.waitForFunction(r=>document.querySelector('#oyOnePage').__model?.role===r&&document.querySelector('#oyOnePage .oy1-notes')?.open,role);
    assert.ok(await page.locator('#oyOnePage [data-oy1-scale]').count()>0,'scale suggestions for '+role);
-   assert.equal(await page.locator('#oyOnePage .oy1-q').nth(1).innerText(),original,'role never changes priority');
+   assert.equal(await page.locator('#oyOnePage').evaluate(x=>x.__model.tier+'/'+x.__model.tierName),original,'role never changes priority');
   }
   assert.equal(await page.locator('#oy1Memo').inputValue(),'가상 검수 메모','memo survives role switches');
   await page.evaluate(()=>{window.print=()=>{}});
@@ -42,18 +55,12 @@ const out=path.join(__dirname,'../artifacts/field-notes');fs.mkdirSync(out,{recu
   assert.equal(await page.locator('#oy1-print-root .oy1-notes').evaluate(x=>x.open),true,'print includes notes');
   assert.match(await page.locator('#oy1-print-root').innerText(),/가상 검수 메모/);
   await page.evaluate(()=>window.dispatchEvent(new Event('afterprint')));
-  await page.locator('#oyOnePage').screenshot({path:path.join(out,'result-'+width+'.png')});
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'result has no overflow');
-  /* 읽는 순서(2026-11-16): 한 장 02 칸 → 판정 근거(세 탭 위) → 풀이. 근거 표를 펼쳐도 화면이 옆으로 밀리지 않는다. */
-  await page.locator('#oyOnePage [data-oy1-why]').click();
-  await page.locator('#j88-basis [data-oyd-ladder="tier"]').waitFor({state:'visible'});
-  assert.equal(await page.locator('#journey88 [data-oyd]').count(),1,'one decision basis for all three result tabs');
-  assert.ok(await page.evaluate(()=>!!(document.getElementById('j88-basis').compareDocumentPosition(document.querySelector('#journey88 .j88-result-tabs'))&Node.DOCUMENT_POSITION_FOLLOWING)),'basis comes before the result tabs');
-  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'open basis ladder has no overflow');
+  await page.locator('#oyOnePage').screenshot({path:path.join(out,'role06-'+width+'.png')});
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'role page has no overflow');
   const scaleId=await page.locator('#oyOnePage [data-oy1-scale]').first().getAttribute('data-oy1-scale');
   await page.locator('#oyOnePage [data-oy1-scale]').first().click();
   assert.equal(await page.locator('#osl-'+scaleId).evaluate(x=>x.open),true,'suggestion opens its scale');
-  await page.locator('[data-oy-step="1"]').click();
+  await page.locator('.flow-nav [data-oy-step="6"]').click();
   await page.locator('#oyOnePage [data-oy1-library]').click();
   assert.equal(await page.locator('#scaleLibraryArea').isVisible(),true,'full library opens');
   assert.deepEqual(errors,[]);console.log('PASS field notes '+width);await page.close();

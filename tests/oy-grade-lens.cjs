@@ -61,7 +61,8 @@ cases.forEach((c,i)=>{
   assert.equal(I1.level.name,I0.level.name,c.id+' integrated level');
   assert.equal(I1.lead,I0.lead,c.id+' lead');
   assert.ok(N.integratedText(I1).includes('[학년(발달단계)으로 읽기]'),c.id+' integrated text');
-  assert.ok(N.integratedHtml(I1).includes('ogl-lens')&&N.caseHtml(I1,'사례사정').includes('ogl-lens'),c.id+' integrated html');
+  // 2026-12-16 7단계: 학년 렌즈는 04 통합사정 화면에 한 번만 두고, 06 복지관 사례사정은 04로 잇는다.
+  assert.ok(N.integratedHtml(I1).includes('ogl-lens')&&N.integratedHtml(I1,{screen:true}).includes('ogl-lens')&&N.caseHtml(I1,'사례사정').includes('data-j88-step="10"'),c.id+' integrated html');
   if(I1.grade.handoff){handoff++;assert.ok(I1.plan[2].rows.some(r=>r.what===I1.grade.handoff),c.id+' hand-over in plan')}
   const R0=OD.resolve(p0),R1=OD.resolve(p1);
   assert.deepEqual(R1.cells.map(x=>x.value),R0.cells.map(x=>x.value),c.id+' six cells');
