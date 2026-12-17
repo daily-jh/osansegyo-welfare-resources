@@ -58,3 +58,7 @@
 }
 @media print{.oy-pop{display:none!important}}
 @media(prefers-reduced-motion:reduce){#howItWorks.oy-steps-strip article{transition:none}}
+
+/* 2026-12-17: 05 다음 단계 · 긴급 보호 보류는 역할 버튼 아래 한 줄로 낮춘다. */
+#linkageReviewPanel .linkage-defer-row{margin-top:10px}
+#linkageReviewPanel .linkage-defer{min-height:44px;background:transparent;border-color:transparent;box-shadow:none;text-decoration:underline;text-underline-offset:3px;font-weight:500;padding-left:4px;padding-right:4px}
