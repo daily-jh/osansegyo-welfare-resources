@@ -82,5 +82,15 @@ assert.equal(nodes.get('linkageReviewPanel').hidden,false,'Map review buttons sh
 nodes.get('confirmLinkageReview').onclick();
 assert.equal(events.at(-1).detail.stage,3);
 assert.match(events.at(-1).detail.payload.linkageReviewStatus,/검토/);
+// 2026-12-17: 다음·이전 버튼으로 02→04→05처럼 같은 stage 2 안의 화면이 바뀌어도 새 화면 맨 위로 올라간다.
+const flowTop=nodes.get('assessmentFlow');let tops=0;flowTop.scrollIntoView=()=>{tops++;};
+steps.get(1).onclick();tops=0;
+nodes.get('nextStep').onclick();
+assert.equal(events.at(-1).detail.stage,2);assert.notEqual(events.at(-1).detail.resultTab,'score','next leaves 02');
+assert.equal(tops,1,'02 → next screen scrolls to the top of the new screen');
+nodes.get('nextStep').onclick();assert.equal(tops,2,'next again scrolls to the top');
+nodes.get('previousStep').onclick();assert.equal(tops,3,'previous also scrolls to the top');
+const t0=tops;steps.get(events.at(-1).detail.view==='map'?2:events.at(-1).detail.resultTab==='integrated'?10:1).onclick();
+assert.equal(tops,t0,'re-pressing the screen already open does not jump');
 assert.equal(payload.answers.every(v=>v===0),true,'Navigation never modifies source CORE answers');
 console.log('PASS five-step navigation; storage after evaluation; map review optional; CORE immutable');
