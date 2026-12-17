@@ -24261,6 +24261,286 @@ window.WELFARE_DATA = {
           },
           "contacts": [],
           "rounds": []
+        },
+        {
+          "id": "SVC-NC28-014",
+          "name": "온가족보듬 가족상담·사례관리",
+          "category": "가족지원",
+          "target": "취약·위기가족",
+          "description": "가족·개인 상담, 집단상담, 사례관리, 취약·위기가족 지원.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택복지재단 누리집 「운영시설: 평택시가족센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "위기가구"
+            ],
+            "need": [
+              "가족지원",
+              "정신건강",
+              "사례관리"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/ptwf/page.do?PAGE=sub01_06",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택복지재단 누리집 「운영시설: 평택시가족센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-015",
+          "name": "결혼이민자·외국인가족 한국어교육",
+          "category": "교육",
+          "target": "결혼이민자와 외국인가족",
+          "description": "한국어교육. 반 편성과 모집은 센터 확인.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택복지재단 누리집 「운영시설: 평택시가족센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "다문화"
+            ],
+            "need": [
+              "교육"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/ptwf/page.do?PAGE=sub01_06",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택복지재단 누리집 「운영시설: 평택시가족센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-016",
+          "name": "결혼이민자 통·번역 지원",
+          "category": "안전·권리보호",
+          "target": "결혼이민자",
+          "description": "통역, 체류연장 관련 서류·편지 번역.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택복지재단 누리집 「운영시설: 평택시가족센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "다문화"
+            ],
+            "need": [
+              "안전·권리보호",
+              "법률·금융"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/ptwf/page.do?PAGE=sub01_06",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택복지재단 누리집 「운영시설: 평택시가족센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-017",
+          "name": "다문화가족 방문교육",
+          "category": "교육",
+          "target": "다문화가족",
+          "description": "지도사 1:1 가정방문 교육.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택복지재단 누리집 「운영시설: 평택시가족센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "다문화",
+              "가족·한부모"
+            ],
+            "need": [
+              "교육",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/ptwf/page.do?PAGE=sub01_06",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택복지재단 누리집 「운영시설: 평택시가족센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-018",
+          "name": "다문화가족 자녀 언어발달 지원",
+          "category": "교육",
+          "target": "다문화가족 자녀와 부모",
+          "description": "언어교육, 부모상담, 부모교육.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택복지재단 누리집 「운영시설: 평택시가족센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "다문화",
+              "아동",
+              "영유아"
+            ],
+            "need": [
+              "교육",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/ptwf/page.do?PAGE=sub01_06",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택복지재단 누리집 「운영시설: 평택시가족센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-019",
+          "name": "아이돌봄 서비스",
+          "category": "돌봄",
+          "target": "양육 공백이 생긴 가정",
+          "description": "아이돌보미를 보내 일시적 돌봄 제공. 이용 기준과 비용은 센터 확인.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택복지재단 누리집 「운영시설: 평택시가족센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "영유아",
+              "아동",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/ptwf/page.do?PAGE=sub01_06",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택복지재단 누리집 「운영시설: 평택시가족센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-020",
+          "name": "1인가구 지원",
+          "category": "돌봄",
+          "target": "1인가구",
+          "description": "병원 동행, 식생활·건강생활 돌봄 프로그램.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택복지재단 누리집 「운영시설: 평택시가족센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "1인가구"
+            ],
+            "need": [
+              "돌봄",
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/ptwf/page.do?PAGE=sub01_06",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택복지재단 누리집 「운영시설: 평택시가족센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
         }
       ],
       "contact": {
@@ -25364,7 +25644,7 @@ window.WELFARE_DATA = {
       "level": "경기도",
       "kind": "장애인복지관",
       "summary": "평택시 장애인복지관. 상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
-      "site": "",
+      "site": "https://bbjb.or.kr/",
       "phone": "031-615-3975",
       "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
       "scope": "인근 시",
@@ -25411,6 +25691,174 @@ window.WELFARE_DATA = {
             "status": "사업별 확인 필요",
             "date": "2026-12-17",
             "method": "평택시청 누리집 「장애인지원시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-021",
+          "name": "상담·사례관리",
+          "category": "사례관리",
+          "target": "장애인과 가족, 지역 주민",
+          "description": "초기상담과 정보제공, 의사소통을 돕는 동행상담, 저소득 장애인 가정 사례발굴, 일상생활·주거·보건의료·보육·교육 지원 사례관리. 무료, 상시 운영.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "평택북부장애인복지관 누리집 「상담·사례관리」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "사례관리",
+              "주거",
+              "의료·건강"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://bbjb.or.kr/page.do?PAGE=sub01_02",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택북부장애인복지관 누리집 「상담·사례관리」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-022",
+          "name": "치료교육(재활치료)",
+          "category": "의료·건강",
+          "target": "발달 지원이 필요한 영유아·아동·청소년",
+          "description": "언어·음악·미술·감각통합 치료, 발달재활 바우처, 사회성 그룹치료, 부모코칭. 회당 이용료 있음, 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "평택북부장애인복지관 누리집 「치료교육」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "아동",
+              "영유아",
+              "청소년"
+            ],
+            "need": [
+              "의료·건강",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://bbjb.or.kr/page.do?PAGE=sub01_03",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택북부장애인복지관 누리집 「치료교육」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-023",
+          "name": "직업지원",
+          "category": "고용·자립",
+          "target": "취업을 준비하는 장애인",
+          "description": "직업상담·평가, 직업적응훈련(15~40세 미만 발달장애인), 취업지원과 취업 후 적응지원, 중증장애인 지원고용, 장애인일자리사업.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "평택북부장애인복지관 누리집 「직업지원」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "청년",
+              "중장년"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://bbjb.or.kr/page.do?PAGE=sub01_07",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택북부장애인복지관 누리집 「직업지원」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-024",
+          "name": "장애인 가족지원",
+          "category": "가족지원",
+          "target": "장애·발달지연 아동 가족과 보호자",
+          "description": "가족중심 조기개입(가정방문), 부모코칭, 부모교육, 가족 나들이·캠프, 부모 여가활동. 프로그램별 비용은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "평택북부장애인복지관 누리집 「가족지원」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모",
+              "아동"
+            ],
+            "need": [
+              "가족지원",
+              "정신건강"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://bbjb.or.kr/page.do?PAGE=sub01_05",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택북부장애인복지관 누리집 「가족지원」 대조",
             "by": "자료 관리자",
             "next": "2027-03-17"
           },
@@ -26378,7 +26826,7 @@ window.WELFARE_DATA = {
       "level": "경기도",
       "kind": "종합사회복지관",
       "summary": "수원시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
-      "site": "",
+      "site": "https://www.gwanggyowc.or.kr/",
       "phone": "031-212-7255",
       "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
       "scope": "인근 시",
@@ -26427,6 +26875,209 @@ window.WELFARE_DATA = {
             "status": "사업별 확인 필요",
             "date": "2026-12-17",
             "method": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-001",
+          "name": "사례관리",
+          "category": "사례관리",
+          "target": "복합적인 어려움이 있는 지역 주민",
+          "description": "삶의 목표를 함께 세우고 지원하는 사례관리, 어려운 이웃을 찾는 사례발견 캠페인, 행정복지센터 등과의 사례관리 네트워크.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "광교종합사회복지관 누리집 「기능별 사업」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.gwanggyowc.or.kr/biz/func.php",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "광교종합사회복지관 누리집 「기능별 사업」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-002",
+          "name": "지역사회보호사업",
+          "category": "소득·생계",
+          "target": "경제적·신체적 어려움이 있는 주민",
+          "description": "식사·경제·정서 지원. 대상 선정은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "광교종합사회복지관 누리집 「기능별 사업」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "노인"
+            ],
+            "need": [
+              "소득·생계",
+              "돌봄"
+            ],
+            "form": [
+              "현물",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.gwanggyowc.or.kr/biz/func.php",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "광교종합사회복지관 누리집 「기능별 사업」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-003",
+          "name": "어르신 평생교육사업",
+          "category": "교육",
+          "target": "60세 이상 어르신",
+          "description": "건강·여가 강좌. 모집 시기는 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "광교종합사회복지관 누리집 「기능별 사업」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.gwanggyowc.or.kr/biz/func.php",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "광교종합사회복지관 누리집 「기능별 사업」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-004",
+          "name": "정서지원 멘토링 그린나래",
+          "category": "정신건강",
+          "target": "지역 아동·청소년",
+          "description": "1:1 정서지원 멘토링.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "광교종합사회복지관 누리집 「기능별 사업」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "아동",
+              "청소년"
+            ],
+            "need": [
+              "정신건강",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.gwanggyowc.or.kr/biz/func.php",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "광교종합사회복지관 누리집 「기능별 사업」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-005",
+          "name": "느린학습아동 지원(Jump Up)",
+          "category": "교육",
+          "target": "느린학습 아동",
+          "description": "사회성·인지 학습 지원. 발달장애·느린학습 아동 대상 디지털·진로 체험 사업(광교HIGH)도 운영.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "광교종합사회복지관 누리집 「기능별 사업」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "아동",
+              "장애인"
+            ],
+            "need": [
+              "교육",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.gwanggyowc.or.kr/biz/func.php",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "광교종합사회복지관 누리집 「기능별 사업」 대조",
             "by": "자료 관리자",
             "next": "2027-03-17"
           },
@@ -26833,6 +27484,130 @@ window.WELFARE_DATA = {
           },
           "contacts": [],
           "rounds": []
+        },
+        {
+          "id": "SVC-NC28-006",
+          "name": "저소득 주민 지원",
+          "category": "소득·생계",
+          "target": "화성시 동부권 사회적 위기가구",
+          "description": "의료·주거·경제·여가·정서 지원. 대상 지역과 선정 기준은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시나래울종합사회복지관 누리집 「나래울 100% 이용하기」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "소득·생계",
+              "주거",
+              "의료·건강",
+              "사례관리"
+            ],
+            "form": [
+              "서비스 제공",
+              "현물"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.narewul.or.kr/cms/sub.do?mid=045",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시나래울종합사회복지관 누리집 「나래울 100% 이용하기」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-007",
+          "name": "교육·문화 강좌",
+          "category": "교육",
+          "target": "지역 주민(접수 후 추첨 선정)",
+          "description": "취미·건강·여가 교육문화 강좌.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시나래울종합사회복지관 누리집 「나래울 100% 이용하기」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "중장년",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "교육"
+            ],
+            "form": [
+              "시설 이용"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.narewul.or.kr/cms/sub.do?mid=045",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시나래울종합사회복지관 누리집 「나래울 100% 이용하기」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-008",
+          "name": "장애 재활치료와 자립 지원",
+          "category": "돌봄",
+          "target": "장애 아동·청소년·성인",
+          "description": "언어·물리·음악 치료와 자립생활·지역사회 통합 지원.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시나래울종합사회복지관 누리집 「나래울 100% 이용하기」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "아동",
+              "청소년"
+            ],
+            "need": [
+              "돌봄",
+              "의료·건강",
+              "고용·자립"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.narewul.or.kr/cms/sub.do?mid=045",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시나래울종합사회복지관 누리집 「나래울 100% 이용하기」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
         }
       ],
       "contact": {
@@ -26860,7 +27635,7 @@ window.WELFARE_DATA = {
       "level": "경기도",
       "kind": "종합사회복지관",
       "summary": "화성시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
-      "site": "",
+      "site": "https://hsnambu.kr/",
       "phone": "031-366-0888",
       "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
       "scope": "인근 시",
@@ -26909,6 +27684,206 @@ window.WELFARE_DATA = {
             "status": "사업별 확인 필요",
             "date": "2026-12-17",
             "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-009",
+          "name": "사례관리와 긴급생활지원",
+          "category": "사례관리",
+          "target": "화성 남부권(향남·우정·봉담·팔탄·장안·양감) 복합적인 어려움이 있는 개인·가족",
+          "description": "욕구·위기 사정 후 맞춤 개입, 자원·후원 연계, 공적 지원을 받기 어려운 긴급 위기가구에 의료비·공과금·생필품 지원.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시남부종합사회복지관 누리집 「사례관리」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모"
+            ],
+            "need": [
+              "사례관리",
+              "소득·생계"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공",
+              "현물"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hsnambu.kr/p/management",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시남부종합사회복지관 누리집 「사례관리」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-010",
+          "name": "향기로운 가족상담",
+          "category": "정신건강",
+          "target": "지역 주민",
+          "description": "개인·가족 상담, 아동 심리검사와 해석, 부모·자녀 공감 프로그램. 상시 운영.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시남부종합사회복지관 누리집 「서비스 제공」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "아동"
+            ],
+            "need": [
+              "정신건강",
+              "가족지원"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hsnambu.kr/p/service",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시남부종합사회복지관 누리집 「서비스 제공」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-011",
+          "name": "아동 방과후 교실",
+          "category": "교육",
+          "target": "초등학생",
+          "description": "영어·과학·역사·독서·체육 방과후 교육. 4~12월 운영.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시남부종합사회복지관 누리집 「서비스 제공」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "교육",
+              "돌봄"
+            ],
+            "form": [
+              "시설 이용"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hsnambu.kr/p/service",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시남부종합사회복지관 누리집 「서비스 제공」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-012",
+          "name": "신중년 인생이모작학교",
+          "category": "고용·자립",
+          "target": "신중년",
+          "description": "자격증 과정, 취업 특강, 원데이 클래스. 4~12월 운영.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시남부종합사회복지관 누리집 「서비스 제공」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "중장년"
+            ],
+            "need": [
+              "고용·자립",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hsnambu.kr/p/service",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시남부종합사회복지관 누리집 「서비스 제공」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-013",
+          "name": "사잇공방 재봉 일자리·직업훈련",
+          "category": "고용·자립",
+          "target": "지역 주민",
+          "description": "재봉 기반 일자리 만들기, 직업훈련, 취업 연계. 4~11월 운영.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시남부종합사회복지관 누리집 「서비스 제공」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "중장년",
+              "위기가구"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hsnambu.kr/p/service",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시남부종합사회복지관 누리집 「서비스 제공」 대조",
             "by": "자료 관리자",
             "next": "2027-03-17"
           },
@@ -27710,11 +28685,11 @@ window.WELFARE_DATA = {
         "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
         "verified_on": "2026-12-17"
       },
-      "address": "",
-      "addressSource": "",
-      "addressStatus": "미확인",
-      "addressCheckedOn": "",
-      "addressNote": "시청 페이지에 전화번호만 표기. 2026-12-17 재확인에서도 공식 누리집의 주소를 찾지 못해 비워 둠"
+      "address": "경기도 화성시 만세구 행정서로3길 50",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처 안내」 2026-12-17 확인"
     },
     {
       "id": "ORG-NC26-HSVOL",
@@ -27788,11 +28763,11 @@ window.WELFARE_DATA = {
         "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
         "verified_on": "2026-12-17"
       },
-      "address": "",
-      "addressSource": "",
-      "addressStatus": "미확인",
-      "addressCheckedOn": "",
-      "addressNote": "시청 페이지에 전화번호만 표기. 2026-12-17 재확인에서도 공식 누리집의 주소를 찾지 못해 비워 둠"
+      "address": "경기도 화성시 만세구 향남읍 행정리 467",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처 안내」 2026-12-17 확인(지번 표기)"
     },
     {
       "id": "ORG-NC26-HSWSEN",
@@ -27800,7 +28775,7 @@ window.WELFARE_DATA = {
       "level": "경기도",
       "kind": "노인복지관",
       "summary": "화성시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
-      "site": "",
+      "site": "https://hs-seobu.or.kr/",
       "phone": "031-8077-2605",
       "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
       "scope": "인근 시",
@@ -27845,6 +28820,125 @@ window.WELFARE_DATA = {
             "status": "사업별 확인 필요",
             "date": "2026-12-17",
             "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-025",
+          "name": "어르신 사례관리",
+          "category": "사례관리",
+          "target": "화성시 거주 65세 이상 저소득·독거 어르신",
+          "description": "사례 발굴·점검, 밑반찬 등 일상생활 지원, 정서지원, 후원 연계.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "화성시서부노인복지관 누리집 「사례관리」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인",
+              "1인가구",
+              "위기가구"
+            ],
+            "need": [
+              "사례관리",
+              "돌봄",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공",
+              "현물"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hs-seobu.or.kr/page/business_03",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시서부노인복지관 누리집 「사례관리」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-026",
+          "name": "노인상담센터",
+          "category": "정신건강",
+          "target": "화성시 거주 60세 이상 어르신과 가족",
+          "description": "개인·집단 상담, 우울·치매·학대·자살 예방 교육, 치매·우울 선별검사 등 심리검사. 무료, 전화·방문 예약.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "화성시서부노인복지관 누리집 「노인상담센터」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인",
+              "가족·한부모"
+            ],
+            "need": [
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hs-seobu.or.kr/page/business_07",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시서부노인복지관 누리집 「노인상담센터」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC28-027",
+          "name": "노인맞춤돌봄서비스",
+          "category": "돌봄",
+          "target": "돌봄이 필요한 65세 이상 기초수급·차상위·기초연금 수급 어르신(장기요양 등급자 등 제외)",
+          "description": "안전 확인, 사회참여, 생활교육, 외출 동행·식사 관리 등 일상생활 지원, 자원 연계.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "화성시서부노인복지관 누리집 「노인맞춤돌봄서비스」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인",
+              "1인가구"
+            ],
+            "need": [
+              "돌봄",
+              "안전·권리보호"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://hs-seobu.or.kr/page/business_08",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시서부노인복지관 누리집 「노인맞춤돌봄서비스」 대조",
             "by": "자료 관리자",
             "next": "2027-03-17"
           },
