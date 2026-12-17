@@ -467,3 +467,54 @@ ORG-NC25-GGDISPSY,SVC-NC25-032,경기도,경기 재난심리회복지원센터,�
 ORG-NC25-SWCPA,SVC-NC25-033,경기도,수원아동보호전문기관,피해아동 보호·가족 사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://kyeonggi.com/article/20250101580309
 ORG-NC25-HSCPA,SVC-NC25-034,경기도,화성시아동보호전문기관,피해아동 보호·가족 사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://hwaseong.goodneighbors.kr/
 ORG-NC25-PTCPA,SVC-NC25-035,경기도,평택시아동보호전문기관,피해아동 보호·가족 사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://kyeonggi.com/article/201509130675962
+ORG-NC26-PTHJ,SVC-NC26-001,경기도,합정종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000
+ORG-NC26-PTBR,SVC-NC26-002,경기도,부락종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000
+ORG-NC26-PTFC,SVC-NC26-003,경기도,평택시가족센터,가족 상담·교육·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://ptfc.familynet.or.kr/center/index.do
+ORG-NC26-PTVOL,SVC-NC26-004,경기도,평택시자원봉사센터,자원봉사 연계·교육,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000
+ORG-NC26-PTJH,SVC-NC26-005,경기도,평택지역자활센터,자활근로·자립 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://ptjahwal.or.kr/
+ORG-NC26-PTSSEN,SVC-NC26-006,경기도,평택남부노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTNSEN,SVC-NC26-007,경기도,평택북부노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTWSEN,SVC-NC26-008,경기도,평택서부노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTPSEN,SVC-NC26-009,경기도,평택팽성노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTSNC,SVC-NC26-010,경기도,평택시니어클럽,노인 일자리 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTEBD,SVC-NC26-011,경기도,에바다장애인종합복지관,장애인 종합 재활 서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000
+ORG-NC26-PTNDIS,SVC-NC26-012,경기도,평택북부장애인복지관,장애인 종합 재활 서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000
+ORG-NC26-PTDFAM,SVC-NC26-013,경기도,평택시장애인가족지원센터,장애인 가족 상담·프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000
+ORG-NC26-PTSIGN,SVC-NC26-014,경기도,평택시수어통역센터,수어통역·상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000
+ORG-NC26-PTDBW,SVC-NC26-015,경기도,동방재활근로복지관,장애인 직업재활·근로,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000
+ORG-NC26-PTSV,SVC-NC26-016,경기도,평택성폭력상담소,성폭력 피해 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000
+ORG-NC26-PTDV,SVC-NC26-017,경기도,평택가정상담센터,가정폭력 피해 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000
+ORG-NC26-PTLAW,SVC-NC26-018,경기도,평택시 마을변호사 무료법률상담,마을변호사 무료법률상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000
+ORG-NC26-PTKLAC,SVC-NC26-019,경기도,대한법률구조공단 평택지원,무료 법률상담·법률구조,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000
+ORG-NC26-SWYM,SVC-NC26-020,경기도,연무사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
+ORG-NC26-SWUM,SVC-NC26-021,경기도,우만종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
+ORG-NC26-SWYT,SVC-NC26-022,경기도,영통종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
+ORG-NC26-SWGG,SVC-NC26-023,경기도,광교종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
+ORG-NC26-SWNS,SVC-NC26-024,경기도,능실종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
+ORG-NC26-SWFC,SVC-NC26-025,경기도,수원시건강가정지원센터,가족 상담·교육·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp
+ORG-NC26-SWMUL,SVC-NC26-026,경기도,수원시다문화가족지원센터,다문화가족 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp
+ORG-NC26-HSWCSW,SVC-NC26-027,경기도,화성시서부종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSNRW,SVC-NC26-028,경기도,화성시나래울종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSSCSW,SVC-NC26-029,경기도,화성시남부종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSDTOU,SVC-NC26-030,경기도,화성시동탄어울림종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSDTCD,SVC-NC26-031,경기도,화성시동탄치동천종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSARD,SVC-NC26-032,경기도,화성시아르딤복지관,장애인 종합 재활 서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSDARD,SVC-NC26-033,경기도,화성시동탄아르딤복지관,장애인 종합 재활 서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSDFAM,SVC-NC26-034,경기도,화성시장애인가족지원센터,장애인 가족 상담·프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSFC,SVC-NC26-035,경기도,화성시건강가정지원센터,가족 상담·교육·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSMUL,SVC-NC26-036,경기도,화성시다문화가족지원센터,다문화가족 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSFRN,SVC-NC26-037,경기도,화성외국인복지센터,외국인주민 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSJH,SVC-NC26-038,경기도,화성시지역자활센터,자활근로·자립 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSSSC,SVC-NC26-039,경기도,화성시사회복지협의회,지역 복지 네트워크·나눔 연계,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSVOL,SVC-NC26-040,경기도,화성시자원봉사센터,자원봉사 연계·교육,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSWSEN,SVC-NC26-041,경기도,화성시서부노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSDSEN,SVC-NC26-042,경기도,화성시동탄노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSSSEN,SVC-NC26-043,경기도,화성시남부노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSJJH,SVC-NC26-044,경기도,화성시정조효노인복지관,노인 여가·교육·사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-HSFCOU,SVC-NC26-045,경기도,화성가정상담소,가정 문제·가정폭력 상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp
+ORG-NC26-OSIL,SVC-NC26-046,오산시,오산중증장애인자립생활센터,장애인 자립생활·권익옹호,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
+ORG-NC26-OSSIGN,SVC-NC26-047,오산시,오산시수어통역센터,수어통역·상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
+ORG-NC26-OSBLIND,SVC-NC26-048,오산시,오산시 시각장애인 등 생활지원센터,시각장애인 등 이동·생활 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
+ORG-NC26-OSWIAN,SVC-NC26-049,오산시,위안장애인보호작업장,장애인 직업재활·근로,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
+ORG-NC26-OSGJ,SVC-NC26-050,오산시,공존보호작업장,장애인 직업재활·근로,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
+ORG-NC26-OSSS,SVC-NC26-051,오산시,성심보호작업장,장애인 직업재활·근로,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000

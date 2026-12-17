@@ -24,12 +24,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"/>
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png"/>
   <link rel="stylesheet" href="assets/styles.css?v=20261117-hm2"/>
-  <link rel="stylesheet" href="assets/resource-overview.css?v=20261117-hm2"/>
+  <link rel="stylesheet" href="assets/resource-overview.css?v=20261217-city1"/>
   <link rel="stylesheet" href="assets/apple-design-v6.css?v=20261117-hm1"/>
-  <script defer src="assets/data.js?v=20261125-near2"></script>
+  <script defer src="assets/data.js?v=20261217-near3"></script>
   <script defer src="assets/program-feed.js?v=20261126-fast1"></script>
-  <script defer src="assets/resource-overview-model.js?v=20261125-tier5"></script>
-  <script defer src="assets/resource-overview.js?v=20261030-dv15"></script>
+  <script defer src="assets/resource-overview-model.js?v=20261217-city1"></script>
+  <script defer src="assets/resource-overview.js?v=20261217-city1"></script>
 </head>
 <body class="overview-page">
   <a class="skip-link" href="#overviewMain">영역별 기관 연결도로 건너뛰기</a>
@@ -81,6 +81,12 @@
         <button type="button" data-overview-scope="경기도" aria-pressed="false">경기도</button>
         <button type="button" data-overview-scope="민간" aria-pressed="false">전국 공공·민간</button>
         <button type="button" data-overview-scope="전체" aria-pressed="false">전체 자원</button>
+      </div>
+      <div id="overviewCities" class="overview-cities" role="group" aria-label="인근 시 세부 도시" hidden>
+        <button type="button" data-overview-city="" aria-pressed="true" class="selected">인근 시 전체</button>
+        <button type="button" data-overview-city="수원시" aria-pressed="false">수원시</button>
+        <button type="button" data-overview-city="화성시" aria-pressed="false">화성시</button>
+        <button type="button" data-overview-city="평택시" aria-pressed="false">평택시</button>
       </div>
       <div class="overview-search">
         <label for="overviewKeyword">기관명 바로 찾기</label>

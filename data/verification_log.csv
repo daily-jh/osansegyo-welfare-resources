@@ -401,3 +401,105 @@ organization,ORG-NC25-HSCPA,2026-11-25,기관 누리집 주소(본문 열람 못
 service,SVC-NC25-034,2026-11-25,기관 누리집 주소(본문 열람 못 함) 확인,자료 관리자,미확인,https://hwaseong.goodneighbors.kr/,2027-02-24
 organization,ORG-NC25-PTCPA,2026-11-25,경기일보 2015-09-13 「경기평택아동보호전문기관 개관」(주소·전화 미확인),자료 관리자,미확인,https://kyeonggi.com/article/201509130675962,2027-02-24
 service,SVC-NC25-035,2026-11-25,경기일보 2015-09-13 「경기평택아동보호전문기관 개관」 확인,자료 관리자,미확인,https://kyeonggi.com/article/201509130675962,2027-02-24
+organization,ORG-NC26-PTHJ,2026-12-17,평택시청 누리집 「종합사회복지관」 현황 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000,2027-03-17
+service,SVC-NC26-001,2026-12-17,평택시청 누리집 「종합사회복지관」 현황 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000,2027-03-17
+organization,ORG-NC26-PTBR,2026-12-17,평택시청 누리집 「종합사회복지관」 현황 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000,2027-03-17
+service,SVC-NC26-002,2026-12-17,평택시청 누리집 「종합사회복지관」 현황 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000,2027-03-17
+organization,ORG-NC26-PTFC,2026-12-17,평택시가족센터 누리집 첫 화면 대조(주소·전화),자료 관리자,사업별 확인 필요,https://ptfc.familynet.or.kr/center/index.do,2027-03-17
+service,SVC-NC26-003,2026-12-17,평택시가족센터 누리집 첫 화면 확인,자료 관리자,사업별 확인 필요,https://ptfc.familynet.or.kr/center/index.do,2027-03-17
+organization,ORG-NC26-PTVOL,2026-12-17,평택시자원봉사센터 누리집(평택시청 도메인) 「찾아오시는 길」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000,2027-03-17
+service,SVC-NC26-004,2026-12-17,평택시자원봉사센터 누리집(평택시청 도메인) 「찾아오시는 길」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000,2027-03-17
+organization,ORG-NC26-PTJH,2026-12-17,평택지역자활센터 누리집 하단 정보 대조(주소·전화),자료 관리자,사업별 확인 필요,https://ptjahwal.or.kr/,2027-03-17
+service,SVC-NC26-005,2026-12-17,평택지역자활센터 누리집 하단 정보 확인,자료 관리자,사업별 확인 필요,https://ptjahwal.or.kr/,2027-03-17
+organization,ORG-NC26-PTSSEN,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+service,SVC-NC26-006,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+organization,ORG-NC26-PTNSEN,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+service,SVC-NC26-007,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+organization,ORG-NC26-PTWSEN,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+service,SVC-NC26-008,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+organization,ORG-NC26-PTPSEN,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+service,SVC-NC26-009,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+organization,ORG-NC26-PTSNC,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+service,SVC-NC26-010,2026-12-17,평택시청 누리집 「노인복지관·시니어클럽」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2027-03-17
+organization,ORG-NC26-PTEBD,2026-12-17,평택시청 누리집 「장애인지원시설」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+service,SVC-NC26-011,2026-12-17,평택시청 누리집 「장애인지원시설」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+organization,ORG-NC26-PTNDIS,2026-12-17,평택시청 누리집 「장애인지원시설」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+service,SVC-NC26-012,2026-12-17,평택시청 누리집 「장애인지원시설」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+organization,ORG-NC26-PTDFAM,2026-12-17,평택시청 누리집 「장애인지원시설」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+service,SVC-NC26-013,2026-12-17,평택시청 누리집 「장애인지원시설」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+organization,ORG-NC26-PTSIGN,2026-12-17,평택시청 누리집 「장애인지원시설」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+service,SVC-NC26-014,2026-12-17,평택시청 누리집 「장애인지원시설」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+organization,ORG-NC26-PTDBW,2026-12-17,평택시청 누리집 「장애인지원시설」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+service,SVC-NC26-015,2026-12-17,평택시청 누리집 「장애인지원시설」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2027-03-17
+organization,ORG-NC26-PTSV,2026-12-17,평택시청 누리집 「여성복지시설」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2027-03-17
+service,SVC-NC26-016,2026-12-17,평택시청 누리집 「여성복지시설」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2027-03-17
+organization,ORG-NC26-PTDV,2026-12-17,평택시청 누리집 「여성복지시설」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2027-03-17
+service,SVC-NC26-017,2026-12-17,평택시청 누리집 「여성복지시설」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2027-03-17
+organization,ORG-NC26-PTLAW,2026-12-17,평택시청 누리집 「무료법률상담 신청」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2027-03-17
+service,SVC-NC26-018,2026-12-17,평택시청 누리집 「무료법률상담 신청」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2027-03-17
+organization,ORG-NC26-PTKLAC,2026-12-17,"평택시청 누리집 「무료법률상담 신청」 대조(주소·전화), 주소 미확인",자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2027-03-17
+service,SVC-NC26-019,2026-12-17,평택시청 누리집 「무료법률상담 신청」 확인,자료 관리자,사업별 확인 필요,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2027-03-17
+organization,ORG-NC26-SWYM,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+service,SVC-NC26-020,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인,자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+organization,ORG-NC26-SWUM,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+service,SVC-NC26-021,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인,자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+organization,ORG-NC26-SWYT,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+service,SVC-NC26-022,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인,자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+organization,ORG-NC26-SWGG,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+service,SVC-NC26-023,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인,자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+organization,ORG-NC26-SWNS,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+service,SVC-NC26-024,2026-12-17,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인,자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2027-03-17
+organization,ORG-NC26-SWFC,2026-12-17,"수원시청 누리집 1인가구 지원기관 안내(가족정책과, 2026-06-26 수정) 대조(주소·전화)",자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp,2027-03-17
+service,SVC-NC26-025,2026-12-17,"수원시청 누리집 1인가구 지원기관 안내(가족정책과, 2026-06-26 수정) 확인",자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp,2027-03-17
+organization,ORG-NC26-SWMUL,2026-12-17,"수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정) 대조(주소·전화), 주소 미확인",자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp,2027-03-17
+service,SVC-NC26-026,2026-12-17,수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정) 확인,자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp,2027-03-17
+organization,ORG-NC26-HSWCSW,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-027,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSNRW,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-028,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSSCSW,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-029,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSDTOU,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-030,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSDTCD,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-031,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSARD,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-032,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSDARD,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-033,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSDFAM,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-034,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSFC,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-035,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSMUL,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-036,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSFRN,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-037,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSJH,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-038,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSSSC,2026-12-17,"화성시청 누리집 「복지관련 연락처」 대조(주소·전화), 주소 미확인",자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-039,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSVOL,2026-12-17,"화성시청 누리집 「복지관련 연락처」 대조(주소·전화), 주소 미확인",자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-040,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSWSEN,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-041,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSDSEN,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-042,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSSSEN,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-043,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSJJH,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-044,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-HSFCOU,2026-12-17,화성시청 누리집 「복지관련 연락처」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+service,SVC-NC26-045,2026-12-17,화성시청 누리집 「복지관련 연락처」 확인,자료 관리자,사업별 확인 필요,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2027-03-17
+organization,ORG-NC26-OSIL,2026-12-17,오산시청 누리집 「복지시설현황」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+service,SVC-NC26-046,2026-12-17,오산시청 누리집 「복지시설현황」 확인,자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+organization,ORG-NC26-OSSIGN,2026-12-17,오산시청 누리집 「복지시설현황」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+service,SVC-NC26-047,2026-12-17,오산시청 누리집 「복지시설현황」 확인,자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+organization,ORG-NC26-OSBLIND,2026-12-17,오산시청 누리집 「복지시설현황」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+service,SVC-NC26-048,2026-12-17,오산시청 누리집 「복지시설현황」 확인,자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+organization,ORG-NC26-OSWIAN,2026-12-17,오산시청 누리집 「복지시설현황」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+service,SVC-NC26-049,2026-12-17,오산시청 누리집 「복지시설현황」 확인,자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+organization,ORG-NC26-OSGJ,2026-12-17,오산시청 누리집 「복지시설현황」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+service,SVC-NC26-050,2026-12-17,오산시청 누리집 「복지시설현황」 확인,자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+organization,ORG-NC26-OSSS,2026-12-17,오산시청 누리집 「복지시설현황」 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
+service,SVC-NC26-051,2026-12-17,오산시청 누리집 「복지시설현황」 확인,자료 관리자,사업별 확인 필요,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000,2027-03-17
