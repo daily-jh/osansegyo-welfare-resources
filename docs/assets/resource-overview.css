@@ -23,6 +23,10 @@
 .overview-scopes{display:flex;flex-wrap:wrap;gap:9px}
 .overview-scopes button{border:1px solid #d9e5f2;border-radius:999px;background:#f6f9fd;color:#46627e;font-size:14px;font-weight:750;padding:11px 22px;min-height:44px}
 .overview-scopes button.selected,.overview-scopes button[aria-pressed="true"]{color:#fff;background:#1765bd;border-color:#1765bd}
+.overview-cities{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding:10px 12px;border-left:3px solid #1765bd;background:#f6f9fd;border-radius:0 12px 12px 0}
+.overview-cities[hidden]{display:none}
+.overview-cities button{border:1px solid #d9e5f2;border-radius:999px;background:#fff;color:#46627e;font-size:13px;font-weight:700;padding:8px 16px;min-height:40px}
+.overview-cities button.selected,.overview-cities button[aria-pressed="true"]{color:#1765bd;background:#e8f1fc;border-color:#1765bd}
 .overview-search{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:20px}
 .overview-search label{font-size:14px;font-weight:750;color:#516b85}
 .overview-search input{min-width:200px;flex:1;max-width:430px;border:1px solid #cbd9ea;border-radius:12px;background:#fff;color:#243548;font-size:15px;padding:11px 14px;min-height:44px}

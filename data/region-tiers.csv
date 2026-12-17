@@ -38,3 +38,48 @@ ORG-NC25-SWPROB,인근 시,수원시,법무부 보호관찰소 현황(공공데�
 ORG-NC25-SWCPA,인근 시,수원시,수원시 소재 확인,https://goodsuwon.gcps.or.kr/gngoodsuwon/html/cd101105100/default,2026-12-05
 ORG-NC25-HSCPA,인근 시,화성시,화성시 소재 확인,https://hwaseong.gcps.or.kr/gnhwaseong/other/cd104105100/map,2026-12-05
 ORG-NC25-PTCPA,인근 시,평택시,평택시 소재 확인,https://gccpa.co.kr/sub/sub03_02.php?sk2=%ED%8F%89%ED%83%9D&sw=ad,2026-12-05
+ORG-NC26-PTHJ,인근 시,평택시,평택시청 누리집 「종합사회복지관」 현황에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000,2026-12-17
+ORG-NC26-PTBR,인근 시,평택시,평택시청 누리집 「종합사회복지관」 현황에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000,2026-12-17
+ORG-NC26-PTFC,인근 시,평택시,평택시가족센터 누리집 첫 화면에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://ptfc.familynet.or.kr/center/index.do,2026-12-17
+ORG-NC26-PTVOL,인근 시,평택시,평택시자원봉사센터 누리집(평택시청 도메인) 「찾아오시는 길」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000,2026-12-17
+ORG-NC26-PTJH,인근 시,평택시,평택지역자활센터 누리집 하단 정보에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://ptjahwal.or.kr/,2026-12-17
+ORG-NC26-PTSSEN,인근 시,평택시,평택시청 누리집 「노인복지관·시니어클럽」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2026-12-17
+ORG-NC26-PTNSEN,인근 시,평택시,평택시청 누리집 「노인복지관·시니어클럽」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2026-12-17
+ORG-NC26-PTWSEN,인근 시,평택시,평택시청 누리집 「노인복지관·시니어클럽」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2026-12-17
+ORG-NC26-PTPSEN,인근 시,평택시,평택시청 누리집 「노인복지관·시니어클럽」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2026-12-17
+ORG-NC26-PTSNC,인근 시,평택시,평택시청 누리집 「노인복지관·시니어클럽」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000,2026-12-17
+ORG-NC26-PTEBD,인근 시,평택시,평택시청 누리집 「장애인지원시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2026-12-17
+ORG-NC26-PTNDIS,인근 시,평택시,평택시청 누리집 「장애인지원시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2026-12-17
+ORG-NC26-PTDFAM,인근 시,평택시,평택시청 누리집 「장애인지원시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2026-12-17
+ORG-NC26-PTSIGN,인근 시,평택시,평택시청 누리집 「장애인지원시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2026-12-17
+ORG-NC26-PTDBW,인근 시,평택시,평택시청 누리집 「장애인지원시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000,2026-12-17
+ORG-NC26-PTSV,인근 시,평택시,평택시청 누리집 「여성복지시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2026-12-17
+ORG-NC26-PTDV,인근 시,평택시,평택시청 누리집 「여성복지시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2026-12-17
+ORG-NC26-PTLAW,인근 시,평택시,평택시청 누리집 「무료법률상담 신청」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2026-12-17
+ORG-NC26-PTKLAC,인근 시,평택시,평택시청 누리집 「무료법률상담 신청」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2026-12-17
+ORG-NC26-SWYM,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
+ORG-NC26-SWUM,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
+ORG-NC26-SWYT,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
+ORG-NC26-SWGG,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
+ORG-NC26-SWNS,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
+ORG-NC26-SWFC,인근 시,수원시,"수원시청 누리집 1인가구 지원기관 안내(가족정책과, 2026-06-26 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시",https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp,2026-12-17
+ORG-NC26-SWMUL,인근 시,수원시,수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp,2026-12-17
+ORG-NC26-HSWCSW,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSNRW,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSSCSW,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSDTOU,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSDTCD,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSARD,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSDARD,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSDFAM,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSFC,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSMUL,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSFRN,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSJH,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSSSC,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSVOL,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSWSEN,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSDSEN,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSSSEN,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSJJH,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC26-HSFCOU,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17

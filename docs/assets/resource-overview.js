@@ -7,7 +7,8 @@
   const board = $('#overviewGrid'), jumps = $('#overviewJumps'), status = $('#overviewStatus');
   if (!board || !jumps || !status) return;
   if (!data || !map) {status.textContent = '복지자원 데이터를 불러오지 못했습니다. 메인 검색을 이용해 주세요.';return;}
-  const state = {scope: '오산시', keyword: ''};
+  const state = {scope: '오산시', city: '', keyword: ''};
+  const cityBar = $('#overviewCities');
   const make = (tag, className, text) => {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -16,7 +17,7 @@
   };
   function render() {
     let snapshot;
-    try {snapshot = map.build(data, state.scope, state.keyword);} catch (error) {
+    try {snapshot = map.build(data, state.scope, state.keyword, state.city);} catch (error) {
       status.textContent = '영역별 기관 연결도를 표시할 수 없습니다.';
       return;
     }
@@ -66,18 +67,34 @@
     });
     board.replaceChildren(gridFragment);
     jumps.replaceChildren(jumpFragment);
-    status.textContent = snapshot.count + '개 기관 · ' + snapshot.sections.length + '개 영역';
+    status.textContent = (state.city ? state.city + ' ' : '') + snapshot.count + '개 기관 · ' + snapshot.sections.length + '개 영역';
     $('#overviewNote').textContent = '한 기관이 여러 영역에 표시될 수 있습니다. 서비스 대상·접수 여부는 기관 상세에서 확인해 주세요.';
     document.querySelectorAll('[data-overview-scope]').forEach(button => {
       const active = button.dataset.overviewScope === state.scope;
       button.setAttribute('aria-pressed', String(active));
       button.classList.toggle('selected', active);
     });
+    if (cityBar) {
+      cityBar.hidden = state.scope !== '인근 시';
+      cityBar.querySelectorAll('[data-overview-city]').forEach(button => {
+        const active = button.dataset.overviewCity === state.city;
+        button.setAttribute('aria-pressed', String(active));
+        button.classList.toggle('selected', active);
+      });
+    }
   }
   $('#overviewScopes').addEventListener('click', event => {
     const button = event.target.closest('button[data-overview-scope]');
     if (!button) return;
     state.scope = button.dataset.overviewScope;
+    state.city = '';
+    render();
+  });
+  if (cityBar) cityBar.addEventListener('click', event => {
+    const button = event.target.closest('button[data-overview-city]');
+    if (!button) return;
+    state.scope = '인근 시';
+    state.city = button.dataset.overviewCity;
     render();
   });
   $('#overviewKeyword').addEventListener('input', event => {
@@ -86,6 +103,7 @@
   });
   $('#overviewReset').addEventListener('click', () => {
     state.scope = '오산시';
+    state.city = '';
     state.keyword = '';
     $('#overviewKeyword').value = '';
     render();

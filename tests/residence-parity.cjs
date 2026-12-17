@@ -18,7 +18,8 @@ assert.deepEqual(optVals(R.optionsHTML('')),optVals(studentDong),'선택칸 보�
 const rows=A.rows(D);
 for(const dong of [...R.DONGS,...R.OUTSIDE]){
   const ym=YM.routingResources(rows,{dong});
-  const keptYM=new Set(ym.filter(r=>/행정복지센터$|종합사회복지관$/.test(r['기관명'])).map(r=>r['기관명']));
+  // 동별 권역 비교는 오산시 기관끼리만 한다. 인근 시(수원·화성·평택) 복지관은 아래 regionRole 비교에서 확인한다(2026-12-17).
+  const keptYM=new Set(ym.filter(r=>/행정복지센터$|종합사회복지관$/.test(r['기관명'])&&r['범주']==='오산시').map(r=>r['기관명']));
   const keptR=new Set(R.apply(orgs,dong).filter(o=>/행정복지센터$|종합사회복지관$/.test(o.name)&&o.level==='오산시').map(o=>o.name));
   // OY-RALS는 동을 고르지 않았을 때만 8개 동을 '오산시 동 행정복지센터' 하나로 묶는다. 동을 고르면 남는 기관이 같아야 한다.
   assert.deepEqual([...keptR].sort(),[...keptYM].filter(n=>keptR.has(n)||!/^오산/.test(n)).sort(),dong+': 남는 행정복지센터·복지관이 OY-RALS와 같음');

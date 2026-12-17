@@ -57,3 +57,27 @@ assert.match(html, /resource-overview.js/);
 assert.match(html, /assets\/data.js/);
 assert.match(mapApp, /ProgramFeed.load\(data\)/);
 console.log('PASS overview: current catalog, scope, de-duplication, legacy exclusion, deep links and page navigation');
+
+// 인근 시 세부 도시(수원·화성·평택) 필터
+{
+  assert.deepEqual(Model.NEAR_CITIES, ['수원시', '화성시', '평택시']);
+  const nearAll = Model.build(data, '인근 시');
+  let sum = 0;
+  for (const city of Model.NEAR_CITIES) {
+    const one = Model.build(data, '인근 시', '', city);
+    assert.equal(one.city, city);
+    assert(one.count > 0, city + ' must list institutions');
+    for (const section of one.sections) for (const org of section.organizations) {
+      const full = data.organizations.find(o => o.id === org.id);
+      assert.equal(full.tierCity, city);
+    }
+    sum += one.count;
+  }
+  assert.equal(sum, nearAll.count, '세부 도시 합계는 인근 시 전체와 같아야 함');
+  for (const need of ['지역참여·자원봉사', '가족지원']) {
+    assert(nearAll.sections.find(s => s.name === need).organizations.length > 0, '인근 시 ' + need + ' 영역이 비어 있으면 안 됨');
+  }
+  assert.throws(() => Model.build(data, '오산시', '', '수원시'), /인근 시/);
+  assert.throws(() => Model.build(data, '인근 시', '', '용인시'), /인근 시/);
+}
+console.log('PASS near-city sub filter');

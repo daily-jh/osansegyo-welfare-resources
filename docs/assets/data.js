@@ -1,6 +1,6 @@
 /* © 2026 오산세교종합사회복지관 김지훈 팀장. All rights reserved. */
 window.WELFARE_DATA = {
-  "date": "2026-12-04",
+  "date": "2026-12-17",
   "schemaVersion": 2,
   "tiers": [
     {
@@ -24038,6 +24038,3972 @@ window.WELFARE_DATA = {
       "addressStatus": "공식",
       "addressCheckedOn": "2026-12-05",
       "addressNote": "경기도거점아동보호전문기관의 경기권역 목록 대조"
+    },
+    {
+      "id": "ORG-NC26-PTHJ",
+      "name": "합정종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "평택시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-655-5337",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-001",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "평택시청 누리집 「종합사회복지관」 현황 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「종합사회복지관」 현황 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTHJ",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTHJ",
+        "dept": "",
+        "phone": "031-655-5337",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 평택로 22(평택합정3단지 관리동 내)",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「종합사회복지관」 현황 2026-12-17 확인. 분관: 비전2로 320, 031-655-5339(시청 페이지 표기)"
+    },
+    {
+      "id": "ORG-NC26-PTBR",
+      "name": "부락종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "평택시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-611-4820",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-002",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "평택시청 누리집 「종합사회복지관」 현황 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「종합사회복지관」 현황 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTBR",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTBR",
+        "dept": "",
+        "phone": "031-611-4820",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 서정로 303",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「종합사회복지관」 현황 2026-12-17 확인. 분관: 고덕순환대로 579, 031-611-1175(시청 페이지 표기)"
+    },
+    {
+      "id": "ORG-NC26-PTFC",
+      "name": "평택시가족센터",
+      "level": "경기도",
+      "kind": "가족센터",
+      "summary": "평택시 가족센터. 가족관계 상담, 부모교육, 다문화가족 지원, 아이돌봄, 공동육아나눔터 등. 프로그램별 신청 방법은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "https://ptfc.familynet.or.kr/",
+      "phone": "031-615-3952",
+      "source": "https://ptfc.familynet.or.kr/center/index.do",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-003",
+          "name": "가족 상담·교육·돌봄 지원",
+          "category": "가족지원",
+          "target": "지역 주민, 다문화가족, 한부모·1인가구",
+          "description": "가족관계 상담, 부모교육, 다문화가족 지원, 아이돌봄, 공동육아나눔터 등. 프로그램별 신청 방법은 센터 확인.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "평택시가족센터 누리집 첫 화면 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "다문화",
+              "영유아",
+              "1인가구"
+            ],
+            "need": [
+              "가족지원",
+              "돌봄",
+              "교육",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://ptfc.familynet.or.kr/center/index.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시가족센터 누리집 첫 화면 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTFC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTFC",
+        "dept": "",
+        "phone": "031-615-3952",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://ptfc.familynet.or.kr/center/index.do",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 서정로 295 북부복지타운 1층",
+      "addressSource": "https://ptfc.familynet.or.kr/center/index.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시가족센터 누리집 첫 화면 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTVOL",
+      "name": "평택시자원봉사센터",
+      "level": "경기도",
+      "kind": "자원봉사센터",
+      "summary": "평택시 자원봉사센터. 자원봉사자 모집·교육·연계, 수요처 등록, 봉사단 지원. 활동 신청은 1365자원봉사포털과 함께 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "https://www.pyeongtaek.go.kr/pt1365/main.do",
+      "phone": "031-8024-2675",
+      "source": "https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-004",
+          "name": "자원봉사 연계·교육",
+          "category": "지역참여·자원봉사",
+          "target": "시민, 기관 실무자",
+          "description": "자원봉사자 모집·교육·연계, 수요처 등록, 봉사단 지원. 활동 신청은 1365자원봉사포털과 함께 확인.",
+          "method": "센터 전화 또는 1365자원봉사포털.",
+          "operation": "평택시자원봉사센터 누리집(평택시청 도메인) 「찾아오시는 길」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "청년",
+              "중장년",
+              "노인",
+              "기관·실무자"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "정보 제공",
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시자원봉사센터 누리집(평택시청 도메인) 「찾아오시는 길」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTVOL",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTVOL",
+        "dept": "",
+        "phone": "031-8024-2675",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 중앙로 264 영중빌딩 5층",
+      "addressSource": "https://www.pyeongtaek.go.kr/pt1365/contents.do?mid=0103000000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시자원봉사센터 누리집(평택시청 도메인) 「찾아오시는 길」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTJH",
+      "name": "평택지역자활센터",
+      "level": "경기도",
+      "kind": "지역자활센터",
+      "summary": "평택시 지역자활센터. 자활근로사업단, 자활기업 창업, 취업·자립 지원. 참여는 동 행정복지센터를 거쳐 의뢰. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "https://ptjahwal.or.kr/",
+      "phone": "031-658-4788",
+      "source": "https://ptjahwal.or.kr/",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-005",
+          "name": "자활근로·자립 지원",
+          "category": "고용·자립",
+          "target": "근로 능력 있는 수급자·차상위",
+          "description": "자활근로사업단, 자활기업 창업, 취업·자립 지원. 참여는 동 행정복지센터를 거쳐 의뢰.",
+          "method": "거주지 동 행정복지센터 신청 후 의뢰.",
+          "operation": "평택지역자활센터 누리집 하단 정보 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "청년"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "동 행정복지센터 경유",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://ptjahwal.or.kr/",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택지역자활센터 누리집 하단 정보 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTJH",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTJH",
+        "dept": "",
+        "phone": "031-658-4788",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://ptjahwal.or.kr/",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 평택4로 26 2층",
+      "addressSource": "https://ptjahwal.or.kr/",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택지역자활센터 누리집 하단 정보 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTSSEN",
+      "name": "평택남부노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "평택시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "http://www.ptsenior.or.kr/",
+      "phone": "031-8036-4900",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-006",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTSSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTSSEN",
+        "dept": "",
+        "phone": "031-8036-4900",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 평택5로 220",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「노인복지관·시니어클럽」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTNSEN",
+      "name": "평택북부노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "평택시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-615-3915",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-007",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTNSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTNSEN",
+        "dept": "",
+        "phone": "031-615-3915",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 서정로 295",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「노인복지관·시니어클럽」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTWSEN",
+      "name": "평택서부노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "평택시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "http://www.sbnoin.net/",
+      "phone": "031-660-7400",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-008",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTWSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTWSEN",
+        "dept": "",
+        "phone": "031-660-7400",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 서동대로 1557",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「노인복지관·시니어클럽」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTPSEN",
+      "name": "평택팽성노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "평택시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-650-2624",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-009",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTPSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTPSEN",
+        "dept": "",
+        "phone": "031-650-2624",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 팽성읍 남산4길 6",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「노인복지관·시니어클럽」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTSNC",
+      "name": "평택시니어클럽",
+      "level": "경기도",
+      "kind": "시니어클럽",
+      "summary": "평택시 시니어클럽. 노인일자리 전담기관. 공익활동·사회서비스형·시장형 일자리 모집 시기와 자격은 기관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "http://www.ptseniorclub.or.kr/",
+      "phone": "031-656-3472",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-010",
+          "name": "노인 일자리 지원",
+          "category": "고용·자립",
+          "target": "노인(사업별 연령·소득 기준)",
+          "description": "노인일자리 전담기관. 공익활동·사회서비스형·시장형 일자리 모집 시기와 자격은 기관 확인.",
+          "method": "모집 공고 확인 후 방문·전화 신청.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTSNC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTSNC",
+        "dept": "",
+        "phone": "031-656-3472",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 소사1길 33",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「노인복지관·시니어클럽」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTEBD",
+      "name": "에바다장애인종합복지관",
+      "level": "경기도",
+      "kind": "장애인복지관",
+      "summary": "평택시 장애인복지관. 상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-692-2362",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-011",
+          "name": "장애인 종합 재활 서비스",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "평택시청 누리집 「장애인지원시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "고용·자립",
+              "사례관리",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「장애인지원시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTEBD",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTEBD",
+        "dept": "",
+        "phone": "031-692-2362",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 팽성읍 노와길 447",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「장애인지원시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTNDIS",
+      "name": "평택북부장애인복지관",
+      "level": "경기도",
+      "kind": "장애인복지관",
+      "summary": "평택시 장애인복지관. 상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-615-3975",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-012",
+          "name": "장애인 종합 재활 서비스",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "평택시청 누리집 「장애인지원시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "고용·자립",
+              "사례관리",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「장애인지원시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTNDIS",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTNDIS",
+        "dept": "",
+        "phone": "031-615-3975",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 서정로 295",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「장애인지원시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTDFAM",
+      "name": "평택시장애인가족지원센터",
+      "level": "경기도",
+      "kind": "장애인가족지원센터",
+      "summary": "평택시 장애인가족지원센터. 장애인가족 상담, 가족 프로그램, 돌봄 부담 완화 지원. 세부 사업은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8053-7979",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-013",
+          "name": "장애인 가족 상담·프로그램",
+          "category": "가족지원",
+          "target": "장애인 가족",
+          "description": "장애인가족 상담, 가족 프로그램, 돌봄 부담 완화 지원. 세부 사업은 센터 확인.",
+          "method": "센터 전화 상담.",
+          "operation": "평택시청 누리집 「장애인지원시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "가족지원",
+              "정신건강",
+              "사례관리"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「장애인지원시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTDFAM",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTDFAM",
+        "dept": "",
+        "phone": "031-8053-7979",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 평남로 645, 4층",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「장애인지원시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTSIGN",
+      "name": "평택시수어통역센터",
+      "level": "경기도",
+      "kind": "수어통역센터",
+      "summary": "평택시 수어통역센터. 수어통역(관공서·병원 등), 상담 서비스. 통역 예약 방법은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-657-2283",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-014",
+          "name": "수어통역·상담",
+          "category": "안전·권리보호",
+          "target": "청각·언어장애인",
+          "description": "수어통역(관공서·병원 등), 상담 서비스. 통역 예약 방법은 센터 확인.",
+          "method": "센터 전화·문자·영상통화 문의.",
+          "operation": "평택시청 누리집 「장애인지원시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "안전·권리보호",
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「장애인지원시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTSIGN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTSIGN",
+        "dept": "",
+        "phone": "031-657-2283",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 조개터로2번길 41",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「장애인지원시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTDBW",
+      "name": "동방재활근로복지관",
+      "level": "경기도",
+      "kind": "장애인직업재활시설",
+      "summary": "평택시 장애인직업재활시설. 직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-652-2315",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-015",
+          "name": "장애인 직업재활·근로",
+          "category": "고용·자립",
+          "target": "근로를 원하는 장애인",
+          "description": "직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인.",
+          "method": "시설 전화 문의 후 상담.",
+          "operation": "평택시청 누리집 「장애인지원시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「장애인지원시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTDBW",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTDBW",
+        "dept": "",
+        "phone": "031-652-2315",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 소사1길 33",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「장애인지원시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTSV",
+      "name": "평택성폭력상담소",
+      "level": "경기도",
+      "kind": "성폭력상담소",
+      "summary": "평택시 성폭력상담소. 피해 상담, 의료·법률·수사 지원 연계, 보호시설 연계. 긴급 시 1366·112. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-658-6614",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-016",
+          "name": "성폭력 피해 상담·지원",
+          "category": "안전·권리보호",
+          "target": "성폭력 피해자와 가족",
+          "description": "피해 상담, 의료·법률·수사 지원 연계, 보호시설 연계. 긴급 시 1366·112.",
+          "method": "상담소 전화 또는 여성긴급전화 1366.",
+          "operation": "평택시청 누리집 「여성복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "청소년"
+            ],
+            "need": [
+              "안전·권리보호",
+              "법률·금융",
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「여성복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTSV",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTSV",
+        "dept": "",
+        "phone": "031-658-6614",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 원평로105번길 29(통복동)",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「여성복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTDV",
+      "name": "평택가정상담센터",
+      "level": "경기도",
+      "kind": "가정폭력상담소",
+      "summary": "평택시 가정폭력상담소. 피해 상담, 법률·의료 지원 연계, 보호시설 연계. 긴급 시 1366·112. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-667-5977",
+      "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-017",
+          "name": "가정폭력 피해 상담·지원",
+          "category": "안전·권리보호",
+          "target": "가정폭력 피해자와 가족",
+          "description": "피해 상담, 법률·의료 지원 연계, 보호시설 연계. 긴급 시 1366·112.",
+          "method": "상담소 전화 또는 여성긴급전화 1366.",
+          "operation": "평택시청 누리집 「여성복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모"
+            ],
+            "need": [
+              "안전·권리보호",
+              "법률·금융",
+              "가족지원"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「여성복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTDV",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTDV",
+        "dept": "",
+        "phone": "031-667-5977",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 이충로 84-6(이충동)",
+      "addressSource": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「여성복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-PTLAW",
+      "name": "평택시 마을변호사 무료법률상담",
+      "level": "경기도",
+      "kind": "무료법률상담",
+      "summary": "평택시 무료법률상담. 민사·형사·가사·행정 등 생활 법률 상담(사전 예약). 재판 중 사건·서류 작성은 하지 않음. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8024-2293",
+      "source": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-018",
+          "name": "마을변호사 무료법률상담",
+          "category": "법률·금융",
+          "target": "평택시 시민",
+          "description": "민사·형사·가사·행정 등 생활 법률 상담(사전 예약). 재판 중 사건·서류 작성은 하지 않음.",
+          "method": "전화·인터넷·방문 사전 예약.",
+          "operation": "평택시청 누리집 「무료법률상담 신청」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "온라인",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「무료법률상담 신청」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTLAW",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTLAW",
+        "dept": "",
+        "phone": "031-8024-2293",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 평택시 경기대로 245 평택시청 본관 3층 소회의실",
+      "addressSource": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "평택시청 누리집 「무료법률상담 신청」 2026-12-17 확인. 송탄출장소 031-8024-6111, 안중출장소 031-8024-8034에서도 월 2회 운영(시청 페이지 표기)"
+    },
+    {
+      "id": "ORG-NC26-PTKLAC",
+      "name": "대한법률구조공단 평택지원",
+      "level": "경기도",
+      "kind": "법률구조기관",
+      "summary": "평택시 법률구조기관. 법률상담, 소송 대리 등 법률구조. 자격·비용은 공단 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-656-9144",
+      "source": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "평택시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-019",
+          "name": "무료 법률상담·법률구조",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 저소득층 등(자격 기준 확인)",
+          "description": "법률상담, 소송 대리 등 법률구조. 자격·비용은 공단 확인.",
+          "method": "국번없이 132 또는 지부 전화.",
+          "operation": "평택시청 누리집 「무료법률상담 신청」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「무료법률상담 신청」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-PTKLAC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-PTKLAC",
+        "dept": "",
+        "phone": "031-656-9144",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": "평택시청 무료법률상담 페이지에 전화번호만 표기, 주소 미확인"
+    },
+    {
+      "id": "ORG-NC26-SWYM",
+      "name": "연무사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "수원시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-245-7576",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-020",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-SWYM",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-SWYM",
+        "dept": "",
+        "phone": "031-245-7576",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 장안구 창룡대로151번길 8",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-SWUM",
+      "name": "우만종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "수원시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-254-1992",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-021",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-SWUM",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-SWUM",
+        "dept": "",
+        "phone": "031-254-1992",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 팔달구 창룡대로210번길 13",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-SWYT",
+      "name": "영통종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "수원시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-201-8300",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-022",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-SWYT",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-SWYT",
+        "dept": "",
+        "phone": "031-201-8300",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 영통구 반달로 45",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-SWGG",
+      "name": "광교종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "수원시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-212-7255",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-023",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-SWGG",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-SWGG",
+        "dept": "",
+        "phone": "031-212-7255",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 영통구 대학2로 41(이의동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-SWNS",
+      "name": "능실종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "수원시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-291-8475",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-024",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-SWNS",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-SWNS",
+        "dept": "",
+        "phone": "031-291-8475",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 호매실로166번길 10",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-SWFC",
+      "name": "수원시건강가정지원센터",
+      "level": "경기도",
+      "kind": "가족센터",
+      "summary": "수원시 가족센터. 가족관계 상담, 부모교육, 다문화가족 지원, 아이돌봄, 공동육아나눔터 등. 프로그램별 신청 방법은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-245-1310",
+      "source": "https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-025",
+          "name": "가족 상담·교육·돌봄 지원",
+          "category": "가족지원",
+          "target": "지역 주민, 다문화가족, 한부모·1인가구",
+          "description": "가족관계 상담, 부모교육, 다문화가족 지원, 아이돌봄, 공동육아나눔터 등. 프로그램별 신청 방법은 센터 확인.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "수원시청 누리집 1인가구 지원기관 안내(가족정책과, 2026-06-26 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "다문화",
+              "영유아",
+              "1인가구"
+            ],
+            "need": [
+              "가족지원",
+              "돌봄",
+              "교육",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 1인가구 지원기관 안내(가족정책과, 2026-06-26 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-SWFC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-SWFC",
+        "dept": "",
+        "phone": "031-245-1310",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 팔달구 향교로 133 3층, 4층",
+      "addressSource": "https://www.suwon.go.kr/sw-www/sw-1insuwon/sw-1insuwon-04.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 1인가구 지원기관 안내(가족정책과, 2026-06-26 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-SWMUL",
+      "name": "수원시다문화가족지원센터",
+      "level": "경기도",
+      "kind": "다문화가족지원센터",
+      "summary": "수원시 다문화가족지원센터. 한국어교육, 가족상담, 통번역, 자녀 언어발달 지원 등. 세부 사업은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-257-8504",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-026",
+          "name": "다문화가족 지원",
+          "category": "가족지원",
+          "target": "결혼이민자, 다문화가족, 외국인주민",
+          "description": "한국어교육, 가족상담, 통번역, 자녀 언어발달 지원 등. 세부 사업은 센터 확인.",
+          "method": "센터 전화·방문.",
+          "operation": "수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "다문화",
+              "가족·한부모"
+            ],
+            "need": [
+              "가족지원",
+              "교육",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-SWMUL",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-SWMUL",
+        "dept": "",
+        "phone": "031-257-8504",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": "시청 페이지에 \"송원로63, 3~4층\"으로만 표기, 구 이름 미확인이라 주소는 비워 둠"
+    },
+    {
+      "id": "ORG-NC26-HSWCSW",
+      "name": "화성시서부종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "화성시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-366-7930",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-027",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSWCSW",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSWCSW",
+        "dept": "",
+        "phone": "031-366-7930",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 만세구 송산면 사강로 145",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSNRW",
+      "name": "화성시나래울종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "화성시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "https://www.narewul.or.kr",
+      "phone": "031-8015-7300",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-028",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSNRW",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSNRW",
+        "dept": "",
+        "phone": "031-8015-7300",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 동탄구 여울로2길 33 2층",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSSCSW",
+      "name": "화성시남부종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "화성시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-366-0888",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-029",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSSCSW",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSSCSW",
+        "dept": "",
+        "phone": "031-366-0888",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 만세구 향남읍 행정서로3길 50",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSDTOU",
+      "name": "화성시동탄어울림종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "화성시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-376-5211",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-030",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSDTOU",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSDTOU",
+        "dept": "",
+        "phone": "031-376-5211",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 동탄구 동탄대로시범길 133",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSDTCD",
+      "name": "화성시동탄치동천종합사회복지관",
+      "level": "경기도",
+      "kind": "종합사회복지관",
+      "summary": "화성시 종합사회복지관. 사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-378-8111",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-031",
+          "name": "지역 종합사회복지 서비스·사례관리",
+          "category": "사례관리",
+          "target": "지역 주민(저소득·위기가구 우선)",
+          "description": "사례관리, 가족기능 강화, 지역사회 보호, 교육문화, 주민조직화. 프로그램별 대상·비용은 복지관 확인.",
+          "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "노인",
+              "아동"
+            ],
+            "need": [
+              "사례관리",
+              "가족지원",
+              "지역참여·자원봉사",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSDTCD",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSDTCD",
+        "dept": "",
+        "phone": "031-378-8111",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 동탄구 동탄순환대로24길 101",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSARD",
+      "name": "화성시아르딤복지관",
+      "level": "경기도",
+      "kind": "장애인복지관",
+      "summary": "화성시 장애인복지관. 상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-5183-8900",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-032",
+          "name": "장애인 종합 재활 서비스",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "고용·자립",
+              "사례관리",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSARD",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSARD",
+        "dept": "",
+        "phone": "031-5183-8900",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 만세구 향남읍 도이1길 104",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSDARD",
+      "name": "화성시동탄아르딤복지관",
+      "level": "경기도",
+      "kind": "장애인복지관",
+      "summary": "화성시 장애인복지관. 상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8077-0800",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-033",
+          "name": "장애인 종합 재활 서비스",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "상담, 재활, 직업지원, 사례관리, 가족지원 등 종합 재활서비스. 대기·이용 기준은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "고용·자립",
+              "사례관리",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSDARD",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSDARD",
+        "dept": "",
+        "phone": "031-8077-0800",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 동탄구 동탄대로10길 17-12",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSDFAM",
+      "name": "화성시장애인가족지원센터",
+      "level": "경기도",
+      "kind": "장애인가족지원센터",
+      "summary": "화성시 장애인가족지원센터. 장애인가족 상담, 가족 프로그램, 돌봄 부담 완화 지원. 세부 사업은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8059-3556",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-034",
+          "name": "장애인 가족 상담·프로그램",
+          "category": "가족지원",
+          "target": "장애인 가족",
+          "description": "장애인가족 상담, 가족 프로그램, 돌봄 부담 완화 지원. 세부 사업은 센터 확인.",
+          "method": "센터 전화 상담.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "가족지원",
+              "정신건강",
+              "사례관리"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSDFAM",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSDFAM",
+        "dept": "",
+        "phone": "031-8059-3556",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 만세구 향남읍 도이1길 104, 301호",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSFC",
+      "name": "화성시건강가정지원센터",
+      "level": "경기도",
+      "kind": "가족센터",
+      "summary": "화성시 가족센터. 가족관계 상담, 부모교육, 다문화가족 지원, 아이돌봄, 공동육아나눔터 등. 프로그램별 신청 방법은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-267-8787",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-035",
+          "name": "가족 상담·교육·돌봄 지원",
+          "category": "가족지원",
+          "target": "지역 주민, 다문화가족, 한부모·1인가구",
+          "description": "가족관계 상담, 부모교육, 다문화가족 지원, 아이돌봄, 공동육아나눔터 등. 프로그램별 신청 방법은 센터 확인.",
+          "method": "누리집 신청, 방문, 전화.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "다문화",
+              "영유아",
+              "1인가구"
+            ],
+            "need": [
+              "가족지원",
+              "돌봄",
+              "교육",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSFC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSFC",
+        "dept": "",
+        "phone": "031-267-8787",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 병점구 태안로 145",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSMUL",
+      "name": "화성시다문화가족지원센터",
+      "level": "경기도",
+      "kind": "다문화가족지원센터",
+      "summary": "화성시 다문화가족지원센터. 한국어교육, 가족상담, 통번역, 자녀 언어발달 지원 등. 세부 사업은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-267-8786",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-036",
+          "name": "다문화가족 지원",
+          "category": "가족지원",
+          "target": "결혼이민자, 다문화가족, 외국인주민",
+          "description": "한국어교육, 가족상담, 통번역, 자녀 언어발달 지원 등. 세부 사업은 센터 확인.",
+          "method": "센터 전화·방문.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "다문화",
+              "가족·한부모"
+            ],
+            "need": [
+              "가족지원",
+              "교육",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSMUL",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSMUL",
+        "dept": "",
+        "phone": "031-267-8786",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 병점구 태안로 145",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSFRN",
+      "name": "화성외국인복지센터",
+      "level": "경기도",
+      "kind": "외국인복지센터",
+      "summary": "화성시 외국인복지센터. 노동·체류·생활 상담, 한국어 교육 등. 상담 언어와 운영 시간은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8059-1261",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-037",
+          "name": "외국인주민 상담·지원",
+          "category": "안전·권리보호",
+          "target": "외국인 근로자·주민",
+          "description": "노동·체류·생활 상담, 한국어 교육 등. 상담 언어와 운영 시간은 센터 확인.",
+          "method": "센터 전화·방문.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "다문화"
+            ],
+            "need": [
+              "안전·권리보호",
+              "고용·자립",
+              "법률·금융"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSFRN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSFRN",
+        "dept": "",
+        "phone": "031-8059-1261",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 만세구 향남읍 발안공단로 92-23",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSJH",
+      "name": "화성시지역자활센터",
+      "level": "경기도",
+      "kind": "지역자활센터",
+      "summary": "화성시 지역자활센터. 자활근로사업단, 자활기업 창업, 취업·자립 지원. 참여는 동 행정복지센터를 거쳐 의뢰. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-221-2407",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-038",
+          "name": "자활근로·자립 지원",
+          "category": "고용·자립",
+          "target": "근로 능력 있는 수급자·차상위",
+          "description": "자활근로사업단, 자활기업 창업, 취업·자립 지원. 참여는 동 행정복지센터를 거쳐 의뢰.",
+          "method": "거주지 동 행정복지센터 신청 후 의뢰.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "청년"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "동 행정복지센터 경유",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSJH",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSJH",
+        "dept": "분소",
+        "phone": "031-221-2407",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 병점구 떡전골로 145",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인. 본소(향남읍 향남로 470)는 시청 페이지 전화번호 자릿수가 맞지 않아 분소 번호만 수록"
+    },
+    {
+      "id": "ORG-NC26-HSSSC",
+      "name": "화성시사회복지협의회",
+      "level": "경기도",
+      "kind": "사회복지협의회",
+      "summary": "화성시 사회복지협의회. 지역 복지기관 협력, 나눔·후원 연계, 복지 정보 제공. 사업별 내용은 협의회 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-366-4023",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-039",
+          "name": "지역 복지 네트워크·나눔 연계",
+          "category": "지역참여·자원봉사",
+          "target": "지역 복지기관, 시민",
+          "description": "지역 복지기관 협력, 나눔·후원 연계, 복지 정보 제공. 사업별 내용은 협의회 확인.",
+          "method": "협의회 전화 문의.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "기관·실무자"
+            ],
+            "need": [
+              "지역참여·자원봉사",
+              "소득·생계"
+            ],
+            "form": [
+              "정보 제공",
+              "현물"
+            ],
+            "intake": [
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSSSC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSSSC",
+        "dept": "",
+        "phone": "031-366-4023",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": "시청 페이지에 전화번호만 표기, 주소 미확인"
+    },
+    {
+      "id": "ORG-NC26-HSVOL",
+      "name": "화성시자원봉사센터",
+      "level": "경기도",
+      "kind": "자원봉사센터",
+      "summary": "화성시 자원봉사센터. 자원봉사자 모집·교육·연계, 수요처 등록, 봉사단 지원. 활동 신청은 1365자원봉사포털과 함께 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8059-5682",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-040",
+          "name": "자원봉사 연계·교육",
+          "category": "지역참여·자원봉사",
+          "target": "시민, 기관 실무자",
+          "description": "자원봉사자 모집·교육·연계, 수요처 등록, 봉사단 지원. 활동 신청은 1365자원봉사포털과 함께 확인.",
+          "method": "센터 전화 또는 1365자원봉사포털.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "청년",
+              "중장년",
+              "노인",
+              "기관·실무자"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "정보 제공",
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSVOL",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSVOL",
+        "dept": "",
+        "phone": "031-8059-5682",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": "시청 페이지에 전화번호만 표기, 주소 미확인"
+    },
+    {
+      "id": "ORG-NC26-HSWSEN",
+      "name": "화성시서부노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "화성시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8077-2605",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-041",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSWSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSWSEN",
+        "dept": "",
+        "phone": "031-8077-2605",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 남양읍 시청로 155(모두누림센터 4층)",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSDSEN",
+      "name": "화성시동탄노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "화성시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8077-1800",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-042",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSDSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSDSEN",
+        "dept": "",
+        "phone": "031-8077-1800",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 동탄대로8길 36(어울림센터 C동 1층)",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSSSEN",
+      "name": "화성시남부노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "화성시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-366-5678",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-043",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSSSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSSSEN",
+        "dept": "",
+        "phone": "031-366-5678",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 향남읍 토성로 37-22",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSJJH",
+      "name": "화성시정조효노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "화성시 노인복지관. 평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-898-9833",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-044",
+          "name": "노인 여가·교육·사회활동 지원",
+          "category": "돌봄",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "지역참여·자원봉사",
+              "의료·건강"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSJJH",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSJJH",
+        "dept": "",
+        "phone": "031-898-9833",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 병점구 용주로152번길 27",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-HSFCOU",
+      "name": "화성가정상담소",
+      "level": "경기도",
+      "kind": "가정상담소",
+      "summary": "화성시 가정상담소. 부부·가족 상담, 가정폭력 상담, 법률·보호시설 연계. 상담 예약은 상담소 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 화성시에 살거나 생활권이 화성시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-296-1055",
+      "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "화성시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "화성시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC26-045",
+          "name": "가정 문제·가정폭력 상담",
+          "category": "가족지원",
+          "target": "가족 갈등·가정폭력 피해자와 가족",
+          "description": "부부·가족 상담, 가정폭력 상담, 법률·보호시설 연계. 상담 예약은 상담소 확인.",
+          "method": "상담소 전화 예약.",
+          "operation": "화성시청 누리집 「복지관련 연락처」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "위기가구"
+            ],
+            "need": [
+              "가족지원",
+              "안전·권리보호",
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "화성시청 누리집 「복지관련 연락처」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-HSFCOU",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-HSFCOU",
+        "dept": "",
+        "phone": "031-296-1055",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 화성시 효행구 매송면 화성로 2393",
+      "addressSource": "https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "화성시청 누리집 「복지관련 연락처」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-OSIL",
+      "name": "오산중증장애인자립생활센터",
+      "level": "오산시",
+      "kind": "장애인자립생활센터",
+      "summary": "오산시 장애인자립생활센터. 동료상담, 자립생활 기술훈련, 권익옹호, 활동지원 연계 등. 세부 사업은 센터 확인.",
+      "site": "",
+      "phone": "031-377-1145",
+      "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-NC26-046",
+          "name": "장애인 자립생활·권익옹호",
+          "category": "안전·권리보호",
+          "target": "중증장애인",
+          "description": "동료상담, 자립생활 기술훈련, 권익옹호, 활동지원 연계 등. 세부 사업은 센터 확인.",
+          "method": "센터 전화 상담.",
+          "operation": "오산시청 누리집 「복지시설현황」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "안전·권리보호",
+              "지역참여·자원봉사",
+              "고용·자립"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "오산시청 누리집 「복지시설현황」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-OSIL",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-OSIL",
+        "dept": "",
+        "phone": "031-377-1145",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 오산시 대호로157, 203호",
+      "addressSource": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "오산시청 누리집 「복지시설현황」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-OSSIGN",
+      "name": "오산시수어통역센터",
+      "level": "오산시",
+      "kind": "수어통역센터",
+      "summary": "오산시 수어통역센터. 수어통역(관공서·병원 등), 상담 서비스. 통역 예약 방법은 센터 확인.",
+      "site": "",
+      "phone": "031-377-7133",
+      "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-NC26-047",
+          "name": "수어통역·상담",
+          "category": "안전·권리보호",
+          "target": "청각·언어장애인",
+          "description": "수어통역(관공서·병원 등), 상담 서비스. 통역 예약 방법은 센터 확인.",
+          "method": "센터 전화·문자·영상통화 문의.",
+          "operation": "오산시청 누리집 「복지시설현황」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "안전·권리보호",
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "오산시청 누리집 「복지시설현황」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-OSSIGN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-OSSIGN",
+        "dept": "",
+        "phone": "031-377-7133",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 오산시 경기동로15, 종합운동장내",
+      "addressSource": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "오산시청 누리집 「복지시설현황」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-OSBLIND",
+      "name": "오산시 시각장애인 등 생활지원센터",
+      "level": "오산시",
+      "kind": "시각장애인 생활지원센터",
+      "summary": "오산시 시각장애인 생활지원센터. 이동 지원, 생활 지원 서비스. 이용 자격과 예약 방법은 센터 확인.",
+      "site": "",
+      "phone": "031-372-5241",
+      "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-NC26-048",
+          "name": "시각장애인 등 이동·생활 지원",
+          "category": "돌봄",
+          "target": "시각장애인 등",
+          "description": "이동 지원, 생활 지원 서비스. 이용 자격과 예약 방법은 센터 확인.",
+          "method": "센터 전화 문의.",
+          "operation": "오산시청 누리집 「복지시설현황」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "돌봄",
+              "안전·권리보호"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "오산시청 누리집 「복지시설현황」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-OSBLIND",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-OSBLIND",
+        "dept": "",
+        "phone": "031-372-5241",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 오산시 충신이상재길8-16, 2층",
+      "addressSource": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "오산시청 누리집 「복지시설현황」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-OSWIAN",
+      "name": "위안장애인보호작업장",
+      "level": "오산시",
+      "kind": "장애인직업재활시설",
+      "summary": "오산시 장애인직업재활시설. 직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인.",
+      "site": "",
+      "phone": "031-375-2434",
+      "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-NC26-049",
+          "name": "장애인 직업재활·근로",
+          "category": "고용·자립",
+          "target": "근로를 원하는 장애인",
+          "description": "직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인.",
+          "method": "시설 전화 문의 후 상담.",
+          "operation": "오산시청 누리집 「복지시설현황」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "오산시청 누리집 「복지시설현황」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-OSWIAN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-OSWIAN",
+        "dept": "",
+        "phone": "031-375-2434",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 오산시 은여울로 15, 3층",
+      "addressSource": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "오산시청 누리집 「복지시설현황」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-OSGJ",
+      "name": "공존보호작업장",
+      "level": "오산시",
+      "kind": "장애인직업재활시설",
+      "summary": "오산시 장애인직업재활시설. 직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인.",
+      "site": "",
+      "phone": "031-373-3855",
+      "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-NC26-050",
+          "name": "장애인 직업재활·근로",
+          "category": "고용·자립",
+          "target": "근로를 원하는 장애인",
+          "description": "직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인.",
+          "method": "시설 전화 문의 후 상담.",
+          "operation": "오산시청 누리집 「복지시설현황」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "오산시청 누리집 「복지시설현황」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-OSGJ",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-OSGJ",
+        "dept": "",
+        "phone": "031-373-3855",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 오산시 궐리사로 8, 208, 209, 211호(궐동, 센트하임)",
+      "addressSource": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "오산시청 누리집 「복지시설현황」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC26-OSSS",
+      "name": "성심보호작업장",
+      "level": "오산시",
+      "kind": "장애인직업재활시설",
+      "summary": "오산시 장애인직업재활시설. 직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인.",
+      "site": "",
+      "phone": "031-372-8362",
+      "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-NC26-051",
+          "name": "장애인 직업재활·근로",
+          "category": "고용·자립",
+          "target": "근로를 원하는 장애인",
+          "description": "직업재활 훈련과 근로 기회 제공. 모집 여부·자격은 시설 확인.",
+          "method": "시설 전화 문의 후 상담.",
+          "operation": "오산시청 누리집 「복지시설현황」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "오산시청 누리집 「복지시설현황」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC26-OSSS",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC26-OSSS",
+        "dept": "",
+        "phone": "031-372-8362",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 오산시 독산성로140-22",
+      "addressSource": "https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "오산시청 누리집 「복지시설현황」 2026-12-17 확인"
     }
   ]
 };
