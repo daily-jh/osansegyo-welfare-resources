@@ -24457,7 +24457,7 @@ window.WELFARE_DATA = {
           "name": "노인 여가·교육·사회활동 지원",
           "category": "돌봄",
           "target": "지역 거주 노인(대체로 60세 이상)",
-          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "description": "사회교육, 경로식당 운영, 노인사회활동 등(시청 페이지 표기). 이용 자격과 프로그램은 복지관 확인.",
           "method": "복지관 방문 또는 전화 문의.",
           "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-17",
@@ -24473,6 +24473,121 @@ window.WELFARE_DATA = {
             ],
             "form": [
               "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-077",
+          "name": "사회교육 프로그램",
+          "category": "교육",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "어르신 사회교육 프로그램. 강좌는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-078",
+          "name": "경로식당 운영",
+          "category": "소득·생계",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "경로식당 운영. 이용 대상과 비용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "소득·생계",
+              "의료·건강"
+            ],
+            "form": [
+              "현물",
+              "시설 이용"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-079",
+          "name": "노인사회활동 지원",
+          "category": "지역참여·자원봉사",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "노인사회활동 지원. 참여 방법은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사",
+              "고용·자립"
+            ],
+            "form": [
               "서비스 제공"
             ],
             "intake": [
@@ -24534,7 +24649,7 @@ window.WELFARE_DATA = {
           "name": "노인 여가·교육·사회활동 지원",
           "category": "돌봄",
           "target": "지역 거주 노인(대체로 60세 이상)",
-          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "description": "사회교육, 경로식당 운영, 노인사회활동 등(시청 페이지 표기). 이용 자격과 프로그램은 복지관 확인.",
           "method": "복지관 방문 또는 전화 문의.",
           "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-17",
@@ -24550,6 +24665,121 @@ window.WELFARE_DATA = {
             ],
             "form": [
               "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-080",
+          "name": "사회교육 프로그램",
+          "category": "교육",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "어르신 사회교육 프로그램. 강좌는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-081",
+          "name": "경로식당 운영",
+          "category": "소득·생계",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "경로식당 운영. 이용 대상과 비용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "소득·생계",
+              "의료·건강"
+            ],
+            "form": [
+              "현물",
+              "시설 이용"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-082",
+          "name": "노인사회활동 지원",
+          "category": "지역참여·자원봉사",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "노인사회활동 지원. 참여 방법은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사",
+              "고용·자립"
+            ],
+            "form": [
               "서비스 제공"
             ],
             "intake": [
@@ -24611,7 +24841,7 @@ window.WELFARE_DATA = {
           "name": "노인 여가·교육·사회활동 지원",
           "category": "돌봄",
           "target": "지역 거주 노인(대체로 60세 이상)",
-          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "description": "사회교육, 경로식당 운영, 노인사회활동 등(시청 페이지 표기). 이용 자격과 프로그램은 복지관 확인.",
           "method": "복지관 방문 또는 전화 문의.",
           "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-17",
@@ -24627,6 +24857,121 @@ window.WELFARE_DATA = {
             ],
             "form": [
               "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-083",
+          "name": "사회교육 프로그램",
+          "category": "교육",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "어르신 사회교육 프로그램. 강좌는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-084",
+          "name": "경로식당 운영",
+          "category": "소득·생계",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "경로식당 운영. 이용 대상과 비용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "소득·생계",
+              "의료·건강"
+            ],
+            "form": [
+              "현물",
+              "시설 이용"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-085",
+          "name": "노인사회활동 지원",
+          "category": "지역참여·자원봉사",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "노인사회활동 지원. 참여 방법은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사",
+              "고용·자립"
+            ],
+            "form": [
               "서비스 제공"
             ],
             "intake": [
@@ -24688,7 +25033,7 @@ window.WELFARE_DATA = {
           "name": "노인 여가·교육·사회활동 지원",
           "category": "돌봄",
           "target": "지역 거주 노인(대체로 60세 이상)",
-          "description": "평생교육, 경로식당, 노인사회활동, 상담·돌봄 연계. 이용 자격과 프로그램은 복지관 확인.",
+          "description": "사회교육, 경로식당 운영, 노인사회활동 등(시청 페이지 표기). 이용 자격과 프로그램은 복지관 확인.",
           "method": "복지관 방문 또는 전화 문의.",
           "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-17",
@@ -24704,6 +25049,121 @@ window.WELFARE_DATA = {
             ],
             "form": [
               "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-086",
+          "name": "사회교육 프로그램",
+          "category": "교육",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "어르신 사회교육 프로그램. 강좌는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-087",
+          "name": "경로식당 운영",
+          "category": "소득·생계",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "경로식당 운영. 이용 대상과 비용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "소득·생계",
+              "의료·건강"
+            ],
+            "form": [
+              "현물",
+              "시설 이용"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "평택시청 누리집 「노인복지관·시니어클럽」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-088",
+          "name": "노인사회활동 지원",
+          "category": "지역참여·자원봉사",
+          "target": "지역 거주 노인(대체로 60세 이상)",
+          "description": "노인사회활동 지원. 참여 방법은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "평택시청 누리집 「노인복지관·시니어클럽」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사",
+              "고용·자립"
+            ],
+            "form": [
               "서비스 제공"
             ],
             "intake": [
@@ -25436,13 +25896,13 @@ window.WELFARE_DATA = {
     },
     {
       "id": "ORG-NC26-PTKLAC",
-      "name": "대한법률구조공단 평택지원",
+      "name": "대한법률구조공단 평택출장소",
       "level": "경기도",
       "kind": "법률구조기관",
       "summary": "평택시 법률구조기관. 법률상담, 소송 대리 등 법률구조. 자격·비용은 공단 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 평택시에 살거나 생활권이 평택시인 경우 함께 확인.",
-      "site": "",
+      "site": "https://www.klac.or.kr/",
       "phone": "031-656-9144",
-      "source": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+      "source": "https://www.klac.or.kr/visit/subOfficeList.do",
       "scope": "인근 시",
       "tier": "near",
       "tierCity": "평택시",
@@ -25452,12 +25912,12 @@ window.WELFARE_DATA = {
       "services": [
         {
           "id": "SVC-NC26-019",
-          "name": "무료 법률상담·법률구조",
+          "name": "법률상담",
           "category": "법률·금융",
           "target": "법률 도움이 필요한 저소득층 등(자격 기준 확인)",
-          "description": "법률상담, 소송 대리 등 법률구조. 자격·비용은 공단 확인.",
+          "description": "민사·가사·형사 등 법률상담. 국번없이 132 전화상담도 운영.",
           "method": "국번없이 132 또는 지부 전화.",
-          "operation": "평택시청 누리집 「무료법률상담 신청」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-17",
           "tags": {
             "target": [
@@ -25479,11 +25939,92 @@ window.WELFARE_DATA = {
           },
           "operationType": "상시",
           "localAvailable": "확인 필요",
-          "source": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
           "verification": {
             "status": "사업별 확인 필요",
             "date": "2026-12-17",
-            "method": "평택시청 누리집 「무료법률상담 신청」 대조",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-091",
+          "name": "소송대리",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 저소득층 등(자격 기준 확인)",
+          "description": "자격 요건을 갖춘 시민의 소송 대리. 자격·비용은 공단 확인.",
+          "method": "국번없이 132 또는 지부 전화.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-092",
+          "name": "형사변호",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 저소득층 등(자격 기준 확인)",
+          "description": "형사사건 변호 지원. 대상 요건은 공단 확인.",
+          "method": "국번없이 132 또는 지부 전화.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
             "by": "자료 관리자",
             "next": "2027-03-17"
           },
@@ -25501,14 +26042,14 @@ window.WELFARE_DATA = {
         "email": "",
         "hours": "",
         "note": "대표전화",
-        "source_url": "https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000",
+        "source_url": "https://www.klac.or.kr/visit/subOfficeList.do",
         "verified_on": "2026-12-17"
       },
-      "address": "",
-      "addressSource": "",
-      "addressStatus": "미확인",
-      "addressCheckedOn": "",
-      "addressNote": "평택시청 무료법률상담 페이지에 전화번호만 표기, 주소 미확인"
+      "address": "경기도 평택시 평남로 1052, 5층(동삭동, 근원빌딩)",
+      "addressSource": "https://www.klac.or.kr/visit/subOfficeList.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "대한법률구조공단 누리집 「지부·출장소 안내」 2026-12-17 확인. 관할: 안성·평택(공단 누리집 표기). 1차 수록 때 \"평택지원\"으로 적었던 이름을 공단 표기로 바로잡음"
     },
     {
       "id": "ORG-NC26-SWYM",
@@ -25651,6 +26192,45 @@ window.WELFARE_DATA = {
           },
           "contacts": [],
           "rounds": []
+        },
+        {
+          "id": "SVC-NC27-090",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 노인(사업별 연령·소득 기준)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 기관 확인.",
+          "method": "모집 공고 확인 후 복지관 방문·전화 신청.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
         }
       ],
       "contact": {
@@ -25727,6 +26307,45 @@ window.WELFARE_DATA = {
             "status": "사업별 확인 필요",
             "date": "2026-12-17",
             "method": "수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-089",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 노인(사업별 연령·소득 기준)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 기관 확인. 노인일자리 담당 031-201-8329(시청 페이지 표기).",
+          "method": "모집 공고 확인 후 복지관 방문·전화 신청.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
             "by": "자료 관리자",
             "next": "2027-03-17"
           },
@@ -26067,11 +26686,11 @@ window.WELFARE_DATA = {
         "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp",
         "verified_on": "2026-12-17"
       },
-      "address": "",
-      "addressSource": "",
-      "addressStatus": "미확인",
-      "addressCheckedOn": "",
-      "addressNote": "시청 페이지에 \"송원로63, 3~4층\"으로만 표기, 구 이름 미확인이라 주소는 비워 둠"
+      "address": "경기도 수원시 장안구 송원로 63, 3~4층",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정)의 '송원로63, 3~4층'과 수원시청 이주민 누리집 「이주민 편의지도」(이주민정책과, 2026-09-10 수정)의 '장안구 송죽동' 표기를 합쳐 2026-12-17 확인"
     },
     {
       "id": "ORG-NC26-HSWCSW",
@@ -27095,7 +27714,7 @@ window.WELFARE_DATA = {
       "addressSource": "",
       "addressStatus": "미확인",
       "addressCheckedOn": "",
-      "addressNote": "시청 페이지에 전화번호만 표기, 주소 미확인"
+      "addressNote": "시청 페이지에 전화번호만 표기. 2026-12-17 재확인에서도 공식 누리집의 주소를 찾지 못해 비워 둠"
     },
     {
       "id": "ORG-NC26-HSVOL",
@@ -27173,7 +27792,7 @@ window.WELFARE_DATA = {
       "addressSource": "",
       "addressStatus": "미확인",
       "addressCheckedOn": "",
-      "addressNote": "시청 페이지에 전화번호만 표기, 주소 미확인"
+      "addressNote": "시청 페이지에 전화번호만 표기. 2026-12-17 재확인에서도 공식 누리집의 주소를 찾지 못해 비워 둠"
     },
     {
       "id": "ORG-NC26-HSWSEN",
@@ -28004,6 +28623,3698 @@ window.WELFARE_DATA = {
       "addressStatus": "공식",
       "addressCheckedOn": "2026-12-17",
       "addressNote": "오산시청 누리집 「복지시설현황」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWSKCS",
+      "name": "SK청솔노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "수원시 노인복지관. 평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-257-6811",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-001",
+          "name": "노인 여가·교육·건강·돌봄 지원",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "의료·건강",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-002",
+          "name": "평생교육·취미여가 프로그램",
+          "category": "교육",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육과 취미·여가 프로그램. 강좌와 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-003",
+          "name": "건강생활지원",
+          "category": "의료·건강",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 건강생활 지원 프로그램. 세부 내용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-004",
+          "name": "상담·정보제공",
+          "category": "사례관리",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신과 가족 상담, 복지 정보 제공.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "사례관리",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-005",
+          "name": "사회참여지원",
+          "category": "지역참여·자원봉사",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 사회참여 지원.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-006",
+          "name": "돌봄·요양서비스",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "돌봄 요양서비스. 이용 기준은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-007",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWSKCS",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWSKCS",
+        "dept": "",
+        "phone": "031-257-6811",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 장안구 장안로 174(정자동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWBBSEN",
+      "name": "밤밭노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "수원시 노인복지관. 평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-271-8859",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-008",
+          "name": "노인 여가·교육·건강·돌봄 지원",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "의료·건강",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-009",
+          "name": "평생교육·취미여가 프로그램",
+          "category": "교육",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육과 취미·여가 프로그램. 강좌와 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-010",
+          "name": "건강생활지원",
+          "category": "의료·건강",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 건강생활 지원 프로그램. 세부 내용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-011",
+          "name": "상담·정보제공",
+          "category": "사례관리",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신과 가족 상담, 복지 정보 제공.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "사례관리",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-012",
+          "name": "사회참여지원",
+          "category": "지역참여·자원봉사",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 사회참여 지원.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-013",
+          "name": "돌봄·요양서비스",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "돌봄 요양서비스. 이용 기준은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-014",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWBBSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWBBSEN",
+        "dept": "",
+        "phone": "031-271-8859",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 장안구 상률로 53(율전동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWSHSEN",
+      "name": "서호노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "수원시 노인복지관. 평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-291-0911",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-015",
+          "name": "노인 여가·교육·건강·돌봄 지원",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "의료·건강",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-016",
+          "name": "평생교육·취미여가 프로그램",
+          "category": "교육",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육과 취미·여가 프로그램. 강좌와 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-017",
+          "name": "건강생활지원",
+          "category": "의료·건강",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 건강생활 지원 프로그램. 세부 내용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-018",
+          "name": "상담·정보제공",
+          "category": "사례관리",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신과 가족 상담, 복지 정보 제공.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "사례관리",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-019",
+          "name": "사회참여지원",
+          "category": "지역참여·자원봉사",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 사회참여 지원.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-020",
+          "name": "돌봄·요양서비스",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "돌봄 요양서비스. 이용 기준은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-021",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWSHSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWSHSEN",
+        "dept": "",
+        "phone": "031-291-0911",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 구운로4번길 34(구운동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWBDSEN",
+      "name": "버드내노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "수원시 노인복지관. 평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-898-6544",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-022",
+          "name": "노인 여가·교육·건강·돌봄 지원",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "의료·건강",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-023",
+          "name": "평생교육·취미여가 프로그램",
+          "category": "교육",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육과 취미·여가 프로그램. 강좌와 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-024",
+          "name": "건강생활지원",
+          "category": "의료·건강",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 건강생활 지원 프로그램. 세부 내용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-025",
+          "name": "상담·정보제공",
+          "category": "사례관리",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신과 가족 상담, 복지 정보 제공.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "사례관리",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-026",
+          "name": "사회참여지원",
+          "category": "지역참여·자원봉사",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 사회참여 지원.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-027",
+          "name": "돌봄·요양서비스",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "돌봄 요양서비스. 이용 기준은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-028",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWBDSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWBDSEN",
+        "dept": "",
+        "phone": "031-898-6544",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 권선로564번길 36(세류동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWPDSEN",
+      "name": "팔달노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "수원시 노인복지관. 평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-248-3800",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-029",
+          "name": "노인 여가·교육·건강·돌봄 지원",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "의료·건강",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-030",
+          "name": "평생교육·취미여가 프로그램",
+          "category": "교육",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육과 취미·여가 프로그램. 강좌와 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-031",
+          "name": "건강생활지원",
+          "category": "의료·건강",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 건강생활 지원 프로그램. 세부 내용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-032",
+          "name": "상담·정보제공",
+          "category": "사례관리",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신과 가족 상담, 복지 정보 제공.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "사례관리",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-033",
+          "name": "사회참여지원",
+          "category": "지역참여·자원봉사",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 사회참여 지원.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-034",
+          "name": "돌봄·요양서비스",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "돌봄 요양서비스. 이용 기준은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-035",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWPDSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWPDSEN",
+        "dept": "",
+        "phone": "031-248-3800",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 팔달구 수원천로 343(북수동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWGGSEN",
+      "name": "광교노인복지관",
+      "level": "경기도",
+      "kind": "노인복지관",
+      "summary": "수원시 노인복지관. 평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-8006-7400",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-036",
+          "name": "노인 여가·교육·건강·돌봄 지원",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육·취미여가, 건강생활지원, 상담·정보제공, 사회참여지원, 돌봄 요양서비스.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "교육",
+              "의료·건강",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-037",
+          "name": "평생교육·취미여가 프로그램",
+          "category": "교육",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "평생교육과 취미·여가 프로그램. 강좌와 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-038",
+          "name": "건강생활지원",
+          "category": "의료·건강",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 건강생활 지원 프로그램. 세부 내용은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-039",
+          "name": "상담·정보제공",
+          "category": "사례관리",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신과 가족 상담, 복지 정보 제공.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "사례관리",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-040",
+          "name": "사회참여지원",
+          "category": "지역참여·자원봉사",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "어르신 사회참여 지원.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-041",
+          "name": "돌봄·요양서비스",
+          "category": "돌봄",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "돌봄 요양서비스. 이용 기준은 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-042",
+          "name": "노인일자리 사업 수행",
+          "category": "고용·자립",
+          "target": "수원시 60세 이상 노인(복지관별 기준 확인)",
+          "description": "수원시 노인일자리 수행기관. 참여 유형과 모집 시기는 복지관 확인.",
+          "method": "복지관 방문 또는 전화 문의.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWGGSEN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWGGSEN",
+        "dept": "",
+        "phone": "031-8006-7400",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 영통구 센트럴타운로 22(이의동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「노인복지관 운영」(어르신돌봄과) 2026-12-17 확인. 분관: 영통구 월드컵로150번길 55, 031-8006-7440(시청 페이지 표기)"
+    },
+    {
+      "id": "ORG-NC27-SWSNC",
+      "name": "수원시니어클럽",
+      "level": "경기도",
+      "kind": "시니어클럽",
+      "summary": "수원시 시니어클럽. 노인일자리 수행기관. 노인공익활동사업, 노인역량활용사업, 공동체사업단, 취업지원. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-202-1435",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-043",
+          "name": "노인 일자리 지원",
+          "category": "고용·자립",
+          "target": "노인(사업별 연령·소득 기준)",
+          "description": "노인일자리 수행기관. 노인공익활동사업, 노인역량활용사업, 공동체사업단, 취업지원.",
+          "method": "모집 공고 확인 후 방문·전화 신청.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-044",
+          "name": "노인공익활동사업",
+          "category": "고용·자립",
+          "target": "노인(사업별 연령·소득 기준)",
+          "description": "노인공익활동 일자리. 자격·모집은 시니어클럽 확인.",
+          "method": "모집 공고 확인 후 방문·전화 신청.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-045",
+          "name": "노인역량활용사업",
+          "category": "고용·자립",
+          "target": "노인(사업별 연령·소득 기준)",
+          "description": "경력과 역량을 살리는 노인 일자리.",
+          "method": "모집 공고 확인 후 방문·전화 신청.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-046",
+          "name": "공동체사업단",
+          "category": "고용·자립",
+          "target": "노인(사업별 연령·소득 기준)",
+          "description": "노인 공동체사업단 일자리.",
+          "method": "모집 공고 확인 후 방문·전화 신청.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-047",
+          "name": "노인 취업지원",
+          "category": "고용·자립",
+          "target": "노인(사업별 연령·소득 기준)",
+          "description": "노인 취업 연계 지원.",
+          "method": "모집 공고 확인 후 방문·전화 신청.",
+          "operation": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "고용·자립"
+            ],
+            "form": [
+              "서비스 제공",
+              "정보 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화",
+              "공모"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWSNC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWSNC",
+        "dept": "",
+        "phone": "031-202-1435",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 팔달구 수성로182번길 85(화서동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWDVFC",
+      "name": "수원가정상담소 부설 가정폭력상담소",
+      "level": "경기도",
+      "kind": "가정폭력상담소",
+      "summary": "수원시 가정폭력상담소. 신고접수·상담, 긴급 보호와 의료·보호시설 연계, 법률상담 지원, 예방 홍보. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-243-4600",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-048",
+          "name": "가정폭력 피해 상담·지원",
+          "category": "안전·권리보호",
+          "target": "가정폭력 피해자와 가족",
+          "description": "신고접수·상담, 긴급 보호와 의료·보호시설 연계, 법률상담 지원, 예방 홍보.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모"
+            ],
+            "need": [
+              "안전·권리보호",
+              "법률·금융",
+              "가족지원"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-049",
+          "name": "신고접수·상담",
+          "category": "안전·권리보호",
+          "target": "가정폭력 피해자와 가족",
+          "description": "피해 신고 접수와 상담.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모"
+            ],
+            "need": [
+              "안전·권리보호",
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-050",
+          "name": "긴급 보호·의료·보호시설 연계",
+          "category": "안전·권리보호",
+          "target": "가정폭력 피해자와 가족",
+          "description": "긴급 보호, 의료기관·보호시설 연계.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모"
+            ],
+            "need": [
+              "안전·권리보호",
+              "의료·건강",
+              "주거"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-051",
+          "name": "법률상담 지원",
+          "category": "법률·금융",
+          "target": "가정폭력 피해자와 가족",
+          "description": "피해자 법률상담 지원.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWDVFC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWDVFC",
+        "dept": "",
+        "phone": "031-243-4600",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 팔달구 중부대로 11, 602~603호(영동, 은파빌딩)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWWHL",
+      "name": "수원여성의전화 부설 성·가정폭력 통합상담소",
+      "level": "경기도",
+      "kind": "성·가정폭력상담소",
+      "summary": "수원시 성·가정폭력상담소. 신고접수·상담, 긴급 보호와 의료·보호시설 연계, 법률상담 지원, 예방 홍보. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-232-7795",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-052",
+          "name": "성·가정폭력 피해 상담·지원",
+          "category": "안전·권리보호",
+          "target": "성폭력·가정폭력 피해자와 가족",
+          "description": "신고접수·상담, 긴급 보호와 의료·보호시설 연계, 법률상담 지원, 예방 홍보.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "청소년"
+            ],
+            "need": [
+              "안전·권리보호",
+              "법률·금융",
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-053",
+          "name": "신고접수·상담",
+          "category": "안전·권리보호",
+          "target": "성폭력·가정폭력 피해자와 가족",
+          "description": "피해 신고 접수와 상담.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "청소년"
+            ],
+            "need": [
+              "안전·권리보호",
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-054",
+          "name": "긴급 보호·의료·보호시설 연계",
+          "category": "안전·권리보호",
+          "target": "성폭력·가정폭력 피해자와 가족",
+          "description": "긴급 보호, 의료기관·보호시설 연계.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "청소년"
+            ],
+            "need": [
+              "안전·권리보호",
+              "의료·건강",
+              "주거"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-055",
+          "name": "법률상담 지원",
+          "category": "법률·금융",
+          "target": "성폭력·가정폭력 피해자와 가족",
+          "description": "피해자 법률상담 지원.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모",
+              "청소년"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWWHL",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWWHL",
+        "dept": "",
+        "phone": "031-232-7795",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 팔달구 중부대로 20, 7층(구천동, 녹산빌딩)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWYSV",
+      "name": "수원청소년성인권센터 부설 상담소",
+      "level": "경기도",
+      "kind": "성폭력상담소",
+      "summary": "수원시 성폭력상담소. 신고접수·상담, 긴급 보호와 의료·보호시설 연계, 법률상담 지원, 예방 홍보. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-251-1517",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-056",
+          "name": "청소년 성폭력 피해 상담·지원",
+          "category": "안전·권리보호",
+          "target": "성폭력 피해 청소년과 가족",
+          "description": "신고접수·상담, 긴급 보호와 의료·보호시설 연계, 법률상담 지원, 예방 홍보.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "청소년",
+              "위기가구"
+            ],
+            "need": [
+              "안전·권리보호",
+              "법률·금융",
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-057",
+          "name": "신고접수·상담",
+          "category": "안전·권리보호",
+          "target": "성폭력 피해 청소년과 가족",
+          "description": "피해 신고 접수와 상담.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "청소년",
+              "위기가구"
+            ],
+            "need": [
+              "안전·권리보호",
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-058",
+          "name": "긴급 보호·의료·보호시설 연계",
+          "category": "안전·권리보호",
+          "target": "성폭력 피해 청소년과 가족",
+          "description": "긴급 보호, 의료기관·보호시설 연계.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "청소년",
+              "위기가구"
+            ],
+            "need": [
+              "안전·권리보호",
+              "의료·건강",
+              "주거"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-059",
+          "name": "법률상담 지원",
+          "category": "법률·금융",
+          "target": "성폭력 피해 청소년과 가족",
+          "description": "피해자 법률상담 지원.",
+          "method": "상담소 전화 또는 여성긴급전화 1366. 긴급 시 112.",
+          "operation": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "청소년",
+              "위기가구"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWYSV",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWYSV",
+        "dept": "",
+        "phone": "031-251-1517",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 장안구 경수대로 862, 창경빌딩 501호",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정) 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWDISC",
+      "name": "수원시장애인종합복지관",
+      "level": "경기도",
+      "kind": "장애인복지관",
+      "summary": "수원시 장애인복지관. 장애인 종합 재활서비스. 대기·이용 기준은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "https://www.suwonrehab.or.kr/",
+      "phone": "031-207-1501",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-060",
+          "name": "장애인 종합 재활 서비스",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "장애인 종합 재활서비스. 대기·이용 기준은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "고용·자립",
+              "사례관리",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-061",
+          "name": "부설 장애인 주간이용",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "복지관 부설 주간이용 서비스(031-548-5653, 시청 페이지 표기). 정원·대기는 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "가족지원"
+            ],
+            "form": [
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-062",
+          "name": "부설 장애인 단기보호",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "복지관 부설 단기보호. 이용 기준은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "가족지원"
+            ],
+            "form": [
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWDISC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWDISC",
+        "dept": "",
+        "phone": "031-207-1501",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 영통구 창룡대로 255(이의동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「장애인복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWHMSD",
+      "name": "호매실장애인종합복지관",
+      "level": "경기도",
+      "kind": "장애인복지관",
+      "summary": "수원시 장애인복지관. 장애인 종합 재활서비스. 대기·이용 기준은 복지관 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "http://www.hmsrehab.or.kr/",
+      "phone": "031-893-2100",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-063",
+          "name": "장애인 종합 재활 서비스",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "장애인 종합 재활서비스. 대기·이용 기준은 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "고용·자립",
+              "사례관리",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-064",
+          "name": "부설 장애인 주간이용",
+          "category": "돌봄",
+          "target": "등록 장애인과 가족",
+          "description": "복지관 부설 주간이용 서비스(031-893-2180, 시청 페이지 표기). 정원·대기는 복지관 확인.",
+          "method": "복지관 전화 상담 후 초기면접.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "가족·한부모"
+            ],
+            "need": [
+              "돌봄",
+              "가족지원"
+            ],
+            "form": [
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWHMSD",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWHMSD",
+        "dept": "",
+        "phone": "031-893-2100",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 호매실로 211(호매실동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「장애인복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWBLIND",
+      "name": "수원시 시각장애인 등 생활지원센터",
+      "level": "경기도",
+      "kind": "시각장애인 생활지원센터",
+      "summary": "수원시 시각장애인 생활지원센터. 시각장애인 등 생활 지원. 이용 자격과 예약 방법은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-251-7807",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-065",
+          "name": "시각장애인 등 생활 지원",
+          "category": "돌봄",
+          "target": "시각장애인 등",
+          "description": "시각장애인 등 생활 지원. 이용 자격과 예약 방법은 센터 확인.",
+          "method": "센터 전화 문의.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "돌봄",
+              "안전·권리보호"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWBLIND",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWBLIND",
+        "dept": "",
+        "phone": "031-251-7807",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 호매실로 211(호매실동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「장애인복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWSIGN",
+      "name": "수원시수어통역센터",
+      "level": "경기도",
+      "kind": "수어통역센터",
+      "summary": "수원시 수어통역센터. 수어통역과 상담. 통역 예약 방법은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-254-0037",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-066",
+          "name": "수어통역·상담",
+          "category": "안전·권리보호",
+          "target": "청각·언어장애인",
+          "description": "수어통역과 상담. 통역 예약 방법은 센터 확인.",
+          "method": "센터 전화·문자·영상통화 문의.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "안전·권리보호",
+              "의료·건강"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWSIGN",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWSIGN",
+        "dept": "",
+        "phone": "031-254-0037",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 호매실로 211(호매실동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「장애인복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWOMOK",
+      "name": "수원시오목천동장애인주간이용시설",
+      "level": "경기도",
+      "kind": "장애인주간이용시설",
+      "summary": "수원시 장애인주간이용시설. 낮 시간 장애인 주간이용 서비스. 정원·대기는 시설 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "https://swomok.or.kr/",
+      "phone": "031-296-6255",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-067",
+          "name": "장애인 주간이용",
+          "category": "돌봄",
+          "target": "18세 이하 장애아동·청소년(시청 페이지 표기)",
+          "description": "낮 시간 장애인 주간이용 서비스. 정원·대기는 시설 확인.",
+          "method": "시설 전화 상담.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인",
+              "아동",
+              "청소년"
+            ],
+            "need": [
+              "돌봄",
+              "가족지원"
+            ],
+            "form": [
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWOMOK",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWOMOK",
+        "dept": "",
+        "phone": "031-296-6255",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 서수원로 124",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「장애인복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWABLE",
+      "name": "에이블장애인직업적응훈련센터",
+      "level": "경기도",
+      "kind": "장애인직업적응훈련센터",
+      "summary": "수원시 장애인직업적응훈련센터. 장애인 직업적응훈련. 모집·자격은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "http://www.able2017.co.kr/",
+      "phone": "031-248-7765",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-068",
+          "name": "장애인 직업적응훈련",
+          "category": "고용·자립",
+          "target": "취업을 준비하는 장애인",
+          "description": "장애인 직업적응훈련. 모집·자격은 센터 확인.",
+          "method": "센터 전화 상담.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "고용·자립"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWABLE",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWABLE",
+        "dept": "",
+        "phone": "031-248-7765",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 팔달구 팔달로 139, 2층(화서동)",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「장애인복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWSODAM",
+      "name": "장애인직업적응훈련센터 소담",
+      "level": "경기도",
+      "kind": "장애인직업적응훈련센터",
+      "summary": "수원시 장애인직업적응훈련센터. 장애인 직업적응훈련. 모집·자격은 센터 확인. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "",
+      "phone": "031-296-0930",
+      "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-069",
+          "name": "장애인 직업적응훈련",
+          "category": "고용·자립",
+          "target": "취업을 준비하는 장애인",
+          "description": "장애인 직업적응훈련. 모집·자격은 센터 확인.",
+          "method": "센터 전화 상담.",
+          "operation": "수원시청 누리집 「장애인복지시설」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "고용·자립"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "수원시청 누리집 「장애인복지시설」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWSODAM",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWSODAM",
+        "dept": "",
+        "phone": "031-296-0930",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 권선구 오목천로152번길 40, 615호",
+      "addressSource": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "수원시청 누리집 「장애인복지시설」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-SWKLAC",
+      "name": "대한법률구조공단 수원지부",
+      "level": "경기도",
+      "kind": "법률구조기관",
+      "summary": "수원시 법률구조기관. 법률상담, 소송대리, 형사변호 등 법률구조. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "https://www.klac.or.kr/",
+      "phone": "031-213-0773",
+      "source": "https://www.klac.or.kr/visit/subOfficeList.do",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-070",
+          "name": "법률상담",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 시민(소송 지원은 자격 기준 확인)",
+          "description": "민사·가사·형사 등 법률상담. 국번없이 132 전화상담도 운영.",
+          "method": "국번없이 132 또는 사무소 전화·방문.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-071",
+          "name": "소송대리",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 시민(소송 지원은 자격 기준 확인)",
+          "description": "자격 요건을 갖춘 시민의 소송 대리. 자격·비용은 공단 확인.",
+          "method": "국번없이 132 또는 사무소 전화·방문.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-072",
+          "name": "형사변호",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 시민(소송 지원은 자격 기준 확인)",
+          "description": "형사사건 변호 지원. 대상 요건은 공단 확인.",
+          "method": "국번없이 132 또는 사무소 전화·방문.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWKLAC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWKLAC",
+        "dept": "",
+        "phone": "031-213-0773",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.klac.or.kr/visit/subOfficeList.do",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 영통구 월드컵로150번길 4, 3층(원천동, 행복프라자)",
+      "addressSource": "https://www.klac.or.kr/visit/subOfficeList.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "대한법률구조공단 누리집 「지부·출장소 안내」 2026-12-17 확인. 관할: 수원·오산·용인·화성(공단 누리집 표기)"
+    },
+    {
+      "id": "ORG-NC27-SWRHB",
+      "name": "대한법률구조공단 수원개인회생·파산종합지원센터",
+      "level": "경기도",
+      "kind": "법률구조기관",
+      "summary": "수원시 법률구조기관. 개인회생·파산 법률구조 전담 센터. 오산 거주자는 오산의 같은 종류 기관을 먼저 확인하고, 수원시에 살거나 생활권이 수원시인 경우 함께 확인.",
+      "site": "https://www.klac.or.kr/",
+      "phone": "031-8019-7577",
+      "source": "https://www.klac.or.kr/visit/subOfficeList.do",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "수원시",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
+      "services": [
+        {
+          "id": "SVC-NC27-073",
+          "name": "개인회생·파산 법률구조",
+          "category": "법률·금융",
+          "target": "빚 문제로 개인회생·파산이 필요한 시민(자격 기준 확인)",
+          "description": "개인회생·파산 법률구조 전담 센터.",
+          "method": "국번없이 132 또는 센터 전화.",
+          "operation": "대한법률구조공단 누리집 「지부·출장소 안내」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년"
+            ],
+            "need": [
+              "법률·금융",
+              "소득·생계"
+            ],
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/visit/subOfficeList.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「지부·출장소 안내」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-SWRHB",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-SWRHB",
+        "dept": "",
+        "phone": "031-8019-7577",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.klac.or.kr/visit/subOfficeList.do",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 수원시 영통구 월드컵로150번길 4, 3층(원천동, 행복프라자)",
+      "addressSource": "https://www.klac.or.kr/visit/subOfficeList.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "대한법률구조공단 누리집 「지부·출장소 안내」 2026-12-17 확인"
+    },
+    {
+      "id": "ORG-NC27-OSKLAC",
+      "name": "대한법률구조공단 오산지소",
+      "level": "오산시",
+      "kind": "법률구조기관",
+      "summary": "오산시 법률구조기관. 법률상담, 소송대리, 형사변호 등 법률구조.",
+      "site": "https://www.klac.or.kr/",
+      "phone": "031-8077-4790",
+      "source": "https://www.klac.or.kr/visit/subOfficeList.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-17",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-NC27-074",
+          "name": "법률상담",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 시민(소송 지원은 자격 기준 확인)",
+          "description": "민사·가사·형사 등 법률상담. 국번없이 132 전화상담도 운영.",
+          "method": "국번없이 132 또는 사무소 전화·방문.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-075",
+          "name": "소송대리",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 시민(소송 지원은 자격 기준 확인)",
+          "description": "자격 요건을 갖춘 시민의 소송 대리. 자격·비용은 공단 확인.",
+          "method": "국번없이 132 또는 사무소 전화·방문.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-NC27-076",
+          "name": "형사변호",
+          "category": "법률·금융",
+          "target": "법률 도움이 필요한 시민(소송 지원은 자격 기준 확인)",
+          "description": "형사사건 변호 지원. 대상 요건은 공단 확인.",
+          "method": "국번없이 132 또는 사무소 전화·방문.",
+          "operation": "대한법률구조공단 누리집 「법률구조 개요」 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-17",
+          "tags": {
+            "target": [
+              "위기가구",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.klac.or.kr/legalstruct/summary.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-17",
+            "method": "대한법률구조공단 누리집 「법률구조 개요」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-17"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-NC27-OSKLAC",
+        "owner_type": "organization",
+        "owner_id": "ORG-NC27-OSKLAC",
+        "dept": "",
+        "phone": "031-8077-4790",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.klac.or.kr/visit/subOfficeList.do",
+        "verified_on": "2026-12-17"
+      },
+      "address": "경기도 오산시 궐리사로 59, 2층(궐동, 벧엘빌딩)",
+      "addressSource": "https://www.klac.or.kr/visit/subOfficeList.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-17",
+      "addressNote": "대한법률구조공단 누리집 「지부·출장소 안내」 2026-12-17 확인. 관할: 오산·화성(공단 누리집 표기)"
     }
   ]
 };
