@@ -485,7 +485,7 @@ ORG-NC26-PTDBW,SVC-NC26-015,경기도,동방재활근로복지관,장애인 직�
 ORG-NC26-PTSV,SVC-NC26-016,경기도,평택성폭력상담소,성폭력 피해 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000
 ORG-NC26-PTDV,SVC-NC26-017,경기도,평택가정상담센터,가정폭력 피해 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000
 ORG-NC26-PTLAW,SVC-NC26-018,경기도,평택시 마을변호사 무료법률상담,마을변호사 무료법률상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000
-ORG-NC26-PTKLAC,SVC-NC26-019,경기도,대한법률구조공단 평택지원,무료 법률상담·법률구조,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000
+ORG-NC26-PTKLAC,SVC-NC26-019,경기도,대한법률구조공단 평택출장소,법률상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
 ORG-NC26-SWYM,SVC-NC26-020,경기도,연무사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
 ORG-NC26-SWUM,SVC-NC26-021,경기도,우만종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
 ORG-NC26-SWYT,SVC-NC26-022,경기도,영통종합사회복지관,지역 종합사회복지 서비스·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp
@@ -518,3 +518,95 @@ ORG-NC26-OSBLIND,SVC-NC26-048,오산시,오산시 시각장애인 등 생활지�
 ORG-NC26-OSWIAN,SVC-NC26-049,오산시,위안장애인보호작업장,장애인 직업재활·근로,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
 ORG-NC26-OSGJ,SVC-NC26-050,오산시,공존보호작업장,장애인 직업재활·근로,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
 ORG-NC26-OSSS,SVC-NC26-051,오산시,성심보호작업장,장애인 직업재활·근로,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000
+ORG-NC27-SWSKCS,SVC-NC27-001,경기도,SK청솔노인복지관,노인 여가·교육·건강·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSKCS,SVC-NC27-002,경기도,SK청솔노인복지관,평생교육·취미여가 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSKCS,SVC-NC27-003,경기도,SK청솔노인복지관,건강생활지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSKCS,SVC-NC27-004,경기도,SK청솔노인복지관,상담·정보제공,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSKCS,SVC-NC27-005,경기도,SK청솔노인복지관,사회참여지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSKCS,SVC-NC27-006,경기도,SK청솔노인복지관,돌봄·요양서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSKCS,SVC-NC27-007,경기도,SK청솔노인복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWBBSEN,SVC-NC27-008,경기도,밤밭노인복지관,노인 여가·교육·건강·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBBSEN,SVC-NC27-009,경기도,밤밭노인복지관,평생교육·취미여가 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBBSEN,SVC-NC27-010,경기도,밤밭노인복지관,건강생활지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBBSEN,SVC-NC27-011,경기도,밤밭노인복지관,상담·정보제공,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBBSEN,SVC-NC27-012,경기도,밤밭노인복지관,사회참여지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBBSEN,SVC-NC27-013,경기도,밤밭노인복지관,돌봄·요양서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBBSEN,SVC-NC27-014,경기도,밤밭노인복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWSHSEN,SVC-NC27-015,경기도,서호노인복지관,노인 여가·교육·건강·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSHSEN,SVC-NC27-016,경기도,서호노인복지관,평생교육·취미여가 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSHSEN,SVC-NC27-017,경기도,서호노인복지관,건강생활지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSHSEN,SVC-NC27-018,경기도,서호노인복지관,상담·정보제공,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSHSEN,SVC-NC27-019,경기도,서호노인복지관,사회참여지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSHSEN,SVC-NC27-020,경기도,서호노인복지관,돌봄·요양서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWSHSEN,SVC-NC27-021,경기도,서호노인복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWBDSEN,SVC-NC27-022,경기도,버드내노인복지관,노인 여가·교육·건강·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBDSEN,SVC-NC27-023,경기도,버드내노인복지관,평생교육·취미여가 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBDSEN,SVC-NC27-024,경기도,버드내노인복지관,건강생활지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBDSEN,SVC-NC27-025,경기도,버드내노인복지관,상담·정보제공,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBDSEN,SVC-NC27-026,경기도,버드내노인복지관,사회참여지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBDSEN,SVC-NC27-027,경기도,버드내노인복지관,돌봄·요양서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWBDSEN,SVC-NC27-028,경기도,버드내노인복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWPDSEN,SVC-NC27-029,경기도,팔달노인복지관,노인 여가·교육·건강·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWPDSEN,SVC-NC27-030,경기도,팔달노인복지관,평생교육·취미여가 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWPDSEN,SVC-NC27-031,경기도,팔달노인복지관,건강생활지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWPDSEN,SVC-NC27-032,경기도,팔달노인복지관,상담·정보제공,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWPDSEN,SVC-NC27-033,경기도,팔달노인복지관,사회참여지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWPDSEN,SVC-NC27-034,경기도,팔달노인복지관,돌봄·요양서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWPDSEN,SVC-NC27-035,경기도,팔달노인복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWGGSEN,SVC-NC27-036,경기도,광교노인복지관,노인 여가·교육·건강·돌봄 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWGGSEN,SVC-NC27-037,경기도,광교노인복지관,평생교육·취미여가 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWGGSEN,SVC-NC27-038,경기도,광교노인복지관,건강생활지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWGGSEN,SVC-NC27-039,경기도,광교노인복지관,상담·정보제공,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWGGSEN,SVC-NC27-040,경기도,광교노인복지관,사회참여지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWGGSEN,SVC-NC27-041,경기도,광교노인복지관,돌봄·요양서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp
+ORG-NC27-SWGGSEN,SVC-NC27-042,경기도,광교노인복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWSNC,SVC-NC27-043,경기도,수원시니어클럽,노인 일자리 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWSNC,SVC-NC27-044,경기도,수원시니어클럽,노인공익활동사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWSNC,SVC-NC27-045,경기도,수원시니어클럽,노인역량활용사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWSNC,SVC-NC27-046,경기도,수원시니어클럽,공동체사업단,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWSNC,SVC-NC27-047,경기도,수원시니어클럽,노인 취업지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC27-SWDVFC,SVC-NC27-048,경기도,수원가정상담소 부설 가정폭력상담소,가정폭력 피해 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWDVFC,SVC-NC27-049,경기도,수원가정상담소 부설 가정폭력상담소,신고접수·상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWDVFC,SVC-NC27-050,경기도,수원가정상담소 부설 가정폭력상담소,긴급 보호·의료·보호시설 연계,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWDVFC,SVC-NC27-051,경기도,수원가정상담소 부설 가정폭력상담소,법률상담 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWWHL,SVC-NC27-052,경기도,수원여성의전화 부설 성·가정폭력 통합상담소,성·가정폭력 피해 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWWHL,SVC-NC27-053,경기도,수원여성의전화 부설 성·가정폭력 통합상담소,신고접수·상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWWHL,SVC-NC27-054,경기도,수원여성의전화 부설 성·가정폭력 통합상담소,긴급 보호·의료·보호시설 연계,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWWHL,SVC-NC27-055,경기도,수원여성의전화 부설 성·가정폭력 통합상담소,법률상담 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWYSV,SVC-NC27-056,경기도,수원청소년성인권센터 부설 상담소,청소년 성폭력 피해 상담·지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWYSV,SVC-NC27-057,경기도,수원청소년성인권센터 부설 상담소,신고접수·상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWYSV,SVC-NC27-058,경기도,수원청소년성인권센터 부설 상담소,긴급 보호·의료·보호시설 연계,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWYSV,SVC-NC27-059,경기도,수원청소년성인권센터 부설 상담소,법률상담 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp
+ORG-NC27-SWDISC,SVC-NC27-060,경기도,수원시장애인종합복지관,장애인 종합 재활 서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWDISC,SVC-NC27-061,경기도,수원시장애인종합복지관,부설 장애인 주간이용,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWDISC,SVC-NC27-062,경기도,수원시장애인종합복지관,부설 장애인 단기보호,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWHMSD,SVC-NC27-063,경기도,호매실장애인종합복지관,장애인 종합 재활 서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWHMSD,SVC-NC27-064,경기도,호매실장애인종합복지관,부설 장애인 주간이용,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWBLIND,SVC-NC27-065,경기도,수원시 시각장애인 등 생활지원센터,시각장애인 등 생활 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWSIGN,SVC-NC27-066,경기도,수원시수어통역센터,수어통역·상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWOMOK,SVC-NC27-067,경기도,수원시오목천동장애인주간이용시설,장애인 주간이용,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWABLE,SVC-NC27-068,경기도,에이블장애인직업적응훈련센터,장애인 직업적응훈련,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWSODAM,SVC-NC27-069,경기도,장애인직업적응훈련센터 소담,장애인 직업적응훈련,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp
+ORG-NC27-SWKLAC,SVC-NC27-070,경기도,대한법률구조공단 수원지부,법률상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
+ORG-NC27-SWKLAC,SVC-NC27-071,경기도,대한법률구조공단 수원지부,소송대리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
+ORG-NC27-SWKLAC,SVC-NC27-072,경기도,대한법률구조공단 수원지부,형사변호,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
+ORG-NC27-SWRHB,SVC-NC27-073,경기도,대한법률구조공단 수원개인회생·파산종합지원센터,개인회생·파산 법률구조,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/visit/subOfficeList.do
+ORG-NC27-OSKLAC,SVC-NC27-074,오산시,대한법률구조공단 오산지소,법률상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
+ORG-NC27-OSKLAC,SVC-NC27-075,오산시,대한법률구조공단 오산지소,소송대리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
+ORG-NC27-OSKLAC,SVC-NC27-076,오산시,대한법률구조공단 오산지소,형사변호,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
+ORG-NC26-PTSSEN,SVC-NC27-077,경기도,평택남부노인복지관,사회교육 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTSSEN,SVC-NC27-078,경기도,평택남부노인복지관,경로식당 운영,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTSSEN,SVC-NC27-079,경기도,평택남부노인복지관,노인사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTNSEN,SVC-NC27-080,경기도,평택북부노인복지관,사회교육 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTNSEN,SVC-NC27-081,경기도,평택북부노인복지관,경로식당 운영,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTNSEN,SVC-NC27-082,경기도,평택북부노인복지관,노인사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTWSEN,SVC-NC27-083,경기도,평택서부노인복지관,사회교육 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTWSEN,SVC-NC27-084,경기도,평택서부노인복지관,경로식당 운영,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTWSEN,SVC-NC27-085,경기도,평택서부노인복지관,노인사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTPSEN,SVC-NC27-086,경기도,평택팽성노인복지관,사회교육 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTPSEN,SVC-NC27-087,경기도,평택팽성노인복지관,경로식당 운영,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-PTPSEN,SVC-NC27-088,경기도,평택팽성노인복지관,노인사회활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000
+ORG-NC26-SWYT,SVC-NC27-089,경기도,영통종합사회복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC26-SWUM,SVC-NC27-090,경기도,우만종합사회복지관,노인일자리 사업 수행,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp
+ORG-NC26-PTKLAC,SVC-NC27-091,경기도,대한법률구조공단 평택출장소,소송대리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do
+ORG-NC26-PTKLAC,SVC-NC27-092,경기도,대한법률구조공단 평택출장소,형사변호,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.klac.or.kr/legalstruct/summary.do

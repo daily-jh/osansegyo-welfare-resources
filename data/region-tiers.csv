@@ -56,7 +56,7 @@ ORG-NC26-PTDBW,인근 시,평택시,평택시청 누리집 「장애인지원시
 ORG-NC26-PTSV,인근 시,평택시,평택시청 누리집 「여성복지시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2026-12-17
 ORG-NC26-PTDV,인근 시,평택시,평택시청 누리집 「여성복지시설」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000,2026-12-17
 ORG-NC26-PTLAW,인근 시,평택시,평택시청 누리집 「무료법률상담 신청」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2026-12-17
-ORG-NC26-PTKLAC,인근 시,평택시,평택시청 누리집 「무료법률상담 신청」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000,2026-12-17
+ORG-NC26-PTKLAC,인근 시,평택시,대한법률구조공단 누리집 「지부·출장소 안내」에 평택시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.klac.or.kr/visit/subOfficeList.do,2026-12-17
 ORG-NC26-SWYM,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
 ORG-NC26-SWUM,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
 ORG-NC26-SWYT,인근 시,수원시,수원시청 누리집 「종합사회복지관 현황」(2026-03-06 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp,2026-12-17
@@ -83,3 +83,22 @@ ORG-NC26-HSDSEN,인근 시,화성시,화성시청 누리집 「복지관련 연�
 ORG-NC26-HSSSEN,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
 ORG-NC26-HSJJH,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
 ORG-NC26-HSFCOU,인근 시,화성시,화성시청 누리집 「복지관련 연락처」에 화성시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp,2026-12-17
+ORG-NC27-SWSKCS,인근 시,수원시,수원시청 누리집 「노인복지관 운영」(어르신돌봄과)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp,2026-12-17
+ORG-NC27-SWBBSEN,인근 시,수원시,수원시청 누리집 「노인복지관 운영」(어르신돌봄과)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp,2026-12-17
+ORG-NC27-SWSHSEN,인근 시,수원시,수원시청 누리집 「노인복지관 운영」(어르신돌봄과)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp,2026-12-17
+ORG-NC27-SWBDSEN,인근 시,수원시,수원시청 누리집 「노인복지관 운영」(어르신돌봄과)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp,2026-12-17
+ORG-NC27-SWPDSEN,인근 시,수원시,수원시청 누리집 「노인복지관 운영」(어르신돌봄과)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp,2026-12-17
+ORG-NC27-SWGGSEN,인근 시,수원시,수원시청 누리집 「노인복지관 운영」(어르신돌봄과)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp,2026-12-17
+ORG-NC27-SWSNC,인근 시,수원시,"수원시청 누리집 「노인일자리 및 사회활동 지원」(노인복지과, 2026-02-25 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시",https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp,2026-12-17
+ORG-NC27-SWDVFC,인근 시,수원시,"수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시",https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp,2026-12-17
+ORG-NC27-SWWHL,인근 시,수원시,"수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시",https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp,2026-12-17
+ORG-NC27-SWYSV,인근 시,수원시,"수원시청 누리집 「성·가정폭력상담소」(여성정책과, 2026-02-23 수정)에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시",https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp,2026-12-17
+ORG-NC27-SWDISC,인근 시,수원시,수원시청 누리집 「장애인복지시설」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp,2026-12-17
+ORG-NC27-SWHMSD,인근 시,수원시,수원시청 누리집 「장애인복지시설」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp,2026-12-17
+ORG-NC27-SWBLIND,인근 시,수원시,수원시청 누리집 「장애인복지시설」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp,2026-12-17
+ORG-NC27-SWSIGN,인근 시,수원시,수원시청 누리집 「장애인복지시설」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp,2026-12-17
+ORG-NC27-SWOMOK,인근 시,수원시,수원시청 누리집 「장애인복지시설」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp,2026-12-17
+ORG-NC27-SWABLE,인근 시,수원시,수원시청 누리집 「장애인복지시설」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp,2026-12-17
+ORG-NC27-SWSODAM,인근 시,수원시,수원시청 누리집 「장애인복지시설」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp,2026-12-17
+ORG-NC27-SWKLAC,인근 시,수원시,대한법률구조공단 누리집 「지부·출장소 안내」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.klac.or.kr/visit/subOfficeList.do,2026-12-17
+ORG-NC27-SWRHB,인근 시,수원시,대한법률구조공단 누리집 「지부·출장소 안내」에 수원시 소재로 수록된 기관. 소재 도시 기준 인근 시,https://www.klac.or.kr/visit/subOfficeList.do,2026-12-17
