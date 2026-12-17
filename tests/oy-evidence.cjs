@@ -7,8 +7,14 @@ const D=require(path.join(dir,'oy-deep-interpretation-v1.js'));
 const C=require(path.join(dir,'criteria.js'));
 const G=require('./fixtures/xmod1200-gen.cjs');
 
-assert.strictEqual(EV.SOURCES.length,50,'50 new sources');
-assert.strictEqual(new Set(EV.SOURCES.map(s=>s.id)).size,50,'ids unique');
+assert.strictEqual(EV.SOURCES.length,87,'50 sources of 2026-10-29 + 37 Korean sources of 2026-12-17');
+assert.strictEqual(new Set(EV.SOURCES.map(s=>s.id)).size,87,'ids unique');
+// 2026-12-17: Korean papers and official guidance from 2020 on, each with a link and a short label.
+const KR=EV.SOURCES.filter(s=>s.kr);
+assert.strictEqual(KR.length,37,'37 Korean sources');
+KR.forEach(s=>{assert.ok(/^K\d\d$/.test(s.id),s.id+' id');assert.ok(s.year>=2020,s.id+' year');assert.ok(/^https:\/\//.test(s.url),s.id+' link');assert.ok(s.short,s.id+' short label')});
+EV.DOMAIN.forEach(d=>assert.ok(d.ev.some(id=>/^K/.test(id)),'domain uses Korean evidence: '+d.name));
+['monitor','brief','general','intensive','crisis'].forEach(k=>assert.ok(EV.LEVEL[k].ev.some(id=>/^K/.test(id)),'level uses Korean evidence: '+k));
 EV.SOURCES.forEach(s=>{assert.ok(EV.KINDS[s.kind],s.id+' kind');assert.ok(EV.FIELDS[s.field],s.id+' field');assert.ok(s.ref&&s.use,s.id+' text');assert.ok(!s.url||/^https:\/\//.test(s.url),s.id+' url')});
 const cited=[...EV.DOMAIN.flatMap(d=>d.ev),...EV.RULES.flatMap(r=>r.ev),...EV.CHECKS.flatMap(c=>c.ev),...Object.keys(EV.LEVEL).filter(k=>k!=='note').flatMap(k=>EV.LEVEL[k].ev)];
 cited.forEach(id=>assert.ok(EV.byId[id],'cited id exists: '+id));
@@ -26,6 +32,12 @@ assert.deepStrictEqual(r.evidence.checks.map(c=>c.id),['housing-tonight','bullyi
 assert.ok(D.html(r).includes('odi-s-evidence')&&D.html(r).includes('references.html'),'evidence section in html');
 assert.ok(D.text(r).includes('[왜 이렇게 돕나요 · 근거]'),'evidence in text export');
 assert.ok(D.sectionText(r,'evidence').includes('함께 확인할 것'),'section text for ask panel');
+// new non-scoring checks fire on their answer combinations
+const combo=Array(25).fill(0);combo[6]=1;combo[2]=2;combo[4]=2;combo[15]=2;combo[16]=2;combo[12]=2;combo[17]=2;combo[9]=2;combo[5]=2;combo[22]=2;combo[24]=1;combo[23]=2;combo[8]=2;combo[10]=2;
+const got=EV.checks(combo).map(c=>c.id);
+['selfharm-thoughts','online-move','bully-home-adult','peer-overlap','substance-mood','reach-out','carer-health','emotional-neglect','learning-profile','dropout-early','digital-family'].forEach(id=>assert.ok(got.includes(id),'check fires: '+id));
+assert.ok(!got.includes('bullying-ask'),'bullying-ask stays off when the self-harm item is reported');
+EV.CHECKS.forEach(c=>{assert.ok(!/\d+번|\d점/.test(c.text),'check text has no item number or score: '+c.id);assert.ok(c.ev.length&&c.ev.every(id=>EV.byId[id]),'check cites known ids: '+c.id)});
 const none=D.build({answers:Array(25).fill(0),explicit:[],followups:{}});
 assert.deepStrictEqual(none.evidence.domains,[],'no domain lines without difficulties');
 
