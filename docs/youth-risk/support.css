@@ -46,3 +46,5 @@ body.map-page{font-family:var(--map-font);font-size:17px;line-height:1.7;color:v
 .card-more-part h5{margin:0 0 6px;font-size:13px;color:#33475c}
 .card-more-part p{font-size:13px;margin:4px 0;line-height:1.6}
 .more-links a{color:#35669e;font-weight:650}
+/* 2026-12-17: 흐름 안에서는 지도 인쇄·PNG 버튼을 위쪽 결과 내보내기 줄로 모았다. */
+.oy-embedded-support #saveMap,.oy-embedded-support #printMap{display:none!important}
