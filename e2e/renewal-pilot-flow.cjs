@@ -1,0 +1,70 @@
+'use strict';
+/* 리뉴얼 시범(renewal.html, 6화면)을 가상 응답으로 끝까지 눌러 보는 시험과 확인용 화면 캡처.
+   실제 학생 자료 없음. 화면은 artifacts/renewal-pilot/ 에 남는다(CI 화면 묶음에 포함).
+   - 응답(iframe) → 한눈에 보기에서 두 질문과 연결 첫걸음, 세 묶음이 보이는지
+   - 분석 읽기에 기존 척도 해석지와 판정 근거 6칸이 붙는지
+   - 함께 정리하기의 영역 선택, 연결하기의 상태 기록, 기록하기의 의뢰 요약에 사례 코드가 들어가는지
+   - 지금 사이트(index.html)는 건드리지 않았는지(시범 문구가 없음) */
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright');
+const base=process.env.TEST_BASE||'http://127.0.0.1:8765/youth-risk/';
+const out=path.join(process.cwd(),'artifacts','renewal-pilot');fs.mkdirSync(out,{recursive:true});
+const CASES={
+ safety:{answers:[3,0,2,3,1,2,3,0,2,3,1,0,2,3,2,1,0,3,2,1,2,3,2,1,0],note:'가상 서술: 담임교사 관찰로 최근 한 달 동안 지각이 잦고 수업 중 엎드려 있는 일이 많다. 학생은 동생을 돌보느라 숙제를 못 한다고 말했다.'},
+ calm:{answers:[0,0,1,0,0,1,0,0,0,1,0,0,'unknown',0,0,0,1,0,0,0,0,0,0,0,0],note:''}
+};
+async function run(browser,name,width){
+ const c=CASES[name],tag=name+'-'+width;
+ const page=await browser.newPage({viewport:{width,height:width<500?844:900}}),errors=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.dismiss());
+ await page.route('**/usage-config.js*',r=>r.fulfill({contentType:'text/javascript',body:''}));
+ await page.route('https://osan-youth-usage.daily-89.workers.dev/**',r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{}'}));
+ await page.goto(base+'renewal.html',{waitUntil:'networkidle'});
+ await page.waitForFunction(()=>document.getElementById('rnFrame').contentDocument?.readyState==='complete',null,{timeout:20000});
+ assert.match(await page.locator('.rn-pilot').innerText(),/리뉴얼 시범/);
+ assert.equal(await page.locator('#rnNav [data-go="2"]').isDisabled(),true,tag+' 응답 전에는 2~6 닫힘');
+ const frame=page.frameLocator('#rnFrame');
+ const pick=async loc=>{try{await loc.check({force:true,timeout:12000})}catch(e){if(!/did not change its state/.test(String(e)))throw e;await page.waitForTimeout(400);await loc.check({force:true,timeout:12000})}};
+ for(let i=0;i<25;i++)await pick(frame.locator('#qi'+i+' input[type="radio"][value="'+c.answers[i]+'"]'));
+ if(c.note)await frame.locator('#oyCaseContextText').fill(c.note);
+ await page.screenshot({path:path.join(out,tag+'-1-응답.png')});
+ await page.locator('#rnNext').click();
+ await page.locator('.rn-screen[data-screen="2"]').waitFor({state:'visible',timeout:25000});
+ const s2=await page.locator('#rnS2').innerText();
+ assert.match(s2,/지금 안전 확인이 필요한가요/);assert.match(s2,/어떤 지원이 먼저인가요/);assert.match(s2,/연결 첫걸음/);assert.match(s2,/문항 세 묶음/);
+ assert.match(s2,/단계/,tag+' 지원 우선순위 단계 표시');
+ if(name==='safety'){assert.equal(await page.locator('#rnSafety').isVisible(),true,tag+' 안전 띠');assert.match(s2,/1번/,tag+' 안전 문항이 즉시 확인에')}
+ if(name==='calm'){assert.match(s2,/미상 1개/,tag+' 미상 표시');assert.equal(await page.locator('#rnSafety').isVisible(),false)}
+ await page.screenshot({path:path.join(out,tag+'-2-한눈에.png'),fullPage:true});
+ await page.locator('#rnExisting').fill('가상 청소년센터');await page.locator('#rnExisting').dispatchEvent('change');
+ assert.match(await page.locator('#rnS2').innerText(),/이미 다니는 곳: 가상 청소년센터/);
+ await page.locator('#rnNext').click();await page.locator('#rnS3 #rnA1').waitFor();
+ assert.ok(await page.locator('#rnS3 .oy-deep-report').count()>=1,tag+' 척도 해석지');
+ assert.equal(await page.locator('#rnS3 .rn-cells > div').count(),6,tag+' 판정 근거 6칸');
+ assert.equal(await page.locator('#rnA2').count(),c.note?1:0,tag+' 서술 분석은 서술이 있을 때만');
+ await page.screenshot({path:path.join(out,tag+'-3-분석.png')});
+ await page.locator('#rnNext').click();await page.locator('#rnS4 .rn-map').waitFor();
+ await page.locator('#rnS4 [data-w="decision.text"]').fill('가상 회의: 학교와 복지관이 함께 지켜보기');
+ await page.screenshot({path:path.join(out,tag+'-4-정리.png'),fullPage:true});
+ await page.locator('#rnNext').click();await page.locator('#rnContacts').waitFor();
+ const sel=page.locator('#rnS5 select[data-lk="status"]').first();
+ if(await sel.count()){await sel.selectOption('1');}
+ await page.screenshot({path:path.join(out,tag+'-5-연결.png'),fullPage:true});
+ await page.locator('#rnNext').click();await page.locator('#rnRef').waitFor();
+ await page.locator('#rnS6 [data-w="caseCode"]').fill('T-0001');
+ assert.match(await page.locator('#rnRef').innerText(),/사례 코드: T-0001/);
+ if(c.note)assert.doesNotMatch(await page.locator('#rnRef').innerText(),/동생을 돌보느라/,tag+' 의뢰 요약에 서술 없음');
+ if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
+ assert.match(await page.locator('#rnAi').innerText(),/0점 문항\(번호만\)/);
+ assert.ok(await page.locator('#rnS6 .rn-tabs button').count()>=2,tag+' 역할별 한 장');
+ await page.screenshot({path:path.join(out,tag+'-6-기록.png'),fullPage:true});
+ // 저장소에는 실무 기록만, 서술·응답은 없음
+ const st=await page.evaluate(()=>sessionStorage.getItem('oy-renewal-work-v1')||'');
+ assert.match(st,/T-0001/);assert.doesNotMatch(st,/동생을 돌보느라/);assert.doesNotMatch(st,/"answers"/);
+ assert.deepEqual(errors,[],tag+' 화면 오류 없음');
+ await page.close();console.log('PASS 리뉴얼 시범 · '+tag);
+}
+(async()=>{const browser=await chromium.launch({headless:true});try{
+ for(const w of [1280,390]){await run(browser,'safety',w);await run(browser,'calm',w)}
+ const page=await browser.newPage();await page.goto(base,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.rn-pilot').count(),0,'지금 사이트는 그대로');await page.close();
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
