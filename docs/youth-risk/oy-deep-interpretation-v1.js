@@ -92,14 +92,14 @@ function code(values,prof,patterns,valid){
  if(top.length===1){
   const d=top[0],p=patterns.find(x=>x.items.every(n=>K.DOMAIN_OF[n-1]===d.id));
   return {kind:'single',domains:[d.id],name:p?p.name:d.name+' 집중 프로파일',
-   text:d.name+' 영역 한 곳에 어려움이 모여 있는 프로파일입니다. '+(p?p.loop+' 구체적으로 보면, '+leadText:leadText+' 다른 영역은 상대적으로 유지되고 있어, 이 영역부터 집중해 지원해 볼 수 있습니다.')};
+   text:d.name+' 영역 한 곳에 어려움이 모여 있는 프로파일입니다. '+(p?p.loop+' 문항별 상태는 아래 영역별 심층 해석에 적었습니다.':leadText+' 다른 영역은 상대적으로 유지되고 있어, 이 영역부터 집중해 지원해 볼 수 있습니다.')};
  }
  const ids=top.map(d=>d.id);
  const p=patterns.find(x=>{const ds=x.items.map(n=>K.DOMAIN_OF[n-1]);return ids.every(id=>ds.includes(id))})||patterns.find(x=>x.items.some(n=>K.DOMAIN_OF[n-1]===ids[0]));
  // 2026-12-16: 가장 높은 영역에 닿지 않는 패턴 이름으로 프로파일을 부르지 않습니다(안전 우선 사례가 학습 패턴으로 불리던 문제).
  const third=ranked[2];
  return {kind:'pair',domains:ids,name:p?p.name:top.map(d=>d.name).join('–')+' 동반 상승 프로파일',
-  text:top.map(d=>d.name).join(' × ')+' 영역이 가장 높게 올라온 프로파일입니다. '+(p?p.loop+' 구체적으로 보면, '+leadText:leadText+' 두 영역의 어려움이 같은 시기에 나타나고 있어, 한쪽만 지원하면 다른 쪽이 회복을 붙잡는 구조가 되기 쉽습니다.')+(third?' 그다음으로 '+third.name+' 영역('+LEVELS[third.peak]+')이 뒤따릅니다.':'')};
+  text:top.map(d=>d.name).join(' × ')+' 영역이 가장 높게 올라온 프로파일입니다. '+(p?p.loop+' 문항별 상태는 아래 영역별 심층 해석에 적었습니다.':leadText+' 두 영역의 어려움이 같은 시기에 나타나고 있어, 한쪽만 지원하면 다른 쪽이 회복을 붙잡는 구조가 되기 쉽습니다.')+(third?' 그다음으로 '+third.name+' 영역('+LEVELS[third.peak]+')이 뒤따릅니다.':'')};
 }
 function domainDetail(values,d){
  const items=d.items.map(n=>{const v=values[n-1],k=K.item(n);return {n,topic:k.topic,value:v,anchor:isNum(v)?k.a[v]:null,reading:isNum(v)&&v>0?K.reading(n,v):null,sign:k.d,question:k.q}});
@@ -149,10 +149,13 @@ function understanding(values,c,cd,patterns,str,crit){
  s.push(firsts.length>1?'먼저, '+firsts[0]+' 이어서, '+firsts[1]:'가장 먼저 할 일: '+(firsts[0]||K.item(top[0].n).e));
  return s.join(' ');
 }
-function roles(values,patterns){
+// 2026-12-20: 단계별 개입계획에 이미 적힌 과제는 직무별 목록에서 다시 쓰지 않고, 그 직무가 계획의 어느 과제를 맡는지만 짚습니다.
+function roles(values,patterns,plan){
  const items=rankItems(values).filter(x=>x.v>=2||SAFETY.includes(x.n)).slice(0,5);
- const pick=key=>[...new Set(items.map(x=>K.item(x.n)[key]))].slice(0,4);
- return [{role:'교사',items:pick('t')},{role:'교육복지사',items:pick('e')},{role:'사례관리자',items:pick('c')}].filter(r=>r.items.length);
+ const inPlan=new Set(((plan)||[]).flatMap(ph=>ph.rows.map(x=>x.what)));
+ const pick=key=>[...new Set(items.map(x=>K.item(x.n)[key]))].filter(t=>!inPlan.has(t)).slice(0,4);
+ const note={'교육복지사':'단계별 개입계획에서 교육복지사·상담교사가 표시된 과제를 맡습니다.','사례관리자':'단계별 개입계획에서 복지관·지역 기관과 전문기관 연계가 표시된 과제를 맡습니다.'};
+ return [{role:'교사',items:pick('t')},{role:'교육복지사',items:pick('e')},{role:'사례관리자',items:pick('c')}].map(r=>r.items.length||!note[r.role]||!inPlan.size?r:{role:r.role,items:[note[r.role]]}).filter(r=>r.items.length);
 }
 function questions(values,patterns){
  const out=[],seen=new Set();
@@ -265,7 +268,8 @@ function casework(values,c,prof,patterns,crit,str,p){
  agenda.push('다음 점검일과 재사정 시기');
  // consultant notes
  const notes=[];
- top.forEach(p=>notes.push({about:p.name,text:p.advice}));
+ // 2026-12-20: 패턴별 자문 포인트는 「문제 유지 고리」에 함께 실리므로 여기서는 다시 쓰지 않고 위치만 알립니다.
+ if(top.length)notes.push({about:'패턴별 자문',text:top.map(p=>p.name).join(', ')+'의 자문 포인트는 문제 유지 고리(교차 패턴)에 함께 적었습니다.'});
  const elevated=prof.filter(d=>d.peak!==null&&d.peak>=2).length;
  if(elevated>=4)notes.push({about:'지원의 양',text:'어려운 영역이 많을수록 기관과 서비스를 한꺼번에 늘리기 쉽습니다. 학생과 가족이 만나는 창구는 주 담당자 한 명으로 정리하고, 연계는 우선 목표에 맞는 것부터 순서대로 합니다.'});
  if(!str.length&&c.knownCount)notes.push({about:'강점 찾기',text:'응답에서 강점이 드러나지 않았다고 강점이 없는 것은 아닙니다. 첫 면담에서 학생이 잘하는 일, 좋아하는 사람, 버티게 하는 것을 먼저 묻고 계획에 넣습니다.'});
@@ -293,7 +297,7 @@ function build(p){
  // Three outputs, three names: CORE 공식 판정 (c.title), this reading's casework level, and SUPPORT-5 elsewhere.
  const out={version:VERSION,core:c,title:c.title,summary:{level:cw.level.name,domainLevel:level,safety:c.urgent?'안전 확인 우선':c.safetyUnknown.length||c.pendingChecks.length?'안전 확인 미완료':'이번 응답의 안전 신호 없음',keys,first,total:c.incomplete?'확인 '+c.knownCount+'문항 합계 '+c.knownTotal+'점 (미상 '+c.unknownItems.length+'문항)':c.knownTotal+' / 100점'},
   validity:valid,profile:prof,axes:ax,code:cd,detail,critical:crit,patterns:{active:patterns,pending:cross.pending},strengths:str,
-  understanding:urgentNow?understanding(values,c,cd,patterns,str,crit).replace(/오늘 안에/g,'지금 바로'):understanding(values,c,cd,patterns,str,crit),casework:cw,items:values.map((v,i)=>({n:i+1,topic:topic(i+1),value:v,anchor:isNum(v)?K.anchor(i+1,v):null})),roles:roles(values,patterns),questions:questions(values,patterns),reassess:reassess(values),notice:NOTICE};
+  understanding:urgentNow?understanding(values,c,cd,patterns,str,crit).replace(/오늘 안에/g,'지금 바로'):understanding(values,c,cd,patterns,str,crit),casework:cw,items:values.map((v,i)=>({n:i+1,topic:topic(i+1),value:v,anchor:isNum(v)?K.anchor(i+1,v):null})),roles:roles(values,patterns,cw.plan),questions:questions(values,patterns),reassess:reassess(values),notice:NOTICE};
  // The grade reads the same responses against developmental tasks; it never feeds back into scores or levels.
  out.grade=GL&&GL.fromPayload?GL.fromPayload(p,out):null;
  out.evidence=evidenceOf(values,prof,cw);
