@@ -104,6 +104,7 @@
     $('#orgDialogKicker').textContent=[(o.scope||o.level)+(o.tierCity?' '+o.tierCity:''),o.kind].filter(Boolean).join(' · ');
     $('#orgDialogTitle').innerHTML=safe(o.site)?`<a href="${esc(o.site)}" target="_blank" rel="noopener noreferrer">${esc(o.name)} ↗</a>`:esc(o.name);
     $('#orgDialogBody').innerHTML=detailHTML(o,!picker.selectedOptions[0]?.dataset.outside);if($('#orgDialogFoot'))$('#orgDialogFoot').innerHTML=footHTML(o);$('#orgDialogBody').dataset.id=o.id;
+    document.dispatchEvent(new CustomEvent('owr:org-open',{detail:{id:o.id}})); // 함께 보는 서비스(hub-search.js)
     showDialog(dlg);$('#orgDialogBody').scrollTop=0;}
   const resultPicker=$('#orgResults'), divider=$('.org-divider'), workspace=$('.org-workspace');
   const wide=matchMedia('(min-width: 768px)');
@@ -144,6 +145,8 @@
     $('#printCount').textContent=selected.size;$('#printSheet').disabled=!selected.size;
     $('#loadStatus').hidden=true;
     facets(list.length);syncURL();
+    // 통합 검색(hub-search.js)이 같은 검색어로 사이트 안의 다른 안내를 함께 보여 준다.
+    document.dispatchEvent(new CustomEvent('owr:search',{detail:{keyword:state.keyword,count:list.length}}));
   }
   // 필터마다 남는 기관 수를 보여 주고, 0곳이 되는 선택지는 고를 수 없게 한다(지금 고른 값은 그대로 둔다).
   function facets(n){
