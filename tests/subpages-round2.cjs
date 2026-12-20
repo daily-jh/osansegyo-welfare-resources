@@ -37,5 +37,35 @@ for (const o of D.organizations) {
 assert.equal(M.regionLabel({}), '지역 미분류');
 const js = read('docs/assets/service-guide.js');
 assert.doesNotMatch(js, /esc\(o\.level/, '카드에 옛 지역 값(level)을 그대로 쓰지 않음');
-assert.match(read('docs/service-guide.html'), /service-guide\.js\?v=20261220-r2/);
+assert.match(read('docs/service-guide.html'), /service-guide\.js\?v=20261220-r3/);
+
+// 5) 자원 공백 지도: 인근 시(수원·화성·평택)를 경기와 따로 센다
+const W = require('../docs/assets/welfare-tools-model.js'), G = W.gapMatrix(D);
+for (const r of G.rows) for (const c of r.cells) {
+  const list = W.cellServices(D, c.need, c.target);
+  assert.equal(c.near, list.filter(e => W.tierOf(e.o) === 'near').length, c.need + '×' + c.target + ' 인근 시 수');
+  assert.ok(c.near <= c.by['경기도'], '인근 시는 경기도 수 안에 든다');
+}
+assert.equal(G.summary.osanNoneNear, G.rows.flatMap(r => r.cells).filter(c => c.type === 'osan-none' && c.near > 0).length);
+assert.ok(G.summary.osanNoneNear > 0 && G.summary.osanNoneNear <= G.summary.osanNone);
+const gapsJs = read('docs/assets/resource-gaps.js');
+assert.match(gapsJs, /인근 시\(수원·화성·평택\)에 있음/);
+assert.match(read('docs/resource-gaps.html'), /resource-gaps\.js\?v=20261220-r2/);
+
+// 6) 서비스 카드 배지: 공식 대조 근거가 있는 서비스에만, 늘 같던 '접수 가능 미확인' 배지는 카드에서 뺌
+require('../docs/assets/service-evidence.js');
+const EV = window.OWR_SERVICE_EVIDENCE.items;
+let checkedN = 0, all = 0;
+for (const o of D.organizations) for (const s of o.services || []) { all++; if (M.isChecked(s, EV[s.id])) checkedN++; }
+assert.ok(checkedN > 0 && checkedN < all, '배지가 붙는 서비스는 일부: ' + checkedN + '/' + all);
+assert.doesNotMatch(js, /pill unknown">접수 가능 미확인/);
+assert.match(js, /M\.isChecked\(s,ev\)\?'<span class="pill checked">/);
+assert.match(read('docs/service-guide.html'), /초록 배지는 공식 안내와 대조한 서비스에만/);
+
+// 7) 검색 조건 링크: 분류 네 가지만 주소에 담고 검색어는 담지 않는다
+const cu = js.match(/function conditionUrl\(\)\{[^\n]*/)[0];
+assert.match(cu, /\['need','target','form','scope'\]/);
+assert.doesNotMatch(cu, /keyword/);
+assert.match(js, /\['form',D\.taxonomy\.form\]/, '주소의 지원방식도 읽음');
+assert.match(read('docs/service-guide.html'), /id="copyLink"/);
 console.log('subpages-round2: PASS');

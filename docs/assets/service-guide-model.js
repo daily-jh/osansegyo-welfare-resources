@@ -24,6 +24,8 @@
   if(e?.evidenceLevel==='related_subservice_official')return '공식 하위사업 부분 대조';
   return s?.verification?.status==='확인완료'?'기존 근거 확인(재대조 전)':'현재 공식 서비스 세부 확인 필요';
  }
+ // 공식 안내와 대조한 근거가 있는지: 없으면 카드에 배지를 붙이지 않는다(대부분이 같은 '확인 필요'라 배지가 정보를 주지 못함).
+ function isChecked(s,e){return sourceState(s,e)!=='현재 공식 서비스 세부 확인 필요'}
  function intakeState(s,e,day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())){
   // 접수 공고는 작성 시점의 게시 상태이며 신청 가능 확정이 아니다.
   const ie=e?.intakeEvidence;
@@ -62,7 +64,7 @@
     return {entry:e,score,targetUnspecified:!t.length,reason:'같은 지원영역('+sourceNeeds.filter(x=>n.includes(x)).join('·')+') 대체 문의 후보'};
   }).sort((a,b)=>b.score-a.score||a.entry.s.name.localeCompare(b.entry.s.name,'ko')).slice(0,limit);
  }
- const api={norm,tags,tierRank,inScope,regionLabel,matches,sourceState,intakeState,route,alternatives};
+ const api={norm,tags,tierRank,inScope,regionLabel,matches,sourceState,isChecked,intakeState,route,alternatives};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else root.ResourceServiceGuideModel=api;
 })(typeof window!=='undefined'?window:globalThis);

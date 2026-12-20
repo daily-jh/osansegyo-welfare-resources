@@ -13,7 +13,7 @@ for(const [field,values] of [['need',D.taxonomy.need],['target',D.taxonomy.targe
  const select=$(field);for(const v of values){const opt=document.createElement('option');opt.value=v;opt.textContent=v;select.appendChild(opt)}
 }
 // 자가점검·공백 지도에서 넘어온 분류만 미리 고른다(분류표에 있는 값만 허용, 개인 정보는 받지 않음).
-try{const q=new URLSearchParams(location.search);for(const [field,values] of [['need',D.taxonomy.need],['target',D.taxonomy.target]]){const v=q.get(field);if(v&&values.includes(v))$(field).value=v}const sc=q.get('scope');if(sc&&['오산시','인근 시','경기도','전국 공공','전국 민간','민간'].includes(sc))$('scope').value=sc}catch(_){}
+try{const q=new URLSearchParams(location.search);for(const [field,values] of [['need',D.taxonomy.need],['target',D.taxonomy.target],['form',D.taxonomy.form]]){const v=q.get(field);if(v&&values.includes(v))$(field).value=v}const sc=q.get('scope');if(sc&&['오산시','인근 시','경기도','전국 공공','전국 민간','민간'].includes(sc))$('scope').value=sc}catch(_){}
 const filters=()=>({need:$('need').value,target:$('target').value,form:$('form').value,scope:$('scope').value,keyword:$('keyword').value});
 function details(entry){
  const {o,s}=entry,ev=E[s.id],v=s.verification||{},route=M.route(o,s,ev),source=safe(ev?.sourceUrl)||safe(s.source);
@@ -38,7 +38,7 @@ function details(entry){
 }
 function item(entry){
  const {o,s}=entry,ev=E[s.id],route=M.route(o,s,ev),chosen=selected.has(s.id);
- return '<article class="card" id="service-'+esc(s.id)+'"><div class="badges"><span class="pill">'+esc(M.regionLabel(o))+'</span><span class="pill">'+esc(M.sourceState(s,ev))+'</span><span class="pill unknown">접수 가능 미확인</span></div>'+
+ return '<article class="card" id="service-'+esc(s.id)+'"><div class="badges"><span class="pill">'+esc(M.regionLabel(o))+'</span>'+(M.isChecked(s,ev)?'<span class="pill checked">'+esc(M.sourceState(s,ev))+'</span>':'')+'</div>'+
  '<h3>'+esc(s.name)+'</h3><p><b>기관</b> '+esc(o.name)+'</p>'+
  '<p><b>대상 안내</b> '+esc(s.target||'미기록')+'</p>'+
  '<p><b>담당 창구</b> '+esc(route.dept||route.level)+(route.phone?' · '+esc(route.phone):'')+(route.extension?' (내선 '+esc(route.extension)+')':'')+'</p>'+
@@ -55,13 +55,21 @@ function draw(){const items=matches.slice(0,(page+1)*24);
  status();
 }
 function search(){page=0;matches=entries.filter(e=>M.matches(e,filters()));draw()}
+// 고른 분류를 주소에 남겨 같은 결과를 링크로 나눌 수 있게 한다. 검색어는 개인정보가 섞일 수 있어 주소에 넣지 않는다.
+function conditionUrl(){const q=new URLSearchParams();for(const id of ['need','target','form','scope']){const v=$(id).value;if(v)q.set(id,v)}const qs=q.toString();return location.pathname+(qs?'?'+qs:'')}
+function syncUrl(){try{history.replaceState(null,'',conditionUrl())}catch(_){}}
 $('results').addEventListener('click',ev=>{
  const b=ev.target.closest('[data-select],[data-detail]');if(!b)return;
  if(b.dataset.select){const id=b.dataset.select;if(selected.has(id))selected.delete(id);else if(selected.size>=limit){$('sheetMessage').textContent='인쇄용 연계 시트는 최대 '+limit+'개 서비스까지 선택할 수 있습니다.';return}else selected.add(id);$('sheetMessage').textContent='개인정보는 저장하지 않습니다.';draw();return}
  const id=b.dataset.detail;if(!id||!byId.has(id))return;
  const box=$('detail-'+id);box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden));if(!box.hidden){box.innerHTML=details(byId.get(id));b.textContent='상세정보 접기'}else{box.replaceChildren();b.textContent='이용조건·의뢰절차 확인'}
 });
-for(const id of ['need','target','form','scope','keyword'])$(id).addEventListener(id==='keyword'?'input':'change',search);
+for(const id of ['need','target','form','scope','keyword'])$(id).addEventListener(id==='keyword'?'input':'change',()=>{search();if(id!=='keyword')syncUrl()});
+$('copyLink').addEventListener('click',()=>{const url=location.origin+conditionUrl(),msg=$('copyMessage');
+ const done=()=>{msg.textContent='링크를 복사했습니다. 검색어는 링크에 넣지 않았습니다.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(done,()=>{msg.textContent='복사하지 못했습니다. 이 주소를 직접 복사해 주세요: '+url});
+ else msg.textContent='이 주소를 직접 복사해 주세요: '+url;
+});
 $('clearSelected').addEventListener('click',()=>{selected.clear();$('sheetMessage').textContent='선택을 모두 지웠습니다.';draw()});
 $('printSelected').addEventListener('click',()=>{
  if(!selected.size)return;
