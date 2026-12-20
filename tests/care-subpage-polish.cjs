@@ -80,4 +80,11 @@ assert.doesNotMatch(read('docs/care/index.html'), /name="age" value="[^"]+" chec
 const noAge = M.evaluate({ age: '', yes: ['h1', 'd1'], who: 'self' });
 assert.match(noAge.scope.label, /나이를 고르지 않았습니다/);
 assert.equal(M.evaluate({ age: '', disability: 'severe', yes: ['h1'], who: 'self' }).scope.id, 'in', '심한 장애는 나이 없이도 기존 안내');
+// 7) 시청 통합돌봄팀 동 담당(2026-12-20 시청 직원/업무 검색 기준): 세마동은 7393·7394 둘 다
+const staff = C.osan.staff, role = p => (staff.find(s => s.phone === p) || {}).role || '';
+assert.match(role('031-8036-7393'), /중앙동·세마동/);
+assert.match(role('031-8036-7394'), /신장1동·신장2동·초평동·세마동/);
+assert.doesNotMatch(role('031-8036-7393'), /중간집/, '7393 업무에서 중간집 빠짐');
+assert.match(C.osan.staffNote, /세마동은 시청 목록에 7393과 7394 두 번호 모두/);
+assert.match(read('docs/care/index.html'), /care-data\.js\?v=20261220-c9/);
 console.log('care-subpage-polish: PASS (' + withDong.length + ' services with several dong centers)');

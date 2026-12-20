@@ -1566,7 +1566,7 @@ window.WELFARE_DATA = {
               "hours": "",
               "note": "통합돌봄 시스템 운영 총괄·5313(오산일상) 돌봄·퇴원환자 연계(동 담당: 대원1동·대원2동·남촌동)",
               "source_url": "https://www.osan.go.kr/search/search.jsp",
-              "verified_on": "2026-11-25"
+              "verified_on": "2026-12-20"
             },
             {
               "contact_id": "CON-SVC-CARE26-011C",
@@ -1577,9 +1577,9 @@ window.WELFARE_DATA = {
               "fax": "",
               "email": "",
               "hours": "",
-              "note": "지역계획·협의체·담당자 교육·5313 중간집·평가(동 담당: 중앙동·세마동)",
+              "note": "지역 돌봄 통합지원 계획·오산형 특화사업·통합지원협의체·담당자 교육·평가(동 담당: 중앙동·세마동)",
               "source_url": "https://www.osan.go.kr/search/search.jsp",
-              "verified_on": "2026-11-25"
+              "verified_on": "2026-12-20"
             },
             {
               "contact_id": "CON-SVC-CARE26-011D",
@@ -1590,9 +1590,9 @@ window.WELFARE_DATA = {
               "fax": "",
               "email": "",
               "hours": "",
-              "note": "장애인 의료·요양 통합돌봄·대상자 발굴·모니터링(동 담당: 신장1동·신장2동·초평동·세마동)",
+              "note": "통합돌봄 시스템 운영·장애인 의료·요양 통합돌봄·오산형 특화사업·통합지원회의·홍보(동 담당: 신장1동·신장2동·초평동·세마동)",
               "source_url": "https://www.osan.go.kr/search/search.jsp",
-              "verified_on": "2026-11-25"
+              "verified_on": "2026-12-20"
             }
           ],
           "rounds": []
@@ -11270,7 +11270,7 @@ window.WELFARE_DATA = {
               "hours": "",
               "note": "세마동 통합돌봄 대상자 발굴·조사·서비스 연계",
               "source_url": "https://www.osan.go.kr/search/search.jsp",
-              "verified_on": "2026-11-25"
+              "verified_on": "2026-12-20"
             }
           ],
           "rounds": []
