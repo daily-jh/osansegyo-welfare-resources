@@ -13,6 +13,7 @@ on:
       - 'e2e/youth-flow7-steps.cjs'
       - 'e2e/youth-cross-lens-flow.cjs'
       - 'e2e/home-usage-footer.cjs'
+      - 'e2e/renewal-pilot-flow.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
       - 'docs/index.html'
@@ -33,6 +34,7 @@ on:
       - 'e2e/youth-flow7-steps.cjs'
       - 'e2e/youth-cross-lens-flow.cjs'
       - 'e2e/home-usage-footer.cjs'
+      - 'e2e/renewal-pilot-flow.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
       - 'docs/index.html'
@@ -69,6 +71,8 @@ jobs:
         run: node e2e/youth-flow7-steps.cjs
       - name: Cross-lens interpretation pages carry source buttons, captured wide and on a phone
         run: node e2e/youth-cross-lens-flow.cjs
+      - name: Renewal pilot (renewal.html) six screens with and without a safety signal, on a wide screen and a phone
+        run: node e2e/renewal-pilot-flow.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
         run: node e2e/home-usage-footer.cjs
       - name: Verify case assessment, plan, map, PDF print on desktop and mobile
@@ -107,6 +111,7 @@ jobs:
           path: |
             artifacts/youth-stage-browser/
             artifacts/home-usage/
+            artifacts/renewal-pilot/
             artifacts/oy-user-route/
             artifacts/oy-final-report/
           if-no-files-found: ignore

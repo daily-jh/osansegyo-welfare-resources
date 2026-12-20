@@ -1,0 +1,58 @@
+'use strict';
+/* 리뉴얼 시범(renewal.html)의 결과 모델을 가상 100사례(실제 사례 아님)로 확인한다.
+   시범 화면은 점수·판정을 다시 계산하지 않고 OYDecision.resolve 값을 그대로 보여야 한다. */
+const assert=require('assert/strict'),fs=require('fs'),path=require('path'),vm=require('vm');
+global.window=globalThis;
+const SRC=path.join(__dirname,'../docs/youth-risk');
+const app=fs.readFileSync(path.join(SRC,'app.js'),'utf8');
+const grab=name=>{const s=app.indexOf('var '+name+'=[');let i=app.indexOf('[',s),d=0,j=i;for(;j<app.length;j++){const c=app[j];if(c==='[')d++;else if(c===']'){d--;if(!d)break}}return JSON.parse(app.slice(i,j+1))};
+const domains=grab('domains'),routes=grab('routes');
+const OD=require(path.join(SRC,'oy-decision-v1.js'));
+const M=require(path.join(SRC,'renewal-model-v1.js'));
+const cases=require('./fixtures/synthetic-cases100-20261027.json');
+const EXP=['현재 자해·자살 시도 또는 구체적인 실행 계획·수단이 확인됨','아동학대·성폭력이 의심됨 (즉각적 위해 여부와 무관하게 신고의무 확인)'];
+const payload=c=>({type:'youth-support-data-v1',student:{gender:'미확인',grade:'',dong:''},answers:c.answers.slice(),domains:domains.map(d=>({name:d.name,items:d.items.slice(),hints:d.hints.slice()})),routes,resources:[],
+  explicit:c.explicit.map(i=>EXP[i]||EXP[0]),followups:{...c.followups},caseContext:c.narrative||''});
+const SAFE=[1,2,7,25];
+assert.equal(cases.length,100);
+let undetermined=0,provisional=0;
+for(const c of cases){
+  const p=payload(c),R=OD.resolve(p),m=M.build(p,{});
+  // 1. 판정 값은 엔진 그대로
+  assert.equal(m.support.tier,R.tier,c.id+' tier');
+  assert.equal(m.support.provisional,!!R.provisional,c.id+' provisional');
+  assert.equal(m.support.level.endsWith(R.level.name),true,c.id+' level');
+  assert.deepEqual(m.cells.map(x=>x.value),R.cells.map(x=>x.value),c.id+' cells');
+  if(R.tier==null){undetermined++;assert.equal(m.support.title,'단계 미확정',c.id)}
+  else if(R.provisional){provisional++;assert.match(m.support.title,/잠정/,c.id)}
+  // 2. 세 묶음: 미상은 어디에도 0점으로 들어가지 않는다
+  const g=m.groups,all=[...g.now,...g.act,...g.watch];
+  for(const n of g.unknown){assert.equal(p.answers[n-1],'unknown');assert.equal(all.includes(n),false)}
+  for(const n of g.now)assert.ok(SAFE.includes(n)&&p.answers[n-1]>=1,c.id+' now '+n);
+  for(const n of g.act)assert.ok(!SAFE.includes(n)&&p.answers[n-1]>=3,c.id+' act '+n);
+  for(const n of g.watch)assert.ok(!SAFE.includes(n)&&p.answers[n-1]>=1&&p.answers[n-1]<=2,c.id+' watch '+n);
+  // 3. 안전 상태
+  if(p.explicit.length||R.urgent)assert.equal(m.safety.state,'now',c.id);
+  // 4. 막대는 응답한 문항 기준 합/만점, 미상 수 표시
+  for(const b of m.bars){if(b.max)assert.ok(b.sum<=b.max);}
+  // 5. AI 요청문: 서술기록은 고른 경우에만
+  const ai=M.aiPrompt(p,R,{}),aiN=M.aiPrompt(p,R,{includeNarrative:true});
+  if(p.caseContext.trim()){assert.equal(ai.includes(p.caseContext.trim().slice(0,40)),false,c.id+' ai narr');assert.ok(aiN.includes(p.caseContext.trim().slice(0,40)))}
+  assert.match(ai,/점수와 단계는 바꾸지 말고/);
+  // 6. 의뢰 요약: 서술기록 없음
+  const ref=M.referral(p,R,{caseCode:'T-01'});
+  if(p.caseContext.trim())assert.equal(ref.includes(p.caseContext.trim().slice(0,40)),false,c.id+' ref narr');
+  assert.match(ref,/학생 이름은 적지 않습니다/);
+  // 7. 내보내기 파일에 서술기록 없음
+  const ex=M.exportState(p,{caseCode:'T-01'});assert.equal('caseContext' in ex,false);assert.equal(JSON.stringify(ex).includes(String(p.caseContext).slice(0,40))&&p.caseContext.length>0,false);
+}
+// 기관 후보: 기존 연결지도와 같은 후보를 쓴다
+const fixture=fs.readFileSync(require.resolve('./youth-map-routing.cjs'),'utf8').split('\n')[0];
+const scope={require,console,__dirname};vm.createContext(scope);vm.runInContext(fixture+';this.make=p;',scope);
+const S=require(path.join(SRC,'support-model.js')),PL=require(path.join(SRC,'planning-model.js'));
+const pr=scope.make({16:3,17:3,18:3});pr.student=pr.student||{gender:'미확인',grade:'',dong:''};
+const plan=PL.analyze(pr);assert.ok(plan.defaultDomains.length>0);
+const i=plan.defaultDomains[0],d=plan.plans.find(x=>x.domain.i===i).domain;
+assert.deepEqual(M.candidates(pr,i).map(x=>x.name),S.groupedCandidates(pr,d).map(x=>x.name));
+assert.equal(M.firstLink(pr,{existing:'○○센터'}).kind,'existing');
+console.log('renewal-pilot ok · 100 cases · 미확정 '+undetermined+' · 잠정 '+provisional);

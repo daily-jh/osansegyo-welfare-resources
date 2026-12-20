@@ -9,6 +9,7 @@ on:
       - 'tests/oy-model-contract.test.cjs'
       - 'tests/oy-architecture-wiring.cjs'
       - 'tests/oy-decision-chain.cjs'
+      - 'tests/renewal-pilot.cjs'
       - 'tests/oy-constants-drift.cjs'
       - 'tests/oy-css-bundle.cjs'
       - 'scripts/build-youth-css.cjs'
@@ -25,6 +26,7 @@ on:
       - 'tests/oy-model-contract.test.cjs'
       - 'tests/oy-architecture-wiring.cjs'
       - 'tests/oy-decision-chain.cjs'
+      - 'tests/renewal-pilot.cjs'
       - 'tests/oy-constants-drift.cjs'
       - 'tests/oy-css-bundle.cjs'
       - 'scripts/build-youth-css.cjs'
@@ -105,6 +107,7 @@ jobs:
           node tests/oy-audit20261103-regression.cjs
           node tests/oy-evidence.cjs
           node tests/oy-decision-chain.cjs
+          node tests/renewal-pilot.cjs
           node tests/oy-constants-drift.cjs
           node tests/oy-css-bundle.cjs
           node tests/oy-final-report.cjs
