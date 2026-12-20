@@ -49,6 +49,8 @@ const dongSel=$('dongSelect');
 if(dongSel){if(RES)dongSel.innerHTML=RES.optionsHTML(RES.fromURL(),'고르지 않음 · 오산 전체');else dongSel.closest('fieldset').hidden=true}
 const picked=()=>({target:(document.querySelector('input[name="target"]:checked')||{}).value||'',situations:[...document.querySelectorAll('input[name="sit"]:checked')].map(x=>x.value),dong:RES&&dongSel?RES.valid(dongSel.value):''});
 function updatePick(){const q=picked();$('pickTarget').textContent=q.target||'고르지 않음';if($('pickDong'))$('pickDong').textContent=q.dong?(RES.zoneText(q.dong).split(' · ')[0]):'고르지 않음';UI.bump($('pickCount'),q.situations.length)}
+// 통합 검색에서 ?sit=상황 으로 넘어오면 그 상황만 미리 고른다(목록에 있는 값만, 저장하지 않음).
+try{const sit=new URLSearchParams(location.search).get('sit');if(sit)for(const id of sit.split(',').slice(0,12)){const box=[...document.querySelectorAll('input[name="sit"]')].find(x=>x.value===id);if(box)box.checked=true}}catch(_){}
 updatePick();
 $('checkForm').addEventListener('change',updatePick);
 

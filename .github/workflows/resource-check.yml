@@ -47,6 +47,7 @@ jobs:
           node --check docs/care/care-app.js
           node tests/care-integration.cjs
           node tests/care-subpage-polish.cjs
+          node tests/hub-search.cjs
           node --check docs/case-management/cm-app.js
           node tests/case-management.cjs
           for test in tests/youth-*.cjs; do node "$test"; done
