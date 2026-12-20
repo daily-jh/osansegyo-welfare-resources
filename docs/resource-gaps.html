@@ -40,15 +40,17 @@ footer{font-size:13px;color:#56677a}
 @media(max-width:560px){header,main,footer{padding:14px 16px}.hero{padding:22px 18px}.panel{padding:16px}}
 @media print{header,footer,.no-print{display:none!important}body{background:#fff}.wrap{overflow:visible;border:0}table{min-width:0;font-size:9px}td button small{font-size:7px}.panel{break-inside:avoid}}
 .hero h1,h2,h3{word-break:keep-all}header nav a[aria-current="page"]{color:#16273a;text-decoration:underline;text-underline-offset:5px}
+.skip-to-main{position:absolute;left:-999px;top:8px;z-index:100;background:#fff;color:#172f3c;padding:10px 14px;border-radius:10px;font-weight:700}.skip-to-main:focus{left:12px}
 </style>
-<script defer src="assets/data.js"></script>
-<script defer src="assets/welfare-tools-model.js?v=20261125-tier5"></script>
+<script defer src="assets/data.js?v=20261220-near6"></script>
+<script defer src="assets/welfare-tools-model.js?v=20261126-dong1"></script>
 <link rel="stylesheet" href="assets/public-facilities.css?v=20261125-tier5">
 <script defer src="assets/public-facilities.js?v=20261125-tier5"></script>
 <script defer src="assets/resource-gaps.js?v=20261125-tier5"></script>
 <link rel="stylesheet" href="assets/design-qa-v18.css?v=20261209-dq1"></head><body>
+<a class="skip-to-main" href="#main">본문으로 건너뛰기</a>
 <header><a href="./">← 오산 복지자원 찾기</a><nav aria-label="사이트 메뉴"><a href="./#searchArea">자원 찾기</a><a href="resource-map.html">영역별 한눈에 보기</a><a href="service-guide.html">필요한 도움으로 찾기</a><a href="benefit-check.html">복지혜택 자가점검</a><a href="care/">통합돌봄 길잡이</a><a href="resource-gaps.html" aria-current="page">자원 공백 지도</a><a href="youth-risk/">청소년 지원 연계 ↗</a></nav></header>
-<main>
+<main id="main" tabindex="-1">
 <section class="hero"><span class="pill">실무자용 · 자원 공백 지도</span><h1>오산에 어떤 자원이 비어 있는지 봅니다.</h1><p>욕구영역(세로)과 대상(가로)이 만나는 칸마다 이 사이트에 등록된 서비스 수를 오산·경기·전국으로 나눠 셉니다. 경기·전국에는 있는데 오산에는 없는 칸이 지역 자원 발굴·제안이 필요한 곳입니다.</p><p>등록 자료 기준의 빈칸입니다. 실제로 지역에 자원이 없다는 뜻이 아니라, 아직 찾지 못했거나 등록하지 않았을 수 있습니다.</p></section>
 <div class="tiles" id="tiles"></div>
 <section class="panel" aria-labelledby="mapTitle"><h2 id="mapTitle">욕구영역 × 대상</h2><p class="legend" aria-label="색 설명"><span><i class="c-osan-none"></i>오산 없음(경기·전국만)</span><span><i class="c-thin"></i>오산 1개</span><span><i class="c-ok2"></i>오산 2개 이상(진할수록 많음)</span><span><i class="c-none"></i>등록 서비스 없음</span></p>

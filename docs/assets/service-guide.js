@@ -23,7 +23,7 @@ function details(entry){
  const extra=fields.length?fields.map(x=>'<p><b>'+esc(x[0])+'</b> '+esc(x[1])+'</p>').join(''):'<p><b>이용조건</b> 개별 모집·등록 기준 미대조 — 연령·거주지·소득·비용·서류 확인 필요</p>';
  const alts=M.alternatives(entry,entries,filters(),2);
  const altsHtml=alts.length?alts.map(a=>'<li><strong>'+esc(a.entry.o.name)+'</strong> — '+'<a href="?service='+encodeURIComponent(a.entry.s.id)+'" target="_blank" rel="noopener noreferrer">'+esc(a.entry.s.name)+' 상세 ↗</a><br/><small>'+esc(a.reason)+' · 적합성·접수 여부 직접 확인</small></li>').join(''):'<li>현재 동일 지원영역·대상 기준 대체 후보 없음 — 해당 기관에 대기·타기관 의뢰 경로 문의</li>';
- return '<div class="detail-panel"><p><b>기관</b> '+esc(o.name)+' / '+esc(o.level)+'</p>'+
+ return '<div class="detail-panel"><p><b>기관</b> '+esc(o.name)+' / '+esc(M.regionLabel(o))+'</p>'+
  '<p><b>지원내용</b> '+esc(s.description||'서비스 내용 미등록')+'</p>'+
  '<p><b>공식 확인 범위</b> '+esc(verifyText)+'</p>'+
  '<p><b>공개 안내 확인일</b> '+esc(ev?.checkedOn||v.date||'미확인')+' <small>※ 과거 자료의 확인일은 이번 재검증 일자가 아닙니다.</small></p>'+
@@ -38,7 +38,7 @@ function details(entry){
 }
 function item(entry){
  const {o,s}=entry,ev=E[s.id],route=M.route(o,s,ev),chosen=selected.has(s.id);
- return '<article class="card" id="service-'+esc(s.id)+'"><div class="badges"><span class="pill">'+esc(o.level||'지역 미분류')+'</span><span class="pill">'+esc(M.sourceState(s,ev))+'</span><span class="pill unknown">접수 가능 미확인</span></div>'+
+ return '<article class="card" id="service-'+esc(s.id)+'"><div class="badges"><span class="pill">'+esc(M.regionLabel(o))+'</span><span class="pill">'+esc(M.sourceState(s,ev))+'</span><span class="pill unknown">접수 가능 미확인</span></div>'+
  '<h3>'+esc(s.name)+'</h3><p><b>기관</b> '+esc(o.name)+'</p>'+
  '<p><b>대상 안내</b> '+esc(s.target||'미기록')+'</p>'+
  '<p><b>담당 창구</b> '+esc(route.dept||route.level)+(route.phone?' · '+esc(route.phone):'')+(route.extension?' (내선 '+esc(route.extension)+')':'')+'</p>'+

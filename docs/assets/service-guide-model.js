@@ -9,6 +9,8 @@
  const TIER_ORDER=['osan','near','gyeonggi','national-public','national-private'];
  const tierRank=o=>{const k=TIER_ORDER.indexOf(o&&o.tier);return k<0?(o&&o.level==='오산시'?0:o&&o.level==='경기도'?2:3):k};
  const inScope=(o,sc)=>sc==='민간'?o.level==='민간':(o.scope||o.level)===sc;
+ // 카드에 보이는 지역 이름: 5단계 범주(scope)를 쓰고, 인근 시는 도시 이름을 붙인다. level의 '민간'은 전국 공공 기관까지 묶은 옛 값이라 보이지 않는다.
+ const regionLabel=o=>{const sc=o&&(o.scope&&o.scope!=='민간'?o.scope:o.tier==='national-public'?'전국 공공':o.level==='민간'?'전국 민간':o.level);return (sc||'지역 미분류')+(o&&o.tierCity&&sc==='인근 시'?' · '+String(o.tierCity).replace(/시$/,''):'')};
  const text=({o,s})=>[o.name,o.kind,s.name,s.category,s.description,s.target,s.method,...Object.values(s.tags||{}).flat()].join(' ');
  function matches(entry,f){
   const {o,s}=entry;
@@ -60,7 +62,7 @@
     return {entry:e,score,targetUnspecified:!t.length,reason:'같은 지원영역('+sourceNeeds.filter(x=>n.includes(x)).join('·')+') 대체 문의 후보'};
   }).sort((a,b)=>b.score-a.score||a.entry.s.name.localeCompare(b.entry.s.name,'ko')).slice(0,limit);
  }
- const api={norm,tags,tierRank,inScope,matches,sourceState,intakeState,route,alternatives};
+ const api={norm,tags,tierRank,inScope,regionLabel,matches,sourceState,intakeState,route,alternatives};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else root.ResourceServiceGuideModel=api;
 })(typeof window!=='undefined'?window:globalThis);
