@@ -82,15 +82,17 @@ function gapMatrix(data){
    const hit=inNeed.filter(e=>tags(e.s,'target').includes(target));
    const by=Object.fromEntries(LEVELS.map(l=>[l,hit.filter(e=>e.level===l).length]));
    const confirmed=hit.filter(e=>(e.s.verification||{}).status==='확인완료').length;
+   const near=hit.filter(e=>tierOf(e.o)==='near').length; // by['경기도'] 안에 든 수원·화성·평택 서비스 수
    const type=!hit.length?'none':by['오산시']===0?'osan-none':by['오산시']===1?'thin':'ok';
-   return {need,target,by,total:hit.length,confirmed,type,ids:hit.map(e=>e.s.id)};
+   return {need,target,by,near,total:hit.length,confirmed,type,ids:hit.map(e=>e.s.id)};
   });
   return {need,cells,open:inNeed.filter(e=>!tags(e.s,'target').length).length,total:inNeed.length};
  });
  const gaps=rows.flatMap(r=>r.cells).filter(c=>c.type==='osan-none'||c.type==='none')
   .sort((a,b)=>(a.type==='osan-none'?0:1)-(b.type==='osan-none'?0:1)||b.total-a.total||a.need.localeCompare(b.need,'ko'));
  const count=t=>rows.reduce((n,r)=>n+r.cells.filter(c=>c.type===t).length,0);
- return {targets:T,needs:N,rows,gaps,summary:{cells:T.length*N.length,none:count('none'),osanNone:count('osan-none'),thin:count('thin'),ok:count('ok'),services:all.length}};
+ const osanNoneNear=rows.reduce((n,r)=>n+r.cells.filter(c=>c.type==='osan-none'&&c.near>0).length,0);
+ return {targets:T,needs:N,rows,gaps,summary:{cells:T.length*N.length,none:count('none'),osanNone:count('osan-none'),osanNoneNear,thin:count('thin'),ok:count('ok'),services:all.length}};
 }
 function cellServices(data,need,target){
  return entries(data).filter(e=>tags(e.s,'need').includes(need)&&tags(e.s,'target').includes(target)).map(e=>({...e,level:level(e.o),checked:checked(e.o,e.s),fit:'exact'})).sort(sortEntries);
