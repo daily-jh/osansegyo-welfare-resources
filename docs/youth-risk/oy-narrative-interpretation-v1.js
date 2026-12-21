@@ -85,7 +85,8 @@ function sourceOf(raw){
 }
 // A quoted remark with its own full stop ("화나면 그어야 진정돼요. 죽으려는 건 아니에요"라고 말함) stays one sentence.
 // Run-on records without a full stop are split the same way as the case-context parser (…했다고 함 자해…).
-const RUN_ON=/((?:[가-힣]함|\s함|\s줌|됨|[했였있없었았않겠]음|[가-힣]임)(?:ㅠ+|ㅜ+|ㅋ+|~+)?)[ \t]+(?!때문|이후|뒤\b|후\b|등\b|으로|에서|이라|정도|상태|중\b)(?=[가-힣"“'‘A-Za-z0-9])/g;
+// '담임 선생님', '돌봄 책임' 같은 '-임'으로 끝나는 명사는 문장 끝이 아니다(2026-12-21 리뉴얼 검수).
+const RUN_ON=/((?:[가-힣]함|\s함|\s줌|됨|[했였있없었았않겠]음|(?!담임|책임|모임|게임)[가-힣]임)(?:ㅠ+|ㅜ+|ㅋ+|~+)?)[ \t]+(?!때문|이후|뒤\b|후\b|등\b|으로|에서|이라|정도|상태|중\b)(?=[가-힣"“'‘A-Za-z0-9])/g;
 function sentences(text){
  return String(text||'').replace(/\r/g,'').replace(RUN_ON,'$1\n').split(/\n+/).flatMap(par=>{
   const out=[];let cur='',open=false;
