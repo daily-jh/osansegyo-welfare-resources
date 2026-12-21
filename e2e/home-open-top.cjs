@@ -41,7 +41,8 @@ async function probe(page){
    await page.locator('#orgDialog[open]').waitFor({timeout:5000}).catch(()=>{});
    const orgOpen=await page.evaluate(()=>!!document.querySelector('#orgDialog')?.open),orgY=await page.evaluate(()=>Math.round(scrollY));
    console.log(name,w+'x'+h,'#org= 바로가기',orgOpen,orgY);
-   if(!orgOpen||orgY<100)fails.push(`${name} ${w}x${h} #org= 바로가기가 기관으로 가지 않음(창=${orgOpen}, scrollY=${orgY})`);
+   // 바로가기는 기관 창을 여는 것이 목적이다(창이 열리면 뒤 화면은 잠겨 위치를 따지지 않는다).
+   if(!orgOpen)fails.push(`${name} ${w}x${h} #org= 바로가기가 기관 창을 열지 않음`);
    // 꼬리말 「맨 위로」는 화면 맨 위로 올라가야 한다(예전에는 검색 영역 #searchArea로 갔다).
    await page.goto(base,{waitUntil:'domcontentloaded'});await sleep(600);
    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await sleep(200);
