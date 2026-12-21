@@ -67,7 +67,10 @@ function core3(p,R){
  let narr;
  if(!String(p.caseContext||'').trim())narr='서술기록이 없어 척도 응답만으로 읽었습니다.';
  else narr='서술과 척도가 같이 가리키는 것 '+len('agree')+'개, 서술에만 나온 것 '+(len('narrative')+len('fill'))+'개, 척도에만 나온 것 '+len('scale')+'개'+(len('conflict')?', 서로 다른 것 '+len('conflict')+'개':'')+'입니다.';
- return [{k:'profile',t:prof.trim()},{k:'narrative',t:narr},{k:'decision',t:(R.lead||'')+(R.pathway?' · '+R.pathway:'')}];
+ const hasN=!!String(p.caseContext||'').trim(),tot=String(s.total||'').match(/(\d+)\s*\/\s*(\d+)/);
+ return [{k:'profile',t:prof.trim(),keys:(s.keys||[]).slice(0,3),score:tot?{sum:+tot[1],max:+tot[2]}:null},
+  {k:'narrative',t:narr,hasN,counts:hasN?{agree:len('agree'),narrative:len('narrative')+len('fill'),scale:len('scale'),conflict:len('conflict')}:null},
+  {k:'decision',t:(R.lead||'')+(R.pathway?' · '+R.pathway:''),lead:R.lead||'',pathway:R.pathway||''}];
 }
 function map3(p,R,g){
  const worry=[...g.explicit.map(x=>'긴급 체크: '+x),...g.now.map(n=>itemLabel(p,n)),...g.act.map(n=>itemLabel(p,n))];

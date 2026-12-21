@@ -145,7 +145,7 @@ function safetyBar(){
 /* ---------- 화면별 그리기 ---------- */
 function render(n){
  model=M.build(p,work);safetyBar();
- requestAnimationFrame(()=>{const h=document.querySelector('.rn-head');if(h)root.style.setProperty('--rn-toc-top',h.offsetHeight+'px')});
+ requestAnimationFrame(headH);
  if(n===2)$('rnS2').innerHTML=s2();
  if(n===3)$('rnS3').innerHTML=s3();
  if(n===4)$('rnS4').innerHTML=s4();
@@ -157,23 +157,49 @@ function render(n){
 const list=(a,empty)=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="rn-muted">'+esc(empty)+'</p>';
 const itemList=(ns,empty)=>list(ns.map(n=>{const v=p.answers[n-1];return n+'번 '+M.topic(n)+' · '+(v==='unknown'?'미상':v+'점')}),empty);
 
+/* 2026-12-21 4차(디자인): 핵심 결과를 대시보드처럼. 값은 그대로, 보이는 모양만 바꾼다. */
+const pips=v=>'<span class="rn-pips" aria-label="'+v+'점 / 4점">'+[1,2,3,4].map(k=>'<i'+(k<=v?' class="on"':'')+'></i>').join('')+'</span>';
+function groupCol(cls,title,sub,nums,extra){
+ const rows=(extra||[]).map(x=>'<li class="rn-gx"><span class="rn-gn">!</span><span class="rn-gt">'+esc(x)+'</span></li>').join('')
+  +nums.map(n=>{const v=p.answers[n-1];return '<li><span class="rn-gn">'+n+'</span><span class="rn-gt">'+esc(M.topic(n))+'</span>'+(typeof v==='number'?pips(v):'<span class="rn-gu">미상</span>')+'</li>'}).join('');
+ const count=nums.length+(extra||[]).length;
+ return '<section class="rn-gcol rn-g-'+cls+'"><header><h4>'+title+'</h4><span class="rn-gc">'+count+'</span></header><p class="rn-gsub">'+sub+'</p>'+(count?'<ul>'+rows+'</ul>':'<p class="rn-gnone">해당 없음</p>')+'</section>';
+}
 function s2(){
- const m=model,s=m.safety,sp=m.support,g=m.groups,f=m.firstLink;
- const q1=s.state==='now'?'<p class="rn-ans rn-red">네, 오늘 확인이 필요합니다.</p><p>'+esc(s.first)+'</p>':s.state==='check'?'<p class="rn-ans rn-amber">아직 모릅니다.</p><p>안전 문항 '+esc(s.open.join('·'))+'번이 미상이라 확인이 필요합니다.</p>':'<p class="rn-ans">지금 응답으로는 아닙니다.</p><p>안전 문항 4개 모두 0점으로 응답했습니다.</p>';
- const T=s.tally,tl='<ul class="rn-tally"><li><b>'+T.signal.length+'</b> 안전 신호 보고'+(T.signal.length?' ('+T.signal.join('·')+'번)':'')+'</li><li><b>'+T.unknown.length+'</b> 미상 · 확인 필요'+(T.unknown.length?' ('+T.unknown.join('·')+'번)':'')+'</li><li><b>'+T.zero.length+'</b> 0점 · 신호 없음 확인</li></ul>';
- const q2='<p class="rn-ans">'+esc(sp.title)+'</p><p>'+esc(sp.why)+'</p><p class="rn-muted">개입 수준: '+esc(sp.level)+(sp.pending.length?' · 확인할 것 '+sp.pending.length+'개':'')+'</p>';
- const fl=f?(f.kind==='existing'?'<p>이미 다니는 곳: <b>'+esc(f.name)+'</b>. 새 기관보다 이곳과 먼저 이야기해 보세요.</p>':'<p>먼저 알아볼 곳: <b>'+esc(f.name)+'</b>'+(f.domain?' ('+esc(f.domain)+')':'')+'</p>'+(f.regionTag?'<p class="rn-muted">'+esc(f.regionTag)+'</p>':'')+(f.ageNote?'<p class="rn-muted">'+esc(f.ageNote)+'</p>':'')):'<p class="rn-muted">추천할 기관 후보가 없습니다. 연결하기 화면에서 직접 적을 수 있습니다.</p>';
- const BAND=r=>r==null?'':r<.25?'낮음':r<.5?'주의':r<.75?'상승':'현저';
- const bars=m.bars.map(b=>{const pct=b.ratio==null?null:Math.round(b.ratio*100);return '<li><span class="rn-bn">'+esc(b.name)+(b.safety?' <em>안전</em>':'')+'</span><span class="rn-bar"><i style="width:'+(pct||0)+'%"></i></span><span class="rn-bv">'+(b.max?b.sum+'/'+b.max+' · '+pct+'% '+BAND(b.ratio)+' 구간':'응답 없음')+(b.unknown?' · 미상 '+b.unknown:'')+'</span><span class="rn-bp">가장 높은 문항 기준: '+esc(b.label||'')+'</span></li>'}).join('');
- return '<div class="rn-two"><section class="rn-card"><h3>지금 안전 확인이 필요한가요?</h3>'+q1+'<p class="rn-muted">안전 문항 4개(1·2·7·25번)</p>'+tl+'</section><section class="rn-card"><h3>어떤 지원이 먼저인가요?</h3>'+q2+'</section></div>'
- +'<section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요? <input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section>'
- +'<section class="rn-card"><h3>문항 세 묶음</h3><p class="rn-muted">보기 편하게 나눈 것이고 판정에는 쓰지 않습니다.</p><div class="rn-three"><div><h4 class="rn-red">즉시 확인</h4>'+(g.explicit.length?list(g.explicit.map(x=>'긴급 체크: '+x),''):'')+itemList(g.now,g.explicit.length?'':'없음')+'</div><div><h4 class="rn-amber">조치 필요 (3~4점)</h4>'+itemList(g.act,'없음')+'</div><div><h4>지켜보기 (1~2점)</h4>'+itemList(g.watch,'없음')+'</div></div>'+(g.unknown.length?'<p class="rn-muted">미상 '+g.unknown.length+'개: '+esc(g.unknown.join(', '))+'번 · 0점으로 채우지 않았습니다.</p>':'')+'</section>'
- +'<section class="rn-card"><h3>분석 핵심 세 줄</h3><ol class="rn-core">'+m.core3.map(c=>'<li>'+esc(c.t)+'</li>').join('')+'</ol><button type="button" class="rn-link" data-jump="3">분석 전체 읽기</button></section>'
- +'<section class="rn-card"><h3>영역별 응답</h3><p class="rn-muted">막대와 구간은 응답한 문항 점수 합이 만점의 몇 %인지 봅니다(25% 미만 낮음, 50% 미만 주의, 75% 미만 상승, 그 이상 현저). 아랫줄은 그 영역에서 가장 높게 응답한 한 문항 기준이라 다를 수 있습니다. 예를 들어 합이 42%(주의)여도 3점 문항이 있으면 상승으로 읽습니다.</p><ul class="rn-bars">'+bars+'</ul></section>'
- +'<section class="rn-card"><h3>잘하고 있는 것</h3>'+list(m.map3.good,'응답으로 드러난 강점이 아직 없습니다. 면담에서 함께 찾아보세요.')+'</section>';
+ const m=model,s=m.safety,sp=m.support,g=m.groups,f=m.firstLink,T=s.tally;
+ const tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
+ const q1=s.state==='now'?['오늘 확인 필요',s.first]:s.state==='check'?['확인 필요 · 미상','안전 문항 '+s.open.join('·')+'번이 미상입니다.']:['지금 응답으로는 아님','안전 문항 4개 모두 0점입니다.'];
+ const tierTone=sp.tier==null?'amber':sp.tier>=4?'red':sp.tier>=3?'amber':'blue';
+ const meter='<span class="rn-meter" aria-hidden="true">'+[1,2,3,4,5].map(k=>'<i'+(sp.tier&&k<=sp.tier?' class="on"':'')+'></i>').join('')+'</span>';
+ const stat=(n,label,cls)=>'<div class="rn-stat rn-st-'+cls+'"><b>'+n+'</b><span>'+label+'</span></div>';
+ const fl=f?(f.kind==='existing'?'<p>이미 다니는 곳: <b>'+esc(f.name)+'</b> · 새 기관보다 먼저 이야기해 보세요.</p>':'<p>먼저 알아볼 곳: <b>'+esc(f.name)+'</b>'+(f.domain?' <span class="rn-tag">'+esc(f.domain)+'</span>':'')+'</p>'+(f.regionTag?'<p class="rn-muted">'+esc(f.regionTag)+'</p>':'')+(f.ageNote?'<p class="rn-muted">'+esc(f.ageNote)+'</p>':'')):'<p class="rn-muted">추천할 기관 후보가 없습니다. 지역자원 연계에서 찾아보세요.</p>';
+ const c=m.core3,c1=c[0],c2=c[1],c3=c[2];
+ const sc=c1.score,pct=sc&&sc.max?Math.round(sc.sum/sc.max*100):0;
+ const core='<div class="rn-core3">'
+  +'<article class="rn-tile"><h4><span class="rn-num">1</span>척도로 본 모습</h4>'+(sc?'<div class="rn-score"><b>'+sc.sum+'</b><span>/ '+sc.max+'점</span><span class="rn-bar"><i style="width:'+pct+'%"></i></span></div>':'')
+  +(c1.keys.length?'<p class="rn-muted">두드러진 어려움</p><div class="rn-chiprow">'+c1.keys.map(k=>'<span class="rn-tag">'+esc(k)+'</span>').join('')+'</div>':'<p>두드러진 어려움이 보고되지 않았습니다.</p>')+'</article>'
+  +'<article class="rn-tile"><h4><span class="rn-num">2</span>척도와 서술 비교</h4>'+(c2.hasN?'<div class="rn-stats">'+stat(c2.counts.agree,'같이 가리킴','blue')+stat(c2.counts.narrative,'서술에만','amber')+stat(c2.counts.scale,'척도에만','gray')+(c2.counts.conflict?stat(c2.counts.conflict,'서로 다름','red'):'')+'</div>':'<p>서술기록이 없어 척도 응답만으로 읽었습니다.</p>')+'</article>'
+  +'<article class="rn-tile"><h4><span class="rn-num">3</span>판정과 진행</h4>'+(c3.pathway?'<p class="rn-path">'+esc(c3.pathway).replace(/ → /g,' <i>→</i> ')+'</p>':'')+(c3.lead?'<p class="rn-muted">주관: '+esc(c3.lead)+'</p>':'')+'</article>'
+  +'</div>';
+ return '<div class="rn-hero">'
+  +'<section class="rn-verdict rn-v-'+tone+'"><p class="rn-vq">지금 안전 확인이 필요한가요?</p><p class="rn-va">'+esc(q1[0])+'</p><p class="rn-vs">'+esc(q1[1])+'</p><div class="rn-stats">'+stat(T.signal.length,'안전 신호','red')+stat(T.unknown.length,'미상','amber')+stat(T.zero.length,'0점 확인','green')+'</div></section>'
+  +'<section class="rn-verdict rn-v-'+tierTone+'"><p class="rn-vq">어떤 지원이 먼저인가요?</p><p class="rn-va">'+esc(sp.title)+'</p>'+meter+'<p class="rn-vs">'+esc(sp.why)+'</p><p class="rn-muted">개입 수준: '+esc(sp.level)+(sp.pending.length?' · 확인할 것 '+sp.pending.length+'개':'')+'</p></section>'
+  +'</div>'
+  +'<section class="rn-card"><div class="rn-cardhead"><h3>문항 세 묶음</h3><span class="rn-muted">보기 편하게 나눈 것이고 판정에는 쓰지 않습니다.</span></div><div class="rn-groups">'
+  +groupCol('now','즉시 확인','안전 문항 1점 이상·긴급 체크',g.now,g.explicit.map(x=>'긴급 체크: '+x))
+  +groupCol('act','조치 필요','그 밖의 3~4점',g.act)+groupCol('watch','지켜보기','그 밖의 1~2점',g.watch)
+  +'</div>'+(g.unknown.length?'<p class="rn-unk"><b>미상 '+g.unknown.length+'개</b> '+esc(g.unknown.map(n=>n+'번').join(' · '))+' · 0점으로 채우지 않았습니다.</p>':'')+'</section>'
+  +'<section class="rn-card"><div class="rn-cardhead"><h3>분석 핵심 세 줄</h3><button type="button" class="rn-link" data-jump="3">심층분석 전체 보기 →</button></div>'+core+'</section>'
+  +'<div class="rn-two">'
+  +'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 응답</h3>'+popBtn('barsinfo','막대 읽는 법')+'</div>'+barsHtml()+'</section>'
+  +'<div><section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요?<input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section>'
+  +'<section class="rn-card"><h3>잘하고 있는 것</h3>'+list(m.map3.good,'응답으로 드러난 강점이 아직 없습니다. 면담에서 함께 찾아보세요.')+'</section></div>'
+  +'</div>';
 }
 /* ---------- 탭·장 나누기 도우미 ---------- */
-const tabbar=(key,items)=>'<div class="rn-tabbar" role="tablist">'+items.map(([id,label])=>'<button type="button" role="tab" data-tab="'+key+'" data-tv="'+id+'" aria-selected="'+(ui[key]===id)+'">'+esc(label)+'</button>').join('')+'</div>';
+function headH(){const h=document.querySelector('.rn-head');if(h)document.documentElement.style.setProperty('--rn-head-h',h.offsetHeight+'px')}
+addEventListener('resize',()=>requestAnimationFrame(headH));
+const tabbar=(key,items)=>'<div class="rn-sticky"><div class="rn-tabbar" role="tablist">'+items.map(([id,label])=>'<button type="button" role="tab" data-tab="'+key+'" data-tv="'+id+'" aria-selected="'+(ui[key]===id)+'">'+esc(label)+'</button>').join('')+'</div><div class="rn-chapslot"></div></div>';
 const fix=(key,items)=>{if(!items.some(x=>x[0]===ui[key]))ui[key]=items[0][0]};
 /* 긴 해석지의 장·절을 하나씩 보게 나눈다. items는 장 요소, title은 장 이름을 꺼내는 함수. */
 function sectioned(box,sel,title,key){
@@ -181,7 +207,7 @@ function sectioned(box,sel,title,key){
  if(ui[key]>=items.length)ui[key]=0;
  const nav=document.createElement('div');nav.className='rn-chapters';nav.setAttribute('role','tablist');
  nav.innerHTML=items.map((el,k)=>'<button type="button" data-chap="'+key+'" data-ci="'+k+'" aria-selected="'+(ui[key]===k)+'">'+esc(title(el,k))+'</button>').join('')+'<button type="button" data-chap="'+key+'" data-ci="-1" aria-selected="'+(ui[key]===-1)+'">모두 보기</button>';
- box.prepend(nav);items.forEach((el,k)=>{el.hidden=!(ui[key]===-1||ui[key]===k)});
+ const slot=document.querySelector('.rn-screen[data-screen="'+screen+'"] .rn-chapslot');(slot||box).append(nav);items.forEach((el,k)=>{el.hidden=!(ui[key]===-1||ui[key]===k)});
 }
 /* 통합사정·사례개념화처럼 한 문단에 문장이 몰린 곳을 두세 문장씩 나눈다(글자만, 내용 그대로). */
 function paragraphs(box){
@@ -204,7 +230,7 @@ function reportToc(box){
  const pages=[...box.querySelectorAll('.ofr-rep')];
  const nav=document.createElement('nav');nav.className='rn-chapters rn-toc2';
  nav.innerHTML=hs.map((h,k)=>{h.id=h.id||'rnRep'+k;const pg=pages.findIndex(x=>x.contains(h));return '<a href="#'+h.id+'">'+(pg>=0?(pg+1)+'쪽 · ':'')+esc(h.textContent.trim().slice(0,22))+'</a>'}).join('');
- box.prepend(nav);
+ const slot=document.querySelector('.rn-screen[data-screen="6"] .rn-chapslot');(slot||box).append(nav);
 }
 /* 참고 창: 다른 화면의 도식을 이 자리에서 띄워 본다. */
 function ecomap(){
@@ -217,7 +243,8 @@ function pop(title,html){
 }
 const POPS={eco:['가계도·생태도 (초안)',()=>'<p class="rn-muted">응답에서 읽어 낸 관계·동거·이용 상태로 그린 초안입니다. 면담으로 확인해 고쳐 주세요.</p>'+(ecomap()||'<p class="rn-muted">그림을 만들 자료가 없습니다.</p>')],
  cells:['판정 근거 6칸',()=>cellsHtml()],
- bars:['영역별 응답',()=>barsHtml()]};
+ bars:['영역별 응답',()=>barsHtml()],
+ barsinfo:['막대 읽는 법',()=>'<p>막대와 구간은 응답한 문항 점수 합이 만점의 몇 %인지 봅니다. 25% 미만 낮음, 50% 미만 주의, 75% 미만 상승, 그 이상 현저입니다.</p><p>막대 아래 줄은 그 영역에서 가장 높게 응답한 한 문항의 점수 기준이라 막대 구간과 다를 수 있습니다. 예를 들어 합이 42%(주의)여도 3점 문항이 있으면 상승으로 읽습니다.</p>']};
 const popBtn=(k,label)=>'<button type="button" class="rn-popbtn" data-pop="'+k+'">'+esc(label)+'</button>';
 const cellsHtml=()=>'<div class="rn-cells">'+model.cells.map(c=>'<div><small>'+esc(c.name)+'</small><b>'+esc(c.value)+'</b><p>'+esc(c.why)+'</p></div>').join('')+'</div>';
 function barsHtml(){
@@ -311,7 +338,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{const t=e.target;if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,work);$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
  const tb=e.target.closest('[data-tab]');if(tb&&p){ui[tb.dataset.tab]=tb.dataset.tv;render(screen);const sc=document.querySelector('.rn-screen[data-screen="'+screen+'"]');if(sc)sc.scrollIntoView({block:'start'});return}
- const ch2=e.target.closest('[data-chap]');if(ch2&&p){ui[ch2.dataset.chap]=+ch2.dataset.ci;render(screen);const nv=document.querySelector('.rn-chapters');if(nv)nv.scrollIntoView({block:'start'});return}
+ const ch2=e.target.closest('[data-chap]');if(ch2&&p){ui[ch2.dataset.chap]=+ch2.dataset.ci;render(screen);const sc=document.querySelector('.rn-screen[data-screen="'+screen+'"]');if(sc)sc.scrollIntoView({block:'start'});return}
  const pb=e.target.closest('[data-pop]');if(pb&&p&&POPS[pb.dataset.pop]){const [t,f]=POPS[pb.dataset.pop];pop(t,f());return}
  if(e.target.closest('[data-dlg-close]')){const d=$('rnDlg');if(d){if(d.close)d.close();else d.removeAttribute('open')}return}
  const j=e.target.closest('[data-jump]');if(j){go(+j.dataset.jump);return}
