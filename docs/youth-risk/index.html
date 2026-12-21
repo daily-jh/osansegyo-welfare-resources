@@ -5,7 +5,7 @@
 <meta name="description" content="학생의 위기징후를 살피고 필요한 오산 지역자원과 지원을 연결하는 실무 도구입니다.">
 <link rel="icon" href="images/system-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="oy-bundle-v13.css?v=20261217-btn1">
-<link rel="stylesheet" href="renewal-v1.css?v=20261221-home5">
+<link rel="stylesheet" href="renewal-v1.css?v=20261221-home6">
 <script defer src="criteria.js?v=20261028-review1"></script>
 <script defer src="oy-constants-v1.js?v=20261027-chain1"></script>
 <script defer src="weight-model.js?v=20261024-weight22"></script>
@@ -45,7 +45,7 @@
 <script defer src="result-readout-v1.js?v=20261029-arch1"></script>
 <script defer src="practice-handoff-v1.js?v=20261027-review2"></script>
 <script defer src="renewal-model-v1.js?v=20261221-main4"></script>
-<script defer src="renewal-v1.js?v=20261221-home5"></script>
+<script defer src="renewal-v1.js?v=20261221-home6"></script>
 </head><body class="rn-body">
 <noscript><p class="rn-pilot">이 화면은 자바스크립트가 켜져 있어야 합니다. 브라우저 설정이나 기관 보안 설정을 확인해 주세요.</p></noscript>
 <div class="rn-pilot" role="note"><b>새 화면</b> 6단계로 정리한 화면입니다. 점수와 판정 규칙은 이전 버전과 같습니다. 실제 학생 이름·연락처는 넣지 마세요. <a href="classic.html">이전 버전 열기</a></div>
@@ -56,7 +56,7 @@
 <div class="rn-progress rn-wrap" id="rnProgress" hidden><b></b><span class="rn-pbar"><i></i></span><button type="button" class="rn-link" id="rnToOpen"></button></div>
 <div class="rn-safety" id="rnSafety" hidden role="alert"></div></header>
 <main class="rn-wrap">
-<div id="rnTop" class="rn-top"><div class="rn-tools"><button type="button" class="rn-qbtn" id="rnQuickBtn" aria-haspopup="dialog">빠른 탐색 <kbd>Ctrl K</kbd></button><button type="button" class="rn-gbtn" id="rnGuideBtn" aria-haspopup="dialog">화면 안내</button><span class="rn-stepnow" id="rnStepNow"></span><span class="rn-legacybar" id="rnLegacyBar" hidden><button type="button" class="rn-btn" id="rnLegacy" title="같은 응답을 이전 버전 화면에서 척도분석·서술기록·통합사정까지 더 자세히 봅니다">이전 버전으로 자세히 보기 ↗</button><span class="rn-muted" id="rnLegacyMsg" aria-live="polite"></span></span></div><div id="rnVerdict"></div></div>
+<div id="rnTop" class="rn-top"><div class="rn-tools"><button type="button" class="rn-qbtn" id="rnQuickBtn" aria-haspopup="dialog">빠른 탐색 <kbd>Ctrl K</kbd></button><button type="button" class="rn-gbtn" id="rnGuideBtn" aria-haspopup="dialog">화면 안내</button><a class="rn-res-global" id="rnGlobalResources" href="../#searchArea" target="_blank" rel="noopener noreferrer" hidden>복지자원 검색 ↗</a><span class="rn-stepnow" id="rnStepNow"></span><span class="rn-legacybar" id="rnLegacyBar" hidden><button type="button" class="rn-btn" id="rnLegacy" title="같은 응답을 이전 버전 화면에서 척도분석·서술기록·통합사정까지 더 자세히 봅니다">이전 버전으로 자세히 보기 ↗</button><span class="rn-muted" id="rnLegacyMsg" aria-live="polite"></span></span></div><div id="rnVerdict"></div></div>
 <section class="rn-screen" data-screen="1">
 <section class="rn-entry" aria-labelledby="rnEntryTitle">
   <div class="rn-entry-main">
@@ -83,9 +83,11 @@
     <a href="criteria.html" target="_blank" rel="noopener noreferrer">문항별 판단 기준 ↗</a>
     <a href="references.html" target="_blank" rel="noopener noreferrer">참고문헌·근거 ↗</a>
     <a href="review.html" target="_blank" rel="noopener noreferrer">검증 수준 ↗</a>
+    <a href="verification.html" target="_blank" rel="noopener noreferrer">검수·검증 결과 ↗</a>
+    <a href="usage-terms.html" target="_blank" rel="noopener noreferrer">이용조건 ↗</a>
     <a href="ai-guide.html" target="_blank" rel="noopener noreferrer">AI 이용안내 ↗</a>
   </nav>
-  <p class="rn-entry-credit">기획·개발 김지훈 · 오산세교종합사회복지관</p>
+  <div class="rn-entry-credit"><span>기획·개발 김지훈 · 오산세교종합사회복지관</span><span>응답은 자동으로 영구저장되지 않습니다. 자료가 필요하면 6단계에서 내보내세요.</span></div>
 </section>
 <div class="rn-entry-safety" id="rnEntrySafety" role="note"><div><b>긴급 안전확인이 우선입니다.</b><p>즉각적인 위해가 있거나 학대가 의심되면 점수·평가 완료를 기다리지 않고 기관의 보호·신고 절차에 따릅니다. 현장 검토용 비표준화 도구로 진단·공식 판정을 대신하지 않습니다.</p></div><button type="button" class="rn-btn" id="rnHomeSafety">안전 확인으로 이동 →</button></div>
 <h2 id="rnAssessmentStart">1. 위기징후 평가 <small>응답하기</small></h2><p class="rn-lead">25문항에 점수나 미상을 고르세요. 모르는 문항은 미상으로 두면 됩니다. 0점으로 채우지 않습니다.</p>

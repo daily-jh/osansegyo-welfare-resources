@@ -425,3 +425,18 @@ details.rn-card>summary{font-weight:700;cursor:pointer;min-height:30px}
 @media (min-width:901px) and (max-width:1160px){
  .rn-headin{flex-wrap:wrap;gap:6px}.rn-nav{order:3;flex-basis:100%;justify-content:space-between}.rn-nav button{flex:1;justify-content:center;padding:5px 3px}.rn-view{margin-left:auto}
 }
+
+/* Bring the classic site's two entry routes together above the fold. */
+.rn-entry-credit{display:flex;flex-wrap:wrap;gap:3px 14px;justify-content:space-between}
+.rn-res-global{display:inline-flex;align-items:center;min-height:38px;padding:0 11px;border:1px solid var(--rn-line2);border-radius:var(--rn-r2);color:var(--rn-green);font-weight:700;font-size:.83em;text-decoration:none;background:var(--rn-card)}
+.rn-res-global[hidden]{display:none!important}
+.rn-res-global:focus-visible{outline:3px solid var(--rn-accent);outline-offset:3px}
+@media(min-width:1000px){
+ .rn-entry{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:14px 18px}
+ .rn-entry-main{padding:4px 4px 4px 8px;gap:12px}
+ .rn-entry-art{width:clamp(115px,24%,210px);max-height:160px}
+ .rn-resource{grid-template-columns:minmax(0,1fr);align-content:center;gap:8px;padding:16px 20px}
+ .rn-resource .rn-resource-btn{justify-self:start}
+ .rn-entry-roles,.rn-entry-support,.rn-entry-credit{grid-column:1/-1}
+}
+@media(max-width:760px){.rn-entry-credit{display:grid;gap:3px}}

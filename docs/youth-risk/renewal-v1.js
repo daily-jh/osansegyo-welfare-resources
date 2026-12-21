@@ -46,7 +46,7 @@ function go(n){
  if(n>1&&!p){n=1}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
- const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);topBar();
+ const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);$('rnGlobalResources').hidden=n===1;topBar();
  const h=n===1?$('rnAssessmentStart'):document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
  window.scrollTo({top:0,behavior:'instant'});
 }
