@@ -325,7 +325,8 @@ details.rn-card>summary{font-weight:700;cursor:pointer;min-height:30px}
 .rn-tag-red{color:#b42318;font-weight:700}
 .rn-dlg h4{margin:12px 0 4px;font-size:.95rem}
 /* 메인 전환(2026-12-21): 결과 위쪽 이전 버전 바로가기 */
-.rn-legacybar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:6px auto 0;font-size:13px;color:#475467}
+.rn-legacybar{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-left:auto;font-size:13px;color:#475467}
+.rn-legacybar[hidden]{display:none}
 .rn-legacybar .rn-btn{padding:6px 12px;font-size:13px}
 @media print{.rn-legacybar{display:none}}
 /* 메인 전환(2026-12-21): 이전 버전의 빠른 탐색·화면 안내·현재 단계·판정 띠 */
