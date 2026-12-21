@@ -17,7 +17,7 @@ async function run(browser,narr){
  // 시험 방문이 운영 이용현황에 잡히지 않게 막는다.
  await page.route('**/usage-config.js*',r=>r.fulfill({contentType:'text/javascript',body:''}));
  await page.route('https://osan-youth-usage.daily-89.workers.dev/**',r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{}'}));
- await page.goto(base,{waitUntil:'networkidle'});
+ await page.goto(base+'classic.html',{waitUntil:'networkidle'});
  await page.waitForFunction(()=>document.getElementById('assessmentFrame').contentDocument?.readyState==='complete',null,{timeout:20000});
  if(await page.locator('#startAssessment').isVisible().catch(()=>false))await page.locator('#startAssessment').click();
  const frame=page.frameLocator('#assessmentFrame');

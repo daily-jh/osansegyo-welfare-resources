@@ -98,7 +98,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // 2026-11-26: 03 자원연계 지도 아래 공공 API 블록은 지도와 겹쳐 뺐다(지훈). 다시 붙지 않게 확인한다.
 assert.ok(!/OYPublicFacilities|OYPublicBenefits/.test(read('docs/youth-risk/journey-v88.js')), '03 지도 아래 공공 API 블록 제거');
 // 2026-11-26: OY-RALS(03·05)는 공공 API 블록을 쓰지 않는다. 모듈 파일은 시험·다른 화면 재사용을 위해 남기되 OY-RALS 화면은 읽지 않는다.
-assert.ok(!/oy-public-(facilities|benefits)-v1\.js|assets\/public-facilities\.js/.test(read('docs/youth-risk/index.html')), 'OY-RALS에서 공공 API 블록 스크립트 제거');
+assert.ok(!/oy-public-(facilities|benefits)-v1\.js|assets\/public-facilities\.js/.test(read('docs/youth-risk/classic.html')), 'OY-RALS에서 공공 API 블록 스크립트 제거');
 assert.ok(!/OYPublicFacilities|OYPublicBenefits/.test(read('docs/youth-risk/oy-final-report-v1.js')), '05 공공 API 블록 제거');
 assert.ok(/public-facilities\.js/.test(read('docs/resource-gaps.html')) && /PublicFacilities/.test(read('docs/assets/resource-gaps.js')));
 assert.ok(/public-facilities\.js/.test(read('docs/care/index.html')) && /publicFacilities/.test(read('docs/care/index.html')));

@@ -77,7 +77,7 @@ jobs:
         run: node e2e/youth-flow7-steps.cjs
       - name: Cross-lens interpretation pages carry source buttons, captured wide and on a phone
         run: node e2e/youth-cross-lens-flow.cjs
-      - name: Renewal pilot (renewal.html) six screens with and without a safety signal, on a wide screen and a phone
+      - name: OY-RALS main (index.html, six screens, classic.html handoff) with and without a safety signal, on a wide screen and a phone
         run: node e2e/renewal-pilot-flow.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
         run: node e2e/home-usage-footer.cjs

@@ -4,7 +4,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const dir=path.join(__dirname,'..','docs','youth-risk');
 const D=require(path.join(dir,'oy-deep-interpretation-v1.js')),M=require(path.join(dir,'oy-ask-model-v1.js'));
-const panel=fs.readFileSync(path.join(dir,'oy-ask-panel-v1.js'),'utf8'),page=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+const panel=fs.readFileSync(path.join(dir,'oy-ask-panel-v1.js'),'utf8'),page=fs.readFileSync(path.join(dir,'classic.html'),'utf8');
 
 const base=[0,0,1,2,0,3,2,0,1,3,3,2,0,1,2,1,0,3,2,3,1,0,1,2,0];
 const r=D.build({answers:base});

@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const dir=path.join(__dirname,'..','docs','youth-risk');
 const read=p=>fs.readFileSync(path.join(dir,p),'utf8');
-const page=read('index.html'),guide=read('system-method.html'),scripts=[...page.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/g)].map(x=>x[1].split('?')[0]);
+const page=read('classic.html'),guide=read('system-method.html'),scripts=[...page.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/g)].map(x=>x[1].split('?')[0]);
 const has=(a,b)=>{const x=scripts.indexOf(a),y=scripts.indexOf(b);assert.ok(x>=0,a+' missing');assert.ok(y>=0,b+' missing');assert.ok(x<y,a+' must load before '+b);};
 const dependencies=[
  ['criteria.js','support-model.js'],

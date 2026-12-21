@@ -10,7 +10,7 @@ const out=path.join(__dirname,'../artifacts/field-notes');fs.mkdirSync(out,{recu
   const page=await browser.newPage({viewport:{width,height:900}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.dismiss());
   await page.route('**/usage-config.js*',r=>r.fulfill({contentType:'text/javascript',body:''}));
-  await page.goto(process.env.TEST_BASE||'http://127.0.0.1:8766/youth-risk/',{waitUntil:'networkidle'});
+  await page.goto((process.env.TEST_BASE||'http://127.0.0.1:8766/youth-risk/')+'classic.html',{waitUntil:'networkidle'});
   await page.waitForFunction(()=>document.getElementById('assessmentFrame').contentDocument?.readyState==='complete');
   assert.equal(await page.locator('#oyStartNotes,#oyStartNotesCheck,#oyNotesReminder').count(),0,'no pre-assessment note or required checkbox');
   assert.equal(await page.locator('#assessmentFrame').evaluate(x=>x.inert),false);

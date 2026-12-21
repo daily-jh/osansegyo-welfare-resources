@@ -20,9 +20,10 @@ async function run(browser,name,width){
  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.dismiss());
  await page.route('**/usage-config.js*',r=>r.fulfill({contentType:'text/javascript',body:''}));
  await page.route('https://osan-youth-usage.daily-89.workers.dev/**',r=>r.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*'},body:'{}'}));
- await page.goto(base+'renewal.html',{waitUntil:'networkidle'});
+ // 2026-12-21: 새 화면이 OY-RALS 첫 화면(index.html)이 되었다. 이전 버전은 classic.html.
+ await page.goto(base,{waitUntil:'networkidle'});
  await page.waitForFunction(()=>document.getElementById('rnFrame').contentDocument?.readyState==='complete',null,{timeout:20000});
- assert.match(await page.locator('.rn-pilot').innerText(),/리뉴얼 시범/);
+ assert.match(await page.locator('.rn-pilot').innerText(),/새 화면/);assert.equal(await page.locator('.rn-pilot a[href="classic.html"]').count(),1,tag+' 이전 버전 링크');
  assert.equal(await page.locator('#rnNav [data-go="2"]').isDisabled(),true,tag+' 응답 전에는 2~6 닫힘');
  const frame=page.frameLocator('#rnFrame');
  // 시범 화면은 위쪽 머리글과 아래쪽 이동 막대가 화면에 붙어 있어, 좌표로 누르면 막대를 누를 수 있다. 문항 단추를 직접 눌러 고른다.
@@ -39,6 +40,17 @@ async function run(browser,name,width){
  await page.locator('#rnNext').click();
  await page.locator('.rn-screen[data-screen="2"]').waitFor({state:'visible',timeout:25000});
  const s2=await page.locator('#rnS2').innerText();
+ // 결과 위쪽 "이전 버전으로 자세히 보기": 같은 응답이 이전 버전 화면으로 넘어가 다시 계산된다(저장 없이 창끼리만).
+ assert.equal(await page.locator('#rnLegacyBar').isVisible(),true,tag+' 이전 버전 바로가기');
+ // 이전 버전의 판정 띠·현재 단계를 새 화면에도
+ assert.match(await page.locator('#rnVerdict').innerText(),/판정[\s\S]*결론[\s\S]*지원 우선순위/,tag+' 판정 띠');assert.match(await page.locator('#rnStepNow').innerText(),/현재 단계 2\/6/);
+ if(name==='calm'&&width===1280){const [old]=await Promise.all([page.waitForEvent('popup'),page.locator('#rnLegacy').click()]);
+  await old.waitForSelector('body[data-handoff="done"]',{timeout:40000});
+  const ofr=old.frameLocator('#assessmentFrame');
+  for(const i of [0,9,24])assert.equal(await ofr.locator('#qi'+i+' input[type="radio"][value="'+c.answers[i]+'"]').isChecked(),true,tag+' 이전 버전 '+i+'번 응답');
+  assert.doesNotMatch(old.url(),/from-renewal/,tag+' 주소에 표시 남기지 않음');
+  assert.equal(await old.evaluate(()=>sessionStorage.length+localStorage.length>=0&&!JSON.stringify({...sessionStorage}).includes('"answers"')),true);
+  await old.screenshot({path:path.join(out,tag+'-이전버전.png')});await old.close()}
  assert.match(s2,/지금 안전 확인이 필요한가요/);assert.match(s2,/어떤 지원이 먼저인가요/);assert.match(s2,/연결 첫걸음/);assert.match(s2,/문항 세 묶음/);
  assert.match(s2,/단계/,tag+' 지원 우선순위 단계 표시');
  assert.match(s2,/안전 신호/);assert.match(s2,/0점 확인/);assert.match(s2,/가장 높은 문항 기준/);
@@ -178,9 +190,17 @@ async function run(browser,name,width){
  const st=await page.evaluate(()=>sessionStorage.getItem('oy-renewal-work-v1')||'');
  assert.match(st,/T-0001/);assert.doesNotMatch(st,/동생을 돌보느라/);assert.doesNotMatch(st,/"answers"/);
  assert.deepEqual(errors,[],tag+' 화면 오류 없음');
+ // 빠른 탐색(Ctrl K): 이름으로 찾아 Enter로 그 화면·탭을 연다. 화면 안내는 팝업.
+ await page.keyboard.press('Control+k');await page.locator('#rnQuick').waitFor({state:'visible'});
+ assert.ok(await page.locator('#rnQList .rn-qcur').count()===1,tag+' 현재 단계 표시');
+ await page.locator('#rnQIn').fill('생태도');await page.keyboard.press('Enter');await page.locator('#rnQuick').waitFor({state:'hidden'});
+ await page.locator('#rnS4 #rnEcoSvg').waitFor({timeout:10000});assert.match(await page.locator('#rnStepNow').innerText(),/4\/6/);
+ await page.locator('#rnQuickBtn').click();await page.keyboard.press('Escape');await page.locator('#rnQuick').waitFor({state:'hidden'});
+ await page.locator('#rnGuideBtn').click();await page.locator('#rnDlg').waitFor({state:'visible'});assert.match(await page.locator('#rnDlg').innerText(),/화면 안내[\s\S]*Ctrl K/);await page.locator('#rnDlg [data-dlg-close]').click();
  await page.close();console.log('PASS 리뉴얼 시범 · '+tag);
 }
 (async()=>{const browser=await chromium.launch({headless:true});try{
  for(const w of [1280,390]){await run(browser,'safety',w);await run(browser,'calm',w)}
- const page=await browser.newPage();await page.goto(base,{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.rn-pilot').count(),0,'지금 사이트는 그대로');await page.close();
+ const page=await browser.newPage();await page.goto(base+'classic.html',{waitUntil:'domcontentloaded'});assert.equal(await page.locator('.rn-pilot').count(),0,'이전 버전은 그대로');assert.equal(await page.locator('.oy-classic-note a[href="./"]').count(),1,'이전 버전에서 새 화면으로');
+ await page.goto(base+'renewal.html',{waitUntil:'networkidle'});assert.equal(await page.locator('#rnFrame').count(),1,'옛 시범 주소는 새 화면으로');await page.close();
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});

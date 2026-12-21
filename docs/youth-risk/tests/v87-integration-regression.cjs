@@ -54,5 +54,5 @@ assert.match(read('flow.js'),/window\.confirm\(message\)/);
 assert.match(read('personal-ai.js'),/OYPrivacyGuardV87/);
 assert.match(read('local-ai.js'),/OYPrivacyGuardV87/);
 assert.match(read('app.js'),/OYPrivacyGuardV87/);
-assert.match(read('index.html'),/25문항으로 학생의 생활을 살피고 지원 연계와 사례관리까지/);
+assert.match(read('classic.html'),/25문항으로 학생의 생활을 살피고 지원 연계와 사례관리까지/);
 console.log('PASS V8.7: '+total+' synthetic regression cases; CORE unchanged, safe unknown, ≤5 primary goals, all original goals preserved, privacy and page wiring');

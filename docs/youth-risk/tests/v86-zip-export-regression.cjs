@@ -3,7 +3,7 @@
 const assert=require('node:assert/strict'), fs=require('node:fs'), path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const loader=fs.readFileSync(path.join(root,'bundle-export.js'),'utf8');
-const home=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const home=fs.readFileSync(path.join(root,'classic.html'),'utf8');
 const deps=['case-evidence-base-v86.js','evidence-v86.js','item-action-router-v86.js','reconciliation-v86.js','unified-v86.js','site-bridge-v86.js','oy-rals-v86-site.js','case-formulation-v72.js'];
 let at=-1;for(const name of deps){let p=loader.indexOf("'"+name+"'");assert.ok(p>at,'bundle loader order or missing dependency: '+name);at=p;}
 assert.match(loader,/script\.src=name\+'\?v=20261025-v86-bundle-verified'/);

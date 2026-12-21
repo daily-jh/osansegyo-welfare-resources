@@ -14,7 +14,7 @@ async function run(browserType,name,width,full){
  await page.route('https://osan-youth-usage.daily-89.workers.dev/**',route=>route.fulfill({status:200,contentType:'application/json',headers:{'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST, OPTIONS'},body:JSON.stringify({day:'2026-10-26',since:'2026-10-20',visitsToday:0,visitsTotal:0,assessmentsToday:0,assessmentsTotal:0})}));
  page.on('dialog',d=>d.dismiss());
  try {
-  await page.goto(base,{waitUntil:'domcontentloaded',timeout:45000});
+  await page.goto(base+'classic.html',{waitUntil:'domcontentloaded',timeout:45000});
   const frame=page.frameLocator('#assessmentFrame');
   await frame.locator('#qi0 input[type=radio]').first().waitFor({timeout:18000});
   assert.equal(await frame.locator('.question').count(),25,name+' form must have 25 questions');

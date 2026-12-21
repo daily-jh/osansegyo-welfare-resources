@@ -44,6 +44,7 @@ function go(n){
  if(n>1&&!p){n=1}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
+ const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);topBar();
  const h=document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -156,9 +157,66 @@ function safetyBar(){
  el.querySelector('[data-go-safety]').onclick=()=>jump([5,'rnContacts']);
 }
 
+/* ---------- 빠른 탐색·화면 안내·현재 단계·판정 띠(2026-12-21 지훈: 이전 버전의 UI를 새 화면에도) ---------- */
+const QUICK=()=>{const hasN=!!(p&&String(p.caseContext||'').trim());return [
+ {s:1,t:'위기징후 평가',d:'25문항 응답'},
+ {s:2,t:'핵심 결과',d:'안전 확인·지원 우선순위·세 묶음'},
+ {s:3,t:'심층분석',d:'척도·서술·통합사정',kids:[['s3','scale','척도분석'],hasN?['s3','narr','서술기록 분석']:null,['s3','int','통합사정'],['s3','cells','판정 근거 6칸']].filter(Boolean)},
+ {s:4,t:'종합사정 및 지원계획',d:'종합 정리·생태도·계획·학맞통',kids:[['s4','sum','종합 정리'],['s4','eco','가계도·생태도'],['s4','agency','기관 사례관리 계획'],['s4','school','학교 지원 계획'],['s4','hm','학맞통 양식']]},
+ {s:5,t:'지역자원 연계',d:'연락처·기관 지도·학교에 전할 것',kids:[['s5','contacts','오늘 연락처'],['s5','map','지역자원 연계'],['s5','school','학교에 전할 것']]},
+ {s:6,t:'보고서 및 의뢰서',d:'의뢰서·역할별 한 장·최종보고서·AI',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','파일 저장']]}]};
+function quickRows(q){
+ const rows=[];QUICK().forEach(x=>{rows.push({s:x.s,t:x.t,d:x.d,top:true});(x.kids||[]).forEach(k=>rows.push({s:x.s,t:k[2],d:x.t,key:k[0],tv:k[1]}))});
+ const ql=String(q||'').trim().replace(/\s+/g,'');return ql?rows.filter(r=>(r.t+r.d).replace(/\s+/g,'').includes(ql)):rows;
+}
+let qSel=0;
+function quickList(){
+ const box=$('rnQList');if(!box)return;const rows=quickRows($('rnQIn').value);qSel=Math.min(qSel,Math.max(rows.length-1,0));
+ box.innerHTML=rows.length?rows.map((r,i)=>{const off=r.s>1&&!p,cur=r.top&&r.s===screen;return '<li role="option" aria-selected="'+(i===qSel)+'" class="'+(r.top?'rn-qtop':'rn-qkid')+(off?' rn-qoff':'')+'"><button type="button" data-q="'+i+'"'+(off?' disabled':'')+'>'+(r.top?'<span class="rn-qn">'+r.s+'</span>':'')+'<span class="rn-qt"><b>'+esc(r.t)+'</b>'+(r.top?'<small>'+esc(r.d)+'</small>':'')+'</span>'+(cur?'<em class="rn-qcur">현재 단계</em>':'')+(off?'<em class="rn-qlock">응답 후</em>':'')+'</button></li>'}).join(''):'<li class="rn-muted">찾는 단계가 없어요.</li>';
+ const sel=box.querySelector('[aria-selected="true"]');if(sel)sel.scrollIntoView({block:'nearest'});
+ box._rows=rows;
+}
+function quickGo(i){const r=($('rnQList')._rows||[])[i];if(!r||(r.s>1&&!p))return;closeQuick();if(r.key)ui[r.key]=r.tv;go(r.s);window.scrollTo({top:0,behavior:'instant'})}
+function openQuick(){
+ let d=$('rnQuick');if(!d){d=document.createElement('dialog');d.id='rnQuick';d.className='rn-dlg rn-quick';d.setAttribute('aria-label','빠른 탐색');
+  d.innerHTML='<div class="rn-dlg-head"><h3>빠른 탐색</h3><button type="button" class="rn-btn rn-ghost" data-qclose aria-label="닫기">✕</button></div><label class="rn-qlab">단계·화면 이름으로 찾기<input id="rnQIn" type="search" autocomplete="off" placeholder="예: 생태도, 의뢰서, 연락처"></label><ul class="rn-qlist" id="rnQList" role="listbox"></ul><div class="rn-qfoot"><span><kbd>↑</kbd><kbd>↓</kbd> 이동 <kbd>Enter</kbd> 열기 <kbd>Esc</kbd> 닫기</span><button type="button" class="rn-btn" data-qclose>닫기</button></div>';
+  document.body.append(d);
+  d.addEventListener('input',e=>{if(e.target.id==='rnQIn'){qSel=0;quickList()}});
+  d.addEventListener('keydown',e=>{const n=($('rnQList')._rows||[]).length;if(e.key==='ArrowDown'){e.preventDefault();qSel=(qSel+1)%Math.max(n,1);quickList()}else if(e.key==='ArrowUp'){e.preventDefault();qSel=(qSel-1+Math.max(n,1))%Math.max(n,1);quickList()}else if(e.key==='Enter'&&e.target.id==='rnQIn'){e.preventDefault();quickGo(qSel)}});
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){quickGo(+b.dataset.q);return}if(e.target.closest('[data-qclose]')||e.target===d)closeQuick()});
+ }
+ $('rnQIn').value='';const rows=quickRows('');qSel=Math.max(0,rows.findIndex(r=>r.top&&r.s===screen));quickList();
+ if(d.showModal&&!d.open)d.showModal();else d.setAttribute('open','');setTimeout(()=>$('rnQIn').focus(),0);
+}
+function closeQuick(){const d=$('rnQuick');if(d){if(d.close&&d.open)d.close();else d.removeAttribute('open')}}
+function guidePop(){pop('화면 안내','<ol class="rn-guide">'+QUICK().map(x=>'<li><b>'+x.s+'. '+esc(x.t)+'</b> '+esc(x.d)+(x.kids?'<br><small>'+x.kids.map(k=>esc(k[2])).join(' · ')+'</small>':'')+'</li>').join('')+'</ol><p class="rn-muted">아무 화면에서나 Ctrl K(맥은 ⌘ K)로 빠른 탐색을 열 수 있어요. 본문의 문항 번호, 근거, 법 조항은 누르면 팝업으로 설명이 떠요. 같은 응답을 이전 버전 화면에서 자세히 보려면 결과 위쪽의 "이전 버전으로 자세히 보기"를 누르세요.</p>')}
+function topBar(){
+ const sn=$('rnStepNow');if(sn)sn.textContent='현재 단계 '+screen+'/6 · '+SCREENS[screen-1];
+ const v=$('rnVerdict');if(!v)return;
+ if(!p||screen<2||!model){v.innerHTML='';return}
+ const s=model.safety,sp=model.support,tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
+ const head=s.state==='now'?'오늘 안전 확인':s.state==='check'?'안전 문항 확인 필요':'이번 응답 안전 신호 없음';
+ const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':'')+'"></i>').join('');
+ v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p><div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+'">'+seg+'</div></div><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button></section>'
+  +(screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
+}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
+/* ---------- 이전 버전으로 자세히 보기(2026-12-21 지훈: 새 화면을 메인으로 올리며) ----------
+   classic.html을 새 창으로 열고, 그 창이 요청하면 같은 응답만 postMessage로 건넨다(저장소·주소에 남기지 않음).
+   이전 버전 엔진이 점수·판정을 다시 계산해 척도분석·서술기록·통합사정을 자세히 보여 준다. */
+let legacyWin=null;
+function openLegacy(){
+ const m=$('rnLegacyMsg');if(!p){if(m)m.textContent='응답을 마친 뒤에 열 수 있어요.';return}
+ legacyWin=window.open('classic.html#from-renewal','oyLegacy');
+ if(m)m.textContent=legacyWin?'새 창에서 이전 버전을 열었어요. 이 창은 닫지 마세요.':'새 창이 막혔어요. 브라우저에서 팝업을 허용해 주세요.';
+}
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||!legacyWin||e.source!==legacyWin||!e.data||e.data.type!=='oy-legacy-request-v1'||!p)return;
+ legacyWin.postMessage({type:'oy-legacy-data-v1',answers:p.answers.slice(),explicit:(p.explicit||[]).slice(),followups:{...(p.followups||{})},student:{...(p.student||{})},caseContext:String(p.caseContext||'')},location.origin);
+});
 /* ---------- 화면별 그리기 ---------- */
 function render(n){
- model=M.build(p,st());safetyBar();
+ model=M.build(p,st());safetyBar();topBar();
  requestAnimationFrame(headH);
  if(n===2)$('rnS2').innerHTML=s2();
  if(n===3)$('rnS3').innerHTML=s3();
@@ -551,6 +609,9 @@ document.addEventListener('input',e=>{const t=e.target;
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
+ if(e.target.closest('#rnLegacy')){openLegacy();return}
+ if(e.target.closest('#rnQuickBtn')){openQuick();return}
+ if(e.target.closest('#rnGuideBtn')){guidePop();return}
  const rm=e.target.closest('[data-rmode]');if(rm&&p){work.referMode=rm.dataset.rmode==='external'?'external':'internal';save();render(screen);return}
  const sb=e.target.closest('[data-str]');if(sb){const id=sb.dataset.str;strengthIds=strengthIds.includes(id)?strengthIds.filter(x=>x!==id):[...strengthIds,id];strengthUi();strengthChanged(false);return}
  /* 탭·장을 바꾸면 화면 맨 위로(새 탭 첫머리가 고정 머리글에 가리지 않게, 2026-12-21 검수 12번) */

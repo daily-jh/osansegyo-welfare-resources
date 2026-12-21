@@ -1,7 +1,7 @@
 // OY-RALS 첫 화면 창(팝업)·한 줄 단계 띠(2026-11-12). 판정 로직과 무관한 화면 연결만 고정한다.
 const assert=require('node:assert/strict'),fs=require('fs'),path=require('path');
 const dir=path.join(__dirname,'..','docs','youth-risk');
-const html=fs.readFileSync(path.join(dir,'index.html'),'utf8'),css=fs.readFileSync(path.join(dir,'oy-entry-popups-v1.css'),'utf8');
+const html=fs.readFileSync(path.join(dir,'classic.html'),'utf8'),css=fs.readFileSync(path.join(dir,'oy-entry-popups-v1.css'),'utf8');
 const P=require(path.join(dir,'oy-entry-popups-v1.js'));
 const manifest=JSON.parse(fs.readFileSync(path.join(dir,'oy-css-manifest.json'),'utf8'));
 
