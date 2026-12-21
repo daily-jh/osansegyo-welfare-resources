@@ -294,3 +294,9 @@ details.rn-card>summary{font-weight:700;cursor:pointer;min-height:30px}
 /* 인쇄: 고른 구역만 */
 @media print{body.rn-printing>*:not(#rn-print-root){display:none!important}body.rn-printing #rn-print-root{display:block}.rn-pv{display:inline-block;min-width:6em;border-bottom:1px solid #999}}
 #rn-print-root{display:none}
+
+/* 6차 (2026-12-21): 4↔5 영역 선택, 의뢰서 두 갈래, 지속 기간 */
+.rn-dompick summary{cursor:pointer;font-weight:600}
+.rn-dompick .rn-checks{margin-top:.5rem}
+.rn-rmode{margin:.6rem 0 .2rem}
+.rn-reftable tr.rn-refgate th,.rn-reftable tr.rn-refgate td{background:#fff4e5;color:#8a4b00;font-weight:600}

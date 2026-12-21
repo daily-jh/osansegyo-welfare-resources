@@ -8,7 +8,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.OYFi
 const M=node?require('./support-model.js'):window.YouthMap;
 const W=node?require('./weight-model.js'):window.YouthWeightModel;
 const N=node?require('./case-context-core.js'):window.YouthCaseContextCore;
-const VERSION='1.0.1-operational-20261028';
+const VERSION='1.1.0-operational-20261221';
 const NAMES=Object.freeze(['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응']);
 const ACTIONS=Object.freeze([
  '보편 예방·강점 확인 및 변화 관찰',
@@ -30,7 +30,7 @@ const PAIRS=Object.freeze([
 ]);
 const CRITICAL=(node?require('./oy-constants-v1.js'):window.OYConstants).SAFETY_ITEMS;
 const ROUND=n=>Math.round(n*10)/10,clamp=n=>Math.max(0,Math.min(100,n));
-function analyze(p){
+function analyze(p,opt){
  if(!M?.validate?.(p))throw Error('FIVE_LEVEL_PAYLOAD_INVALID');
  const answers=p.answers.slice(),before=JSON.stringify(answers);
  const official=M.context(p),ds=M.domains(p),audit=W.audit(answers);
@@ -81,8 +81,15 @@ function analyze(p){
  // prioritization, even if their shared three-item domain contributes little
  // to the 100-point total. This is a work-order heuristic, not a poverty diagnosis.
  const multipleBasicNeeds=[19,20,21].filter(n=>typeof answers[n-1]==='number'&&answers[n-1]>=2).length>=2;
- const patternFloor=observedLevel>=3?4:observedLevel>=2||concentrated||multipleBasicNeeds?3:observedLevel>=1?2:1;
+ // 2026-12-21 (지훈 승인 6차): a single 4-point answer ("일상에 큰 어려움") is never left at 초기주의,
+ // and difficulty reported in four or more domains at 2+ is treated as complex work. Both set a
+ // floor of 집중지원(3), not immediate intervention; safety items keep their own, higher floors below.
+ const fourItems=answers.map((v,i)=>v===4&&!CRITICAL.includes(i+1)?i+1:0).filter(Boolean);
+ const broadDomains=intersectingDomains.length>=4;
+ const patternFloor=observedLevel>=3?4:observedLevel>=2||concentrated||multipleBasicNeeds||fourItems.length||broadDomains?3:observedLevel>=1?2:1;
  const patternReason=observedLevel>=3?'3개 이상 중요 영역·고점 문항 동시 보고':
+  fourItems.length?fourItems.map(n=>n+'번').join('·')+' 4점(일상에 큰 어려움) 응답이 있어 최소 집중지원':
+  broadDomains?'2점 이상 응답 영역이 '+intersectingDomains.length+'곳이라 복합 지원으로 최소 집중지원':
   multipleBasicNeeds?'식사·주거·서비스 비용 중 2가지 이상 2점 이상 응답으로 생활지원 통합 조정 우선':
   concentrated?'서로 다른 2개 이상 영역에 2점 이상 응답이 있고 3~4점 집중영역 포함':
   observedLevel>=2?'복수 생활영역에 집중지원 필요 응답':
@@ -110,6 +117,16 @@ function analyze(p){
  if(safetyFloor!==null)tier=tier===null?Math.max(safetyFloor,patternFloor||0):Math.max(tier,safetyFloor);
  // The level stands only until the follow-up is answered; say so in the name itself, not only in the reason.
  const provisional=pendingOnly&&tier===4&&Math.max(base||0,patternFloor)<4;
+ // 2026-12-21 (지훈 승인 6차): with unknowns left and no safety floor the level stays unset, but
+ // show the range it can fall in once the unknowns are checked (each unknown tried at 0 and at 4).
+ // Unknown is never scored as 0: this is a bound for planning, not a level.
+ let range=null;
+ if(tier===null&&known>0&&!(opt&&opt.noRange)){
+  const unk=answers.map((v,i)=>typeof v==='number'?0:i+1).filter(Boolean);
+  const fill=v=>analyze({...p,answers:answers.map(x=>typeof x==='number'?x:v)},{noRange:true}).tier;
+  const lo=fill(0),hi=fill(4);
+  if(lo!==null&&hi!==null)range=Object.freeze({lo:Math.min(lo,hi),hi:Math.max(lo,hi),items:unk});
+ }
  if(JSON.stringify(answers)!==before)throw Error('CORE_INPUT_MUTATED');
  if(raw!==audit.rawKnownTotal)throw Error('CORE_SCORE_MISMATCH');
  return Object.freeze({
@@ -117,7 +134,7 @@ function analyze(p){
   raw,complete,known,unknown:25-known,official,weightsVersion:audit.version,
   weighted,domainStrengths:strengths.map(v=>v===null?null:ROUND(v*100)),
   cross,crossScore,critical,criticalScore,narrative,narrativeAvailable,
-  coefficients,composite,baseTier:base,tier,
+  coefficients,composite,baseTier:base,tier,range,fourItems,
   label:tier===null?'관측영역 지원단계 미분류':NAMES[tier-1]+(provisional?' (잠정)':''),provisional,action:tier===null?'관측된 영역별 지원 우선 실행':ACTIONS[tier-1],
   observedLevel,patternFloor,patternReason,
   safetyFloor,safetyReason:immediate.length?safetyReason:safetyText?(safetyReason?safetyReason+' · 서술 안전단서 포함':'서술에 현재 보호 관련 단서가 나타나 보호경로 우선 배치'):safetyReason,

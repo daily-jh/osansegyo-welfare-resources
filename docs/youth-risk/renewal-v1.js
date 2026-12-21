@@ -21,7 +21,7 @@ const ui={s3:'scale',s3scale:0,s3int:0,s4:'sum',s5:'contacts',s6:'refer'};
 let strengthIds=[],strengthText='',baseCtx='',hadResult=false,ecoNodes=null,ecoRev=-1,aiAnswer='';
 const st=()=>({...work,strengths:strengthIds.slice()});
 const composeCtx=()=>{const t=strengthText.trim();return (baseCtx+(t?(baseCtx.trim()?'\n\n':'')+'강점·바람: '+t:'')).slice(0,5000)};
-const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:'',lead:'',when:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',aiNarr:false,aiPurpose:'plan',judge:{by:'',reviewer:'',date:'',meeting:''},planEdits:{},hm:{}});
+const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:'',lead:'',when:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',aiNarr:false,aiPurpose:'plan',judge:{by:'',reviewer:'',date:'',meeting:''},planEdits:{},hm:{},referMode:'internal',consentOk:false,chronic:false,chronicNote:''});
 let work=blank();
 try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&typeof s==='object')work={...blank(),...s,decision:{...blank().decision,...(s.decision||{})},scales:{...blank().scales,...(s.scales||{})},judge:{...blank().judge,...(s.judge||{})},planEdits:{...(s.planEdits||{})},hm:{...(s.hm||{})}}}catch(_){}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(work))}catch(_){}};
@@ -93,7 +93,7 @@ const RELABEL=[
  [/0?5 지역자원\s?(연계\s?)?지도/g,'5 지역자원 연계'],[/0?5 지역자원\s?연계/g,'5 지역자원 연계'],
  [/0?6 (기관별|학교|교육지원청|기관|복지관·기관) 개입방안/g,'6 보고서 및 의뢰서(역할별 한 장)'],[/0?7 최종\s?보고서/g,'6 보고서 및 의뢰서(최종보고서)'],
  [/0?1 (위기징후 )?선별평가/g,'1 위기징후 평가'],[/0?1·0?3·0?4 화면/g,'2 핵심 결과·3 심층분석 화면'],[/(0?[1-4]·)?0?4 화면/g,'3 심층분석 화면'],[/0?6 교육지원청/g,'6 역할별 한 장(학맞통 지원팀)'],
- [/0?5 지도/g,'5 지역자원 연계'],[/ · 복지관·기관의 「개입계획 수립」·「사례회의·진행관리」/g,' · 4 지원계획(기관 사례관리 계획)'],[/\bCt\b/g,'학생']];
+ [/0?5 지도/g,'5 지역자원 연계'],[/04에서 고른/g,'4 지원계획에서 고른'],[/04 선택/g,'4 지원계획 선택'],[/ · 복지관·기관의 「개입계획 수립」·「사례회의·진행관리」/g,' · 4 지원계획(기관 사례관리 계획)'],[/\bCt\b/g,'학생']];
 function relabel(rootEl){
  if(!rootEl)return;const doc=rootEl.ownerDocument||document,w=doc.createTreeWalker(rootEl,NodeFilter.SHOW_TEXT);let n;
  while((n=w.nextNode())){const t=n.nodeValue;if(!/0[1-7]|Ct|「개입/.test(t))continue;let v=t;for(const [re,to] of RELABEL)v=v.replace(re,to);if(v!==t)n.nodeValue=v}
@@ -313,6 +313,11 @@ function s3(){
  if(ui.s3==='cells')body='<div class="rn-block"><p class="rn-muted">시스템 판정이 어떤 근거로 나왔는지 여섯 칸으로 봅니다.</p>'+cellsHtml()+'</div>';
  return tabbar('s3',items)+body;
 }
+/* 4단계와 5단계가 같은 영역 선택을 쓴다(2026-12-21 6차: 4↔5 맞추기). */
+function domPicker(){
+ const plans=model.plan.plans,sel=work.domains||[];
+ return '<div class="rn-checks">'+(plans.length?plans.map(x=>'<label><input type="checkbox" data-dom="'+x.domain.i+'"'+(sel.includes(x.domain.i)?' checked':'')+'> '+esc(x.domain.name)+' <small>최고 '+esc(x.domain.peak)+'점'+(x.domain.safety?' · 안전':'')+'</small></label>').join(''):'<p class="rn-muted">다룰 영역이 없습니다.</p>')+'</div>';
+}
 function s4(){
  const items=[['sum','종합 정리'],['eco','가계도·생태도'],['agency','기관 사례관리 계획'],['school','학교 지원 계획'],['hm','학맞통 양식']];fix('s4',items);
  let body='';
@@ -326,9 +331,8 @@ function s4(){
   body='<p class="rn-lead">결과를 보고 눌러서 정합니다. 자세한 사례개념화·목표·서비스계획은 옆 탭의 기관 사례관리 계획과 학교 지원 계획에 있습니다.</p>'
   +'<div class="rn-three rn-map"><section class="rn-card"><h3>걱정되는 것</h3>'+list(m.worry,'두드러진 걱정이 없습니다.')+'</section><section class="rn-card"><h3>잘하고 있는 것</h3>'+list(m.good,'면담에서 함께 찾아보세요.')+'</section><section class="rn-card"><h3>필요한 것</h3>'+list(m.need,'회의에서 정해 주세요.')+'</section></div>'
   +(m.unknown.length?'<section class="rn-card"><h3>아직 모르는 것</h3>'+list(m.unknown,'')+'</section>':'')
-  +'<section class="rn-card"><h3>먼저 다룰 영역</h3><p class="rn-muted">시스템이 먼저 고른 영역에 표시해 두었습니다. 누르면 바뀌고, 지역자원 연계의 기관 후보도 따라 바뀝니다.</p><div class="rn-checks">'
-  +(plans.length?plans.map(x=>'<label><input type="checkbox" data-dom="'+x.domain.i+'"'+(sel.includes(x.domain.i)?' checked':'')+'> '+esc(x.domain.name)+' <small>최고 '+esc(x.domain.peak)+'점'+(x.domain.safety?' · 안전':'')+'</small></label>').join(''):'<p class="rn-muted">다룰 영역이 없습니다.</p>')+'</div>'
-  +'</section>'+(planCards?'<section class="rn-card"><h3>영역별 지원계획 (초안)</h3><p class="rn-muted">고른 영역마다 시스템이 만든 목표와 할 일입니다. 회의에서 확인해 고쳐 쓰세요.</p><div class="rn-plans">'+planCards+'</div></section>':'')
+  +'<section class="rn-card"><h3>먼저 다룰 영역</h3><p class="rn-muted">시스템이 먼저 고른 영역에 표시해 두었습니다. 누르면 바뀌고, 5단계 지역자원 연계의 기관 후보도 따라 바뀝니다. 5단계에서 바꿔도 여기에 같이 반영됩니다.</p>'+domPicker()+'</section>'
+  +'<section class="rn-card"><h3>얼마나 오래된 어려움인가요?</h3><label class="rn-check"><input type="checkbox" data-w="chronic"'+(work.chronic?' checked':'')+'> 6개월 이상 이어진 어려움이에요 (실무자 확인)</label>'+(work.chronic?'<label class="rn-field">언제부터, 무엇이<input data-w="chronicNote" value="'+esc(work.chronicNote)+'" placeholder="예: 작년 2학기부터 결석과 돌봄 공백이 이어짐"></label>':'')+'<p class="rn-muted">단계는 바뀌지 않습니다. 회의 안건, 의뢰서, AI 요청문에 장기 계획이 필요하다고 들어갑니다.</p></section>'+(planCards?'<section class="rn-card"><h3>영역별 지원계획 (초안)</h3><p class="rn-muted">고른 영역마다 시스템이 만든 목표와 할 일입니다. 회의에서 확인해 고쳐 쓰세요.</p><div class="rn-plans">'+planCards+'</div></section>':'')
   +'<section class="rn-card"><h3>먼저 맡을 곳</h3>'+chips('lead',LEADS)+'<h3>다음 확인</h3>'+chips('when',WHENS)+'</section>'
   +'<details class="rn-card"><summary>메모 남기기 (선택)</summary><label class="rn-field">정한 내용<textarea data-w="decision.text" rows="2" placeholder="학생 이름 없이 적어 주세요">'+esc(d.text||'')+'</textarea></label></details>';
  }
@@ -365,7 +369,7 @@ function hmHtml(){
  const h3=sheet('H-3','지원계획 · 학생성장기록','지원 목표와 점검을 한 장에 · 법 제12조(지원 계획과 관찰·관리)',
   (plans.length?'<div class="rn-tw"><table class="rn-hmt"><thead><tr><th>영역</th><th>지원 종류</th><th>목표 (3개월)</th><th>할 일</th><th>맡을 사람</th><th>기한</th><th>점검</th></tr></thead><tbody>'+plans.map(x=>'<tr><td>'+esc(x.domain.name)+'</td><td>'+esc(supOf(x.domain.name).kind||'—')+'</td><td>'+esc(x.goal)+'</td><td>'+esc(x.task)+'</td><td>'+esc(pe(x.domain.i).who||'(정하기)')+'</td><td>'+esc(pe(x.domain.i).due||'(정하기)')+'</td><td>'+esc(pe(x.domain.i).check||x.measure)+'</td></tr>').join('')+'</tbody></table></div><p class="rn-muted">맡을 사람·기한·점검은 종합 정리 탭의 영역별 지원계획 칸에서 고치면 여기도 바뀝니다.</p>':'<p class="rn-muted">종합 정리 탭에서 먼저 다룰 영역을 골라 주세요.</p>')
   +'<h4>성장 기록 (점검할 때마다)</h4><div class="rn-tw"><table class="rn-hmt rn-hmlog"><thead><tr><th>날짜</th><th>본 변화 (사실)</th><th>다음 조치</th></tr></thead><tbody>'+[0,1,2,3].map(k=>'<tr><td><input data-w="hm.d'+k+'" value="'+esc(H['d'+k]||'')+'"></td><td><input data-w="hm.c'+k+'" value="'+esc(H['c'+k]||'')+'"></td><td><input data-w="hm.n'+k+'" value="'+esc(H['n'+k]||'')+'"></td></tr>').join('')+'</tbody></table></div>');
- const ag=[...(R.agenda||[]).map(a=>a&&a.t).filter(Boolean),...model.support.pending].filter((x,i,a)=>a.indexOf(x)===i).slice(0,6);
+ const ag=[...(work.chronic?['6개월 이상 이어진 어려움(실무자 확인)'+(work.chronicNote?': '+work.chronicNote:'')+' · 단기 연계보다 장기 사례관리와 기관 공동 관리를 논의합니다.']:[]),...(R.agenda||[]).map(a=>a&&a.t).filter(Boolean),...model.support.pending].filter((x,i,a)=>a.indexOf(x)===i).slice(0,6);
  const h4=sheet('H-4','학생맞춤통합지원 협의회 회의록','학교 안 논의(법 제11조 ②) · 학교장 선정(제10조 ③) 자료',
   '<div class="rn-two">'+inp('meetDate','회의 일시')+inp('members','참석','예: 교감, 담임, 교육복지사, 상담교사')+'</div><h4>안건 (시스템 제안)</h4>'+list(ag,'안건을 적어 주세요.')
   +ta('decision','결정 사항 (선정 여부 포함)','')+ta('roles','역할 분담','예: 담임 - 관찰기록, 교육복지사 - 복지관 연계')+inp('next','다음 점검일'));
@@ -386,13 +390,14 @@ function s5(){
  let body='';
  if(ui.s5==='contacts')body=contactsHtml();
  if(ui.s5==='map')body=(work.existing?'<section class="rn-card"><h3>이미 다니는 곳</h3><p><b>'+esc(work.existing)+'</b> · 새 기관보다 먼저 이야기해 보세요.</p></section>':'')
+  +'<details class="rn-card rn-dompick"'+((work.domains||[]).length?'':' open')+'><summary>먼저 다룰 영역 ('+((work.domains||[]).length?(work.domains||[]).map(i=>{const x=model.plan.plans.find(z=>z.domain.i===i);return x?x.domain.name:''}).filter(Boolean).join(' · '):'고르지 않음')+') · 바꾸기</summary><p class="rn-muted">4단계 지원계획과 같은 선택입니다. 여기서 바꾸면 4단계 영역별 지원계획과 학맞통 양식도 같이 바뀝니다.</p>'+domPicker()+'</details>'
   +'<p class="rn-lead">지금 사이트의 지역자원연계 화면을 그대로 씁니다. 영역별 기관, 지도와 목록, 접수 확인이 여기 있습니다.</p><div id="rnMapArea" class="rn-maparea"></div>';
  if(ui.s5==='school')body='<p class="rn-lead">학교(담임교사·교육복지사)에 전할 내용을 따로 모았습니다.</p><div class="rn-block">'+safe(()=>OYSchoolLink.html(OYSchoolLink.build(p)))+'</div>';
  return tabbar('s5',items)+body;
 }
 function refRows(txt){
  const lines=txt.split('\n'),head=lines.shift(),foot=lines.pop();
- return '<table class="rn-reftable"><caption>'+esc(head)+'</caption><tbody>'+lines.map(l=>{const k=l.indexOf(': ');return k>0?'<tr><th>'+esc(l.slice(0,k))+'</th><td>'+esc(l.slice(k+2))+'</td></tr>':'<tr><td colspan="2">'+esc(l)+'</td></tr>'}).join('')+'</tbody></table><p class="rn-muted">'+esc(foot)+'</p>';
+ return '<table class="rn-reftable"><caption>'+esc(head)+'</caption><tbody>'+lines.map(l=>{const k=l.indexOf(': ');return k>0?'<tr'+(l.startsWith('보내기 전 확인')?' class="rn-refgate"':'')+'><th>'+esc(l.slice(0,k))+'</th><td>'+esc(l.slice(k+2))+'</td></tr>':'<tr><td colspan="2">'+esc(l)+'</td></tr>'}).join('')+'</tbody></table><p class="rn-muted">'+esc(foot)+'</p>';
 }
 function s6(){
  const items=[['refer','기관 의뢰서'],['role','역할별 한 장'],['final','최종보고서'],['ai','AI 요청문'],['file','파일 저장']];fix('s6',items);
@@ -401,8 +406,11 @@ function s6(){
  if(ui.s6==='refer'){
   const tiers=M.NAMES.map((x,i)=>'<option value="'+(i+1)+'단계 '+x+'"'+(work.finalTier===(i+1)+'단계 '+x?' selected':'')+'>'+(i+1)+'단계 '+x+'</option>').join('');
   const ref=M.referral(p,model.R,st());
-  body='<section class="rn-card rn-explain"><h3>기관 의뢰서는 무엇인가요?</h3><p>이 학생을 복지관이나 청소년상담복지센터 같은 다른 기관에 맡기거나 함께 지원해 달라고 부탁할 때 보내는 한 장 요약입니다. 아래 칸 몇 개만 채우면 표가 완성되고, 복사해서 공문·메일·메신저에 붙여 보내면 됩니다. 학생 이름과 서술기록은 들어가지 않습니다.</p></section>'
-  +'<section class="rn-card"><h3>1. 받는 곳과 요청</h3><div class="rn-two"><label class="rn-field">받는 기관<input data-w="referTo" value="'+esc(work.referTo)+'" placeholder="예: 오산시청소년상담복지센터"></label><label class="rn-field">사례 코드 (학생 이름 대신)<input data-w="caseCode" value="'+esc(work.caseCode)+'" placeholder="예: 2026-세교-07"></label></div><label class="rn-field">부탁할 일<input data-w="referAsk" value="'+esc(work.referAsk)+'" placeholder="예: 개인상담 연계, 가정방문 동행"></label>'+(model.safety.state==='now'?'<label class="rn-field">안전 확인 결과<input data-w="safetyDone" value="'+esc(work.safetyDone)+'" placeholder="누가 언제 확인했는지"></label>':'')+'<label class="rn-field">정보 공유 동의 범위<input data-w="consent" value="'+esc(work.consent)+'" placeholder="예: 보호자 동의 · 학교와 상담센터만"></label></section>'
+  const ext=work.referMode==='external';
+  body='<section class="rn-card rn-explain"><h3>의뢰서는 무엇인가요?</h3><p>이 학생을 다른 팀이나 기관에 맡기거나 함께 지원해 달라고 부탁할 때 보내는 한 장 요약입니다. 아래 칸 몇 개만 채우면 표가 완성되고, 복사해서 공문·메일·메신저에 붙여 보내면 됩니다. 학생 이름과 서술기록은 들어가지 않습니다.</p>'
+  +'<div class="rn-chips rn-rmode"><button type="button" data-rmode="internal" aria-pressed="'+(!ext)+'">내부 연계 (같은 기관 안)</button><button type="button" data-rmode="external" aria-pressed="'+ext+'">외부 의뢰 (다른 기관)</button></div>'
+  +'<p class="rn-muted">'+(ext?'외부 의뢰서는 꼭 필요한 정보만 담습니다. 평가자·검토자 기록과 내부 담당 배정은 빠지고, 동의를 확인하기 전이면 맨 위에 확인 줄이 붙습니다.':'내부 연계는 같은 기관의 다른 팀(예: 사례관리팀, 아동청소년팀)에 넘길 때 씁니다. 판정 기록과 먼저 맡을 곳이 함께 들어갑니다.')+'</p></section>'
+  +'<section class="rn-card"><h3>1. 받는 곳과 요청</h3><div class="rn-two"><label class="rn-field">'+(ext?'받는 기관':'받는 팀')+'<input data-w="referTo" value="'+esc(work.referTo)+'" placeholder="'+(ext?'예: 오산시청소년상담복지센터':'예: 복지관 사례관리팀')+'"></label><label class="rn-field">사례 코드 (학생 이름 대신)<input data-w="caseCode" value="'+esc(work.caseCode)+'" placeholder="예: 2026-세교-07"></label></div><label class="rn-field">부탁할 일<input data-w="referAsk" value="'+esc(work.referAsk)+'" placeholder="예: 개인상담 연계, 가정방문 동행"></label>'+(model.safety.state==='now'?'<label class="rn-field">안전 확인 결과<input data-w="safetyDone" value="'+esc(work.safetyDone)+'" placeholder="누가 언제 확인했는지"></label>':'')+''+(ext?'<label class="rn-check"><input type="checkbox" data-w="consentOk"'+(work.consentOk?' checked':'')+'> 학생·보호자 정보 공유 동의를 확인했어요 (만 14세 미만은 법정대리인)</label>':'')+'<label class="rn-field">'+(ext?'정보 공유 동의 범위':'내부 공유 범위 (선택)')+'<input data-w="consent" value="'+esc(work.consent)+'" placeholder="'+(ext?'예: 보호자 동의 · 학교와 상담센터만':'예: 사례관리팀만')+'"></label></section>'
   +'<section class="rn-card"><h3>2. 실무자 확인 판정</h3><p>시스템 판정: <b>'+esc(sp.title)+'</b></p><label class="rn-field">실무자 확인<select data-w="finalTier"><option value="">시스템 판정과 같음</option>'+tiers+'</select></label>'+(work.finalTier?'<label class="rn-field">다르게 본 이유 (필수)<textarea data-w="finalWhy" rows="2" placeholder="예: 면담에서 현재 안전 확인됨, 보호자 협조">'+esc(work.finalWhy)+'</textarea></label>':'')+'<h4>판정 기록</h4><div class="rn-two"><label class="rn-field">평가자 (직위)<input data-w="judge.by" value="'+esc(work.judge.by)+'" placeholder="예: 담임교사"></label><label class="rn-field">검토자 (직위)<input data-w="judge.reviewer" value="'+esc(work.judge.reviewer)+'" placeholder="예: 교육복지사"></label></div><div class="rn-two"><label class="rn-field">판정일<input data-w="judge.date" value="'+esc(work.judge.date)+'" placeholder="예: 2026-12-21"></label><label class="rn-field">사례회의 결정<input data-w="judge.meeting" value="'+esc(work.judge.meeting)+'" placeholder="예: 집중 사례관리로 선정"></label></div></section>'
   +'<section class="rn-card"><h3>3. 보낼 의뢰서</h3><div id="rnRefView">'+refRows(ref)+'</div><pre class="rn-pre" id="rnRef" hidden>'+esc(ref)+'</pre><button type="button" class="rn-btn rn-primary" data-copy="rnRef">의뢰서 복사</button></section>';
  }
@@ -474,11 +482,11 @@ function strengthChanged(textToo){
 const setPath=(path,val)=>{const k=path.split('.');if(k.length===2)work[k[0]]={...work[k[0]],[k[1]]:val};else work[k[0]]=val};
 document.addEventListener('change',e=>{
  const t=e.target;if(!p||!t.closest('.rn-screen'))return;
- if(t.dataset.dom!=null){const i=+t.dataset.dom,set=new Set(work.domains||[]);t.checked?set.add(i):set.delete(i);work.domains=[...set];save();dropMap();return}
+ if(t.dataset.dom!=null){const i=+t.dataset.dom,set=new Set(work.domains||[]);t.checked?set.add(i):set.delete(i);work.domains=[...set];save();dropMap();if(screen===5||screen===4){const keep=!!t.closest('details.rn-dompick[open]');render(screen);if(keep){const d=document.querySelector('.rn-dompick');if(d)d.open=true}}return}
  if(t.dataset.link){const L={...(work.links[t.dataset.link]||{})};L[t.dataset.lk]=t.dataset.lk==='status'?(+t.value<0?undefined:+t.value):t.value;work.links={...work.links,[t.dataset.link]:L};save();return}
  if(t.dataset.pe){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(t.dataset.eco){const [i,k]=t.dataset.eco.split('.'),n=ecoSeed()[+i];if(n){if(k==='ok')n.status=t.checked?'실무자 확인':'관계 언급·미확인';else if(k==='cohabit')n.cohabit=t.checked;else n[k]=t.value;ecoDraw()}return}
- if(t.dataset.w){setPath(t.dataset.w,t.type==='checkbox'?t.checked:t.value);save();if(screen===6&&['finalTier','aiNarr'].includes(t.dataset.w))render(6);else if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}return}
+ if(t.dataset.w){setPath(t.dataset.w,t.type==='checkbox'?t.checked:t.value);save();if(screen===4&&t.dataset.w==='chronic'){render(4);return}if(screen===6&&['finalTier','aiNarr'].includes(t.dataset.w))render(6);else if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}return}
  if(t.id==='rnExisting'){work.existing=t.value.trim();save();render(2)}
 });
 document.addEventListener('input',e=>{const t=e.target;
@@ -487,6 +495,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
+ const rm=e.target.closest('[data-rmode]');if(rm&&p){work.referMode=rm.dataset.rmode==='external'?'external':'internal';save();render(screen);return}
  const sb=e.target.closest('[data-str]');if(sb){const id=sb.dataset.str;strengthIds=strengthIds.includes(id)?strengthIds.filter(x=>x!==id):[...strengthIds,id];strengthUi();strengthChanged(false);return}
  /* 탭·장을 바꾸면 화면 맨 위로(새 탭 첫머리가 고정 머리글에 가리지 않게, 2026-12-21 검수 12번) */
  const tb=e.target.closest('[data-tab]');if(tb&&p){ui[tb.dataset.tab]=tb.dataset.tv;render(screen);window.scrollTo({top:0,behavior:'instant'});return}

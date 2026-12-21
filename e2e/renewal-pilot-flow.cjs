@@ -79,6 +79,9 @@ async function run(browser,name,width){
  if(name==='safety')assert.ok(await page.locator('#rnS4 .rn-plan').count()>=1,tag+' 영역별 지원계획');
  await page.screenshot({path:path.join(out,tag+'-4-지원계획.png'),fullPage:true});
  if(name==='safety'){await page.locator('#rnS4 [data-pe]').first().fill('가상 담당 교사');await page.locator('#rnS4 [data-pe]').first().dispatchEvent('change')}
+ // 6차: 6개월 이상 이어짐을 체크하면 메모 칸이 열린다(단계는 그대로).
+ await page.locator('#rnS4 [data-w="chronic"]').check();await page.locator('#rnS4 [data-w="chronicNote"]').waitFor();
+ await page.locator('#rnS4 [data-w="chronicNote"]').fill('가상: 작년 2학기부터');await page.locator('#rnS4 [data-w="chronicNote"]').dispatchEvent('change');
  // 가계도·생태도: 눌러서 바로 더하면 그림과 목록이 바뀐다.
  await tab('s4','eco');const ecoN=await page.locator('#rnS4 .rn-ecolist li').count();
  await page.locator('#rnS4 [data-eco-add="service"][data-v="담임교사"]').click();await page.waitForTimeout(200);
@@ -96,6 +99,16 @@ async function run(browser,name,width){
  if(name==='safety'){assert.ok(await page.locator('#rnS5 .rn-cgroup').count()>=1,tag+' 연락처 묶음');assert.ok(await page.locator('#rnS5 .rn-ctel').count()>=2,tag+' 전화 단추')}
  await page.screenshot({path:path.join(out,tag+'-5-연락처.png'),fullPage:true});
  await tab('s5','map');
+ // 6차: 5단계에도 4단계와 같은 영역 선택이 있고, 여기서 바꾸면 4단계에도 반영된다.
+ const picks5=await page.locator('#rnS5 .rn-dompick [data-dom]').count();
+ if(picks5){const dom=await page.locator('#rnS5 .rn-dompick [data-dom]').last().getAttribute('data-dom'),was=await page.locator('#rnS5 [data-dom="'+dom+'"]').isChecked();
+  if(!(await page.locator('#rnS5 .rn-dompick').evaluate(d=>d.open)))await page.locator('#rnS5 .rn-dompick summary').click();
+  await page.locator('#rnS5 [data-dom="'+dom+'"]').evaluate(el=>el.click());await page.waitForTimeout(300);
+  assert.equal(await page.locator('#rnS5 [data-dom="'+dom+'"]').isChecked(),!was,tag+' 5단계 영역 바꾸기');
+  await page.locator('#rnNav [data-go="4"]').click();await page.locator('#rnS4 .rn-map').waitFor();
+  assert.equal(await page.locator('#rnS4 [data-dom="'+dom+'"]').isChecked(),!was,tag+' 4단계에도 반영');
+  await page.locator('#rnS4 [data-dom="'+dom+'"]').evaluate(el=>el.click());await page.waitForTimeout(200);
+  await page.locator('#rnNav [data-go="5"]').click();await page.waitForTimeout(300);await tab('s5','map')}
  const sf=page.frameLocator('#rnMapArea iframe');
  await sf.locator('#mapContent').waitFor({state:'visible',timeout:25000});
  assert.match(await sf.locator('#firstDecision').innerText(),/\S/,tag+' 지역자원연계 결과가 들어옴');
@@ -105,11 +118,17 @@ async function run(browser,name,width){
  await tab('s5','school');assert.ok((await page.locator('#rnS5').innerText()).length>100,tag+' 학교에 전할 것');
  // 6 보고서 및 의뢰서: 기관 의뢰서 설명과 표, 역할별 한 장, 최종보고서 항목, AI 요청문, 파일.
  await page.locator('#rnNext').click();await page.locator('#rnRefView').waitFor();
- assert.match(await page.locator('#rnS6').innerText(),/기관 의뢰서는 무엇인가요/);
+ assert.match(await page.locator('#rnS6').innerText(),/의뢰서는 무엇인가요/);
  await page.locator('#rnS6 [data-w="caseCode"]').fill('T-0001');
  const refTxt=async()=>page.locator('#rnRef').evaluate(e=>e.textContent);
  assert.match(await refTxt(),/사례 코드: T-0001/);assert.match(await page.locator('#rnRefView').innerText(),/T-0001/);
- assert.match(await refTxt(),/먼저 맡을 곳: 복지관 · 다음 확인 2주 뒤/);
+ assert.match(await refTxt(),/먼저 맡을 곳: 복지관 · 다음 확인 2주 뒤/);assert.match(await refTxt(),/내부 연계/);assert.match(await refTxt(),/지속 기간: 6개월 이상[^\n]*작년 2학기부터/);
+ // 6차: 외부 의뢰로 바꾸면 동의 확인 줄이 붙고, 판정 기록·내부 담당은 빠진다. 동의를 체크하면 확인 줄이 없어진다.
+ await page.locator('#rnS6 [data-rmode="external"]').click();await page.locator('#rnS6 [data-w="consentOk"]').waitFor();
+ assert.match(await refTxt(),/외부 의뢰/);assert.match(await refTxt(),/보내기 전 확인/);assert.doesNotMatch(await refTxt(),/먼저 맡을 곳/);
+ assert.equal(await page.locator('#rnRefView tr.rn-refgate').count(),1,tag+' 확인 줄 강조');
+ await page.locator('#rnS6 [data-w="consentOk"]').check();await page.waitForTimeout(200);assert.doesNotMatch(await refTxt(),/보내기 전 확인/);
+ await page.locator('#rnS6 [data-rmode="internal"]').click();await page.waitForTimeout(200);
  if(c.note)assert.doesNotMatch(await refTxt(),/동생을 돌보느라/,tag+' 의뢰서에 서술 없음');
  await page.screenshot({path:path.join(out,tag+'-6-의뢰서.png'),fullPage:true});
  await tab('s6','ai');
