@@ -47,6 +47,14 @@ for(const c of cases){
   if(p.caseContext.trim()){assert.equal(ai.includes(p.caseContext.trim().slice(0,40)),false,c.id+' ai narr');assert.ok(aiN.includes(p.caseContext.trim().slice(0,40)))}
   assert.match(ai,/점수, 단계, 안전 판정을 바꾸거나 새로 매기지 마세요/);assert.match(ai,/# 답 형식/);
   for(const k of Object.keys(M.AI_PURPOSE))assert.ok(M.aiPrompt(p,R,{purpose:k}).includes(M.AI_PURPOSE[k].form[0]),c.id+' ai '+k);
+  // 7차: 사례판정회의 사례보고서 요청문은 원양식 순서·문체·근거 표시·회의 권고 비움·두 척도 분리를 담고, 입력한 칸만 넣는다
+  { const rp=M.aiPrompt(p,R,{purpose:'report',state:{rpt:{income:'가상: 근로소득 월 150만원'},eco:[{label:'어머니',kind:'family',cohabit:true,strength:'보통 지지',status:'실무자 확인'}]}});
+    for(const t of ['### 1) 기본 정보','### 5) 사정의 근거','## 5. 회의의 권고','(회의 후 작성)','~임, ~함','[가설]','16문항·32점','수입 → 지출 → 부채 → 재산 → 기타'])assert.ok(rp.includes(t),c.id+' report '+t);
+    assert.match(rp,/\[수입 · 실무자 입력\] 가상: 근로소득 월 150만원/);assert.match(rp,/- 어머니 \(가족, 동거\) · 관계 보통 지지/);
+    assert.match(rp,/아직 입력하지 않은 칸 · 확인 필요\][^\n]*지출/);assert.doesNotMatch(M.aiPrompt(p,R,{purpose:'plan'}),/사례보고서/);
+    const bad='## 1. 사례요약\n월 200만원 수입\n## 5. 회의의 권고 (슈퍼비전 내용)\n일반 사례관리로 선정함\n## 확인할 일';
+    const w=M.aiCheck(bad,R,{purpose:'report',state:{rpt:{}}});assert.ok(w.some(x=>/회의의 권고/.test(x))&&w.some(x=>/금액/.test(x))&&w.some(x=>/근거 표시/.test(x)),c.id+' report check');
+    assert.equal(M.aiCheck('## 5. 회의의 권고 (슈퍼비전 내용)\n(회의 후 작성)\n## 확인할 일\n- 지출 확인 [제안]',R,{purpose:'report',state:{rpt:{}}}).filter(x=>!/단계/.test(x)).length,0,c.id+' report ok');}
   if(R.tier!=null){assert.equal(M.aiCheck('지원 우선순위는 '+R.tier+'단계입니다',R).length,0);assert.equal(M.aiCheck('6단계 아님 '+(R.tier%5+1)+'단계로 봅니다',R).length,1)}
   // 5-1. 먼저 다룰 영역 기본값: 가장 높은 문항 3점 이상 영역은 빠지지 않는다(2026-12-21 검수)
   for(const x of m.plan.plans)if((+x.domain.peak||0)>=3)assert.ok(m.plan.defaults.includes(x.domain.i),c.id+' default '+x.domain.name);

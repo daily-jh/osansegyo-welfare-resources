@@ -229,7 +229,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 function refs(ev){
  const r=(ev||[]).map(resolve).filter(Boolean);
  if(!r.length)return '';
- return '<p class="oxl-refs"><span class="oxl-refs-label">관련 근거</span>'+r.map(x=>'<a class="oxl-ref" href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.title)+'">'+esc(x.label)+' ↗</a>').join('')+'</p>';
+ return '<p class="oxl-refs"><span class="oxl-refs-label">관련 근거</span>'+r.map(x=>'<a class="oxl-ref" data-ref="'+esc(x.id)+'" href="'+esc(x.href)+'" target="_blank" rel="noopener noreferrer" title="'+esc(x.title)+'">'+esc(x.label)+' ↗</a>').join('')+'</p>';
 }
 const line=x=>'<li><p>'+esc(x.text)+'</p>'+refs(x.ev)+'</li>';
 function shapeHtml(m){return '<p class="oxl-shape-name">'+esc(m.shape.name)+'</p><ul class="oxl-lines">'+m.shape.lines.map(line).join('')+'</ul>'}

@@ -300,3 +300,27 @@ details.rn-card>summary{font-weight:700;cursor:pointer;min-height:30px}
 .rn-dompick .rn-checks{margin-top:.5rem}
 .rn-rmode{margin:.6rem 0 .2rem}
 .rn-reftable tr.rn-refgate th,.rn-reftable tr.rn-refgate td{background:#fff4e5;color:#8a4b00;font-weight:600}
+
+/* 7차 (2026-12-21 지훈): 심층분석 사다리의 번호 동그라미(1·4 등 건너뛰는 번호)와 세로줄을 빼고 제목만 보인다.
+   역할별 한 장은 위쪽 역할 단추가 이미 있으므로 한 장 안의 역할 단추 줄과 그 안내 문장을 숨긴다. */
+.rn-screen .odi-ladder::before,.rn-screen .odi-rung::before{display:none}
+.rn-screen .odi-rung{padding-left:0;padding-bottom:14px}
+.rn-screen .odi-rung+.odi-rung{border-top:1px solid #e5e9f0;padding-top:12px}
+#rnRole .oy1-pick,#rnRole .oy1-role{display:none}
+.rn-rptgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+@media (max-width:720px){.rn-rptgrid{grid-template-columns:1fr}}
+/* 7차: 관점 묶음 카드, 문항·조항 팝업 단추 */
+.rn-screen section.oxl-sec[data-grp]{border:1px solid #e3e8f0;border-radius:12px;background:#fff;padding:0;margin:10px 0}
+.rn-grp>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px 16px;font-weight:700;font-size:1.02rem}
+.rn-grp>summary::-webkit-details-marker{display:none}
+.rn-grp>summary::after{content:"펼치기";margin-left:auto;font-size:12px;font-weight:600;color:#3b5bdb}
+.rn-grp[open]>summary::after{content:"접기"}
+.rn-grp>summary small{font-weight:500;color:#6b7280;font-size:12px}
+.rn-grp>*:not(summary){margin-left:16px;margin-right:16px}
+.rn-grp[open]{padding-bottom:10px}
+.rn-grpn{font-size:12px;font-weight:600;color:#3b5bdb;background:#eef2ff;border-radius:999px;padding:2px 8px}
+.rn-iref,.rn-lref,.rn-eref{font:inherit;color:#2848b8;background:none;border:0;padding:0;margin:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.rn-iref:hover,.rn-lref:hover,.rn-eref:hover{text-decoration-style:solid}
+.rn-pophead{font-size:1.02rem}
+.rn-tag-red{color:#b42318;font-weight:700}
+.rn-dlg h4{margin:12px 0 4px;font-size:.95rem}
