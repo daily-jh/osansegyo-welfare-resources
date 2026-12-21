@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "sourceUrl": "https://osan.welinfo.kr/?board=programList",
-  "lastAttemptAt": "2026-12-14T14:15:14+09:00",
+  "lastAttemptAt": "2026-12-21T09:53:00+09:00",
   "lastSuccessAt": "2026-10-22T22:28:56+09:00",
-  "lastError": "2026-12-14 14:15(+09:00) 오산 웰인포 공개 프로그램 목록 접근 실패(웹 도구 Internal Error). 개별 웰인포 공고 확인 불가. 기존 웰인포 programs 및 lastSuccessAt 보존. 독립 출처인 오산아이드림센터 공식 개별 공고는 별도로 확인.",
+  "lastError": "2026-12-21 오산 웰인포 공개 프로그램 목록 접근 실패(Internal Error), 공개 검색 결과 없음. 개별 공고 확인 불가. 기존 programs 및 lastSuccessAt 보존. 로그인·보안 우회 미시도.",
   "evidenceNote": "이용자 제공 목록 캡처에서 10개 항목 확인. 사이트 직접 수집 성공을 의미하지 않음.",
   "programs": [
     {
