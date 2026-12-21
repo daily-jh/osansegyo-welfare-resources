@@ -33,6 +33,7 @@ for(const c of cases){
   for(const n of g.watch)assert.ok(!SAFE.includes(n)&&p.answers[n-1]>=1&&p.answers[n-1]<=2,c.id+' watch '+n);
   // 3. 안전 상태
   if(p.explicit.length||R.urgent)assert.equal(m.safety.state,'now',c.id);
+  const T=m.safety.tally;assert.equal(T.signal.length+T.unknown.length+T.zero.length,4,c.id+' 안전 문항 넷');for(const n of T.unknown)assert.equal(p.answers[n-1],'unknown');for(const n of T.zero)assert.equal(p.answers[n-1],0);
   // 4. 막대는 응답한 문항 기준 합/만점, 미상 수 표시
   for(const b of m.bars){if(b.max)assert.ok(b.sum<=b.max);}
   // 5. AI 요청문: 서술기록은 고른 경우에만
