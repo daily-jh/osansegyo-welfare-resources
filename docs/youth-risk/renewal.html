@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>OY-RALS 리뉴얼 시범 · 6화면</title>
 <link rel="stylesheet" href="oy-bundle-v13.css?v=20261217-btn1">
-<link rel="stylesheet" href="renewal-v1.css?v=20261221-pilot2">
+<link rel="stylesheet" href="renewal-v1.css?v=20261221-pilot3">
 <script defer src="criteria.js?v=20261028-review1"></script>
 <script defer src="oy-constants-v1.js?v=20261027-chain1"></script>
 <script defer src="weight-model.js?v=20261024-weight22"></script>
@@ -42,22 +42,23 @@
 <script defer src="oy-ask-model-v1.js?v=20261210-gem1"></script>
 <script defer src="result-readout-v1.js?v=20261029-arch1"></script>
 <script defer src="practice-handoff-v1.js?v=20261027-review2"></script>
-<script defer src="renewal-model-v1.js?v=20261221-pilot2"></script>
-<script defer src="renewal-v1.js?v=20261221-pilot2"></script>
+<script defer src="renewal-model-v1.js?v=20261221-pilot3"></script>
+<script defer src="renewal-v1.js?v=20261221-pilot3"></script>
 </head><body class="rn-body">
 <div class="rn-pilot" role="note"><b>리뉴얼 시범 화면</b> 지금 사이트와 따로 돌아가는 시험용 주소입니다. 점수와 판정 규칙은 지금 사이트와 같습니다. 실제 학생 이름·연락처는 넣지 마세요. <a href="index.html">지금 사이트로 가기</a></div>
 <header class="rn-head"><div class="rn-wrap"><h1>OY-RALS <span>청소년 위기징후 평가·지역자원 연계</span></h1>
 <div class="rn-view" id="rnView" aria-label="보기 설정"><button type="button" data-size="m">가</button><button type="button" data-size="l">가+</button><button type="button" data-size="xl">가++</button><button type="button" data-contrast>고대비</button></div></div>
-<nav class="rn-nav rn-wrap" id="rnNav" aria-label="6단계"></nav>
+<p class="rn-now rn-wrap" id="rnNow" aria-live="polite"></p><nav class="rn-nav rn-wrap" id="rnNav" aria-label="6단계"></nav>
+<div class="rn-progress rn-wrap" id="rnProgress" hidden><b></b><span class="rn-pbar"><i></i></span><button type="button" class="rn-link" id="rnToOpen"></button></div>
 <div class="rn-safety" id="rnSafety" hidden role="alert"></div></header>
 <main class="rn-wrap">
-<section class="rn-screen" data-screen="1"><h2>1. 응답하기</h2><p class="rn-lead">25문항에 점수나 미상을 고르세요. 모르는 문항은 미상으로 두면 됩니다. 0점으로 채우지 않습니다.</p>
+<section class="rn-screen" data-screen="1"><h2>1. 위기징후 평가 <small>응답하기</small></h2><p class="rn-lead">25문항에 점수나 미상을 고르세요. 모르는 문항은 미상으로 두면 됩니다. 0점으로 채우지 않습니다.</p>
 <iframe id="rnFrame" class="rn-frame" scrolling="no" src="assessment.html?v=20261205-field" title="25문항 응답"></iframe><p class="rn-status" id="rnStatus" aria-live="polite"></p></section>
-<section class="rn-screen" data-screen="2" hidden><h2>2. 한눈에 보기</h2><div id="rnS2"></div></section>
-<section class="rn-screen" data-screen="3" hidden><h2>3. 분석 읽기</h2><div id="rnS3"></div></section>
-<section class="rn-screen" data-screen="4" hidden><h2>4. 함께 정리하기</h2><div id="rnS4"></div></section>
-<section class="rn-screen" data-screen="5" hidden><h2>5. 연결하기</h2><div id="rnS5"></div></section>
-<section class="rn-screen" data-screen="6" hidden><h2>6. 기록하고 내보내기</h2><div id="rnS6"></div><p><button type="button" class="rn-link" id="rnReset">실무 기록 칸 모두 비우기</button></p></section>
+<section class="rn-screen" data-screen="2" hidden><h2>2. 핵심 결과 <small>한눈에 보기</small></h2><div id="rnS2"></div></section>
+<section class="rn-screen" data-screen="3" hidden><h2>3. 심층분석 <small>분석 읽기</small></h2><div id="rnS3"></div></section>
+<section class="rn-screen" data-screen="4" hidden><h2>4. 종합사정 및 지원계획 <small>함께 정리하기</small></h2><div id="rnS4"></div></section>
+<section class="rn-screen" data-screen="5" hidden><h2>5. 지역자원 연계 <small>연결하기</small></h2><div id="rnS5"></div></section>
+<section class="rn-screen" data-screen="6" hidden><h2>6. 보고서 및 의뢰서 <small>기록하고 내보내기</small></h2><div id="rnS6"></div><p><button type="button" class="rn-link" id="rnReset">실무 기록 칸 모두 비우기</button></p></section>
 </main>
 <footer class="rn-bottom"><div class="rn-wrap"><button type="button" id="rnPrev" class="rn-btn rn-ghost">이전</button><button type="button" id="rnNext" class="rn-btn rn-primary">다음</button></div></footer>
 </body></html>

@@ -42,7 +42,9 @@ function support(R){
 function safety(p,R){
  const ex=(p.explicit||[]).slice(),now=R.urgent||ex.length>0,open=(R.safetyOpen||[]).slice();
  let contacts=[];try{const sc=SC();contacts=sc?sc.fromChain(R,ex)||[]:[]}catch(_){contacts=[]}
- return {state:now?'now':open.length?'check':'none',items:(R.safetyPos||[]).slice(),open,explicit:ex,narr:(R.narrSafety||[]).slice(),
+ const a=p.answers||[],S=SAFE(),tally={signal:[],unknown:[],zero:[]};
+ S.forEach(n=>{const v=a[n-1];if(v==='unknown'||v==null)tally.unknown.push(n);else if(isNum(v)&&v>=1)tally.signal.push(n);else tally.zero.push(n)});
+ return {state:now?'now':open.length?'check':'none',tally,items:(R.safetyPos||[]).slice(),open,explicit:ex,narr:(R.narrSafety||[]).slice(),
   first:(R.deep&&R.deep.summary&&R.deep.summary.first)||'',contacts:Array.isArray(contacts)?contacts:(contacts.list||[])};
 }
 function planDomains(p){try{const a=PL().analyze(p);return {plans:a.plans,defaults:(a.defaultDomains||[]).slice()}}catch(_){return {plans:[],defaults:[]}}}

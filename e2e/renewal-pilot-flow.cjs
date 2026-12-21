@@ -29,12 +29,14 @@ async function run(browser,name,width){
  const pick=async loc=>{await loc.waitFor({state:'attached',timeout:12000});for(let k=0;k<3;k++){await loc.evaluate(el=>el.click());if(await loc.isChecked())return;await page.waitForTimeout(400)}assert.fail('문항을 고르지 못함')};
  for(let i=0;i<25;i++)await pick(frame.locator('#qi'+i+' input[type="radio"][value="'+c.answers[i]+'"]'));
  if(c.note)await frame.locator('#oyCaseContextText').fill(c.note);
+ assert.match(await page.locator('#rnProgress').innerText(),/응답 25\/25/,tag+' 진행률');
  await page.screenshot({path:path.join(out,tag+'-1-응답.png')});
  await page.locator('#rnNext').click();
  await page.locator('.rn-screen[data-screen="2"]').waitFor({state:'visible',timeout:25000});
  const s2=await page.locator('#rnS2').innerText();
  assert.match(s2,/지금 안전 확인이 필요한가요/);assert.match(s2,/어떤 지원이 먼저인가요/);assert.match(s2,/연결 첫걸음/);assert.match(s2,/문항 세 묶음/);
  assert.match(s2,/단계/,tag+' 지원 우선순위 단계 표시');
+ assert.match(s2,/안전 신호 보고/);assert.match(s2,/0점 · 신호 없음 확인/);assert.match(s2,/가장 높은 문항 기준/);
  if(name==='safety'){assert.equal(await page.locator('#rnSafety').isVisible(),true,tag+' 안전 띠');assert.match(s2,/1번/,tag+' 안전 문항이 즉시 확인에')}
  if(name==='calm'){assert.match(s2,/미상 1개/,tag+' 미상 표시');assert.equal(await page.locator('#rnSafety').isVisible(),false)}
  await page.screenshot({path:path.join(out,tag+'-2-한눈에.png'),fullPage:true});
@@ -68,7 +70,19 @@ async function run(browser,name,width){
  if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
  assert.match(await page.locator('#rnAi').innerText(),/0점 문항\(번호만\)/);
  assert.ok(await page.locator('#rnS6 .rn-tabs button').count()>=2,tag+' 역할별 한 장');
+ // 2026-12-21 검수 P0: 역할 이름은 한 장의 역할과 같아야 한다(team = 학맞통 지원팀, cwc = 사회복지관 실무자).
+ await page.locator('#rnS6 .rn-tabs [data-role="team"]').click();
+ assert.equal((await page.locator('#rnS6 .rn-tabs [data-role="team"]').innerText()).trim(),'학맞통 지원팀');
+ assert.match(await page.locator('#rnRole').innerText(),/학맞통 지원팀/);
+ await page.locator('#rnS6 .rn-tabs [data-role="cwc"]').click();
+ assert.equal((await page.locator('#rnS6 .rn-tabs [data-role="cwc"]').innerText()).trim(),'사회복지관 실무자');
+ // P0: 지금 사이트의 단계 이름(02 척도분석 등)이 남지 않는다.
+ const s6=await page.locator('#rnS6').innerText();
+ assert.doesNotMatch(s6,/0[2-7] (척도분석|서술기록 분석|통합사정|지역자원연계|기관별 개입방안|최종보고서)/,tag+' 옛 단계 이름 없음');
  await page.screenshot({path:path.join(out,tag+'-6-기록.png'),fullPage:true});
+ // P0: 한 장의 '자세히' 단추가 시범의 심층분석으로 이동한다.
+ const goBtn=page.locator('#rnS6 [data-oy1-go]').first();
+ if(await goBtn.count()){await goBtn.click();await page.locator('.rn-screen[data-screen="3"]').waitFor({state:'visible',timeout:10000});await page.locator('#rnNav [data-go="6"]').click();await page.locator('#rnRef').waitFor()}
  // 저장소에는 실무 기록만, 서술·응답은 없음
  const st=await page.evaluate(()=>sessionStorage.getItem('oy-renewal-work-v1')||'');
  assert.match(st,/T-0001/);assert.doesNotMatch(st,/동생을 돌보느라/);assert.doesNotMatch(st,/"answers"/);
