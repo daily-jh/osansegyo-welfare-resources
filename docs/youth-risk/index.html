@@ -5,7 +5,7 @@
 <meta name="description" content="학생의 위기징후를 살피고 필요한 오산 지역자원과 지원을 연결하는 실무 도구입니다.">
 <link rel="icon" href="images/system-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="oy-bundle-v13.css?v=20261217-btn1">
-<link rel="stylesheet" href="renewal-v1.css?v=20261221-type7">
+<link rel="stylesheet" href="renewal-v1.css?v=20261221-feedback8">
 <script defer src="criteria.js?v=20261028-review1"></script>
 <script defer src="oy-constants-v1.js?v=20261027-chain1"></script>
 <script defer src="weight-model.js?v=20261024-weight22"></script>
@@ -45,7 +45,9 @@
 <script defer src="result-readout-v1.js?v=20261029-arch1"></script>
 <script defer src="practice-handoff-v1.js?v=20261027-review2"></script>
 <script defer src="renewal-model-v1.js?v=20261221-main4"></script>
-<script defer src="renewal-v1.js?v=20261221-type7"></script>
+<script defer src="renewal-v1.js?v=20261221-feedback8"></script>
+<script defer src="usage-config.js?v=20261028-fb1"></script>
+<script defer src="oy-feedback-v1.js?v=20261221-feedback8"></script>
 </head><body class="rn-body">
 <noscript><p class="rn-pilot">이 화면은 자바스크립트가 켜져 있어야 합니다. 브라우저 설정이나 기관 보안 설정을 확인해 주세요.</p></noscript>
 <div class="rn-pilot" role="note"><b>새 화면</b> 기존 판정 기준을 유지합니다. 학생 실명·연락처는 입력하지 마세요. <a href="classic.html">이전 버전 열기</a></div>
@@ -56,7 +58,7 @@
 <div class="rn-progress rn-wrap" id="rnProgress" hidden><b></b><span class="rn-pbar"><i></i></span><button type="button" class="rn-link" id="rnToOpen"></button></div>
 <div class="rn-safety" id="rnSafety" hidden role="alert"></div></header>
 <main class="rn-wrap">
-<div id="rnTop" class="rn-top"><div class="rn-tools"><button type="button" class="rn-qbtn" id="rnQuickBtn" aria-haspopup="dialog">빠른 탐색 <kbd>Ctrl K</kbd></button><button type="button" class="rn-gbtn" id="rnGuideBtn" aria-haspopup="dialog">화면 안내</button><a class="rn-res-global" id="rnGlobalResources" href="../#searchArea" target="_blank" rel="noopener noreferrer" hidden>복지자원 검색 ↗</a><span class="rn-stepnow" id="rnStepNow"></span><span class="rn-legacybar" id="rnLegacyBar" hidden><button type="button" class="rn-btn" id="rnLegacy" title="같은 응답을 이전 버전 화면에서 척도분석·서술기록·통합사정까지 더 자세히 봅니다">이전 버전으로 자세히 보기 ↗</button><span class="rn-muted" id="rnLegacyMsg" aria-live="polite"></span></span></div><div id="rnVerdict"></div></div>
+<div id="rnTop" class="rn-top"><div class="rn-tools"><button type="button" class="rn-qbtn" id="rnQuickBtn" aria-haspopup="dialog">빠른 탐색 <kbd>Ctrl K</kbd></button><button type="button" class="rn-gbtn" id="rnGuideBtn" aria-haspopup="dialog">화면 안내</button><a class="rn-res-global" id="rnGlobalResources" href="../#searchArea" target="_blank" rel="noopener noreferrer" hidden>복지자원 검색 ↗</a><a class="rn-feedback-link" href="#oyFeedback">의견 보내기</a><span class="rn-stepnow" id="rnStepNow"></span><span class="rn-legacybar" id="rnLegacyBar" hidden><button type="button" class="rn-btn" id="rnLegacy" title="같은 응답을 이전 버전 화면에서 척도분석·서술기록·통합사정까지 더 자세히 봅니다">이전 버전으로 자세히 보기 ↗</button><span class="rn-muted" id="rnLegacyMsg" aria-live="polite"></span></span></div><div id="rnVerdict"></div></div>
 <section class="rn-screen" data-screen="1">
 <section class="rn-entry" aria-labelledby="rnEntryTitle">
   <div class="rn-entry-main">
@@ -99,10 +101,22 @@
 <section class="rn-screen" data-screen="4" hidden><h2>4. 종합사정 및 지원계획 <small>함께 정리하기</small></h2><div id="rnS4"></div></section>
 <section class="rn-screen" data-screen="5" hidden><h2>5. 지역자원 연계 <small>연결하기</small></h2><div id="rnS5"></div></section>
 <section class="rn-screen" data-screen="6" hidden><h2>6. 보고서 및 의뢰서 <small>기록하고 내보내기</small></h2><div id="rnS6"></div><p class="rn-resetrow"><button type="button" class="rn-btn rn-danger" id="rnReset">실무 기록 칸 모두 비우기</button></p></section>
+<div class="rn-support-end">
+<section class="rn-files" aria-labelledby="rnFilesTitle">
+<div><span class="rn-files-label">자료 보관</span><h2 id="rnFilesTitle">응답 파일</h2><p>25문항과 안전확인 응답만 기기에 저장합니다. 이름·서술·실무 기록은 제외됩니다.</p></div>
+<div class="rn-file-actions">
+<button type="button" class="rn-btn rn-ghost" id="rnSaveAnswers" disabled>JSON 저장</button>
+<button type="button" class="rn-btn rn-ghost" id="rnLoadAnswers">JSON 불러오기</button>
+<input id="rnImportFile" type="file" accept=".json,application/json" hidden>
+</div>
+<p id="rnTransfer" role="status">평가 결과를 확인한 뒤 저장할 수 있습니다.</p>
+</section>
+<section id="oyFeedback" class="oyfb" aria-labelledby="oyFeedbackTitle"></section>
+</div>
 </main>
 <aside class="rn-rights rn-wrap" id="rnRights" aria-label="저작권 및 이용조건">
 <div><strong>기획·개발·저작권자: 김지훈 | 소속: 오산세교종합사회복지관 지역사랑팀 팀장</strong>
 <p>© 2026 김지훈. 공익적 비영리 이용 및 결과 자료 공유는 출처를 유지하여 무료로 이용할 수 있습니다.</p><p>직접 창작하고 적법하게 권리를 보유한 콘텐츠·디자인·소스코드의 권리는 김지훈에게 있습니다. 보호 대상의 무단 변형·복제 서비스 운영·상업적 재사용은 사전 서면 허락이 필요합니다. 제3자 권리와 법령상 허용된 이용은 별도로 따릅니다.</p>
-<nav aria-label="이용조건과 근거"><a target="_blank" rel="noopener noreferrer" href="usage-terms.html">지적재산권 및 자세한 이용조건</a> · <a target="_blank" rel="noopener noreferrer" href="references.html"><strong>참고문헌·근거</strong></a> · <a target="_blank" rel="noopener noreferrer" href="verification.html">검수·검증 결과 모음</a></nav></div></aside>
+<nav aria-label="이용조건과 근거"><a target="_blank" rel="noopener noreferrer" href="usage-terms.html">지적재산권 및 자세한 이용조건</a> · <a target="_blank" rel="noopener noreferrer" href="references.html"><strong>참고문헌·근거</strong></a> · <a target="_blank" rel="noopener noreferrer" href="verification.html">검수·검증 결과 모음</a> · <a href="feedback-admin.html" target="_blank" rel="noopener noreferrer nofollow">의견 관리(관리자)</a></nav></div></aside>
 <footer class="rn-bottom"><div class="rn-wrap"><button type="button" id="rnBackTop" class="rn-btn rn-ghost" aria-label="맨 위로 이동">↑ 맨 위로</button><button type="button" id="rnPrev" class="rn-btn rn-ghost">이전</button><button type="button" id="rnNext" class="rn-btn rn-primary">다음</button></div></footer>
 </body></html>
