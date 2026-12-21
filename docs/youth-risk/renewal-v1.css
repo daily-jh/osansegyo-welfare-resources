@@ -376,3 +376,4 @@ details.rn-card>summary{font-weight:700;cursor:pointer;min-height:30px}
 .rn-qfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid #e3e8f0;font-size:13px;color:#667085}
 .rn-guide{padding-left:20px}.rn-guide li{margin:8px 0}
 @media print{.rn-top{display:none}}
+.rn-iref,.rn-lref,.rn-eref,.oxl-ref{scroll-margin:170px 0 90px}
