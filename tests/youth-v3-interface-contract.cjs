@@ -2,9 +2,9 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'../docs');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const home=read('youth-risk/index.html'),assessment=read('youth-risk/assessment.html');
+const home=read('youth-risk/classic.html'),assessment=read('youth-risk/assessment.html');
 const directory=read('index.html');
-for(const [file,html] of [['youth-risk/index.html',home],['youth-risk/assessment.html',assessment],['index.html',directory]]){
+for(const [file,html] of [['youth-risk/classic.html',home],['youth-risk/assessment.html',assessment],['index.html',directory]]){
   for(const [,href] of html.matchAll(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"/gi)){
     const rel=href.split('?')[0];if(/^(https?:|\/\/)/.test(rel))continue;
     assert.ok(fs.existsSync(path.join(root,path.dirname(file),rel)),file+' missing stylesheet '+rel);

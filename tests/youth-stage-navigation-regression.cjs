@@ -2,7 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const source=fs.readFileSync(path.join(__dirname,'../docs/youth-risk/flow.js'),'utf8');
-const html=fs.readFileSync(path.join(__dirname,'../docs/youth-risk/index.html'),'utf8');
+const html=fs.readFileSync(path.join(__dirname,'../docs/youth-risk/classic.html'),'utf8');
 const props=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);
 class Element{
  constructor(name='div'){this.name=name;this.id=name;this.hidden=false;this.disabled=false;this.style={};this.value='';this.attrs={};this.children=[];this.classList={add(){},remove(){},toggle(){}};this.files=[];this.contentWindow={postMessage(){}};}

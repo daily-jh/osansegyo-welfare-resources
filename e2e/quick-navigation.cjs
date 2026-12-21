@@ -6,7 +6,7 @@ async function verify(engine) {
   try {
     for (const width of [320, 390, 768, 1024, 1440]) {
       const page = await browser.newPage({viewport: {width, height: 900}, reducedMotion: 'reduce'});
-      for (const path of ['/', '/youth-risk/']) {
+      for (const path of ['/', '/youth-risk/classic.html']) {
         await page.goto('http://127.0.0.1:8765' + path);
         const startGuide=page.locator('[data-screen-guide]');
         await startGuide.click();

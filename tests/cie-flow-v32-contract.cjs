@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'../docs/youth-risk'),f=n=>fs.readFileSync(path.join(root,n),'utf8');
-const html=f('index.html');
+const html=f('classic.html');
 const tags=[...html.matchAll(/<script\b[^>]*src="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
 // 2026-10-26: the in-flow OY-CIE dialogue is retired from the main page (replaced by the ask panel).
 // 2026-10-29: its UI file is removed; the engine stays for the standalone research page.

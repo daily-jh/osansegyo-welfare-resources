@@ -54,7 +54,7 @@ for(const c of G.gen(1200,202610291400)){
 assert.strictEqual(n,1200);
 
 // entry points are visible
-const idx=fs.readFileSync(path.join(dir,'index.html'),'utf8');
+const idx=fs.readFileSync(path.join(dir,'classic.html'),'utf8');
 assert.ok(idx.includes('oy-evidence-v1.js')&&idx.indexOf('oy-evidence-v1.js')<idx.indexOf('oy-deep-interpretation-v1.js'),'registry loads before the report');
 assert.ok(idx.includes('href="references.html"'),'footer link');
 assert.ok(fs.readFileSync(path.join(dir,'oy-scale-library-v1.js'),'utf8').includes('references.html'),'library link');
