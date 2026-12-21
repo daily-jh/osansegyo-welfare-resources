@@ -36,8 +36,10 @@ async function run(browser,name,width){
  const s2=await page.locator('#rnS2').innerText();
  assert.match(s2,/지금 안전 확인이 필요한가요/);assert.match(s2,/어떤 지원이 먼저인가요/);assert.match(s2,/연결 첫걸음/);assert.match(s2,/문항 세 묶음/);
  assert.match(s2,/단계/,tag+' 지원 우선순위 단계 표시');
- assert.match(s2,/안전 신호 보고/);assert.match(s2,/0점 · 신호 없음 확인/);assert.match(s2,/가장 높은 문항 기준/);
- if(name==='safety'){assert.equal(await page.locator('#rnSafety').isVisible(),true,tag+' 안전 띠');assert.match(s2,/1번/,tag+' 안전 문항이 즉시 확인에')}
+ assert.match(s2,/안전 신호/);assert.match(s2,/0점 확인/);assert.match(s2,/가장 높은 문항 기준/);
+ // 2026-12-21 4차: 세 묶음과 핵심 세 줄은 카드·점수 칸으로 보인다.
+ assert.equal(await page.locator('#rnS2 .rn-gcol').count(),3,tag+' 세 묶음 카드');assert.equal(await page.locator('#rnS2 .rn-core3 .rn-tile').count(),3,tag+' 핵심 세 칸');
+ if(name==='safety'){assert.equal(await page.locator('#rnSafety').isVisible(),true,tag+' 안전 띠');assert.ok(await page.locator('#rnS2 .rn-g-now li').count()>=1,tag+' 안전 문항이 즉시 확인에')}
  if(name==='calm'){assert.match(s2,/미상 1개/,tag+' 미상 표시');assert.equal(await page.locator('#rnSafety').isVisible(),false)}
  await page.screenshot({path:path.join(out,tag+'-2-한눈에.png'),fullPage:true});
  await page.locator('#rnExisting').fill('가상 청소년센터');await page.locator('#rnExisting').dispatchEvent('change');
@@ -46,14 +48,18 @@ async function run(browser,name,width){
  // 3 심층분석: 화면을 넓게 쓰고, 척도분석·서술기록 분석·통합사정·판정 근거 6칸을 탭으로, 척도분석은 장으로 나눈다(2026-12-21 지훈 3차 의견).
  await page.locator('#rnNext').click();await page.locator('#rnScale .oy-deep-report').waitFor();
  assert.equal(await page.evaluate(()=>document.body.classList.contains('rn-wide')),true,tag+' 넓은 화면');
- assert.ok(await page.locator('#rnScale .rn-chapters button').count()>=4,tag+' 척도분석 장 단추');
+ assert.ok(await page.locator('#rnS3 .rn-chapters button').count()>=4,tag+' 척도분석 장 단추');
  assert.equal(await page.locator('#rnScale .odi-page:not([hidden])').count(),1,tag+' 한 장씩 보임');
- await page.locator('#rnScale .rn-chapters button').nth(2).click();await page.waitForTimeout(300);
+ // 내려도 탭·장 단추가 머리글 바로 아래에 붙어 있다.
+ await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight/2));await page.waitForTimeout(300);
+ const stick=await page.evaluate(()=>{const s=document.querySelector('.rn-screen[data-screen="3"] .rn-sticky').getBoundingClientRect(),h=document.querySelector('.rn-head').getBoundingClientRect();return Math.abs(s.top-h.bottom)});
+ assert.ok(stick<4,tag+' 탭 고정 '+stick);await page.evaluate(()=>window.scrollTo(0,0));
+ await page.locator('#rnS3 .rn-chapters button').nth(2).click();await page.waitForTimeout(300);
  assert.equal(await page.locator('#rnScale .odi-page:not([hidden])').count(),1);
  assert.equal(await page.locator('[data-tab="s3"][data-tv="narr"]').count(),c.note?1:0,tag+' 서술 분석 탭은 서술이 있을 때만');
  await page.screenshot({path:path.join(out,tag+'-3-심층분석-척도.png')});
  await tab('s3','int');await page.locator('#rnInt .oy-deep-report').waitFor();
- assert.ok(await page.locator('#rnInt .rn-chapters button').count()>=4,tag+' 통합사정 절 단추');
+ assert.ok(await page.locator('#rnS3 .rn-chapters button').count()>=4,tag+' 통합사정 절 단추');
  await page.locator('[data-pop="eco"]').click();await page.locator('#rnDlg').waitFor({state:'visible'});
  await page.screenshot({path:path.join(out,tag+'-3-참고창.png')});
  await page.locator('#rnDlg [data-dlg-close]').click();
@@ -93,7 +99,7 @@ async function run(browser,name,width){
  await tab('s6','ai');
  if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
  assert.match(await page.locator('#rnAi').innerText(),/0점 문항\(번호만\)/);
- await tab('s6','final');await page.locator('#rnFinalBody .rn-toc2').waitFor({timeout:10000});
+ await tab('s6','final');await page.locator('#rnS6 .rn-toc2').waitFor({timeout:10000});
  await page.screenshot({path:path.join(out,tag+'-6-최종보고서.png')});
  await tab('s6','role');
  assert.ok(await page.locator('#rnS6 .rn-tabs button').count()>=2,tag+' 역할별 한 장');
