@@ -70,7 +70,8 @@ async function run(browser,name,width){
  // 7차: 관점별 해석은 묶음 카드, 근거·문항 번호는 팝업으로 연다(새 창 없음).
  const dlgShow=async(re,why)=>{await page.locator('#rnDlg').waitFor({state:'visible',timeout:5000});assert.match(await page.locator('#rnDlg').innerText(),re,tag+' '+why);await page.locator('#rnDlg [data-dlg-close]').click();await page.locator('#rnDlg').waitFor({state:'hidden'})};
  for(const t of ['int','scale']){if(t==='scale')await tab('s3','scale');
-  if(await page.locator('#rnS3 .rn-iref').count()){await page.locator('#rnS3 .rn-iref').first().click();await dlgShow(/\d+번 ·/,'문항 팝업')}
+  // 접힌 묶음·다른 장 안에도 단추가 있으므로 화면에 보이는 것을 누른다.
+  const iref=page.locator('#rnS3 .rn-iref:visible');if(await iref.count()){await iref.first().click();await dlgShow(/\d+번 ·/,'문항 팝업')}
   if(await page.locator('#rnS3 section.oxl-sec').count())assert.ok(await page.locator('#rnS3 details.rn-grp').count()>=1,tag+' 관점 묶음');
   const ref=page.locator('#rnS3 a.oxl-ref:visible');if(await ref.count()){const pages=page.context().pages().length;await ref.first().click();await dlgShow(/출처/,'근거 팝업');assert.equal(page.context().pages().length,pages,tag+' 근거는 새 창 없이')}}
  await tab('s3','int');await page.locator('#rnInt .oy-deep-report').waitFor();
