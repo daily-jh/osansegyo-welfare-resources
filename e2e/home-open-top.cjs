@@ -32,6 +32,24 @@ async function probe(page){
    await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await sleep(300);
    await page.goto(base,{waitUntil:'domcontentloaded'});
    check('같은 주소로 다시 열기',await probe(page));
+   // 자리 표시가 있는 주소는 그 자리로 가야 한다(다른 화면의 「자원 찾기」 링크, 기관 바로가기 링크).
+   await page.goto(base+'#searchArea',{waitUntil:'domcontentloaded'});await sleep(1200);
+   const areaY=await page.evaluate(()=>Math.round(scrollY)),areaTop=await page.evaluate(()=>Math.round(document.getElementById('searchArea').getBoundingClientRect().top));
+   console.log(name,w+'x'+h,'#searchArea',areaY,areaTop);
+   if(!(areaY>100&&Math.abs(areaTop)<200))fails.push(`${name} ${w}x${h} #searchArea 주소가 검색 영역으로 가지 않음(scrollY=${areaY}, top=${areaTop})`);
+   await page.goto(base+'?deep=1#org=554a2d99a2',{waitUntil:'domcontentloaded'});
+   await page.locator('#orgDialog[open]').waitFor({timeout:5000}).catch(()=>{});
+   const orgOpen=await page.evaluate(()=>!!document.querySelector('#orgDialog')?.open),orgY=await page.evaluate(()=>Math.round(scrollY));
+   console.log(name,w+'x'+h,'#org= 바로가기',orgOpen,orgY);
+   if(!orgOpen||orgY<100)fails.push(`${name} ${w}x${h} #org= 바로가기가 기관으로 가지 않음(창=${orgOpen}, scrollY=${orgY})`);
+   // 꼬리말 「맨 위로」는 화면 맨 위로 올라가야 한다(예전에는 검색 영역 #searchArea로 갔다).
+   await page.goto(base,{waitUntil:'domcontentloaded'});await sleep(600);
+   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));await sleep(200);
+   await page.locator('.footer-right a',{hasText:'맨 위로'}).click();await sleep(900);
+   const upY=await page.evaluate(()=>Math.round(scrollY));console.log(name,w+'x'+h,'맨 위로 누름',upY);
+   if(upY>4)fails.push(`${name} ${w}x${h} 맨 위로 눌렀는데 scrollY=${upY}`);
+   await page.reload({waitUntil:'domcontentloaded'});
+   check('맨 위로 누른 뒤 새로 고침',await probe(page));
    assert.deepEqual(errors,[]);await page.close();
   }}finally{await browser.close()}
  }
