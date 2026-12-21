@@ -64,6 +64,16 @@ async function run(browser,name,width){
  assert.equal(await page.locator('#rnScale .odi-page:not([hidden])').count(),1);
  assert.equal(await page.locator('[data-tab="s3"][data-tv="narr"]').count(),c.note?1:0,tag+' 서술 분석 탭은 서술이 있을 때만');
  await page.screenshot({path:path.join(out,tag+'-3-심층분석-척도.png')});
+ // 7차: 심층분석 사다리 번호 동그라미는 숨긴다.
+ if(await page.locator('#rnS3 .odi-rung').count())assert.equal(await page.locator('#rnS3 .odi-rung').first().evaluate(el=>getComputedStyle(el,'::before').display),'none',tag+' 번호 동그라미 없음');
+ await tab('s3','int');await page.locator('#rnInt .oy-deep-report').waitFor();
+ // 7차: 관점별 해석은 묶음 카드, 근거·문항 번호는 팝업으로 연다(새 창 없음).
+ const dlgShow=async(re,why)=>{await page.locator('#rnDlg').waitFor({state:'visible',timeout:5000});assert.match(await page.locator('#rnDlg').innerText(),re,tag+' '+why);await page.locator('#rnDlg [data-dlg-close]').click();await page.locator('#rnDlg').waitFor({state:'hidden'})};
+ for(const t of ['int','scale']){if(t==='scale')await tab('s3','scale');
+  // 접힌 묶음·다른 장 안에도 단추가 있으므로 화면에 보이는 것을 누른다.
+  const iref=page.locator('#rnS3 .rn-iref:visible');if(await iref.count()){await iref.first().click();await dlgShow(/\d+번 ·/,'문항 팝업')}
+  if(await page.locator('#rnS3 section.oxl-sec').count())assert.ok(await page.locator('#rnS3 details.rn-grp').count()>=1,tag+' 관점 묶음');
+  const ref=page.locator('#rnS3 a.oxl-ref:visible');if(await ref.count()){const pages=page.context().pages().length;await ref.first().click();await dlgShow(/출처/,'근거 팝업');assert.equal(page.context().pages().length,pages,tag+' 근거는 새 창 없이')}}
  await tab('s3','int');await page.locator('#rnInt .oy-deep-report').waitFor();
  assert.ok(await page.locator('#rnS3 .rn-chapters button').count()>=4,tag+' 통합사정 절 단추');
  await page.locator('[data-pop="eco"]').click();await page.locator('#rnDlg').waitFor({state:'visible'});
@@ -135,6 +145,13 @@ async function run(browser,name,width){
  if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
  assert.match(await page.locator('#rnAi').innerText(),/\[0점 문항 번호\]/);assert.match(await page.locator('#rnAi').innerText(),/# 답 형식/);
  await page.locator('#rnS6 [data-aip="interview"]').click();assert.match(await page.locator('#rnAi').innerText(),/면담 질문/);
+ // 7차: 사례판정회의 사례보고서 요청문. 확인 정보 칸에 적으면 요청문에 바로 들어간다(저장 안 함).
+ await page.locator('#rnS6 [data-aip="report"]').click();await page.locator('#rnS6 [data-rpt="income"]').waitFor();
+ assert.match(await page.locator('#rnAi').innerText(),/### 5\) 사정의 근거/);assert.match(await page.locator('#rnAi').innerText(),/\(회의 후 작성\)/);
+ await page.locator('#rnS6 [data-rpt="income"]').fill('가상: 근로소득 확인 전');await page.waitForTimeout(600);
+ assert.match(await page.locator('#rnAi').innerText(),/\[수입 · 실무자 입력\] 가상: 근로소득 확인 전/,tag+' 보고서 칸 반영');
+ const st7=await page.evaluate(()=>JSON.stringify(sessionStorage));assert.doesNotMatch(st7,/근로소득/,tag+' 보고서 칸 저장 안 함');
+ await page.locator('#rnS6 [data-aip="interview"]').click();
  await page.locator('#rnAiIn').fill('## 1. 한 줄 요약\n가상 요약입니다.\n| 할 일 | 맡을 곳 |\n|---|---|\n| 안전 면담 | 담임 |\n지원 우선순위는 9단계');await page.waitForTimeout(400);
  assert.equal(await page.locator('#rnAiOut table').count(),1,tag+' AI 답 표 정리');
  await tab('s6','final');await page.locator('#rnS6 .rn-toc2').waitFor({timeout:10000});
@@ -149,6 +166,7 @@ async function run(browser,name,width){
  await page.locator('#rnS6 .rn-tabs [data-role="team"]').click();
  assert.equal((await page.locator('#rnS6 .rn-tabs [data-role="team"]').innerText()).trim(),'학맞통 지원팀');
  assert.match(await page.locator('#rnRole').innerText(),/학맞통 지원팀/);
+ assert.equal(await page.locator('#rnRole .oy1-pick').isVisible(),false,tag+' 역할 단추 한 줄만');
  await page.locator('#rnS6 .rn-tabs [data-role="cwc"]').click();
  assert.equal((await page.locator('#rnS6 .rn-tabs [data-role="cwc"]').innerText()).trim(),'사회복지관 실무자');
  const s6=await page.locator('#rnS6').innerText();

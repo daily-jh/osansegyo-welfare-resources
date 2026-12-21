@@ -14,7 +14,7 @@ const SC=()=>dep('oy-safety-contacts-v1.js','OYSafetyContacts');
 const YM=()=>dep('support-model.js','YouthMap');
 const IK=()=>dep('oy-item-knowledge-v1.js','OYItemKnowledge');
 const K=()=>dep('oy-constants-v1.js','OYConstants');
-const VERSION='0.3.0-20261221';
+const VERSION='0.4.0-20261221';
 const NAMES=['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응'];
 const STATUS=['추천','문의','접수','이용'];
 const isNum=v=>typeof v==='number'&&isFinite(v);
@@ -115,7 +115,39 @@ const AI_PURPOSE={
  meeting:{name:'사례회의 자료',ask:['사례회의에서 10분 안에 함께 볼 발표 자료를 써 주세요.','결정해야 할 안건과 기관별 역할 분담안을 분명히 해 주세요.'],
   form:['## 1. 사례 요약 (3줄)','## 2. 안전 확인 상황','## 3. 핵심 욕구와 근거','| 욕구 | 근거(문항·서술) | 확실성(응답됨/서술 확인/가설) |','|---|---|---|','## 4. 회의에서 정할 안건','## 5. 기관별 역할 분담안','| 기관 | 맡을 일 | 첫 연락 시점 |','|---|---|---|','## 6. 다음 점검 일정과 지표']},
  interview:{name:'면담 질문',ask:['다음 학생 면담에서 쓸 질문지를 만들어 주세요.','미상 문항과 척도·서술이 서로 다른 부분을 먼저 확인하게 해 주세요.','질문은 학생이 답하기 쉬운 말로, 유도하지 않게 써 주세요.'],
-  form:['## 1. 시작 질문 (관계 맺기, 2개)','## 2. 안전 확인 질문','## 3. 영역별 확인 질문','| 영역 | 질문 | 확인하려는 것 |','|---|---|---|','## 4. 강점·바람을 찾는 질문 (3개)','## 5. 마무리와 다음 약속']}};
+  form:['## 1. 시작 질문 (관계 맺기, 2개)','## 2. 안전 확인 질문','## 3. 영역별 확인 질문','| 영역 | 질문 | 확인하려는 것 |','|---|---|---|','## 4. 강점·바람을 찾는 질문 (3개)','## 5. 마무리와 다음 약속']},
+ /* 2026-12-21 지훈 요청: 「OY-RALS × 2026년 오산세교 사례관리 통합 적용 프롬프트」를 분석해 사례판정회의 사례보고서용으로 옮김.
+    원양식 순서(1. 사례요약 1)~5) · 2. 개입내용 · 3. 사례계획 · 4. 논의요청 · 5. 회의의 권고), 기관 문체, 사실·진술·가설 구분,
+    경제상황 수입→지출→부채→재산→기타, 위기도 척도(16문항·32점)와 OY-RALS 분리, 회의 전 판정·권고 미확정을 지키게 한다. */
+ report:{name:'사례판정회의 사례보고서',
+  rules:['- 오산세교종합사회복지관 사례관리 원양식 순서와 번호를 그대로 쓰고, 문체는 개조식 "~임, ~함, ~진술함, ~판단됨, ~검토하고자 함"으로 씁니다.',
+   '- 문장 끝에 근거를 붙입니다: [척도 n번] [학생 진술] [보호자 진술] [교사 진술] [기관 확인] [관찰] [기록] [가설] [제안]. 사실·진술과 [가설]을 한 문장에 섞지 않습니다.',
+   '- 욕구는 셋으로 나눕니다. 「제시된 욕구」는 아래 자료에 학생·보호자가 직접 말한 것으로 적힌 것만 씁니다. 「합의된 목표」는 당사자와 합의하기 전이면 "(당사자 협의 후 작성)"으로 둡니다. 「워커 사정」은 사례관리자 판단으로 적습니다.',
+   '- 경제상황은 수입 → 지출 → 부채 → 재산 → 기타 순서로, 각 항목 첫 줄에 확인된 핵심과 금액을 적습니다. 자료에 없는 금액은 만들지 말고 "확인 필요"라고 씁니다. 공적급여는 신청·선정·지급을 구분합니다.',
+   '- 가계도·생태도에는 아래 [가족·관계망]에 있는 사람과 기관만 씁니다. 가족관계를 지어내지 않고, 추천만 된 기관을 이용 중인 기관으로 쓰지 않습니다.',
+   '- 소인·촉발·지속·보호(4P)는 확인된 것만 쓰고, 촉발 사건이나 원인이 확인되지 않았으면 "추가 면담 필요"라고 씁니다. 영역이 함께 나타난 것을 인과로 단정하지 않습니다.',
+   '- OY-RALS 점수와 복지관 사례관리 위기도 척도(16문항·32점)를 합치거나 서로 바꾸지 않습니다. 위기도 척도를 실시하지 않았으면 "별도 실시 전"이라고 씁니다.',
+   '- 사례관리 유형(초기 안전대응·단순 서비스 연계·일반 사례관리·집중 사례관리·통합사례회의·타 기관 이관)은 "검토안"으로만 적습니다. 판정은 사례판정회의에서 정합니다.',
+   '- 「4. 논의요청 내용」은 회의에서 정할 질문으로 적고, 「5. 회의의 권고」는 회의 전이므로 "(회의 후 작성)"으로 비워 둡니다.',
+   '- 학생·가족 이름, 연락처, 주소는 쓰지 않습니다. 학생은 "Ct"로 씁니다.'],
+  ask:['아래 자료로 오산세교종합사회복지관 신규 사례판정회의에 올릴 사례보고서 초안을 원양식대로 써 주세요.','자료에 없는 칸은 지어내지 말고 "확인 필요"로 남기고, 마지막에 확인할 일 목록을 붙여 주세요.'],
+  form:['# 사례판정회의 사례보고서 (초안)','## 1. 사례요약','### 1) 기본 정보','#### ① 인구통계학적 정보','| 항목 | 내용 |','|---|---|','| 사례 코드 | |','| 학년·성별 | |','| 거주 권역 | |','| 보장구분 | |','#### ② 클라이언트 사항','- 가정상황:','- 건강상황:','- 경제상황 (수입 → 지출 → 부채 → 재산 → 기타):','- 주거상황:','- 사회심리상황:','#### ③ 가족사항 및 종합의견','- 가족 구성 및 주요 상황:','- 통합 가계도(생태도): 동거가족을 가운데, 비동거 가족·학교·기관을 바깥에 두고 관계(실선=확인된 현재 관계, 점선=과거·연계 검토, X=단절)를 글로 설명','- 종합사정 및 개입 필요성:','### 2) 의뢰 과정 및 내용의 요약','### 3) 욕구','| 구분 | 내용 | 근거 |','|---|---|---|','| 제시된 욕구 (학생) | | |','| 제시된 욕구 (보호자·학교) | | |','| 합의된 목표 | (당사자 협의 후 작성) | |','| 워커 사정 | | |','### 4) 자원 및 장애물 사정','#### ① 강점 및 활용가능 자원','| 구분 | 내용 | 상태 (현재 이용·확인됨 / 연계 검토) |','|---|---|---|','#### ② 장애물 및 위기요인','### 5) 사정의 근거','- 확인된 의뢰 및 접수자료:','- 초기상담 및 면담기록:','- 객관적 증빙자료:','- 학생·보호자·학교의 진술 및 관찰:','- OY-RALS 위기징후 평가 결과:','- 복지관 사례관리 위기도 척도 결과:',': 본 사례는 [확인된 주요 어려움]이 확인되며, 이에 따른 [생활상의 영향]이 나타나는 상황임. [확인된 자원 및 강점]이 있으나 [미충족 욕구 및 지원 공백]에 대해 추가적인 개입 필요성이 검토됨. [사례관리 유형 검토안]은 사례회의를 통해 결정하고, [추가로 확인할 사항]에 대한 사정이 필요함.','## 2. 개입내용','(지금까지 실제로 한 개입만, 날짜순)','## 3. 사례계획','| 욕구 | 장기목표 | 단기목표 | 서비스 | 대상 | 제공기관 | 담당 | 기간 | 주기 | 점검방법 |','|---|---|---|---|---|---|---|---|---|---|','## 4. 논의요청 내용','## 5. 회의의 권고 (슈퍼비전 내용)','(회의 후 작성)','## 확인할 일']}};
+/* 사례보고서 요청문에만 붙는 실무자 입력(저장하지 않음)과 생태도·계획 칸. 빈 칸은 '확인 필요'로 넘긴다. */
+const RPT_FIELDS=[['route','의뢰 경로·의뢰일·의뢰 사유'],['studentNeed','학생이 직접 말한 어려움과 원하는 변화'],['carerNeed','보호자가 요청한 지원'],['schoolView','학교(교사) 관찰·의견'],['family','실제 동거가족과 돌봄 상황'],['health','건강상황'],['income','수입'],['expense','지출'],['debt','부채'],['asset','재산·거주 형태'],['econEtc','경제 기타 (공적급여 신청·선정·지급 등)'],['done','지금까지 한 개입 (날짜순)'],['riskScale','복지관 사례관리 위기도 척도 결과 (실시한 경우)']];
+function reportData(p,R,st){
+ const r=st.rpt||{},stu=p.student||{},have=RPT_FIELDS.filter(([k])=>String(r[k]||'').trim()),miss=RPT_FIELDS.filter(([k])=>!String(r[k]||'').trim());
+ const eco=(st.eco||[]).filter(n=>n&&n.label);
+ const pe=st.planEdits||{},planLines=Object.keys(pe).map(i=>{const x=pe[i]||{},d=(p.domains||[])[+i];return d&&(x.who||x.due||x.check)?'- '+d.name+': 맡을 사람 '+(x.who||'미정')+' · 기한 '+(x.due||'미정')+' · 점검 '+(x.check||'미정'):''}).filter(Boolean);
+ const j=st.judge||{},dec=st.decision||{};
+ return ['[기본 정보] 사례 코드 '+((st.caseCode||'').trim()||'(없음)')+' · 학년 '+(stu.grade||'미확인')+' · 성별 '+(stu.gender||'미확인')+' · 거주 행정동 '+(stu.dong||'미확인'),
+  ...have.map(([k,t])=>'['+t+' · 실무자 입력] '+String(r[k]).trim().slice(0,1500)),
+  ...(miss.length?['[아직 입력하지 않은 칸 · 확인 필요] '+miss.map(x=>x[1]).join(', ')]:[]),
+  ...(eco.length?['[가족·관계망 · 생태도 칸]',...eco.map(n=>'- '+n.label+' ('+(n.kind==='family'?'가족':'기관·지지')+(n.cohabit?', 동거':'')+') · 관계 '+(n.strength||'미확인')+' · '+(n.status||'확인 상태 미상'))]:['[가족·관계망] 생태도 칸에 입력된 관계 없음']),
+  ...(planLines.length?['[지원계획 칸 · 실무자 입력]',...planLines]:[]),
+  ...((dec.lead||dec.when)?['[먼저 맡을 곳 · 실무자 선택] '+(dec.lead||'미정')+(dec.when?' · 다음 확인 '+dec.when:'')]:[]),
+  ...(st.finalTier?['[실무자 확인 단계] '+st.finalTier+((st.finalWhy||'').trim()?' (이유: '+st.finalWhy.trim()+')':'')]:[]),
+  ...((j.by||j.reviewer||j.date)?['[판정 기록] 평가자 '+(j.by||'-')+' · 검토자 '+(j.reviewer||'-')+' · 판정일 '+(j.date||'-')]:[])];
+}
 function aiPrompt(p,R,opt){
  const o=opt||{},a=p.answers||[],sp=support(R),sf=safety(p,R),g=groups(p),pur=AI_PURPOSE[o.purpose]||AI_PURPOSE.plan,st=o.state||{};
  const zero=[],detail=[];
@@ -125,6 +157,7 @@ function aiPrompt(p,R,opt){
  const cross=strengthCross(p,st.strengths||[]);
  const L=['# 역할','당신은 학교와 지역사회가 함께 청소년을 돕는 사례관리를 거드는 사회복지 실무 보조자입니다. 아래 자료는 OY-RALS 25문항 선별평가(0~4점, 미상) 결과이며 학생을 알아볼 수 있는 정보는 뺐습니다.','',
   '# 꼭 지킬 것','- 점수, 단계, 안전 판정을 바꾸거나 새로 매기지 마세요. 아래 값을 그대로 씁니다.','- 진단명, 학대 단정, 원인 단정을 쓰지 마세요. 함께 나타난 응답은 "가설"이라고 적습니다.','- 자료에 없는 사실은 만들지 말고 "확인 필요"라고 적습니다.','- 0점은 "어려움 보고 없음"이지 강점이 아닙니다. 강점은 아래 [강점]에 있는 것만 씁니다.','- 미상 문항은 0점으로 보지 말고 확인할 일로 둡니다.',...(sf.state==='now'?['- 안전 신호가 있으니 답의 맨 앞에 오늘 할 안전 조치(직접 안전 면담, 보호자·전문기관 연결, 급하면 112·119)를 둡니다.']:[]),'',
+  ...(pur.rules?['# 이 문서에서 더 지킬 것',...pur.rules,'']:[]),
   '# 사례 자료',
   '[안전] '+(sf.state==='now'?'안전 신호 있음 · 오늘 확인 필요'+(sf.first?' · '+sf.first:''):sf.state==='check'?'안전 문항 미상('+sf.open.join('·')+'번) · 확인 필요':'안전 문항 4개 모두 0점'),
   '[지원 우선순위] '+sp.title+(sp.why?' ('+sp.why+')':''),'[개입 수준] '+sp.level,
@@ -137,18 +170,27 @@ function aiPrompt(p,R,opt){
   ...(cross.length?['[강점 · 실무자 확인]',...cross.map(c=>'- '+c.t+' → '+c.say)]:['[강점] 실무자가 고른 강점 없음']),
   ...((st.existing||'').trim()?['[이미 다니는 기관] '+st.existing.trim()]:[]),
   ...(st.chronic?['[지속 기간] 6개월 이상 이어진 어려움 (실무자 확인)'+((st.chronicNote||'').trim()?' · '+st.chronicNote.trim():'')+' · 단계는 바꾸지 말고 장기 계획에 반영']:[]),
+  ...(o.purpose==='report'?reportData(p,R,st):[]),
   ...(o.includeNarrative&&String(p.caseContext||'').trim()?['[서술기록 · 작성자가 포함을 선택함]',String(p.caseContext).slice(0,5000)]:[]),'',
   '# 해 줄 일 · '+pur.name,...pur.ask.map(x=>'- '+x),'',
   '# 답 형식 (아래 제목과 표를 그대로 쓰고, 한국어로 답하세요)',...pur.form];
  return L.join('\n');
 }
 /* AI 답 붙여넣기: 화면 판정과 다른 단계 숫자를 쓰면 알려 준다. */
-function aiCheck(text,R){
- const t=String(text||''),warn=[],tier=R.tier;
+function aiCheck(text,R,opt){
+ const t=String(text||''),warn=[],tier=R.tier,o=opt||{};
  const nums=[...new Set((t.match(/([1-5])\s*단계/g)||[]).map(x=>+x[0]))];
  if(tier==null&&nums.length)warn.push('화면 판정은 미상이 남아 단계 미확정입니다'+(R.tierRange?'(잠정 '+R.tierRange.lo+'~'+R.tierRange.hi+'단계)':'')+'. AI 답의 '+nums.join('·')+'단계를 확정 판정으로 쓰지 마세요.');
  if(tier!=null&&nums.some(n=>n!==tier))warn.push('AI 답에 화면 판정('+tier+'단계)과 다른 단계('+nums.filter(n=>n!==tier).join('·')+'단계)가 있습니다. 화면 판정을 따릅니다.');
  if(/진단|장애가 있|우울증이|학대(했|를 당했)/.test(t))warn.push('진단·학대를 단정하는 표현이 있는지 확인해 주세요.');
+ if(o.purpose==='report'){
+  const r=(o.state||{}).rpt||{},econ=['income','expense','debt','asset','econEtc'].some(k=>String(r[k]||'').trim());
+  const rec=(t.split(/\n#+\s*5\.\s*회의의 권고[^\n]*\n/)[1]||'').split(/\n#+\s/)[0].replace(/\(회의 후 작성\)/g,'').trim();
+  if(rec)warn.push('「5. 회의의 권고」에 내용이 들어 있습니다. 회의 전에는 비워 두고 회의 결과로 채웁니다.');
+  if(!econ&&/\d[\d,.]*\s*(만\s*)?원/.test(t))warn.push('경제상황을 입력하지 않았는데 금액이 있습니다. 자료에 없는 금액인지 확인해 주세요.');
+  if(/위기도[^\n]{0,20}\d+\s*점/.test(t)&&!String(r.riskScale||'').trim())warn.push('위기도 척도 결과를 입력하지 않았는데 점수가 있습니다. OY-RALS 점수와 섞였는지 확인해 주세요.');
+  if(!/\[(가설|척도|학생 진술|보호자 진술|교사 진술|기관 확인|관찰|기록|제안)/.test(t))warn.push('문장 끝 근거 표시([척도 n번], [학생 진술], [가설] 등)가 보이지 않습니다.');
+ }
  return warn;
 }
 /* 의뢰서 두 갈래(2026-12-21 6차): 내부 연계(같은 기관 안 다른 팀)와 외부 의뢰(다른 기관).
@@ -189,6 +231,6 @@ function exportState(p,state){
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{}}};
 }
-const api=Object.freeze({VERSION,NAMES,STATUS,STRENGTHS,AI_PURPOSE,strengthCross,aiCheck,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,NAMES,STATUS,STRENGTHS,AI_PURPOSE,RPT_FIELDS,strengthCross,aiCheck,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);
