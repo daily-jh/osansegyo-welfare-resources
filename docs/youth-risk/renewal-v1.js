@@ -41,6 +41,8 @@ function nav(){
  $('rnNext').textContent=screen===1?'응답 마치고 결과 보기':screen===6?'처음 화면으로':'다음: '+SCREENS[screen];
 }
 function go(n){
+ /* 강점 메모를 적고 바로 다음 화면으로 가면 0.5초 뒤 늦게 다시 그려 방금 적은 칸을 지웠다(2026-12-21 e2e). 화면을 바꾸기 전에 반영을 끝낸다. */
+ if(strengthChanged.t){clearTimeout(strengthChanged.t);strengthChanged.t=0;if(p){p={...p,caseContext:composeCtx()};rev++;dropMap();ecoNodes=null}}
  if(n>1&&!p){n=1}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
