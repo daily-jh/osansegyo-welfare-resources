@@ -53,11 +53,19 @@ function openFold(){const d=document.getElementById('oyfbFold');if(d&&!d.open)d.
 function mount(){
  const box=document.getElementById('oyFeedback');if(!box||box.dataset.ready)return;box.dataset.ready='1';box.innerHTML=html();
  const $=id=>document.getElementById(id);let kind='report';
+ const renewal=!!$('rnNav');
+ if(renewal){
+  // Keep server-compatible values while displaying the renewal screens.
+  const names=['1. 위기징후 평가','3. 심층분석 · 척도','3. 심층분석 · 서술기록','3. 심층분석 · 통합사정','5. 지역자원 연계','4. 지원계획 · 학교','4. 지원계획 · 교육지원청','4. 지원계획 · 기관','6. 보고서 및 의뢰서','척도 자료실','전체·기타'];
+  const select=$('oyfbArea');
+  select.replaceChildren(...[0,1,2,3,5,6,7,4,8,9,10].map(i=>new Option(names[i],AREAS[i])));
+  select.add(new Option('2. 핵심 결과','전체·기타'),1);
+ }
  const setKind=k=>{kind=k;box.querySelectorAll('[data-oyfb-kind]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.oyfbKind===k)));
   $('oyfbRating').hidden=k!=='review';$('oyfbPicks').hidden=k!=='review';$('oyfbAreaWrap').hidden=k!=='report';$('oyfbExpert').hidden=k!=='expert';$('oyfbRole').closest('label').hidden=k==='expert';
   $('oyfbMode').textContent=k==='report'?'관리자만 읽습니다. 틀린 해석·문구, 고장 난 버튼, 기관 정보 오류를 알려 주세요.':k==='expert'?'시험 운영 검토단(교육복지사·학맞통 지원팀·교사·기관 실무자)용 검토지입니다. 관리자만 읽고, 모은 의견은 정식 운영 전 반영 결과와 함께 돌려드립니다.':'관리자가 확인한 뒤 아래 목록에 공개됩니다. 실제 사례가 짐작되는 내용은 공개하지 않습니다.';
   $('oyfbTextLabel').textContent=k==='report'?'무엇이 어떻게 잘못되었나요':k==='expert'?'이유와 제안 (한 장에서 뺄 것·더할 것, 다르게 본 점, 낯선 용어)':'더 하고 싶은 말 (선택)';
-  $('oyfbBody').placeholder=k==='report'?'예: 07 최종보고서 2쪽 목표 표의 점수 칸이 비어 보입니다.':k==='expert'?'예: 가상사례 B는 학교 안에서 먼저 지원할 사례로 봤습니다. 한 장에 보호자 상담 여부가 있으면 좋겠습니다.':'예: 사례회의 전에 판정 근거를 한 장으로 볼 수 있어 좋았습니다.';$('oyfbStatus').textContent=ready?'':notReady;};
+  $('oyfbBody').placeholder=k==='report'?(renewal?'예: 보고서 인쇄 시 표의 오른쪽이 잘립니다.':'예: 07 최종보고서 2쪽 목표 표의 점수 칸이 비어 보입니다.'):k==='expert'?'예: 가상사례 B는 학교 안에서 먼저 지원할 사례로 봤습니다. 한 장에 보호자 상담 여부가 있으면 좋겠습니다.':'예: 사례회의 전에 판정 근거를 한 장으로 볼 수 있어 좋았습니다.';$('oyfbStatus').textContent=ready?'':notReady;};
  const notReady='의견 창구를 준비하고 있습니다. 곧 열립니다.';
  box.querySelector('.oyfb-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-oyfb-kind]');if(b)setKind(b.dataset.oyfbKind)});
  box.querySelector('.oyfb-picks').addEventListener('click',e=>{const b=e.target.closest('[data-oyfb-pick]');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))});
@@ -72,6 +80,7 @@ function mount(){
    body=[EXPERT_HEAD+' '+$('oyfbExRole').value+' · '+$('oyfbExCase').value+(min?' · 입력 '+min+'분':''),
     '판정 일치 '+fit+' · 분량 '+size+' · 역할 범위 '+scope+' · 쓰기 쉬움 '+ease+'/5 · 도입 의향 '+use+'/5',text].filter(Boolean).join('\n');}
   if(body.length<5){st.textContent=kind==='review'?'좋았던 점을 하나 이상 누르거나 5자 이상 써 주세요.':'내용을 5자 이상 써 주세요.';$('oyfbBody').focus();return}
+  if(renewal&&kind==='report')body='['+$('oyfbArea').selectedOptions[0].textContent+'] '+body;
   if(body.length>1000){st.textContent='1000자 안으로 줄여 주세요.';return}
   const found=piiFound(body);if(found.length){st.textContent=found.join('·')+'로 보이는 내용이 있습니다. 지우고 다시 보내 주세요.';$('oyfbBody').focus();return}
   if(!$('oyfbOk').checked){st.textContent='개인정보 확인 항목을 선택해 주세요.';$('oyfbOk').focus();return}

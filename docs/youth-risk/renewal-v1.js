@@ -35,6 +35,8 @@ const safe=(f,fallback)=>{try{return f()}catch(e){console.warn('[renewal]',e);re
 
 /* ---------- 내비게이션 ---------- */
 function nav(){
+ $('rnSaveAnswers').disabled=!p;
+ $('rnTransfer').textContent=p?'':'평가 결과를 확인한 뒤 저장할 수 있습니다.';
  $('rnNav').innerHTML=SCREENS.map((n,i)=>'<button type="button" data-go="'+(i+1)+'" aria-label="'+(i+1)+'단계 '+n+'" aria-current="'+(screen===i+1?'step':'false')+'"'+(i&&!p?' disabled':'')+'><b>'+(i+1)+'</b><span>'+SHORT[i]+'</span></button>').join('');
  $('rnPrev').disabled=screen===1;
  $('rnNow').textContent=screen+'/6 · '+SCREENS[screen-1];
@@ -76,6 +78,44 @@ $('rnPrev').onclick=()=>go(Math.max(1,screen-1));
 
 $('rnNext').onclick=()=>{if(screen===1){send({type:'youth-flow-calculate-v1'});return}go(screen===6?2:screen+1)};
 
+// Share only the classic response schema with the assessment frame.
+function answerFile(data){
+ const {answers,explicit,followups}=data||{};
+ const signals=new Set([...frame.contentDocument.querySelectorAll('#safetyChecks input[data-urgent]')].map(el=>el.dataset.urgent));
+ if(!Array.isArray(answers)||answers.length!==25||!answers.every(v=>v==='unknown'||Number.isInteger(v)&&v>=0&&v<=4)||
+    !Array.isArray(explicit)||explicit.length>signals.size||!explicit.every(v=>signals.has(v))||
+    !followups||typeof followups!=='object'||Array.isArray(followups)||
+    !Object.entries(followups).every(([k,v])=>['4','5','12','13'].includes(k)&&['yes','no','unknown'].includes(v)))throw Error();
+ return {format:'osan-youth-risk-backup-v1',answers,explicit,followups};
+}
+$('rnSaveAnswers').onclick=()=>{
+ if(!p)return;
+ try{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(answerFile(p),null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='osan-youth-risk-anonymous-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  $('rnTransfer').textContent='응답 파일 다운로드를 요청했습니다. 기기에서 안전하게 보관해 주세요.';
+ }catch(_){$('rnTransfer').textContent='응답 형식을 확인하지 못했습니다. 평가를 다시 확인해 주세요.'}
+};
+$('rnLoadAnswers').onclick=()=>$('rnImportFile').click();
+$('rnImportFile').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;
+ const status=$('rnTransfer');let backup;
+ try{
+  if(file.size>16000)throw Error();
+  const raw=JSON.parse(await file.text());
+  if(raw.format!=='osan-youth-risk-backup-v1'&&!(raw.format==='oy-rals-renewal-case'&&raw.formatVersion===1))throw Error();
+  if(!frame.contentDocument.getElementById('qi24')){status.textContent='평가 화면이 열린 뒤 다시 시도해 주세요.';return}
+  backup=answerFile(raw);
+ }catch(_){status.textContent='불러올 수 없습니다. 16KB 이하의 OY-RALS 응답 JSON과 안전확인 항목을 확인해 주세요.';return}
+ if(!confirm('파일의 25문항과 안전확인 응답만 불러옵니다. 현재 응답, 강점, 서술, 실무 기록은 지워집니다. 필요한 기록을 따로 보관하셨나요?'))return;
+ clearTimeout(strengthChanged.t);strengthChanged.t=0;
+ work=blank();save();rpt={};strengthIds=[];strengthText=baseCtx=aiAnswer='';$('rnStrText').value='';strengthUi();
+ p=model=ecoNodes=null;hadResult=false;dropMap();safetyBar();
+ for(const id of ['rnS2','rnS3','rnS4','rnS5','rnS6'])$(id).replaceChildren();
+ go(1);$('rnStatus').textContent='응답을 불러오는 중입니다. 추가 안전확인이 필요하면 해당 문항을 확인하세요.';
+ send({type:'youth-flow-import-v1',backup});
+};
 /* ---------- 응답 화면(iframe) ---------- */
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!e.data)return;
