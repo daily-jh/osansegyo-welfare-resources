@@ -99,8 +99,9 @@ function referral(p,R,state){
   '안전 확인: '+(sf.state==='now'?'안전 신호 있음 · '+(st.safetyDone||'확인 결과를 적어 주세요'):sf.state==='check'?'안전 문항 미상 · 확인 필요':'안전 문항 응답 없음'),
   '지원 우선순위(시스템): '+sp.title+(st.finalTier?' · 실무자 확인: '+st.finalTier:''),
   '요청 사항: '+(ask||'(적어 주세요)'),
+  '먼저 맡을 곳: '+(((st.decision||{}).lead)||'(정해 주세요)')+((st.decision||{}).when?' · 다음 확인 '+st.decision.when:''),
   '정보 공유 동의 범위: '+((st.consent||'').trim()||'(확인 필요)'),
-  '연계 상태: '+(linked.join(' / ')||'기록 없음'),
+  ...(linked.length?['연계 상태: '+linked.join(' / ')]:[]),
   '이 요약은 선별 결과이며 진단·자격 판정이 아닙니다. 서술기록은 넣지 않았습니다.'].join('\n');
 }
 function build(p,state){

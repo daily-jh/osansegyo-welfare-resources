@@ -3,7 +3,8 @@
    실제 학생 자료 없음. 화면은 artifacts/renewal-pilot/ 에 남는다(CI 화면 묶음에 포함).
    - 응답(iframe) → 한눈에 보기에서 두 질문과 연결 첫걸음, 세 묶음이 보이는지
    - 분석 읽기에 기존 척도 해석지와 판정 근거 6칸이 붙는지
-   - 함께 정리하기의 영역 선택, 연결하기의 상태 기록, 기록하기의 의뢰 요약에 사례 코드가 들어가는지
+   - 함께 정리하기는 눌러서 정하고, 연결하기는 지금 사이트의 지역자원연계 화면이 그대로 뜨는지
+   - 기록하기의 의뢰 요약에 사례 코드와 먼저 맡을 곳이 들어가는지
    - 지금 사이트(index.html)는 건드리지 않았는지(시범 문구가 없음) */
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
@@ -45,15 +46,24 @@ async function run(browser,name,width){
  assert.equal(await page.locator('#rnA2').count(),c.note?1:0,tag+' 서술 분석은 서술이 있을 때만');
  await page.screenshot({path:path.join(out,tag+'-3-분석.png')});
  await page.locator('#rnNext').click();await page.locator('#rnS4 .rn-map').waitFor();
- await page.locator('#rnS4 [data-w="decision.text"]').fill('가상 회의: 학교와 복지관이 함께 지켜보기');
+ // 함께 정리하기는 적지 않고 눌러서 정한다(2026-12-21 지훈 의견). 메모 칸은 접혀 있다.
+ assert.equal(await page.locator('#rnS4 textarea').isVisible(),false,tag+' 메모 칸은 접힘');
+ await page.locator('#rnS4 [data-chip="lead"][data-v="복지관"]').click();
+ await page.locator('#rnS4 [data-chip="when"][data-v="2주 뒤"]').click();
+ assert.equal(await page.locator('#rnS4 [data-chip="lead"][data-v="복지관"]').getAttribute('aria-pressed'),'true');
  await page.screenshot({path:path.join(out,tag+'-4-정리.png'),fullPage:true});
- await page.locator('#rnNext').click();await page.locator('#rnContacts').waitFor();
- const sel=page.locator('#rnS5 select[data-lk="status"]').first();
- if(await sel.count()){await sel.selectOption('1');}
+ // 연결하기는 지금 사이트의 지역자원연계 화면(support.html)을 그대로 불러온다(2026-12-21 지훈 의견).
+ await page.locator('#rnNext').click();
+ const sf=page.frameLocator('#rnMapArea iframe');
+ await sf.locator('#mapContent').waitFor({state:'visible',timeout:25000});
+ assert.match(await sf.locator('#firstDecision').innerText(),/\S/,tag+' 지역자원연계 결과가 들어옴');
+ if(name==='safety')await sf.locator('#serviceCards .service-card').first().waitFor({timeout:25000});
+ await page.waitForTimeout(800);
  await page.screenshot({path:path.join(out,tag+'-5-연결.png'),fullPage:true});
  await page.locator('#rnNext').click();await page.locator('#rnRef').waitFor();
  await page.locator('#rnS6 [data-w="caseCode"]').fill('T-0001');
  assert.match(await page.locator('#rnRef').innerText(),/사례 코드: T-0001/);
+ assert.match(await page.locator('#rnRef').innerText(),/먼저 맡을 곳: 복지관 · 다음 확인 2주 뒤/);
  if(c.note)assert.doesNotMatch(await page.locator('#rnRef').innerText(),/동생을 돌보느라/,tag+' 의뢰 요약에 서술 없음');
  if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
  assert.match(await page.locator('#rnAi').innerText(),/0점 문항\(번호만\)/);

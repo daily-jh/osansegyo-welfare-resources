@@ -43,6 +43,7 @@ for(const c of cases){
   const ref=M.referral(p,R,{caseCode:'T-01'});
   if(p.caseContext.trim())assert.equal(ref.includes(p.caseContext.trim().slice(0,40)),false,c.id+' ref narr');
   assert.match(ref,/학생 이름은 적지 않습니다/);
+  assert.match(M.referral(p,R,{decision:{lead:'복지관',when:'2주 뒤'}}),/먼저 맡을 곳: 복지관 · 다음 확인 2주 뒤/);
   // 7. 내보내기 파일에 서술기록 없음
   const ex=M.exportState(p,{caseCode:'T-01'});assert.equal('caseContext' in ex,false);assert.equal(JSON.stringify(ex).includes(String(p.caseContext).slice(0,40))&&p.caseContext.length>0,false);
 }

@@ -11,12 +11,14 @@ const KEY='oy-renewal-work-v1';
 const SCREENS=['응답하기','한눈에 보기','분석 읽기','함께 정리하기','연결하기','기록하고 내보내기'];
 const ROLE_NAMES={teacher:'담임교사',edu:'교육지원청',team:'복지관 사례관리팀',cwc:'청소년상담복지센터',child:'학생·보호자',admin:'관리자'};
 let p=null,model=null,screen=1;
-const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',aiNarr:false});
+const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:'',lead:'',when:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',aiNarr:false});
 let work=blank();
 try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&typeof s==='object')work={...blank(),...s,decision:{...blank().decision,...(s.decision||{})},scales:{...blank().scales,...(s.scales||{})}}}catch(_){}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(work))}catch(_){}};
 const frame=$('rnFrame');
-const send=m=>{try{frame.contentWindow.postMessage(m,location.origin)}catch(_){}};
+let mapFrame=null,mapKey='',rev=0;
+const send=(m,f)=>{try{(f||frame).contentWindow.postMessage(m,location.origin)}catch(_){}};
+const LEADS=['학교','복지관','청소년상담복지센터','교육지원청','정신건강복지센터'],WHENS=['1주 뒤','2주 뒤','1달 뒤'];
 const safe=(f,fallback)=>{try{return f()}catch(e){console.warn('[renewal]',e);return fallback==null?'<p class="rn-muted">이 부분을 불러오지 못했습니다.</p>':fallback}};
 
 /* ---------- 내비게이션 ---------- */
@@ -38,18 +40,38 @@ $('rnNext').onclick=()=>{if(screen===1){send({type:'youth-flow-calculate-v1'});r
 
 /* ---------- 응답 화면(iframe) ---------- */
 window.addEventListener('message',e=>{
- if(e.origin!==location.origin||e.source!==frame.contentWindow||!e.data)return;
+ if(e.origin!==location.origin||!e.data)return;
  const t=e.data.type;
+ if(mapFrame&&e.source===mapFrame.contentWindow){
+  if(t==='youth-flow-size-v1'){const h=e.data.height;if(Number.isFinite(h)&&h>100&&h<200000)mapFrame.style.height=h+'px';if(Number.isFinite(e.data.keep)&&Math.abs(e.data.keep)>=1&&Math.abs(e.data.keep)<5000)window.scrollBy({top:e.data.keep,behavior:'instant'});return}
+  if(t==='youth-support-request-v1'){if(!p){send({type:'youth-support-unavailable-v1'},mapFrame);return}send({...mapPayload()},mapFrame);return}
+  if(t==='youth-flow-go-v1'){if(e.data.stage===1)go(1);else if(e.data.stage===3)go(4);return}
+  return}
+ if(e.source!==frame.contentWindow)return;
  if(t==='youth-flow-child-ready-v1'){send({type:'youth-flow-mode-v1',mode:'response'});return}
- if(t==='youth-flow-size-v1'){const h=e.data.height;if(Number.isFinite(h)&&h>100&&h<200000){frame.style.height=h+'px'}return}
- if(t==='youth-flow-invalid-v1'){p=null;model=null;$('rnStatus').textContent='응답이 바뀌었습니다. 다시 "응답 마치고 결과 보기"를 눌러 주세요.';safetyBar();nav();return}
+ if(t==='youth-flow-size-v1'){const h=e.data.height;if(Number.isFinite(h)&&h>100&&h<200000){frame.style.height=h+'px'}if(Number.isFinite(e.data.keep)&&Math.abs(e.data.keep)>=1&&Math.abs(e.data.keep)<5000)window.scrollBy({top:e.data.keep,behavior:'instant'});return}
+ if(t==='youth-flow-invalid-v1'){p=null;model=null;dropMap();$('rnStatus').textContent='응답이 바뀌었습니다. 다시 "응답 마치고 결과 보기"를 눌러 주세요.';safetyBar();nav();return}
  if(t==='youth-flow-complete-v1'&&e.data.payload&&(!window.YouthMap||YouthMap.validate(e.data.payload))){
   const d=e.data.payload;p={...d,caseContext:typeof d.caseContext==='string'?d.caseContext.slice(0,5000):''};
   try{model=M.build(p,work)}catch(err){console.error(err);$('rnStatus').textContent='결과를 계산하지 못했습니다. 응답을 다시 확인해 주세요.';p=null;return}
-  if(!Array.isArray(work.domains))work.domains=model.plan.defaults.slice();
+  rev++;dropMap();if(!Array.isArray(work.domains))work.domains=model.plan.defaults.slice();
   save();$('rnStatus').textContent='결과를 계산했습니다.';safetyBar();go(2);return}
  if(t==='youth-flow-go-v1'){if(p&&e.data.stage===2)go(5);else if(p&&e.data.stage===3)go(4);return}
 });
+
+/* ---------- 지역자원연계 지도(지금 사이트의 support.html을 그대로 불러온다) ---------- */
+function mapPayload(){
+ let d=p;try{d={...p,narrativeSafety:window.OYNarrativeInterpretation&&OYNarrativeInterpretation.safetySummary?OYNarrativeInterpretation.safetySummary(p):null}}catch(_){d=p}
+ return {...d,type:'youth-support-data-v1',includedDomains:(work.domains||[]).slice(),flowRevision:rev,linkageReviewStatus:'연계 후보 검토 전'};
+}
+function dropMap(){if(mapFrame){mapFrame.remove();mapFrame=null;mapKey=''}}
+function mountMap(){
+ const host=$('rnMapArea');if(!host||!p)return;
+ const key=rev+':'+(work.domains||[]).join(',');
+ if(mapFrame&&mapKey===key){if(!host.contains(mapFrame))host.append(mapFrame);return}
+ dropMap();mapKey=key;mapFrame=document.createElement('iframe');mapFrame.className='rn-frame rn-mapframe';mapFrame.title='지역자원연계 · 지원 연결지도';mapFrame.setAttribute('scrolling','no');
+ mapFrame.src='support.html?v=20261221-renewal';host.append(mapFrame);
+}
 
 /* ---------- 늘 보이는 안전 띠 ---------- */
 function safetyBar(){
@@ -57,7 +79,7 @@ function safetyBar(){
  if(!model||model.safety.state==='none'){el.hidden=true;return}
  const s=model.safety;el.hidden=false;el.className='rn-safety rn-safety-'+s.state;
  el.innerHTML='<b>'+(s.state==='now'?'오늘 안전 확인이 필요합니다':'안전 문항이 미상입니다 · 확인이 필요합니다')+'</b><span>'+esc(s.state==='now'?(s.first||'안전 관련 응답이 있습니다.'):'미상 '+s.open.map(n=>n+'번').join(', '))+'</span><button type="button" data-go-safety>연락처 보기</button>';
- el.querySelector('[data-go-safety]').onclick=()=>{go(5);const c=$('rnContacts');if(c)c.scrollIntoView({block:'start'})};
+ el.querySelector('[data-go-safety]').onclick=()=>go(5);
 }
 
 /* ---------- 화면별 그리기 ---------- */
@@ -67,7 +89,7 @@ function render(n){
  if(n===2)$('rnS2').innerHTML=s2();
  if(n===3)$('rnS3').innerHTML=s3();
  if(n===4)$('rnS4').innerHTML=s4();
- if(n===5)$('rnS5').innerHTML=s5();
+ if(n===5){if(mapFrame&&mapFrame.parentNode)mapFrame.remove();$('rnS5').innerHTML=s5();mountMap()}
  if(n===6)$('rnS6').innerHTML=s6();
 }
 const list=(a,empty)=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="rn-muted">'+esc(empty)+'</p>';
@@ -96,28 +118,21 @@ function s3(){
  +'<section id="rnA4" class="rn-block"><h3>판정 근거 6칸</h3><div class="rn-cells">'+model.cells.map(c=>'<div><small>'+esc(c.name)+'</small><b>'+esc(c.value)+'</b><p>'+esc(c.why)+'</p></div>').join('')+'</div></section>';
 }
 function s4(){
- const m=model.map3,plans=model.plan.plans,sel=work.domains||[];
- return '<div class="rn-three rn-map"><section class="rn-card"><h3>걱정되는 것</h3>'+list(m.worry,'두드러진 걱정이 없습니다.')+'</section><section class="rn-card"><h3>잘하고 있는 것</h3>'+list(m.good,'면담에서 함께 찾아보세요.')+'</section><section class="rn-card"><h3>필요한 것</h3>'+list(m.need,'회의에서 정해 주세요.')+'</section></div>'
+ const m=model.map3,plans=model.plan.plans,sel=work.domains||[],d=work.decision||{};
+ const chips=(key,arr)=>'<div class="rn-chips">'+arr.map(x=>'<button type="button" data-chip="'+key+'" data-v="'+esc(x)+'" aria-pressed="'+(d[key]===x)+'">'+esc(x)+'</button>').join('')+'</div>';
+ return '<p class="rn-lead">적을 것 없이 결과를 보고 눌러서 정하면 됩니다.</p>'
+ +'<div class="rn-three rn-map"><section class="rn-card"><h3>걱정되는 것</h3>'+list(m.worry,'두드러진 걱정이 없습니다.')+'</section><section class="rn-card"><h3>잘하고 있는 것</h3>'+list(m.good,'면담에서 함께 찾아보세요.')+'</section><section class="rn-card"><h3>필요한 것</h3>'+list(m.need,'회의에서 정해 주세요.')+'</section></div>'
  +(m.unknown.length?'<section class="rn-card"><h3>아직 모르는 것</h3>'+list(m.unknown,'')+'</section>':'')
- +'<section class="rn-card"><h3>먼저 다룰 영역</h3><p class="rn-muted">시스템이 먼저 고른 영역에 표시해 두었습니다. 회의에서 바꿀 수 있습니다.</p><div class="rn-checks">'
+ +'<section class="rn-card"><h3>먼저 다룰 영역</h3><p class="rn-muted">시스템이 먼저 고른 영역에 표시해 두었습니다. 누르면 바뀌고, 연결하기의 기관 후보도 따라 바뀝니다.</p><div class="rn-checks">'
  +(plans.length?plans.map(x=>'<label><input type="checkbox" data-dom="'+x.domain.i+'"'+(sel.includes(x.domain.i)?' checked':'')+'> '+esc(x.domain.name)+' <small>최고 '+esc(x.domain.peak)+'점'+(x.domain.safety?' · 안전':'')+'</small></label>').join(''):'<p class="rn-muted">다룰 영역이 없습니다.</p>')+'</div></section>'
- +'<section class="rn-card"><h3>회의에서 정한 것</h3>'
- +'<label class="rn-field">정한 내용<textarea data-w="decision.text" rows="3" placeholder="학생 이름 없이 적어 주세요">'+esc(work.decision.text)+'</textarea></label>'
- +'<div class="rn-two"><label class="rn-field">담당<input data-w="decision.owner" value="'+esc(work.decision.owner)+'"></label><label class="rn-field">다음 확인일<input type="date" data-w="decision.next" value="'+esc(work.decision.next)+'"></label></div>'
- +'<label class="rn-field">정보 공유 동의 범위<input data-w="consent" value="'+esc(work.consent)+'" placeholder="예: 보호자 동의 · 학교와 복지관만"></label>'
- +'<div class="rn-two"><label class="rn-field">지금 상태 (0~10)<input type="number" min="0" max="10" data-w="scales.now" value="'+esc(work.scales.now)+'"></label><label class="rn-field">목표 (0~10)<input type="number" min="0" max="10" data-w="scales.goal" value="'+esc(work.scales.goal)+'"></label></div></section>';
+ +'<section class="rn-card"><h3>먼저 맡을 곳</h3>'+chips('lead',LEADS)+'<h3>다음 확인</h3>'+chips('when',WHENS)+'</section>'
+ +'<details class="rn-card"><summary>메모 남기기 (선택)</summary><label class="rn-field">정한 내용<textarea data-w="decision.text" rows="2" placeholder="학생 이름 없이 적어 주세요">'+esc(d.text||'')+'</textarea></label></details>';
 }
 function s5(){
- const s=model.safety,sel=work.domains||[],plans=model.plan.plans;
- const contacts=s.contacts.length?s.contacts.map(c=>'<div class="rn-contact"><h4>'+esc(c.h)+'</h4><ul>'+(c.rows||[]).map(r=>'<li><b>'+esc(r.b)+'</b> '+esc(r.t)+'</li>').join('')+'</ul></div>').join(''):'<p class="rn-muted">안전 연락처가 필요하지 않은 응답입니다.</p>';
- const doms=sel.map(i=>{const d=plans.find(x=>x.domain.i===i);if(!d)return '';const cs=M.candidates(p,i);
-  return '<section class="rn-card"><h3>'+esc(d.domain.name)+'</h3>'+(cs.length?'<ul class="rn-cands">'+cs.slice(0,6).map(c=>{const L=work.links[c.name]||{};const st=Number.isFinite(L.status)?L.status:-1;
-   return '<li><div><b>'+esc(c.name)+'</b>'+(c.regionTag?' <small>'+esc(c.regionTag)+'</small>':'')+(c.ageNote?'<p class="rn-muted">'+esc(c.ageNote)+'</p>':'')+(c.services&&c.services.length?'<p class="rn-muted">'+esc(c.services.slice(0,3).map(x=>x.service||x['서비스명']||x.name||'').filter(Boolean).join(' · '))+'</p>':'')+'</div>'
-   +'<div class="rn-linkrow"><select data-link="'+esc(c.name)+'" data-lk="status"><option value="-1">상태</option>'+M.STATUS.map((x,k)=>'<option value="'+k+'"'+(st===k?' selected':'')+'>'+x+'</option>').join('')+'</select><input data-link="'+esc(c.name)+'" data-lk="owner" placeholder="담당" value="'+esc(L.owner||'')+'"><input type="date" data-link="'+esc(c.name)+'" data-lk="next" value="'+esc(L.next||'')+'"></div></li>'}).join('')+'</ul>':'<p class="rn-muted">이 영역에 맞는 기관 후보가 없습니다.</p>')+'</section>'}).join('');
- return '<section class="rn-card" id="rnContacts"><h3>안전·신고 연락처 먼저</h3>'+contacts+'</section>'
- +(work.existing?'<section class="rn-card"><h3>이미 다니는 곳</h3><p><b>'+esc(work.existing)+'</b> · 새 기관보다 먼저 이야기해 보세요.</p></section>':'')
- +(doms||'<section class="rn-card"><p class="rn-muted">함께 정리하기 화면에서 다룰 영역을 고르면 기관 후보가 나옵니다.</p></section>')
- +'<section class="rn-card"><h3>학교에 전할 것</h3>'+safe(()=>OYSchoolLink.html(OYSchoolLink.build(p)))+'</section>';
+ return (work.existing?'<section class="rn-card"><h3>이미 다니는 곳</h3><p><b>'+esc(work.existing)+'</b> · 새 기관보다 먼저 이야기해 보세요.</p></section>':'')
+ +'<p class="rn-lead">지금 사이트의 지역자원연계 화면을 그대로 씁니다. 안전 연락처, 영역별 기관, 지도와 목록, 접수 확인이 모두 여기 있습니다.</p>'
+ +'<div id="rnMapArea" class="rn-maparea"></div>'
+ +'<details class="rn-card"><summary>학교에 전할 것</summary>'+safe(()=>OYSchoolLink.html(OYSchoolLink.build(p)))+'</details>';
 }
 function s6(){
  const sp=model.support,role=ROLE_NAMES[work.role]?work.role:'teacher';
@@ -136,7 +151,7 @@ function s6(){
 const setPath=(path,val)=>{const k=path.split('.');if(k.length===2)work[k[0]]={...work[k[0]],[k[1]]:val};else work[k[0]]=val};
 document.addEventListener('change',e=>{
  const t=e.target;if(!p||!t.closest('.rn-screen'))return;
- if(t.dataset.dom!=null){const i=+t.dataset.dom,set=new Set(work.domains||[]);t.checked?set.add(i):set.delete(i);work.domains=[...set];save();return}
+ if(t.dataset.dom!=null){const i=+t.dataset.dom,set=new Set(work.domains||[]);t.checked?set.add(i):set.delete(i);work.domains=[...set];save();dropMap();return}
  if(t.dataset.link){const L={...(work.links[t.dataset.link]||{})};L[t.dataset.lk]=t.dataset.lk==='status'?(+t.value<0?undefined:+t.value):t.value;work.links={...work.links,[t.dataset.link]:L};save();return}
  if(t.dataset.w){setPath(t.dataset.w,t.type==='checkbox'?t.checked:t.value);save();if(screen===6&&['finalTier','aiNarr'].includes(t.dataset.w))render(6);else if(screen===6){$('rnRef').textContent=M.referral(p,model.R,work)}return}
  if(t.id==='rnExisting'){work.existing=t.value.trim();save();render(2)}
@@ -144,6 +159,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{const t=e.target;if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef'))$('rnRef').textContent=M.referral(p,model.R,work)}});
 document.addEventListener('click',e=>{
  const j=e.target.closest('[data-jump]');if(j){go(+j.dataset.jump);return}
+ const ch=e.target.closest('[data-chip]');if(ch&&p){const k=ch.dataset.chip,v=ch.dataset.v;work.decision={...work.decision,[k]:work.decision[k]===v?'':v};save();render(4);return}
  const r=e.target.closest('[data-role]');if(r){work.role=r.dataset.role;save();render(6);return}
  const c=e.target.closest('[data-copy]');if(c){const txt=$(c.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent='복사했습니다'},()=>{c.textContent='복사하지 못했습니다. 글을 길게 눌러 복사해 주세요'});return}
  if(e.target.id==='rnJson'){const data=M.exportState(p,{...work,savedAt:new Date().toISOString()});const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='oy-rals-renewal-'+(work.caseCode||'case')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}

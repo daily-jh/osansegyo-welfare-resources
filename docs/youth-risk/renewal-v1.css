@@ -77,3 +77,7 @@ details.rn-card>summary{font-weight:700;cursor:pointer;min-height:32px}
 .rn-bottom .rn-wrap{display:flex;justify-content:space-between;gap:10px}
 .rn-bottom .rn-primary{flex:1;max-width:420px;margin-left:auto}
 @media print{.rn-head,.rn-bottom,.rn-pilot,.rn-safety,.rn-toc{display:none!important}.rn-body{padding:0;background:#fff}}
+.rn-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rn-chips button{min-height:44px;border:1px solid var(--rn-line);background:#fff;border-radius:999px;padding:0 16px;font:inherit;cursor:pointer}
+.rn-chips button[aria-pressed="true"]{background:var(--rn-accent);color:#fff;border-color:var(--rn-accent);font-weight:700}
+.rn-maparea{margin:0 0 12px}.rn-mapframe{min-height:600px}
