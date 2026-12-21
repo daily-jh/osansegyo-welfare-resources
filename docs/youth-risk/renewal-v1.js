@@ -38,7 +38,7 @@ function nav(){
  $('rnNav').innerHTML=SCREENS.map((n,i)=>'<button type="button" data-go="'+(i+1)+'" aria-label="'+(i+1)+'단계 '+n+'" aria-current="'+(screen===i+1?'step':'false')+'"'+(i&&!p?' disabled':'')+'><b>'+(i+1)+'</b><span>'+SHORT[i]+'</span></button>').join('');
  $('rnPrev').disabled=screen===1;
  $('rnNow').textContent=screen+'/6 · '+SCREENS[screen-1];
- $('rnNext').textContent=screen===1?'응답 마치고 결과 보기':screen===6?'처음 화면으로':'다음: '+SCREENS[screen];
+ $('rnNext').textContent=screen===1?'응답 마치고 결과 보기':screen===6?'핵심 결과로':'다음: '+SCREENS[screen];
 }
 function go(n){
  /* 강점 메모를 적고 바로 다음 화면으로 가면 0.5초 뒤 늦게 다시 그려 방금 적은 칸을 지웠다(2026-12-21 e2e). 화면을 바꾸기 전에 반영을 끝낸다. */
@@ -663,10 +663,16 @@ document.addEventListener('click',e=>{
 
 /* ---------- 글자 크기·고대비 ---------- */
 const root=document.documentElement;
-const applyView=()=>{let v={};try{v=JSON.parse(localStorage.getItem('oy-renewal-view')||'{}')}catch(_){}root.dataset.rnSize=v.size||'m';root.dataset.rnContrast=v.contrast?'1':'0'};
+const applyView=()=>{let v={};try{v=JSON.parse(localStorage.getItem('oy-renewal-view')||'{}')}catch(_){}root.dataset.rnSize=v.size||'m';root.dataset.rnContrast=v.contrast?'1':'0';
+ $('rnView').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size?b.dataset.size===root.dataset.rnSize:!!v.contrast)));
+ headH()};
 $('rnView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v={};try{v=JSON.parse(localStorage.getItem('oy-renewal-view')||'{}')}catch(_){}
  if(b.dataset.size)v.size=b.dataset.size;if(b.dataset.contrast!=null)v.contrast=!v.contrast;try{localStorage.setItem('oy-renewal-view',JSON.stringify(v))}catch(_){}applyView()});
 $('rnReset').onclick=()=>{if(!confirm('이 탭에 적은 실무 기록(지원계획 칸, 의뢰서, 판정 기록, 학맞통 양식)을 모두 지웁니다. 지운 내용은 되돌릴 수 없습니다. 지울까요?'))return;work=blank();if(model)work.domains=model.plan.defaults.slice();save();if(screen>1)render(screen)};
 $('rnToOpen').onclick=toFirstOpen;
-applyView();nav();strengthUi();
+applyView();nav();
+if(window.ResizeObserver){
+ const layout=new ResizeObserver(()=>{headH();root.style.setProperty('--rn-bottom-h',document.querySelector('.rn-bottom').offsetHeight+'px')});
+ layout.observe(document.querySelector('.rn-head'));layout.observe(document.querySelector('.rn-bottom'));
+}strengthUi();
 })();

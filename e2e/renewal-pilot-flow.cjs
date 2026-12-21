@@ -34,6 +34,11 @@ async function run(browser,name,width){
  await page.locator('#rnHomeSafetyTop').click();assert(await page.evaluate(()=>scrollY>0));
  await page.locator('#rnBackTop').click();await page.waitForFunction(()=>scrollY<10);
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ const rights=page.locator('#rnRights');
+ assert.match(await rights.innerText(),/© 2026 김지훈/);
+ assert.match(await rights.innerText(),/상업적 재사용은 사전 서면 허락/);
+ assert.equal(await rights.locator('a[href="usage-terms.html"]').count(),1);
+ assert.equal(await page.locator('.rn-entry-credit a').getAttribute('href'),'#rnRights');
  const frame=page.frameLocator('#rnFrame');
  // 시범 화면은 위쪽 머리글과 아래쪽 이동 막대가 화면에 붙어 있어, 좌표로 누르면 막대를 누를 수 있다. 문항 단추를 직접 눌러 고른다.
  const pick=async loc=>{await loc.waitFor({state:'attached',timeout:12000});for(let k=0;k<3;k++){await loc.evaluate(el=>el.click());if(await loc.isChecked())return;await page.waitForTimeout(400)}assert.fail('문항을 고르지 못함')};
