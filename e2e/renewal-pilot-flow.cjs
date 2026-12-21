@@ -30,7 +30,9 @@ async function run(browser,name,width){
  for(let i=0;i<25;i++)await pick(frame.locator('#qi'+i+' input[type="radio"][value="'+c.answers[i]+'"]'));
  if(c.note)await frame.locator('#oyCaseContextText').fill(c.note);
  // 2026-12-21 5차: 1화면에서 강점을 누르고 메모를 적으면 결과에서 척도와 교차해 보인다.
- await page.locator('#rnStrChips [data-str="adult"]').click();assert.equal(await page.locator('#rnStrChips [data-str="adult"]').getAttribute('aria-pressed'),'true');
+ // 좁은 화면에서는 iframe 높이가 바뀌며 화면이 밀려, 좌표로 누르면 다른 곳이 눌릴 수 있다(2026-12-21 main 390px 실패). 문항처럼 단추를 직접 누른다.
+ const chip=page.locator('#rnStrChips [data-str="adult"]');await chip.evaluate(el=>el.click());
+ await page.waitForFunction(()=>document.querySelector('#rnStrChips [data-str="adult"]')?.getAttribute('aria-pressed')==='true',null,{timeout:5000});
  if(name==='safety')await page.locator('#rnStrText').fill('가상: 그림 그리기를 좋아함');
  assert.match(await page.locator('#rnProgress').innerText(),/응답 25\/25/,tag+' 진행률');
  await page.screenshot({path:path.join(out,tag+'-1-응답.png')});
