@@ -25,6 +25,15 @@ async function run(browser,name,width){
  await page.waitForFunction(()=>document.getElementById('rnFrame').contentDocument?.readyState==='complete',null,{timeout:20000});
  assert.match(await page.locator('.rn-pilot').innerText(),/새 화면/);assert.equal(await page.locator('.rn-pilot a[href="classic.html"]').count(),1,tag+' 이전 버전 링크');
  assert.equal(await page.locator('#rnNav [data-go="2"]').isDisabled(),true,tag+' 응답 전에는 2~6 닫힘');
+ // First-screen tools are available without an assessment; no student data is attached.
+ assert.equal(await page.locator('.rn-resource a').getAttribute('href'),'../#searchArea');
+ assert.equal(await page.locator('.rn-resource a').getAttribute('target'),'_blank');
+ assert.equal(await page.locator('.rn-entry-support a[href="scale-library.html#scales"]').count(),1);
+ assert.equal(await page.evaluate(()=>Boolean(document.querySelector('#rnStrength').compareDocumentPosition(document.querySelector('#rnFrame')) & Node.DOCUMENT_POSITION_FOLLOWING)),true);
+ await page.locator('#rnHomeGuide').click();await page.locator('dialog[open]').waitFor();await page.keyboard.press('Escape');
+ await page.locator('#rnHomeSafetyTop').click();assert(await page.evaluate(()=>scrollY>0));
+ await page.locator('#rnBackTop').click();await page.waitForFunction(()=>scrollY<10);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  const frame=page.frameLocator('#rnFrame');
  // 시범 화면은 위쪽 머리글과 아래쪽 이동 막대가 화면에 붙어 있어, 좌표로 누르면 막대를 누를 수 있다. 문항 단추를 직접 눌러 고른다.
  const pick=async loc=>{await loc.waitFor({state:'attached',timeout:12000});for(let k=0;k<3;k++){await loc.evaluate(el=>el.click());if(await loc.isChecked())return;await page.waitForTimeout(400)}assert.fail('문항을 고르지 못함')};

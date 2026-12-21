@@ -46,12 +46,34 @@ function go(n){
  if(n>1&&!p){n=1}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
- const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);topBar();
- const h=document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+ const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);$('rnGlobalResources').hidden=n===1;topBar();
+ const h=n===1?$('rnAssessmentStart'):document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
  window.scrollTo({top:0,behavior:'instant'});
 }
 $('rnNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go)});
 $('rnPrev').onclick=()=>go(Math.max(1,screen-1));
+ $('rnBackTop').onclick=()=>window.scrollTo({top:0,behavior:'auto'});
+ $('rnStartAssessment').onclick=e=>{
+  e.preventDefault();const target=$('rnAssessmentStart');
+  const head=document.querySelector('.rn-head').getBoundingClientRect().height;
+  window.scrollTo({top:window.scrollY+$('rnEntrySafety').getBoundingClientRect().top-head-12,behavior:'auto'});
+  target.setAttribute('tabindex','-1');target.focus({preventScroll:true});
+ };
+ $('rnHomeGuide').onclick=()=>{$('rnGuideBtn').click()};
+ // Scroll to the safety panel in the same-origin assessment frame, retaining answers.
+ $('rnHomeSafetyTop').onclick=()=>$('rnHomeSafety').click();
+ $('rnHomeSafety').onclick=()=>{
+  try{const panel=frame.contentDocument.getElementById('safety');
+   if(panel&&panel.getClientRects().length){
+    const y=window.scrollY+frame.getBoundingClientRect().top+panel.getBoundingClientRect().top;
+    const head=document.querySelector('.rn-head').getBoundingClientRect().height;
+    window.scrollTo({top:Math.max(0,y-head-12),behavior:'auto'});
+    panel.setAttribute('tabindex','-1');panel.focus({preventScroll:true});return;
+   }
+  }catch(_){}
+  frame.scrollIntoView({block:'start'});
+ };
+
 $('rnNext').onclick=()=>{if(screen===1){send({type:'youth-flow-calculate-v1'});return}go(screen===6?2:screen+1)};
 
 /* ---------- 응답 화면(iframe) ---------- */
