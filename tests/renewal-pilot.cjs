@@ -23,7 +23,13 @@ for(const c of cases){
   assert.equal(m.support.provisional,!!R.provisional,c.id+' provisional');
   assert.equal(m.support.level.endsWith(R.level.name),true,c.id+' level');
   assert.deepEqual(m.cells.map(x=>x.value),R.cells.map(x=>x.value),c.id+' cells');
-  if(R.tier==null){undetermined++;assert.equal(m.support.title,'단계 미확정',c.id)}
+  // 6차(2026-12-21): 미상이 남으면 단계는 비워 두고, 미상을 0~4점으로 넣어 본 잠정 범위를 같이 보인다.
+  if(R.tier==null){undetermined++;assert.match(m.support.title,/^단계 미확정/,c.id);
+    if(R.tierRange){assert.ok(R.tierRange.lo<=R.tierRange.hi&&R.tierRange.lo>=1&&R.tierRange.hi<=5,c.id+' range');assert.match(m.support.title,/잠정 \d(~\d)?단계/,c.id);
+      assert.deepEqual(R.tierRange.items,p.answers.map((v,k)=>typeof v==='number'?0:k+1).filter(Boolean),c.id+' range items')}}
+  // 6차: 안전 문항이 아닌 4점 문항이 있으면 최소 3단계, 2점 이상 영역이 4곳 이상이어도 최소 3단계
+  if(R.tier!=null&&p.answers.some((v,k)=>v===4&&!SAFE.includes(k+1)))assert.ok(R.tier>=3,c.id+' four floor');
+  if(R.tier!=null&&R.five&&R.five.domainRows&&p.domains.filter(d=>d.items.some(n=>typeof p.answers[n-1]==='number'&&p.answers[n-1]>=2)).length>=4)assert.ok(R.tier>=3,c.id+' broad floor');
   else if(R.provisional){provisional++;assert.match(m.support.title,/잠정/,c.id)}
   // 2. 세 묶음: 미상은 어디에도 0점으로 들어가지 않는다
   const g=m.groups,all=[...g.now,...g.act,...g.watch];
@@ -57,6 +63,14 @@ for(const c of cases){
   { const g=m.groups,line=ref.split('\n').find(l=>l.startsWith('의뢰 이유: '));if(g.now.length)assert.ok(line.startsWith('의뢰 이유: '+g.now[0]+'번'),c.id+' 안전 먼저');}
   assert.match(M.referral(p,R,{finalTier:'3단계 집중지원',finalWhy:'면담에서 안전 확인',judge:{by:'담임',date:'2026-12-21'}}),/이유: 면담에서 안전 확인[\s\S]*판정 기록: 평가자 담임 · 판정일 2026-12-21/);
   assert.match(M.referral(p,R,{decision:{lead:'복지관',when:'2주 뒤'}}),/먼저 맡을 곳: 복지관 · 다음 확인 2주 뒤/);
+  // 6차: 외부 의뢰서는 판정 기록·내부 담당을 빼고, 동의 확인 전이면 맨 위에 확인 줄을 둔다
+  { const ext=M.referral(p,R,{referMode:'external',judge:{by:'담임'},decision:{lead:'복지관'}});
+    assert.match(ext.split('\n')[0],/외부 의뢰/);assert.ok(ext.split('\n')[1].startsWith('보내기 전 확인'),c.id+' gate');
+    assert.doesNotMatch(ext,/판정 기록|먼저 맡을 곳/);assert.match(ext,/정보 공유 동의: 확인 전/);
+    const ok=M.referral(p,R,{referMode:'external',consentOk:true,consent:'보호자 동의'});assert.doesNotMatch(ok,/보내기 전 확인/);assert.match(ok,/정보 공유 동의: 확인함 · 범위 보호자 동의/);
+    assert.match(M.referral(p,R,{}).split('\n')[0],/내부 연계/);
+    assert.match(M.referral(p,R,{chronic:true,chronicNote:'작년부터'}),/지속 기간: 6개월 이상[^\n]*작년부터/);
+    assert.match(M.aiPrompt(p,R,{state:{chronic:true}}),/\[지속 기간\] 6개월 이상/);}
   // 7. 내보내기 파일에 서술기록 없음
   const ex=M.exportState(p,{caseCode:'T-01'});assert.equal('caseContext' in ex,false);assert.equal(JSON.stringify(ex).includes(String(p.caseContext).slice(0,40))&&p.caseContext.length>0,false);
 }

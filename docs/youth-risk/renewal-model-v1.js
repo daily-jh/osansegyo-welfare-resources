@@ -14,7 +14,7 @@ const SC=()=>dep('oy-safety-contacts-v1.js','OYSafetyContacts');
 const YM=()=>dep('support-model.js','YouthMap');
 const IK=()=>dep('oy-item-knowledge-v1.js','OYItemKnowledge');
 const K=()=>dep('oy-constants-v1.js','OYConstants');
-const VERSION='0.2.0-20261221';
+const VERSION='0.3.0-20261221';
 const NAMES=['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응'];
 const STATUS=['추천','문의','접수','이용'];
 const isNum=v=>typeof v==='number'&&isFinite(v);
@@ -53,7 +53,8 @@ function bars(R){
 function support(R){
  const t=R.tier;
  return {tier:t,provisional:!!R.provisional,status:t==null?'undetermined':R.provisional?'provisional':'set',
-  title:t==null?'단계 미확정':t+'단계 '+NAMES[t-1]+(R.provisional?' (잠정)':''),
+  title:t==null?'단계 미확정'+(R.tierRange?' · 잠정 '+(R.tierRange.lo===R.tierRange.hi?R.tierRange.lo:R.tierRange.lo+'~'+R.tierRange.hi)+'단계':''):t+'단계 '+NAMES[t-1]+(R.provisional?' (잠정)':''),
+  range:R.tierRange||null,
   why:(R.cells&&R.cells[2]&&R.cells[2].why)||'',level:R.levelOpen?'미확정 · 잠정 '+R.level.name:R.level.name,
   pending:(R.pending||[]).slice()};
 }
@@ -135,6 +136,7 @@ function aiPrompt(p,R,opt){
   ...(doms.length?['[실무자가 먼저 다룰 영역] '+doms.join(', ')]:[]),
   ...(cross.length?['[강점 · 실무자 확인]',...cross.map(c=>'- '+c.t+' → '+c.say)]:['[강점] 실무자가 고른 강점 없음']),
   ...((st.existing||'').trim()?['[이미 다니는 기관] '+st.existing.trim()]:[]),
+  ...(st.chronic?['[지속 기간] 6개월 이상 이어진 어려움 (실무자 확인)'+((st.chronicNote||'').trim()?' · '+st.chronicNote.trim():'')+' · 단계는 바꾸지 말고 장기 계획에 반영']:[]),
   ...(o.includeNarrative&&String(p.caseContext||'').trim()?['[서술기록 · 작성자가 포함을 선택함]',String(p.caseContext).slice(0,5000)]:[]),'',
   '# 해 줄 일 · '+pur.name,...pur.ask.map(x=>'- '+x),'',
   '# 답 형식 (아래 제목과 표를 그대로 쓰고, 한국어로 답하세요)',...pur.form];
@@ -144,27 +146,37 @@ function aiPrompt(p,R,opt){
 function aiCheck(text,R){
  const t=String(text||''),warn=[],tier=R.tier;
  const nums=[...new Set((t.match(/([1-5])\s*단계/g)||[]).map(x=>+x[0]))];
+ if(tier==null&&nums.length)warn.push('화면 판정은 미상이 남아 단계 미확정입니다'+(R.tierRange?'(잠정 '+R.tierRange.lo+'~'+R.tierRange.hi+'단계)':'')+'. AI 답의 '+nums.join('·')+'단계를 확정 판정으로 쓰지 마세요.');
  if(tier!=null&&nums.some(n=>n!==tier))warn.push('AI 답에 화면 판정('+tier+'단계)과 다른 단계('+nums.filter(n=>n!==tier).join('·')+'단계)가 있습니다. 화면 판정을 따릅니다.');
  if(/진단|장애가 있|우울증이|학대(했|를 당했)/.test(t))warn.push('진단·학대를 단정하는 표현이 있는지 확인해 주세요.');
  return warn;
 }
+/* 의뢰서 두 갈래(2026-12-21 6차): 내부 연계(같은 기관 안 다른 팀)와 외부 의뢰(다른 기관).
+   외부로 나가는 의뢰서는 꼭 필요한 정보만 담는다. 판정 기록(평가자·검토자 직위)과 내부 담당 배정은 빼고,
+   동의 확인 전이면 맨 위에 보내기 전 확인 줄을 둔다. 아동학대·긴급 위기는 동의와 관계없이 신고·보호 절차. */
 function referral(p,R,state){
  const st=state||{},g=groups(p),sp=support(R),sf=safety(p,R),to=(st.referTo||'').trim(),ask=(st.referAsk||'').trim();
  const linked=Object.entries(st.links||{}).filter(([,v])=>v&&isNum(v.status)).map(([name,v])=>name+' · '+STATUS[v.status]);
- return ['청소년 위기징후 평가 의뢰 요약 (OY-RALS 시범)',
-  '받는 곳: '+(to||'(적어 주세요)'),
+ const ext=st.referMode==='external',consentOk=!!st.consentOk;
+ const head=ext?'청소년 위기징후 평가 외부 의뢰 요약 (OY-RALS 시범)':'청소년 위기징후 평가 내부 연계 요청 (OY-RALS 시범)';
+ const gate=ext&&!consentOk?[sf.state==='now'?'보내기 전 확인: 안전 신호가 있어 신고·보호 절차는 동의와 관계없이 먼저 진행합니다. 그 밖의 정보 공유는 동의 범위를 확인하세요.':'보내기 전 확인: 학생·보호자 정보 공유 동의를 아직 확인하지 않았습니다. 동의를 받은 뒤 보내세요.']:[];
+ const chronic=st.chronic?['지속 기간: 6개월 이상 이어진 어려움 (실무자 확인)'+((st.chronicNote||'').trim()?' · '+st.chronicNote.trim():'')]:[];
+ return [head,...gate,
+  '받는 곳: '+(to||(ext?'(받는 기관을 적어 주세요)':'(받는 팀을 적어 주세요)')),
   '사례 코드: '+((st.caseCode||'').trim()||'(적어 주세요)')+' · 학생 이름은 적지 않습니다',
   '의뢰 이유: '+(g.now.map(n=>n+'번 '+topic(n)+'(안전)').concat(g.act.map(n=>n+'번 '+topic(n))).join(', ')||'두드러진 어려움 없음'),
   ...(g.unknown.length?['확인 전(미상): '+g.unknown.map(n=>n+'번').join(', ')]:[]),
   ...((st.strengths||[]).length?['강점(실무자 확인): '+STRENGTHS.filter(x=>st.strengths.includes(x.id)).map(x=>x.t).join(', ')]:[]),
+  ...chronic,
   '안전 확인: '+(sf.state==='now'?'안전 신호 있음 · '+(st.safetyDone||'확인 결과를 적어 주세요'):sf.state==='check'?'안전 문항 미상 · 확인 필요':'안전 문항 응답 없음'),
   '지원 우선순위(시스템): '+sp.title+(st.finalTier?' · 실무자 확인: '+st.finalTier+((st.finalWhy||'').trim()?' (이유: '+st.finalWhy.trim()+')':''):''),
-  ...(['by','reviewer','date','meeting'].some(k=>((st.judge||{})[k]||'').trim())?['판정 기록: '+[['평가자',(st.judge||{}).by],['검토자',(st.judge||{}).reviewer],['판정일',(st.judge||{}).date],['사례회의 결정',(st.judge||{}).meeting]].filter(x=>(x[1]||'').trim()).map(x=>x[0]+' '+x[1].trim()).join(' · ')]:[]),
+  ...(!ext&&['by','reviewer','date','meeting'].some(k=>((st.judge||{})[k]||'').trim())?['판정 기록: '+[['평가자',(st.judge||{}).by],['검토자',(st.judge||{}).reviewer],['판정일',(st.judge||{}).date],['사례회의 결정',(st.judge||{}).meeting]].filter(x=>(x[1]||'').trim()).map(x=>x[0]+' '+x[1].trim()).join(' · ')]:[]),
   '요청 사항: '+(ask||'(적어 주세요)'),
-  '먼저 맡을 곳: '+(((st.decision||{}).lead)||'(정해 주세요)')+((st.decision||{}).when?' · 다음 확인 '+st.decision.when:''),
-  '정보 공유 동의 범위: '+((st.consent||'').trim()||'(확인 필요 · 학생·보호자 동의, 만 14세 미만은 법정대리인 동의. 아동학대·긴급 위기는 동의와 관계없이 신고·보호 절차)'),
-  ...(linked.length?['연계 상태: '+linked.join(' / ')]:[]),
-  '이 요약은 선별 결과이며 진단·자격 판정이 아닙니다. 서술기록은 넣지 않았습니다.'].join('\n');
+  ...(ext?[]:['먼저 맡을 곳: '+(((st.decision||{}).lead)||'(정해 주세요)')+((st.decision||{}).when?' · 다음 확인 '+st.decision.when:'')]),
+  ext?'정보 공유 동의: '+(consentOk?'확인함':'확인 전')+((st.consent||'').trim()?' · 범위 '+st.consent.trim():' · 범위를 적어 주세요 (학생·보호자 동의, 만 14세 미만은 법정대리인 동의)')
+     :'정보 공유: 같은 기관 안 연계 · 초기상담 때 받은 동의 범위 안에서만 씁니다'+((st.consent||'').trim()?' ('+st.consent.trim()+')':''),
+  ...(!ext&&linked.length?['연계 상태: '+linked.join(' / ')]:[]),
+  '이 요약은 선별 결과이며 진단·자격 판정이 아닙니다. 서술기록은 넣지 않았습니다.'+(ext?' 학생 이름·연락처는 받는 기관과 따로 확인합니다.':'')].join('\n');
 }
 function build(p,state){
  const R=OD().resolve(p),g=groups(p);
@@ -175,7 +187,7 @@ function exportState(p,state){
  const st=state||{};
  return {format:'oy-rals-renewal-case',formatVersion:1,savedAt:st.savedAt||'',answers:(p.answers||[]).slice(),explicit:(p.explicit||[]).slice(),
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
-  work:{caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{}}};
+  work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{}}};
 }
 const api=Object.freeze({VERSION,NAMES,STATUS,STRENGTHS,AI_PURPOSE,strengthCross,aiCheck,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;

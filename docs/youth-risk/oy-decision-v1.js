@@ -9,7 +9,7 @@
    R-5 어느 고리도 CORE 원점수와 공식 안전판정을 바꾸지 않는다. */
 (function(root){'use strict';
 const node=typeof module!=='undefined'&&module.exports;
-const VERSION='1.1.0-20261028';
+const VERSION='1.2.0-20261221';
 const need=(n,g)=>node?require('./'+n):root[g];
 const K=()=>need('oy-constants-v1.js','OYConstants');
 const FIVE=()=>need('integrated-index-v1.js','OYFiveLevelIndex');
@@ -98,6 +98,8 @@ function resolve(p){
   const lvCount=profile.filter(x=>x.peak>=2).length,highCount=ans.filter(v=>isNum(v)&&v>=3).length;
   const provisional=!!five.provisional||pending.length>0;
   const tier=five.tier,immediate=five.immediate||[];
+  // 2026-12-21 6차: 미상이 남아 단계가 비면, 미상을 0~4점으로 넣어 본 범위를 함께 보인다(단계 자체는 정하지 않음).
+  const rg=tier==null&&five.range?five.range:null,rangeTxt=rg?(rg.lo===rg.hi?'잠정 '+rg.lo+'단계 (미상을 확인해도 같음)':'잠정 '+rg.lo+'~'+rg.hi+'단계'):'',rangeItems=rg?rg.items.slice(0,6).map(n=>n+'번').join('·')+(rg.items.length>6?' 외 '+(rg.items.length-6)+'개':''):'';
   const levelOpen=tier==null&&!(urgent||pending.length||narrSafety.length||level.id==='crisis');
   const sel=selection({profile,urgent,levelId:level.id,levelName:level.name,provisional,safetyOpen:safetyOpen.length>0,narrSafety:narrSafety.length>0,immediate:immediate.length>0,open:levelOpen});
   const path=pathway({profile,urgent:!!off.urgent,safetyFloor:five.safetyFloor,levelId:level.id},sel);
@@ -109,10 +111,10 @@ function resolve(p){
      why:urgent?(safetyPos.length?safetyPos.map(n=>n+'번').join('·')+' 응답':'명시 긴급·추가확인'):immediate.length?immediate.join('·')+(pending.length?' · '+pending.map(n=>n+'번').join('·')+' 추가확인도 남음':''):narrSafety.length?narrSafety.slice(0,2).join('·')+(pending.length?' · '+pending.map(n=>n+'번').join('·')+' 추가확인도 남음':''):pending.length?pending.map(n=>n+'번').join('·')+' 추가확인':safetyOpen.length?safetyOpen.map(n=>n+'번').join('·')+' 미상':'1·2·7·25번 모두 0'},
     {k:'core',n:'②',name:'CORE 공식 판정',tone:'core',value:off.title||'—',why:'3~4점 문항 '+highCount+'개 · 2점 이상 영역 '+lvCount+'개'},
     {k:'tier',n:'③',name:'지원 우선순위',tone:tier>=5?'risk':'data',
-     value:tier==null?'단계 미확정':tier+'단계 '+NAMES[tier-1]+(five.provisional?' (잠정)':''),
+     value:tier==null?(rangeTxt?'단계 미확정 · '+rangeTxt:'단계 미확정'):tier+'단계 '+NAMES[tier-1]+(five.provisional?' (잠정)':''),
      plain:tier==null?'단계 미확정':NAMES[tier-1]+(five.provisional?' (잠정)':''),
-     why:tier==null?'미상 확인 전 판단 보류':tierWhy(five,tier),
-     plainWhy:tier==null?'미상 확인 전 판단 보류':'점수·응답 패턴·안전 기준 중 가장 높은 것'},
+     why:tier==null?(rangeTxt?'미상 '+rangeItems+' 확인 뒤 확정 · 미상을 0점으로 치지 않고 0~4점 모두 넣어 본 범위':'미상 확인 전 판단 보류'):tierWhy(five,tier),
+     plainWhy:tier==null?(rangeTxt?'미상 '+rangeItems+' 확인 뒤 확정':'미상 확인 전 판단 보류'):'점수·응답 패턴·안전 기준 중 가장 높은 것'},
     /* 단계 미확정이고 위기 사유(안전 응답·추가확인·서술 안전 단서·위기 수준)가 없으면 개입 수준도 미확정으로 보인다. 위기 사유가 의심되면 집중 수준을 그대로 둔다. */
     {k:'level',n:'④',name:'개입 수준',tone:level.id==='crisis'?'risk':levelOpen?'check':'data',value:levelOpen?'미확정 · 확인 후 결정':level.name,why:levelOpen?'잠정 '+level.name+' · 미상 확인 후 확정':(level.id==='crisis'&&tier&&tier<5&&safetyPos.some(n=>ans[n-1]>=2)?'안전 문항 '+safetyPos.filter(n=>ans[n-1]>=2).map(n=>n+'번').join('·')+' 2점 이상이라 보호 조치를 먼저 함 · ':'')+(level.meeting||level.contact||'')},
     {k:'select',n:'⑤',name:'통합사례관리',tone:sel.status==='met'?'data':sel.status==='not'?'muted':'check',value:sel.label+(sel.provisional&&sel.status==='met'?' (잠정)':''),why:sel.why},
@@ -124,7 +126,7 @@ function resolve(p){
   if(urgent)agenda.push({k:'safety',t:'안전 응답('+(safetyPos.map(n=>n+'번').join('·')||'명시 긴급')+')은 회의를 기다리지 않고 오늘 소속기관 보호 절차로 확인합니다.'});
   if(pending.length)agenda.push({k:'tier',t:'추가확인 '+pending.map(n=>n+'번').join('·')+' 답을 받은 뒤 단계와 통합사례관리 선정을 다시 판정합니다.'});
   if(safetyOpen.length)agenda.push({k:'safety',t:'안전 문항 '+safetyOpen.map(n=>n+'번').join('·')+'이 미상입니다. 직접 확인하기 전에는 안전하다고 보지 않습니다.'});
-  if(tier==null)agenda.push({k:'tier',t:'미상 문항'+(unkItems.length?'('+unkItems.map(n=>n+'번').join('·')+')':'')+'을 확인하기 전에는 지원 우선순위 단계를 정하지 않습니다.'});
+  if(tier==null)agenda.push({k:'tier',t:'미상 문항'+(unkItems.length?'('+unkItems.map(n=>n+'번').join('·')+')':'')+'을 확인하기 전에는 지원 우선순위 단계를 정하지 않습니다.'+(rg?' 확인 결과에 따라 '+(rg.lo===rg.hi?rg.lo+'단계':rg.lo+'~'+rg.hi+'단계')+' 사이로 정해집니다.':'')});
   else if(unkItems.length)agenda.push({k:'tier',t:'후속 확인 과제: 미상 '+unkItems.map(n=>n+'번').join('·')+'을 확인하면 단계와 선정을 다시 판정합니다. 지금 표시한 단계는 확인된 응답만으로 잠정 정한 것입니다.'});
   if(narrSafety.length&&!urgent)agenda.push({k:'level',t:'서술에서만 나온 '+narrSafety.join('·')+' 단서를 면담으로 확인합니다. 확인되면 보호 경로로 다시 판정합니다.'});
   /* 2026-11-03 검수 P1: 서술의 안전 단서와 같은 주제 문항의 0점이 어긋나면 어느 쪽도 지우지 않고, 확인 순서를 적는다. */
@@ -134,11 +136,11 @@ function resolve(p){
   /* 표시·안내 층(2026-12-10 외부 검수 반영): 점수·단계·선정 산식은 그대로 두고, 놓치기 쉬운 상황만 따로 알린다. */
   const notices=[];
   const four=ans.map((v,i)=>v===4?i+1:null).filter(Boolean);
-  if(four.length&&!urgent)notices.push({k:'single4',t:'총점이 낮아 보여도 4점(가장 심함) 문항 '+four.map(n=>n+'번').join('·')+'이 있습니다. 총점보다 이 문항의 내용을 먼저 확인하세요.'});
+  if(four.length&&!urgent)notices.push({k:'single4',t:'총점이 낮아 보여도 4점(가장 심함) 문항 '+four.map(n=>n+'번').join('·')+'이 있어 지원 우선순위를 최소 3단계(집중지원)로 봅니다. 총점보다 이 문항의 내용을 먼저 확인하세요.'});
   if(lvCount>=4)notices.push({k:'broad',t:'2점 이상인 영역이 '+lvCount+'개입니다. 한 영역씩 따로 보기보다 학교 학생맞춤통합지원(학맞통)과 관련 기관이 함께 보는 통합 사례회의를 권장합니다.'});
   if(isNum(ans[24])&&ans[24]>=3&&((isNum(ans[2])&&ans[2]>=3)||(isNum(ans[3])&&ans[3]>=3)))notices.push({k:'dup25',t:'25번(온라인 성착취)과 3·4번(괴롭힘·협박)이 함께 3점 이상입니다. 같은 온라인 사건에서 이어진 것이라면 25번을 중심으로 보호 절차를 먼저 진행하세요. 점수는 각 문항 응답 그대로 두며 합산을 고치지 않습니다. 전문기관은 해바라기센터·디지털성범죄피해자지원센터를 먼저 봅니다.'});
   try{const st=p.student||{};const dong=String(st.dong||'');if(/타권역|^(수원|화성|평택)|오산시 외|기타/.test(dong)&&dong!=='')notices.push({k:'region',t:'[관할 안내] 학교 안 지원(위클래스·교육복지·학맞통)은 오산 학교 기준으로 진행하고, 가정 생계·돌봄·긴급복지는 주민등록지 관할 행정복지센터에 먼저 문의하세요.'})}catch(_){}
-  return {version:VERSION,payloadRevision:p.flowRevision,urgent,provisional,tier,level,selection:sel,pathway:path,lead,cells,agenda,notices,five,deep,integrated:I,
+  return {version:VERSION,payloadRevision:p.flowRevision,urgent,provisional,tier,tierRange:rg,level,selection:sel,pathway:path,lead,cells,agenda,notices,five,deep,integrated:I,
     pending,safetyOpen,safetyPos,narrSafety,narrZero:narrZero.map(x=>({item:x.n,topic:x.topic})),levelOpen,versions:versions()};
 }
 
