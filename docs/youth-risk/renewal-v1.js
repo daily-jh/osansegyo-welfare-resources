@@ -167,7 +167,9 @@ const QUICK=()=>{const hasN=!!(p&&String(p.caseContext||'').trim());return [
  {s:6,t:'보고서 및 의뢰서',d:'의뢰서·역할별 한 장·최종보고서·AI',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','파일 저장']]}]};
 function quickRows(q){
  const rows=[];QUICK().forEach(x=>{rows.push({s:x.s,t:x.t,d:x.d,top:true});(x.kids||[]).forEach(k=>rows.push({s:x.s,t:k[2],d:x.t,key:k[0],tv:k[1]}))});
- const ql=String(q||'').trim().replace(/\s+/g,'');return ql?rows.filter(r=>(r.t+r.d).replace(/\s+/g,'').includes(ql)):rows;
+ const ql=String(q||'').trim().replace(/\s+/g,''),hit=r=>r.t.replace(/\s+/g,'').includes(ql);
+ /* 이름이 맞는 화면·탭을 설명만 맞는 것보다 먼저 둔다(예: '생태도' → 가계도·생태도 탭이 첫 줄). */
+ return ql?rows.filter(r=>(r.t+r.d).replace(/\s+/g,'').includes(ql)).sort((a,b)=>hit(b)-hit(a)):rows;
 }
 let qSel=0;
 function quickList(){
