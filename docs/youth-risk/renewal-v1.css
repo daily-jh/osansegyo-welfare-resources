@@ -215,3 +215,82 @@ details.rn-card>summary{font-weight:700;cursor:pointer;min-height:30px}
  .rn-reftable th{width:auto;white-space:normal}.rn-prow{grid-template-columns:1fr}.rn-tabbar button{padding:0 10px;min-height:40px;font-size:.9em}
 }
 @media print{.rn-head,.rn-bottom,.rn-pilot,.rn-safety,.rn-sticky{display:none!important}.rn-body{padding:0;background:#fff}}
+/* ===== 2026-12-21 5차: 직접 검수·지훈 5차 의견 반영 ===== */
+/* 글꼴 하나로: 사이트가 직접 싣는 SUIT를 화면·불러온 해석지·보고서·대화창 모두에 쓴다 */
+:root{--rn-font:SUIT,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.rn-body,.rn-body button,.rn-body input,.rn-body select,.rn-body textarea,.rn-screen *:not(svg):not(svg *):not(pre):not(code),.rn-dlg *:not(svg):not(svg *){font-family:var(--rn-font)!important}
+.rn-screen svg text{font-family:var(--rn-font)}
+.rn-pre{font-family:ui-monospace,"D2Coding",Consolas,monospace!important}
+/* 세 묶음: 칸 높이를 맞추지 않고, 지켜보기는 넓은 화면에서 두 줄로 */
+.rn-groups{align-items:start}
+@media (min-width:1100px){.rn-g-watch ul{grid-template-columns:1fr 1fr}}
+/* 판정 근거 6칸: 3칸 × 2줄 */
+.rn-cells{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.rn-cells{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.rn-cells{grid-template-columns:1fr}}
+/* 장 단추·차례: 가로로 넘치지 않고 줄바꿈 */
+.rn-chapters{flex-wrap:wrap;overflow:visible}
+.rn-toc2{flex-direction:column;gap:6px}
+.rn-tocrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rn-tocrow>b{font-size:.85em;color:var(--rn-mute);min-width:2.6em}
+.rn-screen h2[id],.rn-screen h3[id],.rn-screen h4[id]{scroll-margin-top:calc(var(--rn-head-h) + 150px)}
+/* 영역별 막대: 구간마다 색, 값 글자 잘림 없음 */
+.rn-bars .rn-bv{white-space:nowrap;font-size:.85em}
+.rn-b-low .rn-bar i{background:#9aa8bb}.rn-b-mid .rn-bar i{background:var(--rn-blue)}.rn-b-up .rn-bar i{background:var(--rn-amber)}.rn-b-high .rn-bar i{background:var(--rn-red)}
+/* 기관·학교 계획 종이: 화면 폭을 쓰고 가운데 */
+.rn-persp .oyp-sheet,.rn-persp .oyp-pack,.rn-persp .oyp{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+.rn-urgent .oyp-sum.school{background:var(--rn-red-soft)!important;border-color:#f3c3be!important}
+.rn-urgent .oyp-sum.school b{color:var(--rn-red)!important}
+/* 최종보고서: 가운데, 화면 폭에 맞춰 줄임 */
+.rn-sheets{display:grid;justify-items:center;gap:16px}
+.rn-sheets .ofr-sheet-box{margin:0 auto;max-width:100%}
+.ofr-read{max-width:100%;overflow-x:hidden}
+/* 오늘 연락처: 넓은 화면에서 두 줄 */
+@media (min-width:900px){.rn-cgroup>ul{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}}
+/* 강점·바람(1화면) */
+.rn-strength{margin-top:14px}
+.rn-strength h3 small{font-weight:400;color:var(--rn-mute);font-size:.8em}
+.rn-chips button[aria-pressed="true"]{background:var(--rn-green-soft);border-color:var(--rn-green);color:var(--rn-green);font-weight:700}
+.rn-cross ul{list-style:none;padding:0!important;margin:0;display:grid;gap:8px}
+.rn-cross li{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center}
+.rn-cross li .rn-muted{grid-column:2;font-size:.88em}
+.rn-badge{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.78em;font-weight:700;white-space:nowrap}
+.rn-bd-red{background:var(--rn-red-soft);color:var(--rn-red)}.rn-bd-amber{background:var(--rn-amber-soft);color:var(--rn-amber)}.rn-bd-green{background:var(--rn-green-soft);color:var(--rn-green)}.rn-bd-blue{background:var(--rn-blue-soft);color:var(--rn-blue)}
+.rn-hedge{background:var(--rn-amber-soft);border-left:4px solid var(--rn-amber);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:.92em}
+/* 지원계획 칸 입력 */
+.rn-pedit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--rn-line)}
+.rn-pedit label{display:grid;gap:2px;font-size:.82em;color:var(--rn-sub)}
+.rn-pedit input,.rn-hmt input,.rn-ecofree input,.rn-ecofree select,.rn-ecolist select{font:inherit;font-size:.95em;border:1px solid var(--rn-line);border-radius:8px;padding:6px 8px;min-width:0;background:#fff}
+@media (max-width:640px){.rn-pedit{grid-template-columns:1fr}}
+/* 가계도·생태도 편집 */
+.rn-ecoadd p{margin:8px 0 4px}
+.rn-ecofree{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.rn-ecofree input{flex:1 1 200px}
+.rn-ecogrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
+@media (max-width:1000px){.rn-ecogrid{grid-template-columns:1fr}}
+.rn-ecogrid svg{width:100%;height:auto}
+.rn-ecolist{list-style:none;padding:0!important;margin:0;display:grid;gap:6px}
+.rn-ecolist li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;border:1px solid var(--rn-line);border-radius:10px;padding:8px 10px;background:var(--rn-soft)}
+.rn-ecolist li b{min-width:6em}
+.rn-ecolist label{display:inline-flex;gap:4px;align-items:center;font-size:.88em}
+/* 학맞통 양식 */
+.rn-hm{background:#fff;border:1px solid var(--rn-line);border-radius:var(--rn-r);padding:16px 18px;margin:12px 0}
+.rn-hm header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;border-bottom:2px solid var(--rn-ink);padding-bottom:8px;margin-bottom:10px}
+.rn-hm header h3{margin:0}.rn-hm header p{margin:0;flex-basis:100%}
+.rn-hmcode{font-weight:800;color:var(--rn-accent)}
+.rn-hm h4{margin:14px 0 6px}
+.rn-tw{overflow-x:auto}
+.rn-hmt{width:100%;border-collapse:collapse;font-size:.9em}
+.rn-hmt th,.rn-hmt td{border:1px solid var(--rn-line);padding:6px 8px;text-align:left;vertical-align:top}
+.rn-hmt th{background:var(--rn-soft)}
+.rn-hmt input{width:100%}
+/* AI 답 */
+.rn-aiout{border:1px solid var(--rn-line);border-radius:var(--rn-r);padding:12px 14px;margin-top:10px;background:var(--rn-soft)}
+.rn-warn{background:var(--rn-red-soft);border-left:4px solid var(--rn-red);border-radius:8px;padding:6px 12px;margin-top:10px}
+#rnAiIn{width:100%;font:inherit;border:1px solid var(--rn-line);border-radius:8px;padding:8px;box-sizing:border-box}
+/* 지우기 단추는 이동 단추와 떨어진 곳, 위험 색 */
+.rn-resetrow{margin:28px 0 8px;text-align:right}
+.rn-danger{background:#fff;color:var(--rn-red);border:1px solid var(--rn-red)}
+/* 인쇄: 고른 구역만 */
+@media print{body.rn-printing>*:not(#rn-print-root){display:none!important}body.rn-printing #rn-print-root{display:block}.rn-pv{display:inline-block;min-width:6em;border-bottom:1px solid #999}}
+#rn-print-root{display:none}

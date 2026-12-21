@@ -39,11 +39,23 @@ for(const c of cases){
   // 5. AI 요청문: 서술기록은 고른 경우에만
   const ai=M.aiPrompt(p,R,{}),aiN=M.aiPrompt(p,R,{includeNarrative:true});
   if(p.caseContext.trim()){assert.equal(ai.includes(p.caseContext.trim().slice(0,40)),false,c.id+' ai narr');assert.ok(aiN.includes(p.caseContext.trim().slice(0,40)))}
-  assert.match(ai,/점수와 단계는 바꾸지 말고/);
+  assert.match(ai,/점수, 단계, 안전 판정을 바꾸거나 새로 매기지 마세요/);assert.match(ai,/# 답 형식/);
+  for(const k of Object.keys(M.AI_PURPOSE))assert.ok(M.aiPrompt(p,R,{purpose:k}).includes(M.AI_PURPOSE[k].form[0]),c.id+' ai '+k);
+  if(R.tier!=null){assert.equal(M.aiCheck('지원 우선순위는 '+R.tier+'단계입니다',R).length,0);assert.equal(M.aiCheck('6단계 아님 '+(R.tier%5+1)+'단계로 봅니다',R).length,1)}
+  // 5-1. 먼저 다룰 영역 기본값: 가장 높은 문항 3점 이상 영역은 빠지지 않는다(2026-12-21 검수)
+  for(const x of m.plan.plans)if((+x.domain.peak||0)>=3)assert.ok(m.plan.defaults.includes(x.domain.i),c.id+' default '+x.domain.name);
+  for(const i of m.plan.engineDefaults)assert.ok(m.plan.defaults.includes(i));
+  // 5-2. 강점에 0점(보고 없음)을 넣지 않는다. 실무자가 고른 강점은 교차 결과와 함께 나온다
+  for(const t of m.map3.good)assert.equal(/보고 없음/.test(t),false,c.id+' good '+t);
+  const mm=M.build(p,{strengths:['adult','friend']});assert.equal(mm.strengths.length,2);
+  for(const x of mm.strengths){const hi=x.rel.some(n=>typeof p.answers[n-1]==='number'&&p.answers[n-1]>=2);assert.equal(x.tone==='diff',hi,c.id+' cross '+x.id)}
+  assert.ok(mm.map3.good[0].startsWith('실무자 확인: '));
   // 6. 의뢰 요약: 서술기록 없음
   const ref=M.referral(p,R,{caseCode:'T-01'});
   if(p.caseContext.trim())assert.equal(ref.includes(p.caseContext.trim().slice(0,40)),false,c.id+' ref narr');
   assert.match(ref,/학생 이름은 적지 않습니다/);
+  { const g=m.groups,line=ref.split('\n').find(l=>l.startsWith('의뢰 이유: '));if(g.now.length)assert.ok(line.startsWith('의뢰 이유: '+g.now[0]+'번'),c.id+' 안전 먼저');}
+  assert.match(M.referral(p,R,{finalTier:'3단계 집중지원',finalWhy:'면담에서 안전 확인',judge:{by:'담임',date:'2026-12-21'}}),/이유: 면담에서 안전 확인[\s\S]*판정 기록: 평가자 담임 · 판정일 2026-12-21/);
   assert.match(M.referral(p,R,{decision:{lead:'복지관',when:'2주 뒤'}}),/먼저 맡을 곳: 복지관 · 다음 확인 2주 뒤/);
   // 7. 내보내기 파일에 서술기록 없음
   const ex=M.exportState(p,{caseCode:'T-01'});assert.equal('caseContext' in ex,false);assert.equal(JSON.stringify(ex).includes(String(p.caseContext).slice(0,40))&&p.caseContext.length>0,false);

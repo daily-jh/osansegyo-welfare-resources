@@ -29,6 +29,9 @@ async function run(browser,name,width){
  const pick=async loc=>{await loc.waitFor({state:'attached',timeout:12000});for(let k=0;k<3;k++){await loc.evaluate(el=>el.click());if(await loc.isChecked())return;await page.waitForTimeout(400)}assert.fail('문항을 고르지 못함')};
  for(let i=0;i<25;i++)await pick(frame.locator('#qi'+i+' input[type="radio"][value="'+c.answers[i]+'"]'));
  if(c.note)await frame.locator('#oyCaseContextText').fill(c.note);
+ // 2026-12-21 5차: 1화면에서 강점을 누르고 메모를 적으면 결과에서 척도와 교차해 보인다.
+ await page.locator('#rnStrChips [data-str="adult"]').click();assert.equal(await page.locator('#rnStrChips [data-str="adult"]').getAttribute('aria-pressed'),'true');
+ if(name==='safety')await page.locator('#rnStrText').fill('가상: 그림 그리기를 좋아함');
  assert.match(await page.locator('#rnProgress').innerText(),/응답 25\/25/,tag+' 진행률');
  await page.screenshot({path:path.join(out,tag+'-1-응답.png')});
  await page.locator('#rnNext').click();
@@ -40,6 +43,7 @@ async function run(browser,name,width){
  // 2026-12-21 4차: 세 묶음과 핵심 세 줄은 카드·점수 칸으로 보인다.
  assert.equal(await page.locator('#rnS2 .rn-gcol').count(),3,tag+' 세 묶음 카드');assert.equal(await page.locator('#rnS2 .rn-core3 .rn-tile').count(),3,tag+' 핵심 세 칸');
  if(name==='safety'){assert.equal(await page.locator('#rnSafety').isVisible(),true,tag+' 안전 띠');assert.ok(await page.locator('#rnS2 .rn-g-now li').count()>=1,tag+' 안전 문항이 즉시 확인에')}
+ assert.match(s2,/실무자 확인: 믿고 이야기하는 어른이 있음/,tag+' 고른 강점');assert.equal(await page.locator('#rnS2 .rn-cross li').count(),1,tag+' 강점 교차');assert.doesNotMatch(s2,/보고 없음:/,tag+' 0점은 강점 아님');
  if(name==='calm'){assert.match(s2,/미상 1개/,tag+' 미상 표시');assert.equal(await page.locator('#rnSafety').isVisible(),false)}
  await page.screenshot({path:path.join(out,tag+'-2-한눈에.png'),fullPage:true});
  await page.locator('#rnExisting').fill('가상 청소년센터');await page.locator('#rnExisting').dispatchEvent('change');
@@ -72,7 +76,17 @@ async function run(browser,name,width){
  assert.equal(await page.locator('#rnS4 [data-chip="lead"][data-v="복지관"]').getAttribute('aria-pressed'),'true');
  if(name==='safety')assert.ok(await page.locator('#rnS4 .rn-plan').count()>=1,tag+' 영역별 지원계획');
  await page.screenshot({path:path.join(out,tag+'-4-지원계획.png'),fullPage:true});
+ if(name==='safety'){await page.locator('#rnS4 [data-pe]').first().fill('가상 담당 교사');await page.locator('#rnS4 [data-pe]').first().dispatchEvent('change')}
+ // 가계도·생태도: 눌러서 바로 더하면 그림과 목록이 바뀐다.
+ await tab('s4','eco');const ecoN=await page.locator('#rnS4 .rn-ecolist li').count();
+ await page.locator('#rnS4 [data-eco-add="service"][data-v="담임교사"]').click();await page.waitForTimeout(200);
+ assert.equal(await page.locator('#rnS4 .rn-ecolist li').count(),ecoN+1,tag+' 생태도에 더하기');assert.match(await page.locator('#rnEcoSvg').innerHTML(),/담임교사/);
+ await page.screenshot({path:path.join(out,tag+'-4-생태도.png'),fullPage:true});
+ await tab('s4','hm');assert.equal(await page.locator('#rnS4 .rn-hm').count(),4,tag+' 학맞통 양식 4장');
+ if(name==='safety')assert.match(await page.locator('#rnS4 .rn-hm').nth(2).innerText(),/가상 담당 교사/,tag+' 계획 칸이 양식으로');
+ await page.screenshot({path:path.join(out,tag+'-4-학맞통.png'),fullPage:true});
  await tab('s4','agency');await page.locator('#rnS4 .oyp').first().waitFor({timeout:10000});
+ assert.doesNotMatch(await page.locator('#rnS4').innerText(),/또래 안전 유지/,tag+' 0점을 보호요인으로 쓰지 않음');
  await tab('s4','school');await page.locator('#rnS4 .oyp').first().waitFor({timeout:10000});
  await tab('s4','sum');
  // 5 지역자원 연계: 오늘 연락처를 묶음으로, 지역자원 연계 화면은 그대로, 학교에 전할 것은 따로.
@@ -98,8 +112,15 @@ async function run(browser,name,width){
  await page.screenshot({path:path.join(out,tag+'-6-의뢰서.png'),fullPage:true});
  await tab('s6','ai');
  if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
- assert.match(await page.locator('#rnAi').innerText(),/0점 문항\(번호만\)/);
+ assert.match(await page.locator('#rnAi').innerText(),/\[0점 문항 번호\]/);assert.match(await page.locator('#rnAi').innerText(),/# 답 형식/);
+ await page.locator('#rnS6 [data-aip="interview"]').click();assert.match(await page.locator('#rnAi').innerText(),/면담 질문/);
+ await page.locator('#rnAiIn').fill('## 1. 한 줄 요약\n가상 요약입니다.\n| 할 일 | 맡을 곳 |\n|---|---|\n| 안전 면담 | 담임 |\n지원 우선순위는 9단계');await page.waitForTimeout(400);
+ assert.equal(await page.locator('#rnAiOut table').count(),1,tag+' AI 답 표 정리');
  await tab('s6','final');await page.locator('#rnS6 .rn-toc2').waitFor({timeout:10000});
+ // 최종보고서: 1·2쪽에 같은 보조 블록이 두 번 나오지 않고, 화면 밖으로 넘치지 않는다(2026-12-21 검수 1·2번).
+ const dup=await page.evaluate(()=>{const t=[...document.querySelectorAll('#rnFinalBody h3')].map(h=>h.textContent.trim());return t.filter((x,i)=>t.indexOf(x)!==i)});
+ assert.deepEqual(dup,[],tag+' 보고서 제목 중복 없음');
+ const over=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);assert.ok(over<=2,tag+' 가로 넘침 '+over);
  await page.screenshot({path:path.join(out,tag+'-6-최종보고서.png')});
  await tab('s6','role');
  assert.ok(await page.locator('#rnS6 .rn-tabs button').count()>=2,tag+' 역할별 한 장');

@@ -291,7 +291,8 @@ ${tbl(['준거','이 사례','근거','판단'],`
   const A1=sheet('A-1','욕구 사정 요약','사회복지관 · 생태체계로 본 위험과 보호',`
 ${fig(ecoSvg(K),'생태도: Ct를 가운데 두고 가족·학교·또래와의 관계, 05 지도가 고른 연결 후보를 그렸습니다. '+ecoLegend)}
 ${H('위험요인과 보호요인',K.src('척도','서술','지도'))}
-${tbl(['체계','위험요인','보호요인','연결할 자원'],(cw.ecology||[]).map(x=>`<tr><th>${esc(x.name)}</th><td>${esc(x.hard.join(', ')||'—')}</td><td>${esc(x.ok.length?okText[x.id]||x.ok.slice(0,2).join(', ')+' 보고 없음':'—')}${x.unk&&x.unk.length?' · 미상 '+x.unk.length:''}</td><td>${esc(x.res.slice(0,3).join(', '))}</td></tr>`).join(''))}
+${tbl(['체계','위험요인',strictOk?'어려움 보고 없음(0점)':'보호요인','연결할 자원'],(cw.ecology||[]).map(x=>`<tr><th>${esc(x.name)}</th><td>${esc(x.hard.join(', ')||'—')}</td><td>${esc(x.ok.length?(strictOk?x.ok.slice(0,3).join(', ')+' 보고 없음':okText[x.id]||x.ok.slice(0,2).join(', ')+' 보고 없음'):'—')}${x.unk&&x.unk.length?' · 미상 '+x.unk.length:''}</td><td>${esc(x.res.slice(0,3).join(', '))}</td></tr>`).join(''))}
+${strictOk?'<p class="oyp-note">0점(보고 없음)은 보호요인이 확인됐다는 뜻이 아닙니다. 실제 강점·보호요인은 면담에서 확인해 적습니다.</p>':''}
 ${fig(profileSvg(K),'영역 프로파일. 높이는 영역 안 가장 높은 문항 점수입니다.')}`,{tone:'agency',banner});
   const PRE=[14,15,17,19,20,21],high=K.high;
   const pre=high.filter(x=>PRE.includes(x.n)),trig=high.filter(x=>!PRE.includes(x.n)&&x.value>=3);
@@ -381,7 +382,10 @@ ${H('사례회의에 가져갈 것')}<ul class="oyp-checks"><li>${box(0)}현재 
   return {packs:[{id:'cwc',label:'사회복지관',sheets:[['A-0','판정 근거',A0],['A-1','욕구 사정 요약',A1],['A-2','사례개념화',A2],['A-3','판정용 사례보고서',A3],['A-4','서비스제공계획 및 점검표',A4]]},{id:'child',label:'아동·가족 기관',sheets:[['C-0','어디에 연결할까',C0],['C-1','지역아동센터',C1],['C-2','드림스타트',C2],['C-3','아동보호전문기관',C3],['C-4','가족센터',C4]]},{id:'admin',label:'행정복지센터',sheets:[['G-1','급여·지원 검토표',G1]]}]};
 }
 
+/* 리뉴얼 시범(payload.renewalPilot)에서는 0점 응답을 보호요인으로 부르지 않는다(2026-12-21 외부 검수 P0). 지금 사이트 출력은 그대로. */
+let strictOk=false;
 function render(kind,payload){
+  strictOk=!!(payload&&payload.renewalPilot);
   const A=analyze(payload);
   if(!A.d)return `<section class="oyp"><p class="oyp-hint">이 자료를 만들지 못했습니다. 평가를 다시 완료해 주세요.</p></section>`;
   const K=kit(A);try{K.chain=OD().forPayload(payload)}catch(_){K.chain=null}const R=kind==='school'?school(K):agency(K);const g='oyp-'+kind;
