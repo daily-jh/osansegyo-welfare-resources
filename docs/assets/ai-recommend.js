@@ -18,7 +18,7 @@ ready(function(){
     const pv=M.privacy(t);
     last=M.recommend(D,t,{limit:6});
     const d=last.detected;
-    const chips=[...d.targets,...d.needs].map(x=>'<span class="ai-rec-chip">'+esc(x)+'</span>').join('');
+    const chips=[...(d.region?['사는 곳 '+d.region]:[]),...d.targets,...d.needs].map(x=>'<span class="ai-rec-chip">'+esc(x)+'</span>').join('');
     let html='';
     if(d.urgent)html+='<p class="ai-rec-urgent"><b>지금 위험하면 먼저 전화하세요.</b> 112(범죄·학대·폭력), 119(응급), 109(자살예방 상담, 24시간)</p>';
     html+='<p class="ai-rec-read">'+(chips?'읽은 내용: '+chips:'대상·도움 종류를 읽지 못해 적은 말로만 찾았습니다.')+'</p>';
@@ -30,7 +30,7 @@ ready(function(){
         '<div class="ai-rec-meta">'+(o.phone?'<a href="tel:'+esc(String(o.phone).replace(/[^0-9]/g,''))+'">☎ '+esc(o.phone)+'</a>':'')+
         '<button type="button" class="ai-rec-open" data-org="'+esc(o.name)+'">기관 보기</button>'+
         (src?'<a href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>':'')+'</div></li>'}).join('')+'</ol>';
-    html+='<p class="ai-rec-note">이 사이트 등록 자료에서 고른 후보입니다. 자격·접수 여부는 기관에 확인해 주세요.</p>';
+    html+='<p class="ai-rec-note">이 사이트 등록 자료에서 고른 후보입니다.'+(d.region&&d.region!=='오산시'?' '+esc(d.region)+' 자원과 경기도·전국 자원을 먼저 보여 주고, 오산시민 대상 자원은 뒤로 뺐습니다.':'')+' 자격·접수 여부는 기관에 확인해 주세요.</p>';
     out.innerHTML=html;out.hidden=false;
     promptBox.value=M.prompt(t,last,{date:D.date});more.hidden=false;
     if(pv.length){warn.textContent=pv.join('·')+'로 보이는 내용이 있습니다. 지우고 다시 눌러 주세요. 지우기 전에는 AI 요청문을 복사할 수 없습니다.';}

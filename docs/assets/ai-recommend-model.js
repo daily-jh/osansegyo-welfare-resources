@@ -13,7 +13,7 @@ const NEED_WORDS={
  '교육':['학습','공부','학교','학업','교육','진학','숙제','방과후','문해'],
  '고용·자립':['일자리','취업','실직','자립','직업','구직','창업','자활','일하'],
  '법률·금융':['빚','채무','개인회생','파산','회생','법률','소송','대출','신용','사기','압류','변호'],
- '안전·권리보호':['학대','폭력','가정폭력','성폭력','안전','방임','가출','협박','스토킹','데이트폭력'],
+ '안전·권리보호':['학대','폭력','가정폭력','성폭력','안전','방임','가출','협박','스토킹','데이트폭력','맞고','때려','때리','남편이','남편에게','아내가','배우자'],
  '지역참여·자원봉사':['봉사','자원봉사','동아리','모임','참여','후원'],
  '가족지원':['가족','부부','양육','육아','한부모','이혼','갈등','부모'],
  '사례관리':['복합','여러 문제','사례관리','통합','위기가정','위기가구']
@@ -32,14 +32,26 @@ const TARGET_WORDS={
  '장애인':['장애','발달','휠체어','시각','청각','지적'],
  '질환':['질환','암','희귀','난치','투병','만성']
 };
-const TIER_BONUS={osan:4,near:1,gyeonggi:1};
+// 적은 지역(시·구·동 이름)을 읽어 그 시의 자원을 앞에, 다른 시만 쓰는 자원은 뒤로 보낸다(2026-12-22 수원 호매실동 예시).
+const REGION_WORDS={
+ '오산시':['오산','세교','신장1동','신장2동','신장동','세마','남촌동','대원1동','대원2동','대원동','초평','궐동','갈곶','수청동','양산동','외삼미'],
+ '수원시':['수원','장안구','권선구','팔달구','영통구','호매실','광교','매탄','인계동','율전','세류','망포','곡선동','금곡동','입북','서둔','파장동','조원동','우만동','원천동','고색','당수동','행궁동','지동'],
+ '화성시':['화성','동탄','봉담','향남','병점','남양','우정읍','송산','진안동','반월동','기배동','화산동','정남','마도','서신','새솔','비봉','매송'],
+ '평택시':['평택','송탄','안중','포승','팽성','비전동','고덕','서정동','지제','청북','현덕','오성면','진위']
+};
+// 대상을 좁힌 서비스(장애·아동·노인 등)는 상황에 그 대상이 없으면 뒤로 보낸다.
+const NARROW_TARGETS=['영유아','아동','청소년','청년','노인','장애인','다문화','가족·한부모','질환'];
+const NARROW_NAME=/(가정폭력|성폭력|폭력피해|피해자|학대|장애|아동|청소년|어린이|소아|노인|어르신|산모|임신|출산|다문화|외국인|이주|독립유공자|국가유공자|한부모|청년|학생|백혈병|심장병|희귀)/;
 function detect(text){
   const t=norm(text),hasAny=(words)=>words.some(w=>t.includes(norm(w)||w));
   const needs=Object.keys(NEED_WORDS).filter(k=>hasAny(NEED_WORDS[k]));
   const targets=Object.keys(TARGET_WORDS).filter(k=>hasAny(TARGET_WORDS[k]));
   const words=[...new Set(t.split(/[\s,.!?·/()]+/).map(w=>w.replace(/(이|가|을|를|은|는|에|에서|로|으로|와|과|도|만|의|해요|합니다|있어요|있음|없음|없어요)$/,'')).filter(w=>w.length>=2))].slice(0,20);
   const urgent=/자살|죽고\s*싶|자해|학대|폭력|맞고|때려|극단/.test(t);
-  return {needs,targets,words,urgent};
+  // 돈이 모자라다는 말(의료비·병원비 부족 등)이면 비용을 대 주는 사업을 진료·상담보다 앞에 둔다.
+  const money=/(비가|비용|병원비|의료비|치료비|약값|생활비|돈이|돈을|부족|못\s*내|밀려|밀렸)/.test(t);
+  let region='';for(const [city,ws] of Object.entries(REGION_WORDS)){if(ws.some(w=>t.includes(norm(w)))){region=city;break}}
+  return {needs,targets,words,urgent,region,money};
 }
 // 이름·주민번호·전화·주소처럼 사람을 알아볼 수 있는 내용이 있는지 본다. 있으면 AI 요청문을 막는다.
 function privacy(text){
@@ -50,6 +62,20 @@ function privacy(text){
   if(/\d+\s*(동|호)\s*\d*\s*(호)?|(로|길)\s*\d+(-\d+)?\s*(번지)?/.test(s)&&/(아파트|빌라|번지|\d+호|로\s*\d+|길\s*\d+)/.test(s))found.push('상세 주소');
   if(/(이름은|성함은|씨는|님은)\s*[가-힣]{2,4}|[가-힣]{2,4}\s*(씨|님)\s*(\(|이|가|은|는)/.test(s))found.push('사람 이름');
   return found;
+}
+function regionScore(o,region){
+  const tier=o.tier||'',city=o.tierCity||'';
+  if(!region||region==='오산시'){
+    if(tier==='osan')return region?6:4;
+    if(tier==='near')return region?-4:-5;
+    if(tier==='gyeonggi')return 1;
+    return 1;
+  }
+  if(tier==='near'&&city===region)return 7;
+  if(tier==='near')return -8;
+  if(tier==='osan')return -9;
+  if(tier==='gyeonggi')return 3;
+  return 2;
 }
 function recommend(data,text,opt){
   opt=opt||{};const limit=opt.limit||6,perOrg=opt.perOrg||2;
@@ -66,10 +92,19 @@ function recommend(data,text,opt){
       for(const n of nm){const c=NEED_WORDS[n].filter(w=>hay.includes(norm(w))).length+(hay.includes(norm(n.split('·')[0]))?1:0);score+=2+Math.min(c,3)*2}
       if(nm.length)why.push(nm.join('·'));
       const tm=d.targets.filter(t=>targetT.includes(t));if(tm.length){score+=3*tm.length;why.push(tm.join('·'))}
-      else if(d.targets.length&&targetT.length&&!targetT.includes('위기가구'))score-=2;
+      // 대상 조건: 상황에 없는 대상만을 위한 서비스는 크게 뒤로.
+      const freeNarrow=d.needs.includes('의료·건강')?['질환']:[];
+      const narrowOnly=targetT.length&&targetT.every(x=>NARROW_TARGETS.includes(x)&&!freeNarrow.includes(x)||x==='질환'&&freeNarrow.includes('질환'))&&targetT.some(x=>!freeNarrow.includes(x));
+      if(!tm.length&&narrowOnly)score-=7;
+      const nameHit=(String(s.name)+' '+String(s.target||'')).match(NARROW_NAME);
+      if(nameHit&&!(d.urgent&&/폭력|피해|학대/.test(nameHit[0]))&&!d.targets.some(t=>(TARGET_WORDS[t]||[]).concat([t]).some(w=>nameHit[0].includes(w)||w.includes(nameHit[0]))))score-=7;
+      if(!d.targets.length&&(!targetT.length||targetT.includes('위기가구')))score+=1;
+      if(d.money){const formT=tags.form||[];if(formT.includes('현금')||/(비|비용)\s*지원|의료지원|생계|긴급복지|지원사업/.test(s.name))score+=3;else if(/(진료|응급실|검사|외래)/.test(s.name))score-=3}
       let kw=0;for(const w of d.words){if(w.length>=2&&hay.includes(w)){kw++;if(kw>=3)break}}score+=kw;
+      // 적은 말(의료비 등)이 서비스 이름에 그대로 있으면 더 높게 본다.
+      const sname=norm(s.name);let nh=0;for(const w of d.words){if(w.length>=2&&sname.includes(w))nh++}score+=Math.min(nh,2)*3;
       if(!nm.length&&!tm.length&&kw<2)continue;
-      score+=TIER_BONUS[o.tier]||0;
+      score+=regionScore(o,d.region);
       rows.push({score,why,org:o,service:s});
     }
   }
@@ -98,12 +133,13 @@ function prompt(text,result,opt){
    '',
    '[상황]',
    String(text||'').trim(),
+   ...(result&&result.detected&&result.detected.region?['(사는 곳: '+result.detected.region+' — 그 시 주민이 이용할 수 있는지 먼저 따져 주세요)']:[]),
    '',
    `[후보 목록] 오산 복지자원 찾기 등록 자료(${opt.date||''} 기준). 실제 접수·예산은 기관 확인이 필요합니다.`,
    lines.length?lines.join('\n'):'(맞는 후보를 찾지 못했습니다. 분야만 안내해 주세요.)'
   ].join('\n');
 }
-const api={detect,privacy,recommend,prompt,NEED_WORDS,TARGET_WORDS};
+const api={detect,privacy,recommend,prompt,regionScore,NEED_WORDS,TARGET_WORDS,REGION_WORDS};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.AIRecommend=api;
 })(typeof window!=='undefined'?window:globalThis);
