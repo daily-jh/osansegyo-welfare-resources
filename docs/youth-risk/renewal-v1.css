@@ -796,3 +796,14 @@ html[data-rn-contrast="1"]{--rn-shadow:none}
  .rn-tabs button{flex:none}
  .rn-nav button{padding:4px}
 }
+/* 2026-12-22 실제 화면 확인 뒤 다듬기: 추천 목록은 검색창 바로 아래, 히어로 설명은 단추와 띄우기 */
+.rn-search-list{top:68px}
+.rn-entry.rn-home .rn-home-note{margin-top:20px}
+@media (max-width:760px){.rn-search-list{top:58px}}
+/* 핵심 결과 두 칸은 위아래로 읽는다(위쪽 판정 띠의 가로 배치 규칙이 이 칸에도 걸려 글자가 세로로 꺾이던 것 고침) */
+.rn-hero .rn-verdict{display:block;margin-top:0}
+.rn-hero .rn-vq{font-size:.9em}
+.rn-hero .rn-va{margin:4px 0 6px}
+.rn-hero .rn-stats{margin-top:10px}
+/* 본문 속 문항·조항·근거 단추는 글줄 높이를 늘리지 않는다(공통 단추 최소 높이 44px이 목록 간격을 벌리던 것 고침) */
+.rn-screen .rn-iref,.rn-screen .rn-lref,.rn-screen .rn-eref{min-height:0;min-width:0;line-height:inherit;vertical-align:baseline;display:inline;box-shadow:none}
