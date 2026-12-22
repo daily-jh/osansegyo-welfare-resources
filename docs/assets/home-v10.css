@@ -21,8 +21,11 @@ body.oy-lucian-resource .hero-v9 .hero-description{margin:0 auto 26px;max-width:
 
 /* 가운데 큰 검색창 */
 body.oy-lucian-resource .hero-v9 .hero-search{position:relative;max-width:860px;width:100%;margin:0 auto;padding:0;border:0!important;border-radius:0;background:transparent;box-shadow:none!important;text-align:left}
-body.oy-lucian-resource .hero-v9 .hero-search .search-box{display:flex;align-items:center;gap:10px;min-height:62px;margin:0;padding:0 8px 0 22px;background:#fff!important;border:2px solid var(--h10-accent)!important;border-radius:999px;box-shadow:0 10px 30px -18px rgba(21,32,46,.45)}
-body.oy-lucian-resource .hero-v9 .hero-search .search-box:focus-within{border-color:var(--h10-accent)!important;background:#fff!important;box-shadow:0 0 0 4px var(--h10-accent-soft),0 10px 30px -18px rgba(21,32,46,.45)!important}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box{display:flex;align-items:center;gap:10px;min-height:62px;margin:0;padding:0 8px 0 22px;background:#fff!important;border:1px solid #d5dce8!important;border-radius:999px;box-shadow:0 10px 30px -18px rgba(21,32,46,.45);transition:border-color .18s ease,box-shadow .18s ease}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box:hover{border-color:#b9c4d6!important}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box:focus-within{border-color:var(--h10-accent)!important;background:#fff!important;box-shadow:0 0 0 3px rgba(59,99,213,.14),0 12px 32px -18px rgba(21,32,46,.5)!important}
+/* 검색어 칸 자체의 굵은 초점 테두리는 없애고, 둥근 검색창 바깥의 옅은 빛으로만 초점을 보인다 */
+body.oy-lucian-resource .hero-v9 .hero-search .search-box input:focus,body.oy-lucian-resource .hero-v9 .hero-search .search-box input:focus-visible{outline:0!important;outline-offset:0!important;box-shadow:none!important;border:0!important}
 body.oy-lucian-resource .hero-v9 .hero-search .search-icon{position:static;flex:none;color:var(--h10-accent);transform:none}
 body.oy-lucian-resource .hero-v9 .hero-search .search-box input{flex:1;min-width:0;height:auto;padding:14px 0;border:0;outline:0;background:transparent;box-shadow:none;font:inherit;font-size:max(16px,1.08em);color:var(--h10-ink)}
 body.oy-lucian-resource .hero-v9 .hero-search .search-box input::placeholder{color:#8794a6}
