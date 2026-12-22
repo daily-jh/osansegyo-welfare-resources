@@ -26,7 +26,7 @@ async function run(browser,name,width){
  assert.match(await page.locator('.rn-pilot').innerText(),/새 화면/);assert.equal(await page.locator('.rn-pilot a[href="classic.html"]').count(),1,tag+' 이전 버전 링크');
  assert.equal(await page.locator('#rnNav [data-go="2"]').isDisabled(),true,tag+' 응답 전에는 2~6 닫힘');
  // First-screen tools are available without an assessment; no student data is attached.
- assert.equal(await page.locator('.rn-resource a').getAttribute('href'),'../#searchArea');
+ assert.equal(await page.locator('.rn-resource a').getAttribute('href'),'../');
  assert.equal(await page.locator('.rn-resource a').getAttribute('target'),'_blank');
  assert.equal(await page.locator('.rn-entry-support a[href="scale-library.html#scales"]').count(),1);
  assert.equal(await page.evaluate(()=>Boolean(document.querySelector('#rnStrength').compareDocumentPosition(document.querySelector('#rnFrame')) & Node.DOCUMENT_POSITION_FOLLOWING)),true);

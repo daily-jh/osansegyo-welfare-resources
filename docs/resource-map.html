@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-tone="map">
 <head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -30,7 +30,7 @@
   <script defer src="assets/program-feed.js?v=20261126-fast1"></script>
   <script defer src="assets/resource-overview-model.js?v=20261217-city1"></script>
   <script defer src="assets/resource-overview.js?v=20261217-city1"></script>
-</head>
+<link rel="stylesheet" href="assets/site-v10.css?v=20261222-s10b"></head>
 <body class="overview-page">
   <a class="skip-link" href="#overviewMain">영역별 기관 연결도로 건너뛰기</a>
   <header class="site-header">
@@ -40,7 +40,7 @@
         <span class="brand-copy"><strong>오산 복지자원 찾기</strong><small>OSAN WELFARE RESOURCE GUIDE</small></span>
       </a>
       <nav class="top-nav" aria-label="주요 메뉴">
-        <a href="./#searchArea">자원 찾기</a>
+        <a href="./">자원 찾기</a>
         <a class="active" href="resource-map.html" aria-current="page">영역별 한눈에 보기</a>
         <a href="service-guide.html">필요한 도움으로 찾기</a>
         <a href="benefit-check.html">복지혜택 자가점검</a>
@@ -56,7 +56,7 @@
       <div class="overview-hero-copy">
         <h1 id="overviewTitle">오산 복지자원,<br/><em>한눈에 보기.</em></h1>
         <p>여러 기관의 주요 서비스를 하나하나 펼치지 않아도 됩니다. 필요한 지원 영역을 고르면 해당 기관명을 바로 확인할 수 있습니다.</p>
-        <a class="overview-backlink" href="index.html#searchArea">기관·사업 자세히 검색하기 <span aria-hidden="true">↗</span></a>
+        <a class="overview-backlink" href="./">기관·사업 자세히 검색하기 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="overview-hero-visual" aria-hidden="true">
         <span class="overview-visual-dot one"></span><span class="overview-visual-dot two"></span>
@@ -73,7 +73,7 @@
           
           <h2 id="overviewControlHeading">어떤 분야의 도움이 필요하신가요?</h2>
         </div>
-        <a href="index.html#searchArea" class="overview-outline-link">전체 기관 상세 검색 ↗</a>
+        <a href="./" class="overview-outline-link">전체 기관 상세 검색 ↗</a>
       </div>
       <div id="overviewScopes" class="overview-scopes" role="group" aria-label="기관 지역별 필터">
         <button type="button" data-overview-scope="오산시" aria-pressed="true" class="selected">오산시</button>
@@ -98,7 +98,7 @@
     <nav id="overviewJumps" class="overview-jumps" aria-label="지원 영역 바로가기"></nav>
     <div id="overviewGrid" class="overview-grid" aria-label="영역별 기관명 연결도"></div>
     <p id="overviewNote" class="overview-note">기관 이름을 누르면 기존 홈페이지에서 연락처·서비스·연계방법을 확인할 수 있습니다.</p>
-    <noscript><p class="overview-note">이 연결도에는 JavaScript가 필요합니다. <a href="index.html#searchArea">기존 복지자원 검색</a>을 이용해 주세요.</p></noscript>
+    <noscript><p class="overview-note">이 연결도에는 JavaScript가 필요합니다. <a href="./">기존 복지자원 검색</a>을 이용해 주세요.</p></noscript>
   </main>
   <footer class="site-footer">
     <div class="container footer-content">
