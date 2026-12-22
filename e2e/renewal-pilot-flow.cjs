@@ -44,6 +44,23 @@ async function run(browser,name,width){
  assert.equal(await page.locator('.rn-home-steps li').count(),6,tag+' 6단계 흐름');
  assert.equal(await page.locator('.rn-rolecard').count(),3,tag+' 역할 카드');
  await page.screenshot({path:path.join(out,tag+'-0-첫화면.png')});
+ // 2026-12-22 통합 검색(네이버·구글처럼): 띄어쓰기 무시, 초성 검색, ↑↓·Enter, / 로 검색창 이동. 검색어는 저장하지 않는다.
+ await page.evaluate(()=>document.activeElement&&document.activeElement.blur());await page.keyboard.press('/');
+ assert.equal(await page.evaluate(()=>document.activeElement&&document.activeElement.id),'rnSearch',tag+' / 로 검색창');
+ await page.locator('#rnSearch').fill('출결');await page.locator('#rnSearchList [role=option]').first().waitFor();
+ assert.match(await page.locator('#rnSearchList').innerText(),/9번 등교·출결 감소/,tag+' 문항 검색');
+ assert.match(await page.locator('#rnSearchList').innerText(),/복지자원에서 찾기/,tag+' 복지자원 넘기기 줄');
+ await page.screenshot({path:path.join(out,tag+'-0-검색.png')});
+ await page.locator('#rnSearch').press('Enter');await page.locator('#rnDlg[open]').waitFor();
+ assert.match(await page.locator('#rnDlg').innerText(),/9번[\s\S]*0~4점 기준/,tag+' 문항 팝업');await page.keyboard.press('Escape');
+ await page.locator('#rnSearch').fill('ㅈㅎ');await page.locator('#rnSearchList [role=option]').first().waitFor();
+ assert.match(await page.locator('#rnSearchList').innerText(),/7번 자해/,tag+' 초성 검색');
+ await page.locator('#rnSearch').fill('생태도');await page.locator('#rnSearchList [role=option]').first().waitFor();
+ assert.match(await page.locator('#rnSearchList [role=option]').first().innerText(),/평가를 마치면 열립니다/,tag+' 평가 전 잠김 안내');
+ await page.locator('#rnSearch').fill('010-1234-5678');await page.waitForTimeout(150);
+ assert.equal(await page.locator('#rnSearchList').isHidden(),true,tag+' 전화번호 모양은 복지자원으로 넘기지 않음');
+ await page.locator('#rnSearchClear').click();assert.equal(await page.locator('#rnSearch').inputValue(),'');
+ assert.equal(await page.evaluate(()=>JSON.stringify({...sessionStorage,...localStorage}).includes('출결')),false,tag+' 검색어 저장 안 함');
  await page.locator('.rn-rolecard[data-homerole="edu"]').click();
  assert.equal(await page.locator('.rn-rolecard[data-homerole="edu"]').getAttribute('aria-pressed'),'true',tag+' 역할 고름');
  assert.match(await page.locator('#rnRoleMsg').innerText(),/교육복지사/);

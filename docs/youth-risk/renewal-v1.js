@@ -280,6 +280,88 @@ function topBar(){
   +(screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
+/* ---------- 통합 검색(2026-12-22 지훈: 네이버·구글처럼 좋은 기능) ----------
+   첫 화면 큰 검색창 하나로 단계 화면·탭, 25문항(뜻·확인 질문 팝업), 자료 페이지, 학맞통법 조항, 바로가기, 복지자원 검색을 찾는다.
+   - 띄어쓰기를 무시하고, 초성(ㅈㅎ → 자해)으로도 찾는다. 맞는 글자는 굵게 보인다.
+   - ↑↓로 고르고 Enter로 열고 Esc로 닫는다. 화면 어디서든 / 를 누르면 검색창으로 간다.
+   - 검색어는 저장하지 않는다. 복지자원 검색으로 넘길 때만 그 낱말을 새 탭 주소에 실어 보낸다(사용자가 그 줄을 골랐을 때만). */
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const choOf=t=>[...String(t)].map(ch=>{const c=ch.charCodeAt(0)-0xAC00;return c>=0&&c<11172?CHO[Math.floor(c/588)]:ch}).join('');
+const sNorm=t=>String(t||'').toLowerCase().replace(/\s+/g,'');
+const DOCS=[['시스템 작동방법','system-method.html','작동 원리 판정 규칙 점수 계산 설명'],['척도 자료실','scale-library.html#scales','척도 자료 표준화 검사 도구 우울 불안'],['문항별 판단 기준','criteria.html','기준 채점 0점 4점 앵커 판단'],
+ ['참고문헌·근거','references.html','근거 논문 문헌 출처 법령'],['검증 수준','review.html','타당도 신뢰도 한계 검증'],['검수·검증 결과','verification.html','검수 시험 결과'],['AI 이용안내','ai-guide.html','인공지능 챗GPT 제미나이 개인정보'],['빈 평가양식','oy-rals-blank-form.html','종이 양식 인쇄 다운로드 출력']];
+const ACTIONS=[['긴급 안전확인으로 이동','safety','신고 학대 자해 자살 위기 112 1388 응급 긴급 전화'],['응답 파일 불러오기','load','JSON 백업 이어하기 불러오기 파일'],
+ ['재평가 비교','cmp','지난 비교 변화 재평가 이전 응답'],['이전 버전 열기','classic','예전 클래식 7단계'],['의견 보내기','feedback','오류 제보 후기 건의'],['활용 방법(화면 안내)','guide','사용법 도움말 안내 처음']];
+function searchRows(){
+ const K=window.OYItemKnowledge,rows=[];
+ QUICK().forEach(x=>{rows.push({g:'화면',t:x.s+'단계 '+x.t,d:x.d,kw:'',act:{k:'go',s:x.s}});(x.kids||[]).forEach(k=>rows.push({g:'화면',t:k[2],d:x.s+'단계 '+x.t,kw:'',act:{k:'go',s:x.s,key:k[0],tv:k[1]}}))});
+ for(let n=1;n<=25;n++){const it=K&&K.item?K.item(n):null,dn=K&&K.DOMAIN_NAMES&&K.DOMAIN_OF?K.DOMAIN_NAMES[K.DOMAIN_OF[n-1]]:'';
+  rows.push({g:'문항',t:n+'번 '+(it?it.topic:M.topic(n)),d:dn+(it&&it.safety?' · 안전 문항':''),kw:it?[dn,it.res,it.d,it.q].join(' '):dn,act:{k:'item',n}})}
+ DOCS.forEach(x=>rows.push({g:'자료',t:x[0],d:'새 탭으로 열기',kw:x[2],act:{k:'doc',href:x[1]}}));
+ Object.keys(LAWNOTE).forEach(n=>rows.push({g:'법·조항',t:'학생맞춤통합지원법 제'+n+'조',d:LAWNOTE[n].slice(0,40)+'…',kw:'학맞통 '+LAWNOTE[n],act:{k:'law',n:+n}}));
+ ACTIONS.forEach(x=>rows.push({g:'바로가기',t:x[0],d:'',kw:x[2],act:{k:'do',v:x[1]}}));
+ return rows;
+}
+function searchFind(q){
+ const nq=sNorm(q);if(!nq)return [];
+ const jamo=/^[ㄱ-ㅎ]+$/.test(nq),cap={'화면':5,'문항':6,'자료':3,'법·조항':3,'바로가기':3},hit=[];
+ for(const r of searchRows()){
+  const t=sNorm(r.t),d=sNorm(r.d),k=sNorm(r.kw);let sc=0;
+  if(jamo){if(choOf(t).includes(nq))sc=3;else if(choOf(k).includes(nq))sc=1}
+  else if(t.startsWith(nq)||t.replace(/^\d+(번|단계)/,'').startsWith(nq))sc=5;else if(t.includes(nq))sc=4;else if(d.includes(nq))sc=2;else if(k.includes(nq))sc=1;
+  if(sc)hit.push({...r,sc});
+ }
+ hit.sort((a,b)=>b.sc-a.sc);const seen={},out=[];
+ hit.forEach(r=>{seen[r.g]=(seen[r.g]||0)+1;if(seen[r.g]<=cap[r.g])out.push(r)});
+ const order=['바로가기','화면','문항','법·조항','자료'];out.sort((a,b)=>order.indexOf(a.g)-order.indexOf(b.g)||b.sc-a.sc);
+ if(!/\d{3,}|@/.test(q))out.push({g:'복지자원',t:'‘'+String(q).trim().slice(0,30)+'’ 복지자원에서 찾기',d:'오산 기관·지원사업 검색 · 새 탭',act:{k:'res',q:String(q).trim().slice(0,30)}});
+ return out;
+}
+const markHit=(t,q)=>{const nq=sNorm(q);if(!nq||/^[ㄱ-ㅎ]+$/.test(nq))return esc(t);const i=t.replace(/\s/g,'').toLowerCase().indexOf(nq);if(i<0)return esc(t);
+ let a=-1,b=-1,c=0;for(let j=0;j<t.length;j++){if(/\s/.test(t[j]))continue;if(c===i)a=j;if(c===i+nq.length-1){b=j+1;break}c++}
+ return a<0||b<0?esc(t):esc(t.slice(0,a))+'<mark>'+esc(t.slice(a,b))+'</mark>'+esc(t.slice(b))};
+let sRes=[],sSel=-1;
+function searchDraw(){
+ const inp=$('rnSearch'),ul=$('rnSearchList');if(!inp||!ul)return;
+ const q=inp.value;$('rnSearchClear').hidden=!q;sRes=searchFind(q);
+ if(!q.trim()||!sRes.length){ul.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');return}
+ if(sSel>=sRes.length)sSel=sRes.length-1;
+ let last='';ul.innerHTML=sRes.map((r,i)=>{const head=r.g!==last?'<li class="rn-sg" role="presentation">'+esc(r.g)+'</li>':'';last=r.g;
+  const off=r.act.k==='go'&&r.act.s>1&&!p;
+  return head+'<li role="option" id="rnSo'+i+'" data-si="'+i+'" aria-selected="'+(i===sSel)+'"'+(off?' aria-disabled="true"':'')+'><span class="rn-st">'+markHit(r.t,q)+'</span>'+(r.d||off?'<small>'+esc(off?'평가를 마치면 열립니다':r.d)+'</small>':'')+'</li>'}).join('');
+ ul.hidden=false;inp.setAttribute('aria-expanded','true');
+ if(sSel>=0)inp.setAttribute('aria-activedescendant','rnSo'+sSel);else inp.removeAttribute('aria-activedescendant');
+}
+function searchGo(i){
+ const r=sRes[i];if(!r)return;const a=r.act,note=$('rnSearchNote');
+ const close=()=>{$('rnSearchList').hidden=true;$('rnSearch').setAttribute('aria-expanded','false')};
+ if(a.k==='go'){if(a.s>1&&!p){note.textContent='‘'+r.t+'’ 화면은 평가를 마친 뒤 열립니다. 아래에서 25문항부터 응답해 주세요.';return}close();if(a.key)ui[a.key]=a.tv;go(a.s);return}
+ if(a.k==='item'){close();itemPop(a.n);return}
+ if(a.k==='law'){close();lawPop(a.n);return}
+ if(a.k==='doc'){close();window.open(a.href,'_blank','noopener');return}
+ if(a.k==='res'){close();window.open('../?q='+encodeURIComponent(a.q)+'#searchArea','_blank','noopener');note.textContent='복지자원 검색을 새 탭에서 열었습니다. 학생 응답은 보내지 않았습니다.';return}
+ if(a.k==='do'){close();const v=a.v;
+  if(v==='safety')$('rnHomeSafety').click();else if(v==='load')$('rnLoadAnswers').click();else if(v==='guide')$('rnGuideBtn').click();
+  else if(v==='classic')location.href='classic.html';else if(v==='feedback'){const f=$('oyFeedback');if(f)f.scrollIntoView({block:'start'})}
+  else if(v==='cmp'){if(p){ui.s2='cmp';go(2)}else note.textContent='재평가 비교는 평가를 마친 뒤 2단계 핵심 결과에서 지난 응답 파일을 골라 씁니다.'}}
+}
+(()=>{const inp=$('rnSearch');if(!inp)return;
+ inp.addEventListener('input',()=>{sSel=-1;searchDraw()});
+ inp.addEventListener('focus',()=>{if(inp.value.trim())searchDraw()});
+ inp.addEventListener('keydown',e=>{const n=sRes.length;
+  if(e.key==='ArrowDown'&&n){e.preventDefault();sSel=(sSel+1)%n;searchDraw()}
+  else if(e.key==='ArrowUp'&&n){e.preventDefault();sSel=sSel<=0?n-1:sSel-1;searchDraw()}
+  else if(e.key==='Enter'){e.preventDefault();if(n)searchGo(sSel<0?0:sSel)}
+  else if(e.key==='Escape'){if(!$('rnSearchList').hidden){e.preventDefault();$('rnSearchList').hidden=true;inp.setAttribute('aria-expanded','false')}else inp.value='',searchDraw()}});
+ $('rnSearchList').addEventListener('mousedown',e=>e.preventDefault());
+ $('rnSearchList').addEventListener('click',e=>{const li=e.target.closest('[data-si]');if(li)searchGo(+li.dataset.si)});
+ $('rnSearchClear').onclick=()=>{inp.value='';sSel=-1;searchDraw();inp.focus()};
+ inp.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==inp){$('rnSearchList').hidden=true;inp.setAttribute('aria-expanded','false')}},120));
+ document.querySelector('.rn-search-hot').addEventListener('click',e=>{const b=e.target.closest('[data-hot]');if(!b)return;inp.value=b.dataset.hot;sSel=-1;inp.focus();searchDraw()});
+ document.addEventListener('keydown',e=>{if(e.key!=='/'||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target,tag=(t&&t.tagName)||'';
+  if(/INPUT|TEXTAREA|SELECT/.test(tag)||(t&&t.isContentEditable)||screen!==1||document.querySelector('dialog[open]'))return;
+  e.preventDefault();inp.scrollIntoView({block:'center'});inp.focus()});
+})();
 /* ---------- 이전 버전으로 자세히 보기(2026-12-21 지훈: 새 화면을 메인으로 올리며) ----------
    classic.html을 새 창으로 열고, 그 창이 요청하면 같은 응답만 postMessage로 건넨다(저장소·주소에 남기지 않음).
    이전 버전 엔진이 점수·판정을 다시 계산해 척도분석·서술기록·통합사정을 자세히 보여 준다. */
@@ -508,10 +590,10 @@ function enrich(root){
 function refSource(id){const X=window.OYCrossLens,E=window.OYEvidence;return (X&&X.SOURCES&&X.SOURCES.find(x=>x.id===id))||(E&&E.byId&&E.byId[id])||null}
 const refKnown=id=>!!refSource(id);
 function itemPop(n){
- const K=window.OYItemKnowledge,k=K&&K.item?K.item(n):null,v=p.answers[n-1],sc=typeof v==='number'?v:null;
+ const K=window.OYItemKnowledge,k=K&&K.item?K.item(n):null,v=p?p.answers[n-1]:null,sc=typeof v==='number'?v:null;
  const row=(t,x)=>x?'<div class="rn-prow"><b>'+esc(t)+'</b><span>'+esc(x)+'</span></div>':'';
- pop(n+'번 · '+M.topic(n),'<p class="rn-pophead">이번 응답 <b>'+esc(v==='unknown'?'미상 (아직 확인 못 함)':v==null?'응답 없음':v+'점')+'</b>'+(k&&k.safety?' · <span class="rn-tag-red">안전 문항</span>':'')+'</p>'
-  +(k?row('이 점수의 뜻',sc!=null&&K.anchor?K.anchor(n,sc):'')+row('해석',sc&&K.reading?K.reading(n,sc):'')+row('일상에서 보이는 모습',k.d)+row('확인 질문',k.q)+row('관련 기관',k.res):'')
+ pop(n+'번 · '+M.topic(n),'<p class="rn-pophead">이번 응답 <b>'+esc(v==='unknown'?'미상 (아직 확인 못 함)':v==null?(p?'응답 없음':'아직 평가 전'):v+'점')+'</b>'+(k&&k.safety?' · <span class="rn-tag-red">안전 문항</span>':'')+'</p>'
+  +(k?row('이 점수의 뜻',sc!=null&&K.anchor?K.anchor(n,sc):'')+row('해석',sc&&K.reading?K.reading(n,sc):'')+row('일상에서 보이는 모습',k.d)+row('확인 질문',k.q)+row('관련 기관',k.res)+(sc==null&&Array.isArray(k.a)?'<h4>0~4점 기준</h4><ol class="rn-anchors" start="0">'+k.a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':''):'')
   +'<p class="rn-muted">점수는 실무자 응답이며 진단이 아닙니다. 미상은 0점으로 보지 않습니다.</p>');
 }
 function refPop(id,href,title){
