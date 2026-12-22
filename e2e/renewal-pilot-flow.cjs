@@ -26,7 +26,7 @@ async function run(browser,name,width){
  assert.match(await page.locator('.rn-pilot').innerText(),/새 화면/);assert.equal(await page.locator('.rn-pilot a[href="classic.html"]').count(),1,tag+' 이전 버전 링크');
  assert.equal(await page.locator('#rnNav [data-go="2"]').isDisabled(),true,tag+' 응답 전에는 2~6 닫힘');
  // First-screen tools are available without an assessment; no student data is attached.
- assert.equal(await page.locator('.rn-resource a').getAttribute('href'),'../#searchArea');
+ assert.equal(await page.locator('.rn-resource a').getAttribute('href'),'../');
  assert.equal(await page.locator('.rn-resource a').getAttribute('target'),'_blank');
  assert.equal(await page.locator('.rn-entry-support a[href="scale-library.html#scales"]').count(),1);
  // 2026-12-22: 1화면의 따로 있던 강점 칸은 없앴고, 강점은 평가 화면 25문항 아래 선택 문항으로 들어갔다.

@@ -15,4 +15,7 @@ assert.ok(!/grid-area:auto!important/.test(css),'grid-area !important would canc
 assert.ok(js.includes("e.key!=='/'")&&js.includes("tag==='INPUT'")&&js.includes('dialog[open]'));
 assert.ok(!/ready\(function\(\)\{[^]*?input\.focus\(\);\s*\}\);\s*\}\)\(\);?\s*$/.test(js.replace(/document\.addEventListener\('keydown'[^]*$/,'')),'no focus on load');
 assert.ok(!/scrollIntoView|location\.hash\s*=/.test(js),'does not move the page on load');
+// 검색칸에 굵은 초점선이 겹치지 않고(2026-12-22 지훈 님 요청), 바깥 둥근 창에 옅은 빛만 보인다.
+assert.match(css,/\.search-box input:focus-visible\{outline:0!important/);
+assert.match(css,/\.search-box\{[^}]*border:1px solid/);
 console.log('home-v10 ok');

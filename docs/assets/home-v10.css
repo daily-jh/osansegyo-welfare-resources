@@ -21,8 +21,11 @@ body.oy-lucian-resource .hero-v9 .hero-description{margin:0 auto 26px;max-width:
 
 /* 가운데 큰 검색창 */
 body.oy-lucian-resource .hero-v9 .hero-search{position:relative;max-width:860px;width:100%;margin:0 auto;padding:0;border:0!important;border-radius:0;background:transparent;box-shadow:none!important;text-align:left}
-body.oy-lucian-resource .hero-v9 .hero-search .search-box{display:flex;align-items:center;gap:10px;min-height:62px;margin:0;padding:0 8px 0 22px;background:#fff!important;border:2px solid var(--h10-accent)!important;border-radius:999px;box-shadow:0 10px 30px -18px rgba(21,32,46,.45)}
-body.oy-lucian-resource .hero-v9 .hero-search .search-box:focus-within{border-color:var(--h10-accent)!important;background:#fff!important;box-shadow:0 0 0 4px var(--h10-accent-soft),0 10px 30px -18px rgba(21,32,46,.45)!important}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box{display:flex;align-items:center;gap:10px;min-height:62px;margin:0;padding:0 8px 0 22px;background:#fff!important;border:1px solid #d5dce8!important;border-radius:999px;box-shadow:0 10px 30px -18px rgba(21,32,46,.45);transition:border-color .18s ease,box-shadow .18s ease}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box:hover{border-color:#b9c4d6!important}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box:focus-within{border-color:var(--h10-accent)!important;background:#fff!important;box-shadow:0 0 0 3px rgba(59,99,213,.14),0 12px 32px -18px rgba(21,32,46,.5)!important}
+/* 검색어 칸 자체의 굵은 초점 테두리는 없애고, 둥근 검색창 바깥의 옅은 빛으로만 초점을 보인다 */
+body.oy-lucian-resource .hero-v9 .hero-search .search-box input:focus,body.oy-lucian-resource .hero-v9 .hero-search .search-box input:focus-visible{outline:0!important;outline-offset:0!important;box-shadow:none!important;border:0!important}
 body.oy-lucian-resource .hero-v9 .hero-search .search-icon{position:static;flex:none;color:var(--h10-accent);transform:none}
 body.oy-lucian-resource .hero-v9 .hero-search .search-box input{flex:1;min-width:0;height:auto;padding:14px 0;border:0;outline:0;background:transparent;box-shadow:none;font:inherit;font-size:max(16px,1.08em);color:var(--h10-ink)}
 body.oy-lucian-resource .hero-v9 .hero-search .search-box input::placeholder{color:#8794a6}
@@ -60,7 +63,7 @@ body.oy-lucian-resource .hero-bento .bento-needs small{color:var(--h10-accent)}
 
 /* 세 가지 도구: 어두운 덩어리 대신 OY-RALS 역할 카드처럼 옅은 색 카드 */
 body.oy-lucian-resource .hero-bento .bento-youth{--tc:var(--h10-purple);--ts:var(--h10-purple-soft);grid-column:span 4!important;min-height:0;padding:18px 46px 18px 20px;border:1px solid var(--h10-line);border-radius:16px;background:linear-gradient(135deg,var(--ts) 0%,#fff 72%);color:var(--h10-ink)}
-body.oy-lucian-resource .hero-bento .bento-benefit{--tc:var(--h10-accent);--ts:var(--h10-accent-soft)}
+body.oy-lucian-resource .hero-bento .bento-benefit{--tc:#d2582a;--ts:#fdeee6}
 body.oy-lucian-resource .hero-bento .bento-care{--tc:var(--h10-green);--ts:var(--h10-green-soft)}
 body.oy-lucian-resource .hero-bento .bento-youth b{color:var(--tc);font-size:16.5px}
 body.oy-lucian-resource .hero-bento .bento-youth small{color:var(--h10-sub);font-size:13px;line-height:1.5}
@@ -94,3 +97,41 @@ body.oy-lucian-resource .hero-bento .bento-youth:hover,body.oy-lucian-resource .
 @media (prefers-reduced-motion:reduce){body.oy-lucian-resource .hero-v9 *{transition:none!important}}
 body.oy-lucian-resource .hero-v9 .hero-search .h10-kbd{flex:none;font:inherit;font-size:12px;color:var(--h10-mute);border:1px solid var(--h10-line2);border-radius:6px;padding:1px 8px;margin-right:4px;background:#fff}
 @media (max-width:820px),(hover:none){body.oy-lucian-resource .hero-v9 .hero-search .h10-kbd{display:none}}
+
+/* AI 추천(2026-12-22): 상황을 적으면 사이트 자료에서 후보를 고르고, AI 요청문을 만든다. 보라 결(OY-RALS 카드와 같은 계열). */
+body.oy-lucian-resource .ai-rec{--ai:#6941c6;--ai-soft:#f2edfd;margin:28px auto 8px;padding:clamp(20px,3.4vw,34px);background:radial-gradient(110% 140% at 100% 0%,var(--ai-soft) 0%,#fff 60%);border:1px solid var(--h10-line);border-radius:24px;box-shadow:0 16px 36px -30px rgba(21,32,46,.45)}
+body.oy-lucian-resource .ai-rec-head h2{margin:10px 0 6px;font-size:clamp(20px,2.2vw,25px);letter-spacing:-.02em;color:var(--h10-ink)}
+body.oy-lucian-resource .ai-rec-head p{margin:0 0 14px;color:var(--h10-sub);line-height:1.65;max-width:50em}
+body.oy-lucian-resource .ai-rec-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:var(--ai-soft);color:var(--ai);font-size:13px;font-weight:800}
+body.oy-lucian-resource .ai-rec-badge::before{content:"✦"}
+body.oy-lucian-resource .ai-rec textarea{width:100%;box-sizing:border-box;padding:14px 16px;border:1px solid #d5dce8;border-radius:16px;background:#fff;font:inherit;font-size:max(16px,1em);line-height:1.6;color:var(--h10-ink);resize:vertical;transition:border-color .18s,box-shadow .18s}
+body.oy-lucian-resource .ai-rec textarea:focus,body.oy-lucian-resource .ai-rec textarea:focus-visible{outline:0!important;border-color:var(--ai);box-shadow:0 0 0 3px rgba(105,65,198,.14)}
+body.oy-lucian-resource .ai-rec-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:12px}
+body.oy-lucian-resource .ai-rec-actions p{margin:0;font-size:14px;color:#a3461a}
+body.oy-lucian-resource .ai-rec-primary{min-height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--ai);color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 20px -12px rgba(105,65,198,.85)}
+body.oy-lucian-resource .ai-rec-primary:hover{background:#5532a8}
+body.oy-lucian-resource .ai-rec-read{margin:16px 0 10px;color:var(--h10-sub);font-size:14px}
+body.oy-lucian-resource .ai-rec-chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border-radius:999px;background:var(--ai-soft);color:var(--ai);font-weight:700;font-size:13px}
+body.oy-lucian-resource .ai-rec-urgent{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#fdecea;color:#8a1f12;line-height:1.6}
+body.oy-lucian-resource .ai-rec-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;counter-reset:ai}
+body.oy-lucian-resource .ai-rec-list li{position:relative;padding:16px 16px 14px 48px;border:1px solid var(--h10-line);border-radius:18px;background:#fff;counter-increment:ai}
+body.oy-lucian-resource .ai-rec-list li::before{content:counter(ai);position:absolute;left:14px;top:15px;width:24px;height:24px;border-radius:50%;background:var(--ai-soft);color:var(--ai);font-weight:800;font-size:13px;display:grid;place-items:center}
+body.oy-lucian-resource .ai-rec-org{font-size:13px;color:var(--h10-sub);font-weight:700}
+body.oy-lucian-resource .ai-rec-org small{font-weight:600;color:#8794a6}
+body.oy-lucian-resource .ai-rec-svc{display:block;margin:2px 0 6px;font-size:16px;color:var(--h10-ink)}
+body.oy-lucian-resource .ai-rec-list p{margin:0 0 10px;font-size:14px;line-height:1.6;color:var(--h10-sub)}
+body.oy-lucian-resource .ai-rec-meta{display:flex;flex-wrap:wrap;gap:6px}
+body.oy-lucian-resource .ai-rec-meta :is(a,button){display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid var(--h10-line);border-radius:999px;background:#fff;color:var(--h10-ink);font:inherit;font-size:13px;font-weight:700;text-decoration:none;cursor:pointer}
+body.oy-lucian-resource .ai-rec-meta :is(a,button):hover{border-color:var(--ai);color:var(--ai)}
+body.oy-lucian-resource .ai-rec-note,body.oy-lucian-resource .ai-rec-empty{margin:12px 0 0;font-size:13px;color:#8794a6}
+body.oy-lucian-resource .ai-rec-ai{margin-top:16px;padding:14px 16px;border:1px dashed #cfc3ef;border-radius:16px;background:#fff}
+body.oy-lucian-resource .ai-rec-ai summary{cursor:pointer;font-weight:800;color:var(--ai)}
+body.oy-lucian-resource .ai-rec-ai p{font-size:14px;color:var(--h10-sub)}
+body.oy-lucian-resource .ai-rec-ai textarea{font-size:13px;font-family:ui-monospace,Consolas,monospace;background:#fbfaff}
+body.oy-lucian-resource .ai-rec-ok{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px;color:var(--h10-ink)}
+body.oy-lucian-resource .ai-rec-buttons{display:flex;flex-wrap:wrap;gap:8px}
+body.oy-lucian-resource .ai-rec-buttons button{min-height:40px;padding:0 16px;border:1px solid var(--h10-line);border-radius:999px;background:#fff;color:var(--h10-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+body.oy-lucian-resource .ai-rec-buttons button:not(:disabled):hover{border-color:var(--ai);color:var(--ai)}
+body.oy-lucian-resource .ai-rec-buttons button:disabled{opacity:.45;cursor:not-allowed}
+body.oy-lucian-resource .hero-v9 .hero-actions .hero-ai-link{border-color:#d9cdf6;color:#6941c6;background:#f7f3fe}
+@media print{body.oy-lucian-resource .ai-rec{display:none}}

@@ -38,6 +38,8 @@ jobs:
           node tests/resource-overview.cjs
           node tests/home-tools-v8.cjs
           node tests/home-v10.cjs
+          node tests/site-v10.cjs
+          node tests/ai-recommend.cjs
           node tests/region-tiers.cjs
           node tests/near-city-routing.cjs
           node tests/resource-correction.cjs
