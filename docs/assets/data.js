@@ -2993,110 +2993,207 @@ window.WELFARE_DATA = {
       "scope": "오산시",
       "tier": "osan",
       "tierCity": "",
-      "reviewed": "2026-10-20",
+      "reviewed": "2026-12-22",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
         {
           "id": "SVC-00033",
-          "name": "장애인 상담·사례관리",
+          "name": "장애인 사례관리·권익옹호",
           "category": "사례관리",
-          "target": "장애인·가족",
-          "description": "개별상담, 욕구사정, 지역자원 연계",
-          "method": "복지관 상담",
-          "operation": "기관 문의",
-          "editedOn": "2026-10-20",
+          "target": "지역사회 장애인과 가족",
+          "description": "당사자와 함께 희망사항을 정하고 이루는 사례관리, 권익옹호 상담·교육, 시민옹호인 「짝꿍」, 외출·식생활·주거·의료 일상생활지원. 대표 031-290-8560.",
+          "method": "복지관 전화·방문 상담(누리집 문의상담).",
+          "operation": "오산장애인종합복지관 누리집 「사업안내 지역사회지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "가족·한부모",
-              "장애인"
+              "장애인",
+              "가족·한부모"
             ],
             "need": [
-              "사례관리"
+              "사례관리",
+              "안전·권리보호",
+              "돌봄"
             ],
             "form": [
-              "상담"
+              "상담",
+              "서비스 제공"
             ],
-            "intake": []
+            "intake": [
+              "직접 방문",
+              "전화",
+              "온라인"
+            ]
           },
-          "operationType": "확인 필요",
-          "localAvailable": "확인 필요",
-          "source": "https://www.osan.go.kr/",
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.osrc.or.kr/business03",
           "verification": {
-            "status": "미확인",
-            "date": "",
-            "method": "",
-            "by": "",
-            "next": ""
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산장애인종합복지관 누리집 「사업안내 지역사회지원팀」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
           },
           "contacts": [],
           "rounds": []
         },
         {
           "id": "SVC-00034",
-          "name": "재활·평생교육·직업지원",
-          "category": "장애인",
-          "target": "장애인·가족",
-          "description": "기능향상·사회적응·직업지원 등",
-          "method": "기관별 프로그램 신청",
-          "operation": "사업별 확인",
-          "editedOn": "2026-10-20",
+          "name": "장애인 직업재활·취업지원",
+          "category": "고용·자립",
+          "target": "만 15세 이상 장애인(직업평가), 만 18세 이상 등록장애인(구직·취업), 만 18세 이상 지적·자폐성 장애인(직업적응훈련)",
+          "description": "직업상담·직업평가, 직업적응훈련(월~금 9:30~16:30, 15명), 구직상담·취업알선·현장훈련, 취업 후 적응지원, 중증장애인 지원고용. 대표 031-290-8560.",
+          "method": "복지관 전화·방문 상담.",
+          "operation": "오산장애인종합복지관 누리집 「사업안내 직업지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "가족·한부모",
-              "장애인"
+              "장애인",
+              "청년",
+              "중장년"
             ],
             "need": [
-              "교육",
               "고용·자립"
             ],
-            "form": [],
-            "intake": []
+            "form": [
+              "상담",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
           },
-          "operationType": "확인 필요",
-          "localAvailable": "확인 필요",
-          "source": "https://www.osan.go.kr/",
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.osrc.or.kr/business04",
           "verification": {
-            "status": "미확인",
-            "date": "",
-            "method": "",
-            "by": "",
-            "next": ""
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산장애인종합복지관 누리집 「사업안내 직업지원팀」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
           },
           "contacts": [],
           "rounds": []
         },
         {
           "id": "SVC-00035",
-          "name": "장애인가족 지원",
+          "name": "장애아동·청소년 발달지원과 장애인가족 지원",
           "category": "장애인",
-          "target": "장애인 가족",
-          "description": "가족상담·돌봄부담 완화 프로그램",
-          "method": "기관별 프로그램 신청",
-          "operation": "사업별 확인",
-          "editedOn": "2026-10-20",
+          "target": "오산시에 사는 발달지연이거나 장애 등록한 아동·청소년(치료는 24개월 이상, 오산시 거주자만)",
+          "description": "개인별지원계획 수립, 감각통합·작업·언어·놀이·미술 치료 회당 24,000원, 물리치료 회당 12,000원(주 1~2회, 1년), 아동·청소년의 장애인가족 구성원 지원. 대표 031-290-8560.",
+          "method": "복지관 내방 접수.",
+          "operation": "오산장애인종합복지관 누리집 「사업안내 아동청소년지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "가족·한부모",
+              "아동",
+              "청소년",
               "장애인"
+            ],
+            "need": [
+              "의료·건강",
+              "교육",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.osrc.or.kr/business01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산장애인종합복지관 누리집 「사업안내 아동청소년지원팀」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-OS32-009",
+          "name": "성인장애인 평생교육·문화여가",
+          "category": "장애인",
+          "target": "성인장애인, 중고령 장애인(프로그램별 정원)",
+          "description": "자립지원·역량강화, 영어회화·컴퓨터·디지털 교육, 노래·미술·하모니카, 탁구·배드민턴 등 스포츠(2~11월), AI 디지털 콘텐츠 교육. 대표 031-290-8560.",
+          "method": "누리집 프로그램 홍보·신청 또는 전화.",
+          "operation": "오산장애인종합복지관 누리집 「사업안내 성인서비스지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
+          "tags": {
+            "target": [
+              "장애인",
+              "중장년"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "시즌",
+          "localAvailable": "가능",
+          "source": "https://www.osrc.or.kr/business02",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산장애인종합복지관 누리집 「사업안내 성인서비스지원팀」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-OS32-010",
+          "name": "보조기구 대여·시각장애인 정보제공",
+          "category": "장애인",
+          "target": "지역사회 장애인과 지역주민",
+          "description": "휠체어·목발 등 보조기구 대여, 음성형 시정소식지·복지관 소식지·도서 제작. 연중. 대표 031-290-8560.",
+          "method": "복지관 전화 문의.",
+          "operation": "오산장애인종합복지관 누리집 「사업안내 지역사회지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
+          "tags": {
+            "target": [
+              "장애인",
+              "노인"
             ],
             "need": [
               "돌봄"
             ],
             "form": [
-              "상담"
+              "현물",
+              "정보 제공"
             ],
-            "intake": []
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
           },
-          "operationType": "확인 필요",
-          "localAvailable": "확인 필요",
-          "source": "https://www.osan.go.kr/",
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.osrc.or.kr/business03",
           "verification": {
-            "status": "미확인",
-            "date": "",
-            "method": "",
-            "by": "",
-            "next": ""
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산장애인종합복지관 누리집 「사업안내 지역사회지원팀」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
           },
           "contacts": [],
           "rounds": []
