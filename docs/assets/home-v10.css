@@ -1,0 +1,96 @@
+/* 메인 첫 화면 v10 (2026-12-22)
+   OY-RALS 새 첫 화면과 같은 결로 맞춘다: 큰 두 줄 제목, 가운데 큰 둥근 검색창, 둥근 단추와 칩,
+   옅은 파랑 바탕의 흰 카드. 구조(id·class)는 v9 그대로 두고 겉모양만 바꾼다(시험·스크립트가 기대는 이름 유지).
+   맨 위에서 열리는 동작(open-at-top.js, #187)은 건드리지 않는다. */
+:root{--h10-ink:#15202e;--h10-sub:#4b5a6c;--h10-mute:#6b7a8c;--h10-line:#e1e6ee;--h10-line2:#cfd7e3;--h10-bg:#f3f5f9;--h10-accent:#3b63d5;--h10-accent-dark:#2e4fae;--h10-accent-soft:#eaf0ff;--h10-red:#c0362c;--h10-green:#1f7a4d;--h10-green-soft:#e7f6ee;--h10-purple:#6941c6;--h10-purple-soft:#f2edfd}
+
+body.oy-lucian-resource{background:var(--h10-bg)}
+body.oy-lucian-resource .site-header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--h10-line)}
+body.oy-lucian-resource .top-nav a.active{color:var(--h10-accent)}
+
+/* 히어로: 흰 카드 하나에 제목·설명·검색, 아래에 현황과 바로가기 */
+body.oy-lucian-resource .hero.hero-v9{background:transparent;border:0}
+body.oy-lucian-resource .hero-v9 .hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:14px;min-height:0;padding-top:24px;padding-bottom:28px}
+body.oy-lucian-resource .hero-v9 .hero-content{position:relative;background:linear-gradient(180deg,#f4f7ff 0%,#fff 56%);border:1px solid var(--h10-line);border-radius:20px;padding:clamp(24px,3.6vw,52px) clamp(18px,3.2vw,48px) clamp(22px,3vw,40px);text-align:center;box-shadow:0 1px 2px rgba(21,32,46,.04)}
+body.oy-lucian-resource .hero-v9 .overline{display:inline-flex;align-items:center;gap:8px;margin:0 auto;padding:5px 8px 5px 14px;border-radius:999px;background:var(--h10-accent-soft);color:var(--h10-accent);font-size:13px;font-weight:700;letter-spacing:0;text-transform:none}
+body.oy-lucian-resource .hero-v9 .overline::before{display:none}
+body.oy-lucian-resource .hero-v9 .overline .edition{background:#fff;color:#a35c00;border:0;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px}
+body.oy-lucian-resource .hero-v9 h1{margin:18px 0 16px;font-size:clamp(2rem,4.4vw,3.4rem);font-weight:800;line-height:1.16;letter-spacing:-.045em;color:var(--h10-ink);word-break:keep-all}
+body.oy-lucian-resource .hero-v9 h1 em{font-style:normal;color:var(--h10-accent)}
+body.oy-lucian-resource .hero-v9 .hero-description{margin:0 auto 26px;max-width:44em;font-size:clamp(15px,1.25vw,17px);line-height:1.75;color:var(--h10-sub);word-break:keep-all}
+
+/* 가운데 큰 검색창 */
+body.oy-lucian-resource .hero-v9 .hero-search{position:relative;max-width:860px;width:100%;margin:0 auto;padding:0;border:0!important;border-radius:0;background:transparent;box-shadow:none!important;text-align:left}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box{display:flex;align-items:center;gap:10px;min-height:62px;margin:0;padding:0 8px 0 22px;background:#fff!important;border:2px solid var(--h10-accent)!important;border-radius:999px;box-shadow:0 10px 30px -18px rgba(21,32,46,.45)}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box:focus-within{border-color:var(--h10-accent)!important;background:#fff!important;box-shadow:0 0 0 4px var(--h10-accent-soft),0 10px 30px -18px rgba(21,32,46,.45)!important}
+body.oy-lucian-resource .hero-v9 .hero-search .search-icon{position:static;flex:none;color:var(--h10-accent);transform:none}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box input{flex:1;min-width:0;height:auto;padding:14px 0;border:0;outline:0;background:transparent;box-shadow:none;font:inherit;font-size:max(16px,1.08em);color:var(--h10-ink)}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box input::placeholder{color:#8794a6}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box button{flex:none;min-height:46px;margin:0;padding:0 24px;border:0;border-radius:999px;background:var(--h10-accent)!important;color:#fff;font-weight:700;box-shadow:0 8px 20px -10px rgba(59,99,213,.75)}
+body.oy-lucian-resource .hero-v9 .hero-search .search-box button:hover{background:var(--h10-accent-dark)!important}
+body.oy-lucian-resource .hero-v9 .quick-row{justify-content:center;align-items:center;gap:8px 10px;margin:14px 0 0;flex-wrap:wrap}
+body.oy-lucian-resource .hero-v9 .quick-row>span{font-size:13px;color:var(--h10-mute);font-weight:600}
+body.oy-lucian-resource .hero-v9 .quick-tags{justify-content:center;gap:6px 8px;flex-wrap:wrap}
+body.oy-lucian-resource .hero-v9 .quick-tag{min-height:36px;padding:0 14px;border:1px solid var(--h10-line2);border-radius:999px;background:#fff;color:var(--h10-sub);font-size:13.5px;font-weight:600}
+body.oy-lucian-resource .hero-v9 .quick-tag:hover,body.oy-lucian-resource .hero-v9 .quick-tag.active{border-color:#b9c8f2;background:var(--h10-accent-soft);color:var(--h10-accent)}
+
+/* 아래 바로가기: 밑줄 글자 대신 둥근 칩 */
+body.oy-lucian-resource .hero-v9 .hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+body.oy-lucian-resource .hero-v9 .hero-text-link{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border:1px solid var(--h10-line);border-radius:999px;background:#fff;color:var(--h10-ink);font-size:14px;font-weight:600;text-decoration:none}
+body.oy-lucian-resource .hero-v9 .hero-text-link:hover,body.oy-lucian-resource .hero-v9 .hero-text-link:focus-visible{border-color:var(--h10-accent);color:var(--h10-accent)}
+
+/* 현황·욕구 영역·도구: 카드 밖 한 줄씩 */
+body.oy-lucian-resource .hero-bento{grid-template-columns:repeat(12,minmax(0,1fr));grid-template-areas:none;gap:10px}
+body.oy-lucian-resource .hero-bento>*{grid-row:auto!important}
+body.oy-lucian-resource .hero-bento>.stat{grid-column:span 3!important;flex-direction:row;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--h10-line);border-radius:16px;background:#fff;color:var(--h10-ink)}
+body.oy-lucian-resource .hero-bento>.stat:nth-child(2){background:#fff;border-color:var(--h10-line)}
+body.oy-lucian-resource .hero-bento>.stat:nth-child(2) .stat-label,body.oy-lucian-resource .hero-bento>.stat:nth-child(2) .stat-unit{color:var(--h10-sub)}
+body.oy-lucian-resource .hero-bento>.stat:nth-child(2) strong{color:var(--h10-accent);font-size:28px}
+body.oy-lucian-resource .hero-bento>.stat .stat-icon{display:flex!important;flex:none;width:38px;height:38px;border-radius:11px;align-items:center;justify-content:center;background:var(--h10-accent-soft);color:var(--h10-accent)}
+body.oy-lucian-resource .hero-bento>.stat:nth-child(2) .stat-icon{background:var(--h10-accent-soft);color:var(--h10-accent)}
+body.oy-lucian-resource .hero-bento .stat-label{font-size:13px;color:var(--h10-sub);font-weight:600}
+body.oy-lucian-resource .hero-bento .stat strong{font-size:26px;color:var(--h10-ink);letter-spacing:-.02em}
+body.oy-lucian-resource .hero-bento .stat-date{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+body.oy-lucian-resource .hero-bento .stat-date strong{font-size:19px}
+body.oy-lucian-resource .hero-bento .stat-date small,body.oy-lucian-resource .hero-bento .stat-sub{color:var(--h10-mute);font-size:12px}
+body.oy-lucian-resource .hero-bento .bento-needs{grid-column:1/-1!important;grid-template-columns:repeat(6,minmax(0,1fr))}
+body.oy-lucian-resource .hero-bento .bento-needs button{min-height:48px;border-color:var(--h10-line);border-radius:999px;padding:8px 16px;background:#fff}
+body.oy-lucian-resource .hero-bento .bento-needs button:hover,body.oy-lucian-resource .hero-bento .bento-needs button:focus-visible{border-color:var(--h10-accent);background:var(--h10-accent-soft)}
+body.oy-lucian-resource .hero-bento .bento-needs small{color:var(--h10-accent)}
+
+/* 세 가지 도구: 어두운 덩어리 대신 OY-RALS 역할 카드처럼 옅은 색 카드 */
+body.oy-lucian-resource .hero-bento .bento-youth{--tc:var(--h10-purple);--ts:var(--h10-purple-soft);grid-column:span 4!important;min-height:0;padding:18px 46px 18px 20px;border:1px solid var(--h10-line);border-radius:16px;background:linear-gradient(135deg,var(--ts) 0%,#fff 72%);color:var(--h10-ink)}
+body.oy-lucian-resource .hero-bento .bento-benefit{--tc:var(--h10-accent);--ts:var(--h10-accent-soft)}
+body.oy-lucian-resource .hero-bento .bento-care{--tc:var(--h10-green);--ts:var(--h10-green-soft)}
+body.oy-lucian-resource .hero-bento .bento-youth b{color:var(--tc);font-size:16.5px}
+body.oy-lucian-resource .hero-bento .bento-youth small{color:var(--h10-sub);font-size:13px;line-height:1.5}
+body.oy-lucian-resource .hero-bento .bento-youth .bento-go{color:var(--tc)}
+body.oy-lucian-resource .hero-bento .bento-youth:hover,body.oy-lucian-resource .hero-bento .bento-youth:focus-visible{background:linear-gradient(135deg,var(--ts) 0%,#fff 72%);border-color:var(--tc);box-shadow:0 8px 22px -16px rgba(21,32,46,.5)}
+
+@media (max-width:980px){
+ body.oy-lucian-resource .hero-bento>.stat{grid-column:span 6!important}
+ body.oy-lucian-resource .hero-bento .bento-needs{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body.oy-lucian-resource .hero-bento .bento-youth{grid-column:span 6!important}
+ body.oy-lucian-resource .hero-bento .bento-care{grid-column:1/-1!important}
+}
+@media (max-width:620px){
+ body.oy-lucian-resource .hero-v9 .hero-inner{padding-top:14px;padding-bottom:20px;gap:10px}
+ body.oy-lucian-resource .hero-v9 .hero-content{border-radius:16px;padding:22px 14px 20px}
+ body.oy-lucian-resource .hero-v9 h1{font-size:30px;margin:14px 0 10px}
+ body.oy-lucian-resource .hero-v9 .hero-description{font-size:15px;margin-bottom:18px}
+ body.oy-lucian-resource .hero-v9 .hero-search .search-box{min-height:54px;padding:0 6px 0 14px;gap:6px}
+ body.oy-lucian-resource .hero-v9 .hero-search .search-box button{min-height:42px;padding:0 16px}
+ body.oy-lucian-resource .hero-v9 .quick-tags{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+ body.oy-lucian-resource .hero-v9 .quick-row>span{display:none}
+ body.oy-lucian-resource .hero-v9 .hero-actions{gap:6px;margin-top:16px}
+ body.oy-lucian-resource .hero-v9 .hero-text-link{min-height:36px;padding:0 12px;font-size:13px}
+ body.oy-lucian-resource .hero-bento{gap:8px}
+ body.oy-lucian-resource .hero-bento>.stat{padding:12px 14px;gap:10px}
+ body.oy-lucian-resource .hero-bento>.stat .stat-icon{display:none!important}
+ body.oy-lucian-resource .hero-bento .stat strong,body.oy-lucian-resource .hero-bento>.stat:nth-child(2) strong{font-size:22px}
+ body.oy-lucian-resource .hero-bento .bento-needs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.oy-lucian-resource .hero-bento .bento-youth{grid-column:1/-1!important}
+}
+@media (prefers-reduced-motion:reduce){body.oy-lucian-resource .hero-v9 *{transition:none!important}}
+body.oy-lucian-resource .hero-v9 .hero-search .h10-kbd{flex:none;font:inherit;font-size:12px;color:var(--h10-mute);border:1px solid var(--h10-line2);border-radius:6px;padding:1px 8px;margin-right:4px;background:#fff}
+@media (max-width:820px),(hover:none){body.oy-lucian-resource .hero-v9 .hero-search .h10-kbd{display:none}}
