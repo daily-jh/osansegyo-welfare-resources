@@ -78,7 +78,8 @@ async function run(browser,name,width){
  // 2026-12-22: 강점·보호요인 선택 문항은 25문항 바로 아래(완료 단추 위)에 있고, 고른 값이 결과의 강점 종합 판단으로 간다.
  assert.equal(await frame.locator('#assessment #oyStrengths ~ .eval-actions').count(),1,tag+' 강점 문항 위치');
  assert.equal(await frame.locator('#oyStrengths .oy-str-row').count(),10,tag+' 강점 10문항');
- for(const [id,v] of [['adult','2'],['peer','1'],['school','1'],['interest','2'],['hope','0']])await pick(frame.locator('input[name="oyStr-'+id+'"][value="'+v+'"]'));
+ console.log(tag,'강점 문항 첫 줄',(await frame.locator('#oyStr-adult').evaluate(el=>el.outerHTML)).slice(0,900));
+ for(const [id,v] of [['adult','2'],['peer','1'],['school','1'],['interest','2'],['hope','0']])await pick(frame.locator('#oyStr-'+id+' input[type="radio"][value="'+v+'"]'));
  assert.match(await frame.locator('#oyStrCount').innerText(),/5\/10 선택함/,tag+' 강점 선택 수');
  if(name==='safety')await frame.locator('#oyStrMemo').fill('가상: 그림 그리기를 좋아함');
  assert.match(await page.locator('#rnProgress').innerText(),/응답 25\/25/,tag+' 진행률');
