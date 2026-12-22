@@ -1,4 +1,5 @@
-/* 평가 화면(assessment.html) 25문항 아래의 강점·보호요인 선택 문항 (2026-12-22).
+/* 값은 data-v에서 읽는다: app.js init()이 화면의 모든 input value를 비우기 때문(2026-12-22 CI에서 확인).
+   평가 화면(assessment.html) 25문항 아래의 강점·보호요인 선택 문항 (2026-12-22).
    응답은 메모리에만 두고 저장소(localStorage·sessionStorage)에 쓰지 않는다. 평가 완료 때 snapshot().strengths로 함께 넘긴다. */
 (function(){
 'use strict';
@@ -7,7 +8,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 let box=null;
 function rowHtml(x,i){
  return '<div class="oy-str-row" id="oyStr-'+x.id+'" data-state="pending"><div class="oy-str-q"><span class="oy-str-no">'+String.fromCharCode(65+i)+'</span><div><b id="oyStrT-'+x.id+'">'+esc(x.t)+'</b><small>'+esc(x.q)+'</small></div></div>'+
-  '<div class="oy-str-opts" role="radiogroup" aria-labelledby="oyStrT-'+x.id+'">'+S.RATE.map(r=>'<label class="oy-str-opt'+(r.v==='unknown'?' is-unk':'')+'" title="'+esc(r.hint)+'"><input type="radio" name="oyStr-'+x.id+'" value="'+r.v+'" data-str-item="'+x.id+'"><span>'+esc(r.t)+'</span></label>').join('')+'</div></div>';
+  '<div class="oy-str-opts" role="radiogroup" aria-labelledby="oyStrT-'+x.id+'">'+S.RATE.map(r=>'<label class="oy-str-opt'+(r.v==='unknown'?' is-unk':'')+'" title="'+esc(r.hint)+'"><input type="radio" name="oyStr-'+x.id+'" value="'+r.v+'" data-v="'+r.v+'" data-str-item="'+x.id+'"><span>'+esc(r.t)+'</span></label>').join('')+'</div></div>';
 }
 function render(){
  const act=document.querySelector('#assessment .eval-actions');if(!act||document.getElementById('oyStrengths'))return;
@@ -28,7 +29,7 @@ function render(){
 }
 function get(){
  if(!box)return null;const ratings={};
- box.querySelectorAll('input[data-str-item]:checked').forEach(n=>{ratings[n.dataset.strItem]=n.value==='unknown'?'unknown':+n.value});
+ box.querySelectorAll('input[data-str-item]:checked').forEach(n=>{ratings[n.dataset.strItem]=n.dataset.v==='unknown'?'unknown':+n.dataset.v});
  return S.clean({ratings,memo:(document.getElementById('oyStrMemo')||{}).value||''});
 }
 function mark(){
@@ -41,7 +42,7 @@ function changed(){
 }
 function set(data){
  if(!box)render();if(!box)return;const d=S.clean(data);
- box.querySelectorAll('input[data-str-item]').forEach(n=>{n.checked=!!(d&&Object.prototype.hasOwnProperty.call(d.ratings,n.dataset.strItem)&&String(d.ratings[n.dataset.strItem])===n.value)});
+ box.querySelectorAll('input[data-str-item]').forEach(n=>{n.checked=!!(d&&Object.prototype.hasOwnProperty.call(d.ratings,n.dataset.strItem)&&String(d.ratings[n.dataset.strItem])===n.dataset.v)});
  const m=document.getElementById('oyStrMemo');if(m)m.value=d?d.memo:'';
  mark();
 }
