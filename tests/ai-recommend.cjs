@@ -26,6 +26,28 @@ assert.deepEqual(A.privacy('80대 어르신이 혼자 사세요'),[]);
 // 요청문: 후보 밖 기관을 지어내지 말라는 말, 상황, 후보 목록이 들어간다.
 const p=A.prompt('80대 어르신이 혼자 사세요',elder,{date:D.date});
 assert.ok(p.includes('후보 목록에 없는 기관')&&p.includes('[상황]')&&p.includes(elder.items[0].org.name));
+// 지역(2026-12-22 지훈 님 화면): 수원 호매실동 의료비 → 수원·경기·전국 의료비 지원이 앞, 오산 기관과 장애아동 대상 사업은 빠진다.
+const sw=A.recommend(D,'수원 호매실동에 사는데 의료비가 부족합니다');
+assert.equal(sw.detected.region,'수원시');
+assert.ok(sw.items.every(x=>x.org.tier!=='osan'),'no Osan-only resources for a Suwon resident');
+assert.ok(sw.items.every(x=>!/장애|아동|어린이|소아/.test(x.service.name)),'no narrow-target services');
+assert.ok(sw.items.some(x=>/재난적의료비|긴급복지 의료지원|의료비 지원/.test(x.service.name)));
+assert.ok(sw.items.slice(0,3).every(x=>x.org.tierCity==='수원시'||x.org.tier!=='near'));
+// 지역 없이 의료비 부족 → 장애아동 재활치료비가 1위가 아니다.
+const med=A.recommend(D,'의료비가 부족합니다');
+assert.ok(!/장애|아동/.test(med.items[0].service.name));
+assert.ok(med.items.slice(0,3).some(x=>/의료비|의료지원/.test(x.service.name)));
+// 대상이 맞으면 좁은 대상 사업도 앞에 온다.
+assert.match(A.recommend(D,'청각장애가 있는 아이 재활치료비가 필요해요').items[0].service.name,/청각장애아동/);
+// 다른 시: 동탄 어르신 → 화성 자원, 평택 중학생 → 평택 자원이 1위.
+assert.equal(A.recommend(D,'동탄에 사는 80대 어르신이 혼자 지내세요').items[0].org.tierCity,'화성시');
+assert.equal(A.recommend(D,'평택 사는 중학생이 학교에 안 가요').items[0].org.tierCity,'평택시');
+// 오산 동 이름 → 오산 자원.
+assert.equal(A.recommend(D,'세교동 한부모 가정 생활비가 부족해요').items[0].org.tier,'osan');
+// 폭력 피해는 긴급 안내와 함께 그 시 상담소.
+const dv=A.recommend(D,'남편에게 맞고 있어요 수원 살아요');assert.ok(dv.detected.urgent&&/폭력/.test(dv.items[0].service.name));
+// 요청문에 사는 곳이 들어간다.
+assert.ok(A.prompt('수원 호매실동에 사는데 의료비가 부족합니다',sw,{date:D.date}).includes('사는 곳: 수원시'));
 // 빈 글은 후보가 없다.
 assert.equal(A.recommend(D,'  ').items.length,0);
 console.log('ai-recommend ok');
