@@ -5,7 +5,7 @@
 <meta name="description" content="학생의 위기징후를 살피고 필요한 오산 지역자원과 지원을 연결하는 실무 도구입니다.">
 <link rel="icon" href="images/system-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="oy-bundle-v13.css?v=20261217-btn1">
-<link rel="stylesheet" href="renewal-v1.css?v=20261221-feedback8">
+<link rel="stylesheet" href="renewal-v1.css?v=20261222-design2">
 <script defer src="criteria.js?v=20261028-review1"></script>
 <script defer src="oy-constants-v1.js?v=20261027-chain1"></script>
 <script defer src="weight-model.js?v=20261024-weight22"></script>
@@ -44,8 +44,8 @@
 <script defer src="oy-ask-model-v1.js?v=20261210-gem1"></script>
 <script defer src="result-readout-v1.js?v=20261029-arch1"></script>
 <script defer src="practice-handoff-v1.js?v=20261027-review2"></script>
-<script defer src="renewal-model-v1.js?v=20261221-main4"></script>
-<script defer src="renewal-v1.js?v=20261221-feedback8"></script>
+<script defer src="renewal-model-v1.js?v=20261222-recheck1"></script>
+<script defer src="renewal-v1.js?v=20261222-design2"></script>
 <script defer src="usage-config.js?v=20261028-fb1"></script>
 <script defer src="oy-feedback-v1.js?v=20261221-feedback8"></script>
 </head><body class="rn-body">
@@ -60,24 +60,48 @@
 <main class="rn-wrap">
 <div id="rnTop" class="rn-top"><div class="rn-tools"><button type="button" class="rn-qbtn" id="rnQuickBtn" aria-haspopup="dialog">빠른 탐색 <kbd>Ctrl K</kbd></button><button type="button" class="rn-gbtn" id="rnGuideBtn" aria-haspopup="dialog">화면 안내</button><a class="rn-res-global" id="rnGlobalResources" href="../#searchArea" target="_blank" rel="noopener noreferrer" hidden>복지자원 검색 ↗</a><a class="rn-feedback-link" href="#oyFeedback">의견 보내기</a><span class="rn-stepnow" id="rnStepNow"></span><span class="rn-legacybar" id="rnLegacyBar" hidden><button type="button" class="rn-btn" id="rnLegacy" title="같은 응답을 이전 버전 화면에서 척도분석·서술기록·통합사정까지 더 자세히 봅니다">이전 버전으로 자세히 보기 ↗</button><span class="rn-muted" id="rnLegacyMsg" aria-live="polite"></span></span></div><div id="rnVerdict"></div></div>
 <section class="rn-screen" data-screen="1">
-<section class="rn-entry" aria-labelledby="rnEntryTitle">
+<section class="rn-entry rn-home" aria-labelledby="rnEntryTitle">
   <div class="rn-entry-main">
-    <div class="rn-entry-copy"><h2 id="rnEntryTitle">학생의 생활을 살피고,<br>필요한 도움을 연결합니다.</h2>
-      <p>교사·교육복지사·사회복지사를 위한 관찰 기반 현장 도구입니다.</p>
-      <div class="rn-entry-actions"><a class="rn-btn rn-primary" href="#rnAssessmentStart" id="rnStartAssessment">평가 시작하기 →</a><button type="button" class="rn-btn rn-ghost" id="rnHomeGuide">활용 방법</button><button type="button" class="rn-btn rn-home-safety-link" id="rnHomeSafetyTop">긴급 안전확인</button></div>
+    <div class="rn-entry-copy">
+      <p class="rn-home-badge">OY-RALS <span>시험 운영 중</span></p>
+      <h2 id="rnEntryTitle"><span>오산 청소년</span> <span class="rn-home-l2">위기징후 평가연계 시스템</span></h2>
+      <p class="rn-home-lead">학생의 생활을 살피고,<br>필요한 도움과 지역자원을 연결합니다.</p>
+      <div class="rn-entry-actions"><a class="rn-btn rn-primary" href="#rnAssessmentStart" id="rnStartAssessment">평가 시작하기</a><button type="button" class="rn-btn rn-ghost" id="rnHomeGuide">활용 방법 보기</button><button type="button" class="rn-btn rn-home-safety-link" id="rnHomeSafetyTop">긴급 안전확인</button></div>
+      <p class="rn-home-note">교사·교육복지사·사회복지사가 함께 쓰는 현장 도구입니다. 25문항으로 살피고, 지원계획과 지역자원 연계까지 이어 갑니다.</p>
     </div>
     <img class="rn-entry-art" src="images/hero-assessment.svg" alt="" width="900" height="600">
   </div>
-  <section class="rn-resource" aria-labelledby="rnResourceTitle">
-    <div><h3 id="rnResourceTitle">함께찾는 복지자원</h3><p>평가 없이 오산 지역의 기관·지원사업을 검색하세요.</p></div>
-    <a class="rn-btn rn-resource-btn" href="../#searchArea" target="_blank" rel="noopener noreferrer">복지자원 검색하기 ↗</a>
-    <small>새 탭으로 열리며 학생 응답은 전달하지 않습니다. 맞춤 자원 연계는 평가 후 5단계에서 확인합니다.</small>
-  </section>
-  <div class="rn-entry-roles" aria-label="실무자별 활용">
-    <div><b>교사</b><span>관찰·학생 면담·학교 지원</span></div>
-    <div><b>교육복지사</b><span>학생맞춤통합지원·학교 협력</span></div>
-    <div><b>사회복지사</b><span>종합사정·사례관리·지역자원 연계</span></div>
+  <div class="rn-search" role="search" aria-label="OY-RALS 통합 검색">
+    <div class="rn-search-box"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="rnSearch" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rnSearchList" autocomplete="off" spellcheck="false" aria-label="문항, 단계 화면, 자료, 복지자원 찾기" placeholder="문항·단계 화면·자료·복지자원 찾기 (예: 출결, 생태도, ㅈㅎ)">
+      <button type="button" class="rn-search-clear" id="rnSearchClear" aria-label="검색어 지우기" hidden>✕</button><kbd aria-hidden="true">/</kbd></div>
+    <ul id="rnSearchList" class="rn-search-list" role="listbox" aria-label="검색 추천" hidden></ul>
+    <p class="rn-search-hot"><span>자주 찾는 말</span><button type="button" data-hot="자해">자해</button><button type="button" data-hot="출결">출결</button><button type="button" data-hot="방임">방임</button><button type="button" data-hot="생태도">생태도</button><button type="button" data-hot="의뢰서">의뢰서</button><button type="button" data-hot="학맞통">학맞통</button><button type="button" data-hot="재평가 비교">재평가 비교</button><button type="button" data-hot="상담복지센터">상담복지센터</button></p>
+    <p class="rn-search-note" id="rnSearchNote" role="status">학생 이름·연락처는 검색하지 마세요. 검색어는 저장하지 않습니다.</p>
   </div>
+  <div class="rn-home-roles">
+    <h3 id="rnRoleTitle">어떤 역할로 쓰시나요?</h3>
+    <div class="rn-entry-roles" role="group" aria-labelledby="rnRoleTitle">
+      <button type="button" class="rn-rolecard rn-rc-teacher" data-homerole="teacher" aria-pressed="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v4.6c1.4 1.5 3.3 2.4 5.5 2.4s4.1-.9 5.5-2.4V11"/><path d="M21.5 9v5"/></svg><span><small>교사</small><b>학생 이해와 학교 지원</b><em>관찰·학생 면담, 안전한 보호자 소통을 준비합니다.</em></span></button>
+      <button type="button" class="rn-rolecard rn-rc-edu" data-homerole="edu" aria-pressed="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/></svg><span><small>교육복지사</small><b>학생맞춤통합지원과 학교 협력</b><em>학교 안 지원과 학맞통 양식을 정리합니다.</em></span></button>
+      <button type="button" class="rn-rolecard rn-rc-cwc" data-homerole="cwc" aria-pressed="false"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9.5 14.5 7 17a3.2 3.2 0 0 1-4.5-4.5L5 10"/><path d="m14.5 9.5 2.5-2.5a3.2 3.2 0 0 1 4.5 4.5L19 14"/><path d="m9 15 6-6"/></svg><span><small>사회복지사</small><b>지원계획과 지역자원 연계</b><em>종합사정, 기관별 역할, 이후 점검할 일을 정리합니다.</em></span></button>
+    </div>
+    <p class="rn-home-more">그 밖의 역할 <button type="button" data-homerole="team" aria-pressed="false">학맞통 지원팀</button><button type="button" data-homerole="child" aria-pressed="false">아동·가족기관</button><button type="button" data-homerole="admin" aria-pressed="false">행정복지센터</button></p>
+    <p class="rn-muted" id="rnRoleMsg" role="status">고르면 6단계 ‘역할별 한 장’이 그 역할로 먼저 열립니다. 고르지 않아도 됩니다.</p>
+  </div>
+  <ol class="rn-home-steps" aria-label="6단계 흐름">
+    <li><b>1</b><span>위기징후 평가</span><small>25문항과 강점</small></li>
+    <li><b>2</b><span>핵심 결과</span><small>안전 확인·우선순위</small></li>
+    <li><b>3</b><span>심층분석</span><small>척도·서술·통합</small></li>
+    <li><b>4</b><span>지원계획</span><small>종합사정·생태도</small></li>
+    <li><b>5</b><span>자원 연계</span><small>연락처·기관 지도</small></li>
+    <li><b>6</b><span>보고서</span><small>의뢰서·한 장·AI</small></li>
+  </ol>
+  <section class="rn-resource" aria-labelledby="rnResourceTitle">
+    <div><h3 id="rnResourceTitle">함께찾는 복지자원</h3><p>평가 없이도 오산 지역의 기관·지원사업을 검색할 수 있습니다.</p></div>
+    <div class="rn-resource-acts"><a class="rn-btn rn-resource-btn" href="../#searchArea" target="_blank" rel="noopener noreferrer">복지자원 검색하기 ↗</a><button type="button" class="rn-btn rn-ghost" id="rnResourceStart">평가하고 맞춤 연계하기</button></div>
+    <small>새 탭으로 열리며 학생 응답은 전달하지 않습니다. 맞춤 연계는 평가 후 5단계에서 이어집니다.</small>
+  </section>
   <nav class="rn-entry-support" aria-label="평가 전 참고 도구">
     <a href="system-method.html" target="_blank" rel="noopener noreferrer">시스템 작동방법 ↗</a>
     <a href="oy-rals-blank-form.html" download="OY-RALS_25문항_평가양식.html">빈 평가양식 ↓</a>
@@ -86,10 +110,9 @@
     <a href="references.html" target="_blank" rel="noopener noreferrer">참고문헌·근거 ↗</a>
     <a href="review.html" target="_blank" rel="noopener noreferrer">검증 수준 ↗</a>
     <a href="verification.html" target="_blank" rel="noopener noreferrer">검수·검증 결과 ↗</a>
-
     <a href="ai-guide.html" target="_blank" rel="noopener noreferrer">AI 이용안내 ↗</a>
   </nav>
-  <div class="rn-entry-credit"><a href="#rnRights">© 2026 김지훈 · 저작권 및 이용조건</a><span>응답은 자동으로 영구저장되지 않습니다. 자료가 필요하면 6단계에서 내보내세요.</span></div>
+  <div class="rn-entry-credit"><a href="#rnRights">© 2026 김지훈 · 저작권 및 이용조건</a><span>응답은 자동으로 영구저장되지 않습니다. 자료가 필요하면 6단계나 화면 아래 ‘자료 보관’에서 내보내세요.</span></div>
 </section>
 <div class="rn-entry-safety" id="rnEntrySafety" role="note"><div><b>긴급 안전확인이 우선입니다.</b><p>즉각적인 위해가 있거나 학대가 의심되면 점수·평가 완료를 기다리지 않고 기관의 보호·신고 절차에 따릅니다. 현장 검토용 비표준화 도구로 진단·공식 판정을 대신하지 않습니다.</p></div><button type="button" class="rn-btn" id="rnHomeSafety">안전 확인으로 이동 →</button></div>
 <h2 id="rnAssessmentStart">1. 위기징후 평가 <small>응답하기</small></h2><p class="rn-lead">25문항에 점수나 미상을 고르세요. 모르는 문항은 미상으로 두면 됩니다. 0점으로 채우지 않습니다.</p>
@@ -103,7 +126,7 @@
 <section class="rn-screen" data-screen="6" hidden><h2>6. 보고서 및 의뢰서 <small>기록하고 내보내기</small></h2><div id="rnS6"></div><p class="rn-resetrow"><button type="button" class="rn-btn rn-danger" id="rnReset">실무 기록 칸 모두 비우기</button></p></section>
 <div class="rn-support-end">
 <section class="rn-files" aria-labelledby="rnFilesTitle">
-<div><span class="rn-files-label">자료 보관</span><h2 id="rnFilesTitle">응답 파일</h2><p>25문항과 안전확인 응답만 기기에 저장합니다. 이름·서술·실무 기록은 제외됩니다.</p></div>
+<div><span class="rn-files-label">자료 보관</span><h2 id="rnFilesTitle">응답 파일</h2><p>25문항과 안전확인 응답만 기기에 저장합니다. 이름·서술·실무 기록은 제외됩니다. 다음 평가 때 2단계 <b>재평가 비교</b>에서 이 파일을 불러 지난번과 나란히 볼 수 있습니다.</p></div>
 <div class="rn-file-actions">
 <button type="button" class="rn-btn rn-ghost" id="rnSaveAnswers" disabled>JSON 저장</button>
 <button type="button" class="rn-btn rn-ghost" id="rnLoadAnswers">JSON 불러오기</button>

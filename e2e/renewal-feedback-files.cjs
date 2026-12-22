@@ -30,7 +30,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.locator('#rnS2').waitFor();await page.locator('#rnSaveAnswers').click({trial:true});
  const dl=page.waitForEvent('download');await page.locator('#rnSaveAnswers').click();
  const result=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
- assert.deepEqual(result.answers,raw.answers);assert.deepEqual(Object.keys(result).sort(),Object.keys(raw).sort());assert.deepEqual(errors,[]);
+ assert.deepEqual(result.answers,raw.answers);assert.deepEqual(Object.keys(result).filter(k=>k!=='savedOn').sort(),Object.keys(raw).sort());assert.match(result.savedOn,/^\d{4}-\d{2}-\d{2}$/);assert.deepEqual(errors,[]);
  console.log('PASS feedback, privacy, file roundtrip',width);await page.close();
  }}finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

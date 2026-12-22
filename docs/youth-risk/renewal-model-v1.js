@@ -14,7 +14,7 @@ const SC=()=>dep('oy-safety-contacts-v1.js','OYSafetyContacts');
 const YM=()=>dep('support-model.js','YouthMap');
 const IK=()=>dep('oy-item-knowledge-v1.js','OYItemKnowledge');
 const K=()=>dep('oy-constants-v1.js','OYConstants');
-const VERSION='0.4.0-20261221';
+const VERSION='0.5.0-20261222';
 const NAMES=['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응'];
 const STATUS=['추천','문의','접수','이용'];
 const isNum=v=>typeof v==='number'&&isFinite(v);
@@ -170,6 +170,7 @@ function aiPrompt(p,R,opt){
   ...(cross.length?['[강점 · 실무자 확인]',...cross.map(c=>'- '+c.t+' → '+c.say)]:['[강점] 실무자가 고른 강점 없음']),
   ...((st.existing||'').trim()?['[이미 다니는 기관] '+st.existing.trim()]:[]),
   ...(st.chronic?['[지속 기간] 6개월 이상 이어진 어려움 (실무자 확인)'+((st.chronicNote||'').trim()?' · '+st.chronicNote.trim():'')+' · 단계는 바꾸지 말고 장기 계획에 반영']:[]),
+  ...((st.cmp||'').trim()?['[재평가 비교 · 실무자가 불러온 지난 응답과 비교]',st.cmp.trim(),'(변화의 원인을 단정하지 말고, 사례 진행 점검 자료로만 쓰세요.)']:[]),
   ...(o.purpose==='report'?reportData(p,R,st):[]),
   ...(o.includeNarrative&&String(p.caseContext||'').trim()?['[서술기록 · 작성자가 포함을 선택함]',String(p.caseContext).slice(0,5000)]:[]),'',
   '# 해 줄 일 · '+pur.name,...pur.ask.map(x=>'- '+x),'',
@@ -225,12 +226,78 @@ function build(p,state){
  return {version:VERSION,R,groups:g,bars:bars(R),support:support(R),safety:safety(p,R),core3:core3(p,R),map3:map3(p,R,g,state),
   cells:cells(R),plan:planDomains(p),firstLink:firstLink(p,state),strengths:strengthCross(p,(state||{}).strengths||[])};
 }
+/* ---------- 재평가 비교(2026-12-22 지훈 '재평가 비교') ----------
+   지난번 응답 파일(25문항·안전확인만)과 이번 응답을 각각 OYDecision으로 따로 계산해 나란히 둔다.
+   - 점수·단계를 새로 매기지 않는다. 두 번 모두 '문항 응답만'으로 계산한다(지난 파일에는 서술기록이 없으므로 같은 조건).
+     이번 화면 판정이 서술기록 때문에 달라지면 그 사실을 따로 알린다.
+   - 1점 차이는 관찰 시점·응답자 차이일 수 있어 '작은 변화', 2점 이상만 '큰 변화'로 표시한다. 원인은 단정하지 않는다.
+   - 미상이 끼면 영역 합계를 빼고 비교하지 않는다(미상은 0점이 아니다). */
+const BACKUP_FORMATS=['osan-youth-risk-backup-v1'];
+function readPrev(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+ const okFmt=BACKUP_FORMATS.includes(raw.format)||(raw.format==='oy-rals-renewal-case'&&raw.formatVersion===1);
+ const a=raw.answers,ex=raw.explicit||[],fu=raw.followups||{};
+ if(!okFmt||!Array.isArray(a)||a.length!==25||!a.every(v=>v==='unknown'||Number.isInteger(v)&&v>=0&&v<=4))return null;
+ if(!Array.isArray(ex)||ex.length>8||!ex.every(v=>typeof v==='string'&&v.length<200))return null;
+ if(typeof fu!=='object'||Array.isArray(fu)||!Object.entries(fu).every(([k,v])=>['4','5','12','13'].includes(k)&&['yes','no','unknown'].includes(v)))return null;
+ const d=String(raw.savedOn||raw.savedAt||'').slice(0,10);
+ return {answers:a.slice(),explicit:ex.slice(),followups:{...fu},date:/^\d{4}-\d{2}-\d{2}$/.test(d)?d:''};
+}
+const shown=v=>isNum(v)?v+'점':'미상';
+function compare(prev,cur){
+ const base={...cur,caseContext:''},P={...base,answers:prev.answers.slice(),explicit:(prev.explicit||[]).slice(),followups:{...(prev.followups||{})}};
+ const Ra=OD().resolve(P),Rb=OD().resolve(base),Rnow=OD().resolve(cur),S=SAFE();
+ const items=[];
+ for(let n=1;n<=25;n++){
+  const a=prev.answers[n-1],b=(cur.answers||[])[n-1],ka=isNum(a),kb=isNum(b);
+  const kind=!ka&&!kb?'unknown':!ka?'resolved':!kb?'lost':b>a?'worse':b<a?'better':'same';
+  items.push({n,topic:topic(n),before:ka?a:'unknown',after:kb?b:'unknown',delta:ka&&kb?b-a:null,kind,safety:S.includes(n),big:ka&&kb&&Math.abs(b-a)>=2});
+ }
+ const ba=bars(Ra),bb=bars(Rb);
+ const domains=bb.map((d,i)=>{const o=ba.find(x=>x.name===d.name)||ba[i]||{};const same=o.max===d.max&&!o.unknown&&!d.unknown;
+  return {name:d.name,before:{sum:o.sum,max:o.max,unknown:o.unknown||0},after:{sum:d.sum,max:d.max,unknown:d.unknown||0},delta:same?d.sum-o.sum:null,comparable:same}});
+ const sa=safety(P,Ra),sb=safety(base,Rb),pa=support(Ra),pb=support(Rb),pn=support(Rnow);
+ const exA=sa.explicit,exB=sb.explicit;
+ const by=k=>items.filter(x=>x.kind===k);
+ const tierMove=pa.tier!=null&&pb.tier!=null?(pb.tier>pa.tier?'up':pb.tier<pa.tier?'down':'same'):'open';
+ return {before:{support:pa,safety:sa.state,signal:sa.tally.signal.slice(),unknown:prev.answers.filter(v=>!isNum(v)).length},
+  after:{support:pb,safety:sb.state,signal:sb.tally.signal.slice(),unknown:(cur.answers||[]).filter(v=>!isNum(v)).length},
+  tierMove,narrDiffers:pn.title!==pb.title,nowTitle:pn.title,
+  explicitAdded:exB.filter(x=>!exA.includes(x)),explicitGone:exA.filter(x=>!exB.includes(x)),
+  safetyNew:items.filter(x=>x.safety&&isNum(x.after)&&x.after>=1&&!(isNum(x.before)&&x.before>=1)).map(x=>x.n),
+  items,domains,worse:by('worse'),better:by('better'),resolved:by('resolved'),lost:by('lost'),same:by('same'),
+  counts:{worse:by('worse').length,better:by('better').length,resolved:by('resolved').length,lost:by('lost').length,same:by('same').length,big:items.filter(x=>x.big).length}};
+}
+function compareHead(c){
+ if(c.explicitAdded.length||c.safetyNew.length)return '지난번에 없던 안전 신호가 이번에 있습니다';
+ if(c.tierMove==='up')return '지원 우선순위가 한 단계 이상 높아졌습니다';
+ if(c.tierMove==='down')return '지원 우선순위가 낮아졌습니다';
+ if(c.counts.worse>c.counts.better)return '어려움이 늘어난 문항이 더 많습니다';
+ if(c.counts.better>c.counts.worse)return '어려움이 줄어든 문항이 더 많습니다';
+ return '지난번과 큰 차이가 없습니다';
+}
+function compareText(c,date){
+ const line=x=>x.n+'번 '+x.topic+' '+shown(x.before)+'→'+shown(x.after)+(x.big?' (큰 변화)':'');
+ const dom=c.domains.filter(d=>d.comparable&&d.delta).map(d=>d.name+' '+d.before.sum+'→'+d.after.sum+'/'+d.after.max);
+ return ['[재평가 비교] 지난 평가'+(date?' '+date:'')+' → 이번 평가 · '+compareHead(c),
+  '- 지원 우선순위: '+c.before.support.title+' → '+c.after.support.title+' (두 번 모두 문항 응답만으로 계산)',
+  ...(c.narrDiffers?['- 이번 화면 판정은 서술기록을 함께 읽어 '+c.nowTitle+'입니다.']:[]),
+  '- 안전 문항 1점 이상: '+(c.before.signal.length?c.before.signal.join('·')+'번':'없음')+' → '+(c.after.signal.length?c.after.signal.join('·')+'번':'없음'),
+  ...(c.explicitAdded.length?['- 새로 체크된 긴급 안전확인: '+c.explicitAdded.join(' / ')]:[]),
+  ...(c.explicitGone.length?['- 이번에는 체크되지 않은 긴급 안전확인: '+c.explicitGone.join(' / ')]:[]),
+  '- 어려움이 늘어난 문항('+c.counts.worse+'): '+(c.worse.map(line).join(', ')||'없음'),
+  '- 어려움이 줄어든 문항('+c.counts.better+'): '+(c.better.map(line).join(', ')||'없음'),
+  ...(c.resolved.length?['- 미상에서 확인된 문항: '+c.resolved.map(line).join(', ')]:[]),
+  ...(c.lost.length?['- 이번에 미상으로 남은 문항: '+c.lost.map(line).join(', ')]:[]),
+  ...(dom.length?['- 영역 합계 변화: '+dom.join(', ')]:[]),
+  '두 번의 선별 응답을 나란히 둔 것이며, 변화의 원인이나 효과를 단정하지 않습니다. 1점 차이는 관찰 시점·응답자 차이일 수 있습니다.'].join('\n');
+}
 function exportState(p,state){
  const st=state||{};
  return {format:'oy-rals-renewal-case',formatVersion:1,savedAt:st.savedAt||'',answers:(p.answers||[]).slice(),explicit:(p.explicit||[]).slice(),
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{}}};
 }
-const api=Object.freeze({VERSION,NAMES,STATUS,STRENGTHS,AI_PURPOSE,RPT_FIELDS,strengthCross,aiCheck,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,NAMES,STATUS,STRENGTHS,AI_PURPOSE,RPT_FIELDS,strengthCross,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);
