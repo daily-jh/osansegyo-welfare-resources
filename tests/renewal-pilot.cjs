@@ -61,9 +61,11 @@ for(const c of cases){
   for(const i of m.plan.engineDefaults)assert.ok(m.plan.defaults.includes(i));
   // 5-2. 강점에 0점(보고 없음)을 넣지 않는다. 실무자가 고른 강점은 교차 결과와 함께 나온다
   for(const t of m.map3.good)assert.equal(/보고 없음/.test(t),false,c.id+' good '+t);
-  const mm=M.build(p,{strengths:['adult','friend']});assert.equal(mm.strengths.length,2);
-  for(const x of mm.strengths){const hi=x.rel.some(n=>typeof p.answers[n-1]==='number'&&p.answers[n-1]>=2);assert.equal(x.tone==='diff',hi,c.id+' cross '+x.id)}
-  assert.ok(mm.map3.good[0].startsWith('실무자 확인: '));
+  // 2026-12-22: 강점은 평가 화면 25문항 아래 선택 문항 평정(p.strengths)으로 온다. 판정은 그대로다.
+  const ps={...p,strengths:{format:'oy-strengths-v1',ratings:{adult:2,peer:1},memo:''}},mm=M.build(ps,{});
+  assert.equal(mm.support.title,m.support.title,c.id+' strengths keep tier');
+  for(const x of mm.strengths.items.filter(y=>y.v!=null)){const hi=x.rel.some(n=>typeof p.answers[n-1]==='number'&&p.answers[n-1]>=2);assert.equal(x.tone==='diff',hi,c.id+' cross '+x.id)}
+  assert.ok(mm.map3.good[0].startsWith('실무자 확인: 믿고 이야기하는 어른 (뚜렷함)'));
   // 6. 의뢰 요약: 서술기록 없음
   const ref=M.referral(p,R,{caseCode:'T-01'});
   if(p.caseContext.trim())assert.equal(ref.includes(p.caseContext.trim().slice(0,40)),false,c.id+' ref narr');

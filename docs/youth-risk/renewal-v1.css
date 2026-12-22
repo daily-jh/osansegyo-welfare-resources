@@ -807,3 +807,21 @@ html[data-rn-contrast="1"]{--rn-shadow:none}
 .rn-hero .rn-stats{margin-top:10px}
 /* 본문 속 문항·조항·근거 단추는 글줄 높이를 늘리지 않는다(공통 단추 최소 높이 44px이 목록 간격을 벌리던 것 고침) */
 .rn-screen .rn-iref,.rn-screen .rn-lref,.rn-screen .rn-eref{min-height:0;min-width:0;line-height:inherit;vertical-align:baseline;display:inline;box-shadow:none}
+
+/* ---------- 강점 종합 판단(2026-12-22) ---------- */
+.rn-hero:has(#rnStrVerdict){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.rn-hero:has(#rnStrVerdict){grid-template-columns:repeat(2,minmax(0,1fr))}.rn-hero #rnStrVerdict{grid-column:1/-1}}
+@media (max-width:820px){.rn-hero:has(#rnStrVerdict){grid-template-columns:1fr}}
+.rn-strsum{border-left:4px solid var(--rn-green)}
+.rn-strsum h4{margin:14px 0 6px;font-size:.95em;color:var(--rn-ink)}
+.rn-strlead{font-size:1.02em;line-height:1.6;margin:0 0 10px}.rn-strlead .rn-badge{margin-right:4px;font-size:.82em;vertical-align:1px}
+.rn-strbal{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 8px}
+.rn-strside{display:flex;align-items:center;gap:8px;font-size:.9em}.rn-strside>span:first-child{min-width:5.5em;color:var(--rn-sub);font-weight:600}
+.rn-strpips{display:inline-flex;gap:3px}.rn-strpips i{width:18px;height:8px;border-radius:4px;background:var(--rn-line)}.rn-strpips i.s{background:#9fd3b6}.rn-strpips i.c{background:var(--rn-green)}
+.rn-strkey{background:var(--rn-green-soft);border-radius:var(--rn-r2);padding:8px 12px;margin:8px 0}.rn-strkey b{color:var(--rn-green);margin-right:4px}
+.rn-strcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+@media (max-width:820px){.rn-strcols{grid-template-columns:1fr}}
+.rn-strlist{list-style:none;margin:0;padding:0}.rn-strlist li{padding:7px 0;border-top:1px solid var(--rn-line);line-height:1.5}.rn-strlist li:first-child{border-top:0}
+.rn-strlist .rn-muted{display:block;margin-top:2px}.rn-strlist .rn-tag{font-size:.78em}
+.rn-srclist{padding-left:18px;font-size:.9em;line-height:1.55}.rn-srclist li{margin:6px 0}
+.rn-cross li b{margin-right:4px}

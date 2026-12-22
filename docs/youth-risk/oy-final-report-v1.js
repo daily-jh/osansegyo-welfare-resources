@@ -65,7 +65,9 @@ function model(p,opt){
   res.forEach(r=>{const s=orgShort(r.name);if(lead==='복지관'&&/복지관$/.test(s))return;if(!seen.has(s)&&cands.length<3){seen.add(s);cands.push({s,svc:r.service})}});
   const pats=[...((d.patterns&&d.patterns.active)||[]).map(x=>({name:x.name})),...(inc?(I.newPatterns||[]).map(x=>({name:x.name})):[])];
   const tgt=g=>{const m=String(g.goal||'').match(/"([^"]+)"/);return m?m[1]:String(g.goal||'')};
-  const strengths=(I.strengths||d.strengths||[]).filter(s=>!/서술/.test(s.label));
+  /* 2026-12-22: 평가 화면 강점·보호요인 선택 문항에서 실무자가 뚜렷함·있음으로 고른 강점을 앞에 둔다(점수·단계와 무관). */
+  let rated=[];try{const OS=need('oy-strengths-v1.js','OYStrengths');if(OS&&p.strengths){const so=OS.synth(p.strengths,p.answers,R,!!R.urgent);rated=so.leverage.map(x=>({label:x.t,text:'('+x.label+') '+x.use}))}}catch(_){rated=[]}
+  const strengths=[...rated,...(I.strengths||d.strengths||[]).filter(s=>!/서술/.test(s.label))];
   const tier=R.tier;
   return {R,inc,hasNarr,urgent,tone:urgent?'r':R.agenda.length?'q':'',tier,tierName:tier?NAMES[tier-1]+(R.five&&R.five.provisional?' (잠정)':''):'단계 미확정',tierWhy:cell('tier').why,
     path:R.pathway,safety:cell('safety'),sel:cell('select'),cells:R.cells,level:R.levelOpen?{...R.level,name:'개입 수준 미확정 · 잠정 '+R.level.name}:(R.level||{}),lead,parts,cands,resources:res,

@@ -17,16 +17,15 @@ const roleName=k=>(window.OYOnePage&&OYOnePage.SCOPE&&OYOnePage.SCOPE[k]&&OYOneP
 let p=null,model=null,screen=1;
 /* 화면 안 탭 자리(2026-12-21 지훈 3차 의견: 심층분석·지원계획·연계·보고서를 탭으로 나눔). 저장하지 않는다. */
 const ui={s3:'scale',s3scale:0,s3int:0,s4:'sum',s5:'contacts',s6:'refer'};
-/* 1화면 강점·바람(2026-12-21 지훈 5차). 학생 정보라 저장하지 않는다(문항 응답·서술과 같게). */
-let strengthIds=[],strengthText='',baseCtx='',hadResult=false,ecoNodes=null,ecoRev=-1,aiAnswer='';
+/* 강점·보호요인은 평가 화면 25문항 아래 선택 문항으로 옮겼다(2026-12-22). 값은 p.strengths로 오고 저장하지 않는다. */
+let hadResult=false,ecoNodes=null,ecoRev=-1,aiAnswer='';
 /* 사례보고서 요청문용 실무자 입력(rpt)은 서술기록처럼 이 탭 메모리에만 둔다(저장·내보내기 안 함). */
 let rpt={};
 /* 재평가 비교(2026-12-22): 지난 응답 파일은 이 탭 메모리에만 둔다(저장소·주소에 남기지 않음). */
 let cmpPrev=null;
 function cmpNow(){if(!cmpPrev||!p)return null;const k=p.caseContext||'';if(cmpNow.p!==p||cmpNow.q!==cmpPrev||cmpNow.k!==k){cmpNow.v=M.compare(cmpPrev,p);cmpNow.p=p;cmpNow.q=cmpPrev;cmpNow.k=k}return cmpNow.v}
 function cmpTxt(){try{const c=cmpNow();return c?M.compareText(c,cmpPrev.date):''}catch(_){return ''}}
-const st=()=>({...work,strengths:strengthIds.slice(),rpt:{...rpt},cmp:cmpTxt(),eco:p?(()=>{try{return ecoSeed().map(n=>({label:n.label,kind:n.kind,cohabit:!!n.cohabit,strength:n.strength,status:n.status}))}catch(_){return []}})():[]});
-const composeCtx=()=>{const t=strengthText.trim();return (baseCtx+(t?(baseCtx.trim()?'\n\n':'')+'강점·바람: '+t:'')).slice(0,5000)};
+const st=()=>({...work,rpt:{...rpt},cmp:cmpTxt(),eco:p?(()=>{try{return ecoSeed().map(n=>({label:n.label,kind:n.kind,cohabit:!!n.cohabit,strength:n.strength,status:n.status}))}catch(_){return []}})():[]});
 const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:'',lead:'',when:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',rolePicked:false,aiNarr:false,aiPurpose:'plan',judge:{by:'',reviewer:'',date:'',meeting:''},planEdits:{},hm:{},referMode:'internal',consentOk:false,chronic:false,chronicNote:''});
 let work=blank();
 try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&typeof s==='object')work={...blank(),...s,decision:{...blank().decision,...(s.decision||{})},scales:{...blank().scales,...(s.scales||{})},judge:{...blank().judge,...(s.judge||{})},planEdits:{...(s.planEdits||{})},hm:{...(s.hm||{})}}}catch(_){}
@@ -47,8 +46,6 @@ function nav(){
  $('rnNext').textContent=screen===1?'응답 마치고 결과 보기':screen===6?'핵심 결과로':'다음: '+SCREENS[screen];
 }
 function go(n){
- /* 강점 메모를 적고 바로 다음 화면으로 가면 0.5초 뒤 늦게 다시 그려 방금 적은 칸을 지웠다(2026-12-21 e2e). 화면을 바꾸기 전에 반영을 끝낸다. */
- if(strengthChanged.t){clearTimeout(strengthChanged.t);strengthChanged.t=0;if(p){p={...p,caseContext:composeCtx()};rev++;dropMap();ecoNodes=null}}
  if(n>1&&!p){n=1}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
@@ -99,7 +96,9 @@ function answerFile(data){
     !Array.isArray(explicit)||explicit.length>signals.size||!explicit.every(v=>signals.has(v))||
     !followups||typeof followups!=='object'||Array.isArray(followups)||
     !Object.entries(followups).every(([k,v])=>['4','5','12','13'].includes(k)&&['yes','no','unknown'].includes(v)))throw Error();
- return {format:'osan-youth-risk-backup-v1',answers,explicit,followups};
+ /* 강점 평정(10문항 값)만 함께 담는다. 강점 메모는 서술처럼 파일에 넣지 않는다. */
+ const so=window.OYStrengths?OYStrengths.clean(data.strengths&&data.strengths.ratings?{ratings:data.strengths.ratings}:null):null;
+ return {format:'osan-youth-risk-backup-v1',answers,explicit,followups,...(so&&Object.keys(so.ratings).length?{strengths:{ratings:so.ratings}}:{})};
 }
 $('rnSaveAnswers').onclick=()=>{
  if(!p)return;
@@ -121,9 +120,8 @@ $('rnImportFile').onchange=async e=>{
   if(!frame.contentDocument.getElementById('qi24')){status.textContent='평가 화면이 열린 뒤 다시 시도해 주세요.';return}
   backup=answerFile(raw);
  }catch(_){status.textContent='불러올 수 없습니다. 16KB 이하의 OY-RALS 응답 JSON과 안전확인 항목을 확인해 주세요.';return}
- if(!confirm('파일의 25문항과 안전확인 응답만 불러옵니다. 현재 응답, 강점, 서술, 실무 기록은 지워집니다. 필요한 기록을 따로 보관하셨나요?'))return;
- clearTimeout(strengthChanged.t);strengthChanged.t=0;
- work=blank();save();rpt={};cmpPrev=null;strengthIds=[];strengthText=baseCtx=aiAnswer='';$('rnStrText').value='';strengthUi();
+ if(!confirm('파일의 25문항·안전확인·강점 평정만 불러옵니다. 현재 응답, 서술, 강점 메모, 실무 기록은 지워집니다. 필요한 기록을 따로 보관하셨나요?'))return;
+ work=blank();save();rpt={};cmpPrev=null;aiAnswer='';
  p=model=ecoNodes=null;hadResult=false;dropMap();safetyBar();
  for(const id of ['rnS2','rnS3','rnS4','rnS5','rnS6'])$(id).replaceChildren();
  go(1);$('rnStatus').textContent='응답을 불러오는 중입니다. 추가 안전확인이 필요하면 해당 문항을 확인하세요.';
@@ -140,10 +138,12 @@ window.addEventListener('message',e=>{
   return}
  if(e.source!==frame.contentWindow)return;
  if(t==='youth-flow-child-ready-v1'){send({type:'youth-flow-mode-v1',mode:'response'});return}
+ /* 결과를 본 뒤 강점 선택 문항만 바꾼 경우: 점수·단계는 그대로 두고 강점 판단만 새로 그린다. */
+ if(t==='oy-strengths-v1'){if(p&&window.OYStrengths){p={...p,strengths:OYStrengths.clean(e.data.data)};try{model=M.build(p,st())}catch(_){}if(screen>1)render(screen)}return}
  if(t==='youth-flow-size-v1'){const h=e.data.height;if(Number.isFinite(h)&&h>100&&h<200000){frame.style.height=h+'px'}if(Number.isFinite(e.data.keep)&&Math.abs(e.data.keep)>=1&&Math.abs(e.data.keep)<5000)window.scrollBy({top:e.data.keep,behavior:'instant'});return}
  if(t==='youth-flow-invalid-v1'){p=null;model=null;dropMap();$('rnStatus').textContent=hadResult?'응답이 바뀌었습니다. 다시 "응답 마치고 결과 보기"를 눌러 주세요.':'';safetyBar();nav();return}
  if(t==='youth-flow-complete-v1'&&e.data.payload&&(!window.YouthMap||YouthMap.validate(e.data.payload))){
-  const d=e.data.payload;baseCtx=typeof d.caseContext==='string'?d.caseContext.slice(0,5000):'';p={...d,caseContext:composeCtx()};
+  const d=e.data.payload;p={...d,caseContext:typeof d.caseContext==='string'?d.caseContext.slice(0,5000):'',strengths:window.OYStrengths?OYStrengths.clean(d.strengths):null};
   try{model=M.build(p,st())}catch(err){console.error(err);$('rnStatus').textContent='결과를 계산하지 못했습니다. 응답을 다시 확인해 주세요.';p=null;return}
   rev++;dropMap();if(!Array.isArray(work.domains))work.domains=model.plan.defaults.slice();
   hadResult=true;ecoNodes=null;save();$('rnStatus').textContent='결과를 계산했습니다.';safetyBar();go(2);return}
@@ -417,16 +417,17 @@ function s2(){
  return '<div class="rn-hero">'
   +'<section class="rn-verdict rn-v-'+tone+'"><p class="rn-vq">지금 안전 확인이 필요한가요?</p><p class="rn-va">'+esc(q1[0])+'</p><p class="rn-vs">'+esc(q1[1])+'</p><div class="rn-stats">'+stat(T.signal.length,'안전 신호','red')+stat(T.unknown.length,'미상','amber')+stat(T.zero.length,'0점 확인','green')+'</div></section>'
   +'<section class="rn-verdict rn-v-'+tierTone+'"><p class="rn-vq">어떤 지원이 먼저인가요?</p><p class="rn-va">'+esc(sp.title)+'</p>'+meter+'<p class="rn-vs">'+esc(sp.why)+'</p><p class="rn-muted">개입 수준: '+esc(sp.level)+(sp.pending.length?' · 확인할 것 '+sp.pending.length+'개':'')+'</p></section>'
+  +strengthVerdict(stat)
   +'</div>'+cmpCard()
   +'<section class="rn-card"><div class="rn-cardhead"><h3>문항 세 묶음</h3><span class="rn-muted">보기 편하게 나눈 것이고 판정에는 쓰지 않습니다.</span></div><div class="rn-groups">'
   +groupCol('now','즉시 확인','안전 문항 1점 이상·긴급 체크',g.now,g.explicit.map(x=>'긴급 체크: '+x))
   +groupCol('act','조치 필요','그 밖의 3~4점',g.act)+groupCol('watch','지켜보기','그 밖의 1~2점',g.watch)
   +'</div>'+(g.unknown.length?'<p class="rn-unk"><b>미상 '+g.unknown.length+'개</b> '+esc(g.unknown.map(n=>n+'번').join(' · '))+' · 0점으로 채우지 않았습니다.</p>':'')+'</section>'
   +'<section class="rn-card"><div class="rn-cardhead"><h3>분석 핵심 세 줄</h3><button type="button" class="rn-link" data-jump="3">심층분석 전체 보기 →</button></div>'+core+'</section>'
+  +strengthCard()
   +'<div class="rn-two">'
   +'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 응답</h3>'+popBtn('barsinfo','막대 읽는 법')+'</div>'+barsHtml()+'</section>'
-  +'<div><section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요?<input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section>'
-  +'<section class="rn-card"><h3>잘하고 있는 것</h3>'+list(m.map3.good,'고른 강점이 없습니다. 1 평가 화면 아래에서 강점을 누르거나 면담에서 함께 찾아보세요.')+'<p class="rn-muted">0점(어려움 보고 없음)은 강점으로 넣지 않습니다.</p></section>'+crossCard()+'</div>'
+  +'<div><section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요?<input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section></div>'
   +'</div>';
 }
 /* ---------- 재평가 비교 카드(2026-12-22) ---------- */
@@ -472,11 +473,44 @@ cmpInput.onchange=async e=>{
  cmpPrev=prev;if(screen===2)render(2);const box=$('rnCmp');if(box)box.scrollIntoView({block:'start'});say('지난 응답을 불러와 비교했습니다. 이 탭을 닫으면 사라집니다.');
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cmp]');if(!b)return;if(b.dataset.cmp==='pick'){cmpInput.click();return}if(b.dataset.cmp==='clear'){cmpPrev=null;if(screen===2)render(2);const box=$('rnCmp');if(box)box.scrollIntoView({block:'start'})}});
-/* 고른 강점과 척도 응답을 나란히 본다(보여 주기용, 판정과 무관). */
+/* ---------- 강점 종합 판단(2026-12-22) ----------
+   평가 화면 25문항 아래 선택 문항에서 온 평정으로 종합한다. 위험 단계·안전 판정은 바꾸지 않는다. */
+const STR_TONE={rich:'green',some:'green',build:'amber',partial:'blue',none:'blue'};
+function strengthVerdict(stat){
+ const so=model.strengths;if(!so)return '';const k=so.level.k,c=so.counts;
+ const va=k==='none'?'강점 평정 전':so.level.t;
+ const vs=k==='none'?'평가 화면 25문항 아래 강점·보호요인 10문항(선택)을 고르면 지원 방향에 함께 반영합니다.':so.approach;
+ return '<section class="rn-verdict rn-v-'+STR_TONE[k]+'" id="rnStrVerdict"><p class="rn-vq">무엇으로 도울 수 있나요?</p><p class="rn-va">'+esc(va)+'</p><p class="rn-vs">'+esc(vs)+'</p>'
+  +(k==='none'?'<p><button type="button" class="rn-link" data-str-go>강점 문항 고르러 가기 →</button></p>':'<div class="rn-stats">'+stat(c.clear,'뚜렷함','green')+stat(c.some,'있음','blue')+stat(c.weak,'아직 약함','amber')+(c.unknown?stat(c.unknown,'미상','gray'):'')+'</div>')+'</section>';
+}
+function strengthCard(){
+ const so=model.strengths;if(!so)return '';
+ const other=(model.map3.good||[]).filter(x=>!/^실무자 확인: /.test(x));
+ const head='<div class="rn-cardhead"><h3>강점 종합 판단</h3>'+popBtn('strinfo','판단 근거')+'</div>';
+ if(so.level.k==='none')return '<section class="rn-card rn-strsum" id="rnStrSum">'+head+'<p>강점·보호요인 선택 문항을 고르지 않았습니다. 1 평가 화면 25문항 아래에서 고르면 지원 방향·계획·보고서에 함께 들어갑니다.</p>'
+  +(other.length?'<h4>서술·척도에서 보인 강점</h4>'+list(other,''):'')+'<p class="rn-muted">'+esc(so.guard)+'</p></section>';
+ const side=(name,o)=>{const n=o.clear+o.some;return '<div class="rn-strside"><span>'+esc(name)+'</span><span class="rn-strpips" aria-hidden="true">'+[0,1,2,3,4].map(i=>'<i class="'+(i<o.clear?'c':i<n?'s':'')+'"></i>').join('')+'</span><b>'+n+'/5</b></div>'};
+ const tag={diff:['amber','어려움도 함께'],same:['green','척도와 같은 방향'],mixed:['blue','가벼운 어려움 함께'],unk:['gray','관련 문항 미상']};
+ const lev=so.leverage.map(x=>'<li><b>'+esc(x.t)+'</b> <span class="rn-tag">'+esc(x.label)+'</span>'+(tag[x.tone]?' <span class="rn-badge rn-bd-'+tag[x.tone][0]+'">'+tag[x.tone][1]+'</span>':'')+'<span class="rn-muted">'+esc(x.use)+(x.tone==='diff'?' · '+esc(x.say):'')+'</span></li>').join('');
+ const gap=so.gaps.map(x=>'<li><b>'+esc(x.t)+'</b>'+(x.tone==='gap'?' <span class="rn-badge rn-bd-red">먼저</span>':'')+'<span class="rn-muted">'+esc(x.build)+'</span></li>').join('');
+ const ask=so.ask.map(x=>'<li><b>'+esc(x.t)+'</b><span class="rn-muted">'+esc(x.q)+'</span></li>').join('');
+ return '<section class="rn-card rn-strsum" id="rnStrSum">'+head
+  +'<p class="rn-strlead"><span class="rn-badge rn-bd-'+STR_TONE[so.level.k]+'">'+esc(so.level.t)+'</span> '+esc(so.approach)+'</p>'
+  +'<div class="rn-strbal">'+side('관계·환경',so.ext)+side('학생 자신',so.int)+'</div>'
+  +(so.balance?'<p>'+esc(so.balance)+'</p>':'')+(so.key?'<p class="rn-strkey"><b>핵심 보호요인</b> '+esc(so.key)+'</p>':'')
+  +'<div class="rn-strcols">'
+  +'<div><h4>쓸 강점</h4>'+(lev?'<ul class="rn-strlist">'+lev+'</ul>':'<p class="rn-muted">아직 쓸 수 있는 강점이 확인되지 않았습니다.</p>')+'</div>'
+  +'<div><h4>키울 강점</h4>'+(gap?'<ul class="rn-strlist">'+gap+'</ul>':'<p class="rn-muted">아직 약하다고 고른 강점이 없습니다.</p>')
+  +(ask?'<h4>면담에서 물어볼 강점</h4><ul class="rn-strlist">'+ask+'</ul>':'')+'</div></div>'
+  +(other.length?'<h4>서술·척도에서 보인 강점</h4>'+list(other,''):'')
+  +(String(so.memo||'').trim()?'<p class="rn-muted">학생이 말한 강점·바람 메모가 있습니다. 6 기록하기의 AI 요청문에는 서술기록 포함을 고를 때만 들어갑니다.</p>':'')
+  +'<p class="rn-muted">'+esc(so.guard)+'</p></section>';
+}
+/* 3 심층분석: 평정한 강점과 반대 방향 25문항을 나란히 본다(보여 주기용, 판정과 무관). */
 function crossCard(){
- const c=model.strengths||[];if(!c.length)return '';
- const tag={diff:['red','다른 신호'],unk:['amber','미상과 함께'],same:['green','같은 방향'],mixed:['blue','함께 있음']};
- return '<section class="rn-card rn-cross"><h3>강점 × 척도 교차</h3><ul>'+c.map(x=>'<li><span class="rn-badge rn-bd-'+tag[x.tone][0]+'">'+tag[x.tone][1]+'</span><b>'+esc(x.t)+'</b><span class="rn-muted">'+esc(x.say)+'</span></li>').join('')+'</ul><p class="rn-muted">다른 신호는 틀린 것이 아니라 면담에서 확인할 지점입니다.</p></section>';
+ const so=model.strengths;const c=so?so.items.filter(x=>x.v!=null&&x.v!=='unknown'):[];if(!c.length)return '';
+ const tag={diff:['amber','어려움도 함께'],unk:['gray','미상과 함께'],same:['green','같은 방향'],mixed:['blue','함께 있음'],gap:['red','먼저 키울 것'],weak:['gray','아직 약함']};
+ return '<section class="rn-card rn-cross"><h3>강점 × 척도 교차</h3><ul>'+c.map(x=>'<li><span class="rn-badge rn-bd-'+tag[x.tone][0]+'">'+tag[x.tone][1]+'</span><b>'+esc(x.t)+' · '+esc(x.label)+'</b><span class="rn-muted">'+esc(x.say)+'</span></li>').join('')+'</ul><p class="rn-muted">다른 신호는 틀린 것이 아니라 면담에서 확인할 지점입니다.</p></section>';
 }
 /* ---------- 탭·장 나누기 도우미 ---------- */
 function headH(){const h=document.querySelector('.rn-head');if(h)document.documentElement.style.setProperty('--rn-head-h',h.offsetHeight+'px')}
@@ -611,7 +645,17 @@ function lawPop(n){
 const POPS={eco:['가계도·생태도 (초안)',()=>'<p class="rn-muted">응답에서 읽어 낸 관계·동거·이용 상태로 그린 초안입니다. 면담으로 확인해 고쳐 주세요.</p>'+(ecomap()||'<p class="rn-muted">그림을 만들 자료가 없습니다.</p>')],
  cells:['판정 근거 6칸',()=>cellsHtml()],
  bars:['영역별 응답',()=>barsHtml()],
+ strinfo:['강점 종합 판단 근거',()=>strInfo()],
  barsinfo:['막대 읽는 법',()=>'<p>막대와 구간은 응답한 문항 점수 합이 만점의 몇 %인지 봅니다. 25% 미만 낮음, 50% 미만 주의, 75% 미만 상승, 그 이상 현저입니다.</p><p>막대 아래 줄은 그 영역에서 가장 높게 응답한 한 문항의 점수 기준이라 막대 구간과 다를 수 있습니다. 예를 들어 합이 42%(주의)여도 3점 문항이 있으면 상승으로 읽습니다.</p>']};
+function strInfo(){
+ const S=window.OYStrengths;if(!S)return '';
+ return '<p><b>평정</b> 10문항을 뚜렷함(지금 계획에 쓸 수 있음)·있음(키우면 도움)·아직 약함(키울 목표)·미상으로 고릅니다. CANS 강점 문항처럼 "계획에 쓸 수 있는가"를 묻습니다.</p>'
+  +'<p><b>수준</b> 미상을 뺀 평정이 5개 미만이면 <b>강점 확인 중</b>입니다. 뚜렷함이 3개 이상이고 관계·환경과 학생 자신 양쪽에 뚜렷함이 하나씩 있으면 <b>강점 기반 뚜렷함</b>, 뚜렷함과 있음을 합쳐 4개 이상이면 <b>강점 있음</b>, 그보다 적으면 <b>강점 보강 필요</b>입니다.</p>'
+  +'<p><b>지원 방향</b> 시스템이 정한 지원 단계(1~2·3·4~5단계)와 강점 수준을 함께 읽어 문장을 고릅니다. 단계 자체는 바꾸지 않습니다.</p>'
+  +'<p><b>핵심 보호요인</b> 믿고 이야기하는 어른은 따로 봅니다. 안전 신호가 있으면 그 어른을 안전계획의 연락 대상으로 넣고, 없으면 오늘 함께 찾도록 안내합니다.</p>'
+  +'<p><b>교차 확인</b> 강점마다 반대 방향을 묻는 25문항을 맞대 봅니다. 강점이 있는데 관련 어려움이 2점 이상이면 "어려움도 함께"로 표시해 장면을 나눠 확인하게 합니다.</p>'
+  +'<h4>근거 자료</h4><ul class="rn-srclist">'+S.SOURCES.map(x=>'<li>'+esc(x.ref)+(x.url?' <a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">원문 ↗</a>':'')+'<br><span class="rn-muted">'+esc(x.use)+'</span></li>').join('')+'</ul>';
+}
 const popBtn=(k,label)=>'<button type="button" class="rn-popbtn" data-pop="'+k+'">'+esc(label)+'</button>';
 const cellsHtml=()=>'<div class="rn-cells">'+model.cells.map(c=>'<div><small>'+esc(c.name)+'</small><b>'+esc(c.value)+'</b><p>'+esc(c.why)+'</p></div>').join('')+'</div>';
 function barsHtml(){
@@ -786,15 +830,6 @@ function aiShow(){
  const w=M.aiCheck(aiAnswer,model.R,{purpose:work.aiPurpose,state:st()});
  o.innerHTML=(w.length?'<div class="rn-warn">'+w.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+'<article class="rn-aiout"><p class="rn-muted">AI가 쓴 초안입니다. 실무자가 확인하기 전에는 기록·의뢰에 그대로 쓰지 않습니다.</p>'+md(aiAnswer)+'</article>';
 }
-/* 1화면 강점 고르기 */
-function strengthUi(){
- const box=$('rnStrChips');if(!box)return;
- box.innerHTML=M.STRENGTHS.map(x=>'<button type="button" data-str="'+x.id+'" aria-pressed="'+strengthIds.includes(x.id)+'">'+esc(x.t)+'</button>').join('');
-}
-function strengthChanged(textToo){
- if(!p)return;if(textToo){p={...p,caseContext:composeCtx()};rev++;dropMap();ecoNodes=null}
- if(screen>1)render(screen);
-}
 /* ---------- 입력 반영 ---------- */
 const setPath=(path,val)=>{const k=path.split('.');if(k.length===2)work[k[0]]={...work[k[0]],[k[1]]:val};else work[k[0]]=val};
 document.addEventListener('change',e=>{
@@ -809,7 +844,6 @@ document.addEventListener('change',e=>{
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset&&t.dataset.rpt){rpt[t.dataset.rpt]=t.value.slice(0,1500);clearTimeout(aiShow.r);aiShow.r=setTimeout(()=>{const pre=$('rnAi');if(pre&&model){const pur=M.AI_PURPOSE[work.aiPurpose]?work.aiPurpose:'plan';pre.textContent=M.aiPrompt(p,model.R,{includeNarrative:!!work.aiNarr,purpose:pur,state:st()});aiShow()}},300);return}
  if(t.id==='rnAiIn'){aiAnswer=t.value.slice(0,30000);clearTimeout(aiShow.t);aiShow.t=setTimeout(aiShow,200);return}
- if(t.id==='rnStrText'){strengthText=t.value.slice(0,1000);clearTimeout(strengthChanged.t);strengthChanged.t=setTimeout(()=>strengthChanged(true),500);return}
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
@@ -817,7 +851,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#rnQuickBtn')){openQuick();return}
  if(e.target.closest('#rnGuideBtn')){guidePop();return}
  const rm=e.target.closest('[data-rmode]');if(rm&&p){work.referMode=rm.dataset.rmode==='external'?'external':'internal';save();render(screen);return}
- const sb=e.target.closest('[data-str]');if(sb){const id=sb.dataset.str;strengthIds=strengthIds.includes(id)?strengthIds.filter(x=>x!==id):[...strengthIds,id];strengthUi();strengthChanged(false);return}
  /* 탭·장을 바꾸면 화면 맨 위로(새 탭 첫머리가 고정 머리글에 가리지 않게, 2026-12-21 검수 12번) */
  const tb=e.target.closest('[data-tab]');if(tb&&p){ui[tb.dataset.tab]=tb.dataset.tv;render(screen);window.scrollTo({top:0,behavior:'instant'});return}
  const ch2=e.target.closest('[data-chap]');if(ch2&&p){ui[ch2.dataset.chap]=+ch2.dataset.ci;render(screen);window.scrollTo({top:0,behavior:'instant'});return}
@@ -832,6 +865,7 @@ document.addEventListener('click',e=>{
  const rf=e.target.closest('a.oxl-ref');if(rf&&p&&rf.closest('.rn-screen')){e.preventDefault();refPop(rf.dataset.ref||'',rf.getAttribute('href'),rf.title);return}
  const pb=e.target.closest('[data-pop]');if(pb&&p&&POPS[pb.dataset.pop]){const [t,f]=POPS[pb.dataset.pop];pop(t,f());return}
  if(e.target.closest('[data-dlg-close]')){const d=$('rnDlg');if(d){if(d.close)d.close();else d.removeAttribute('open')}return}
+ const sg=e.target.closest('[data-str-go]');if(sg){go(1);setTimeout(()=>{try{const el=frame.contentDocument.getElementById('oyStrengths');if(el){const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||110;window.scrollTo({top:Math.max(0,frame.getBoundingClientRect().top+window.scrollY+el.getBoundingClientRect().top-hh-12),behavior:'smooth'})}}catch(_){}},60);return}
  const j=e.target.closest('[data-jump]');if(j){go(+j.dataset.jump);return}
  const ch=e.target.closest('[data-chip]');if(ch&&p){const k=ch.dataset.chip,v=ch.dataset.v;work.decision={...work.decision,[k]:work.decision[k]===v?'':v};save();render(4);return}
  const r=e.target.closest('[data-role]');if(r){work.role=r.dataset.role;save();render(6);return}
@@ -852,5 +886,5 @@ applyView();nav();
 if(window.ResizeObserver){
  const layout=new ResizeObserver(()=>{headH();root.style.setProperty('--rn-bottom-h',document.querySelector('.rn-bottom').offsetHeight+'px')});
  layout.observe(document.querySelector('.rn-head'));layout.observe(document.querySelector('.rn-bottom'));
-}strengthUi();
+}
 })();

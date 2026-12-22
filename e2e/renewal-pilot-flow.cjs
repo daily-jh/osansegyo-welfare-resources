@@ -29,7 +29,8 @@ async function run(browser,name,width){
  assert.equal(await page.locator('.rn-resource a').getAttribute('href'),'../#searchArea');
  assert.equal(await page.locator('.rn-resource a').getAttribute('target'),'_blank');
  assert.equal(await page.locator('.rn-entry-support a[href="scale-library.html#scales"]').count(),1);
- assert.equal(await page.evaluate(()=>Boolean(document.querySelector('#rnStrength').compareDocumentPosition(document.querySelector('#rnFrame')) & Node.DOCUMENT_POSITION_FOLLOWING)),true);
+ // 2026-12-22: 1화면의 따로 있던 강점 칸은 없앴고, 강점은 평가 화면 25문항 아래 선택 문항으로 들어갔다.
+ assert.equal(await page.locator('#rnStrength').count(),0);
  await page.locator('#rnHomeGuide').click();await page.locator('dialog[open]').waitFor();await page.keyboard.press('Escape');
  await page.locator('#rnHomeSafetyTop').click();assert(await page.evaluate(()=>scrollY>0));
  await page.locator('#rnBackTop').click();await page.waitForFunction(()=>scrollY<10);
@@ -74,11 +75,12 @@ async function run(browser,name,width){
  const pick=async loc=>{await loc.waitFor({state:'attached',timeout:12000});for(let k=0;k<3;k++){await loc.evaluate(el=>el.click());if(await loc.isChecked())return;await page.waitForTimeout(400)}assert.fail('문항을 고르지 못함')};
  for(let i=0;i<25;i++)await pick(frame.locator('#qi'+i+' input[type="radio"][value="'+c.answers[i]+'"]'));
  if(c.note)await frame.locator('#oyCaseContextText').fill(c.note);
- // 2026-12-21 5차: 1화면에서 강점을 누르고 메모를 적으면 결과에서 척도와 교차해 보인다.
- // 좁은 화면에서는 iframe 높이가 바뀌며 화면이 밀려, 좌표로 누르면 다른 곳이 눌릴 수 있다(2026-12-21 main 390px 실패). 문항처럼 단추를 직접 누른다.
- const chip=page.locator('#rnStrChips [data-str="adult"]');await chip.evaluate(el=>el.click());
- await page.waitForFunction(()=>document.querySelector('#rnStrChips [data-str="adult"]')?.getAttribute('aria-pressed')==='true',null,{timeout:5000});
- if(name==='safety')await page.locator('#rnStrText').fill('가상: 그림 그리기를 좋아함');
+ // 2026-12-22: 강점·보호요인 선택 문항은 25문항 바로 아래(완료 단추 위)에 있고, 고른 값이 결과의 강점 종합 판단으로 간다.
+ assert.equal(await frame.locator('#assessment #oyStrengths ~ .eval-actions').count(),1,tag+' 강점 문항 위치');
+ assert.equal(await frame.locator('#oyStrengths .oy-str-row').count(),10,tag+' 강점 10문항');
+ for(const [id,v] of [['adult','2'],['peer','1'],['school','1'],['interest','2'],['hope','0']])await pick(frame.locator('input[name="oyStr-'+id+'"][value="'+v+'"]'));
+ assert.match(await frame.locator('#oyStrCount').innerText(),/5\/10 선택함/,tag+' 강점 선택 수');
+ if(name==='safety')await frame.locator('#oyStrMemo').fill('가상: 그림 그리기를 좋아함');
  assert.match(await page.locator('#rnProgress').innerText(),/응답 25\/25/,tag+' 진행률');
  await page.screenshot({path:path.join(out,tag+'-1-응답.png')});
  await page.locator('#rnNext').click();
@@ -101,7 +103,15 @@ async function run(browser,name,width){
  // 2026-12-21 4차: 세 묶음과 핵심 세 줄은 카드·점수 칸으로 보인다.
  assert.equal(await page.locator('#rnS2 .rn-gcol').count(),3,tag+' 세 묶음 카드');assert.equal(await page.locator('#rnS2 .rn-core3 .rn-tile').count(),3,tag+' 핵심 세 칸');
  if(name==='safety'){assert.equal(await page.locator('#rnSafety').isVisible(),true,tag+' 안전 띠');assert.ok(await page.locator('#rnS2 .rn-g-now li').count()>=1,tag+' 안전 문항이 즉시 확인에')}
- assert.match(s2,/실무자 확인: 믿고 이야기하는 어른이 있음/,tag+' 고른 강점');assert.equal(await page.locator('#rnS2 .rn-cross li').count(),1,tag+' 강점 교차');assert.doesNotMatch(s2,/보고 없음:/,tag+' 0점은 강점 아님');
+ // 강점 종합 판단: 결과 첫 줄 세 번째 칸과 상세 카드. 뚜렷함 2·있음 2·아직 약함 1 → 강점 있음.
+ assert.match(s2,/무엇으로 도울 수 있나요\?[\s\S]*강점 있음 · 키우며 활용/,tag+' 강점 판단 칸');
+ const strSum=await page.locator('#rnStrSum').innerText();
+ assert.match(strSum,/쓸 강점[\s\S]*믿고 이야기하는 어른/,tag+' 쓸 강점');assert.match(strSum,/키울 강점[\s\S]*미래 희망/,tag+' 키울 강점');
+ assert.match(strSum,/관계·환경[\s\S]*3\/5[\s\S]*학생 자신[\s\S]*1\/5/,tag+' 균형');assert.match(strSum,/낮추지 않습니다/,tag+' 단계 불변 안내');
+ if(name==='safety')assert.match(strSum,/핵심 보호요인[\s\S]*안전계획의 연락 대상/,tag+' 안전 신호와 믿는 어른');
+ assert.doesNotMatch(s2,/보고 없음:/,tag+' 0점은 강점 아님');
+ assert.equal(await page.evaluate(()=>JSON.stringify({...sessionStorage}).includes('그림 그리기')||JSON.stringify({...sessionStorage}).includes('oyStr')),false,tag+' 강점 저장 안 함');
+ await page.locator('#rnStrSum [data-pop="strinfo"]').click();assert.match(await page.locator('dialog[open]').innerText(),/Masten[\s\S]*SAVRY/,tag+' 근거 창');await page.keyboard.press('Escape');
  if(name==='calm'){assert.match(s2,/미상 1개/,tag+' 미상 표시');assert.equal(await page.locator('#rnSafety').isVisible(),false)}
  await page.screenshot({path:path.join(out,tag+'-2-한눈에.png'),fullPage:true});
  // 2026-12-22 재평가 비교: 지난 응답 파일(가상)을 불러와 지난번과 이번을 나란히 본다. 저장하지 않는다.
@@ -214,6 +224,8 @@ async function run(browser,name,width){
  await tab('s6','ai');
  if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
  assert.match(await page.locator('#rnAi').innerText(),/\[0점 문항 번호\]/);
+ assert.match(await page.locator('#rnAi').innerText(),/\[강점·보호요인 종합[\s\S]*판단: 강점 있음/,tag+' AI 요청문에 강점 종합');
+ if(name==='safety')assert.doesNotMatch(await page.locator('#rnAi').innerText(),/그림 그리기/,tag+' 강점 메모는 서술 포함을 고를 때만');
  if(name==='safety')assert.match(await page.locator('#rnAi').innerText(),/\[재평가 비교 · 실무자가 불러온 지난 응답과 비교\]/,tag+' AI 요청문에 비교 요약');
  else assert.doesNotMatch(await page.locator('#rnAi').innerText(),/재평가 비교/,tag+' 닫으면 요청문에서 빠짐');assert.match(await page.locator('#rnAi').innerText(),/# 답 형식/);
  await page.locator('#rnS6 [data-aip="interview"]').click();assert.match(await page.locator('#rnAi').innerText(),/면담 질문/);

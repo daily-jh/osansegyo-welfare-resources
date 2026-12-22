@@ -14,30 +14,20 @@ const SC=()=>dep('oy-safety-contacts-v1.js','OYSafetyContacts');
 const YM=()=>dep('support-model.js','YouthMap');
 const IK=()=>dep('oy-item-knowledge-v1.js','OYItemKnowledge');
 const K=()=>dep('oy-constants-v1.js','OYConstants');
-const VERSION='0.5.0-20261222';
+const OS=()=>dep('oy-strengths-v1.js','OYStrengths');
+const VERSION='0.6.0-20261222';
 const NAMES=['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응'];
 const STATUS=['추천','문의','접수','이용'];
 const isNum=v=>typeof v==='number'&&isFinite(v);
 const SAFE=()=>{const k=K();return k&&k.SAFETY_ITEMS?k.SAFETY_ITEMS.slice():[1,2,7,25]};
 function topic(n){try{const k=IK(),it=k&&k.item(n);if(it&&it.topic)return it.topic}catch(_){}return n+'번 문항'}
 function itemLabel(p,n){const v=(p.answers||[])[n-1];return n+'번 '+topic(n)+' · '+(v==='unknown'||v==null?'미상':v+'점')}
-/* 1화면에서 실무자가 고르는 강점(2026-12-21 지훈 5차). rel은 그 강점과 반대 방향을 묻는 문항이다.
-   교차 결과는 보여 주기용이며 점수·판정에 쓰지 않는다. */
-const STRENGTHS=[
- {id:'adult',t:'믿고 이야기하는 어른이 있음',rel:[23]},{id:'friend',t:'가까운 친구가 있음',rel:[22,3]},
- {id:'attend',t:'학교에 오려는 마음이 있음',rel:[9,11]},{id:'hobby',t:'좋아하는 활동·취미가 있음',rel:[22,24]},
- {id:'ask',t:'스스로 도움을 청할 수 있음',rel:[23,6]},{id:'carer',t:'보호자가 협조적임',rel:[17,16,1,2]},
- {id:'routine',t:'잠·식사 등 생활 리듬이 있음',rel:[8,16,24]},{id:'learn',t:'배우려는 의욕이 있음',rel:[10,11]},
- {id:'voice',t:'감정을 말로 표현할 수 있음',rel:[6,12]},{id:'service',t:'이미 도움받는 기관이 있음',rel:[23,21]}];
-function strengthCross(p,ids){
- const a=p.answers||[];
- return STRENGTHS.filter(x=>(ids||[]).includes(x.id)).map(x=>{
-  const vals=x.rel.map(n=>({n,v:a[n-1]})),hi=vals.filter(o=>isNum(o.v)&&o.v>=2),unk=vals.filter(o=>o.v==='unknown'||o.v==null);
-  const tone=hi.length?'diff':unk.length?'unk':vals.every(o=>isNum(o.v)&&o.v===0)?'same':'mixed';
-  const say={diff:'척도와 다른 신호 · '+hi.map(o=>o.n+'번 '+topic(o.n)+' '+o.v+'점').join(', ')+' · 면담에서 확인',
-   unk:'관련 문항 미상('+unk.map(o=>o.n+'번').join(', ')+') · 함께 확인',same:'척도와 같은 방향(관련 문항 0점)',mixed:'관련 문항에 가벼운 어려움(1점)이 함께 있음'}[tone];
-  return {id:x.id,t:x.t,tone,say,rel:x.rel.slice()};
- });
+/* 강점·보호요인(2026-12-22 지훈: 평가 척도 안 선택 문항으로). 문항·종합 판단은 oy-strengths-v1.js.
+   평가 화면 25문항 아래에서 고른 값이 p.strengths로 온다. 점수·단계·안전 판정에는 쓰지 않는다. */
+function strengthsOf(p,R){
+ const S=OS();if(!S)return null;
+ let safe=false;try{safe=!!(R&&R.urgent)||(p.explicit||[]).length>0||SAFE().some(n=>isNum((p.answers||[])[n-1])&&p.answers[n-1]>=1)}catch(_){}
+ try{return S.synth(p.strengths,p.answers,R,safe)}catch(_){return null}
 }
 function groups(p){
  const S=SAFE(),a=p.answers||[],out={now:[],act:[],watch:[],unknown:[],explicit:(p.explicit||[]).slice()};
@@ -98,8 +88,8 @@ function core3(p,R){
 }
 function map3(p,R,g,state){
  const worry=[...g.explicit.map(x=>'긴급 체크: '+x),...g.now.map(n=>itemLabel(p,n)),...g.act.map(n=>itemLabel(p,n))];
- /* 강점은 실무자가 고른 것 → 서술기록 → 척도 순. 0점(보고 없음)은 강점으로 넣지 않는다. */
- const picked=STRENGTHS.filter(x=>((state||{}).strengths||[]).includes(x.id)).map(x=>'실무자 확인: '+x.t);
+ /* 강점은 실무자가 평정한 것(뚜렷함 먼저) → 서술기록 → 척도 순. 0점(보고 없음)은 강점으로 넣지 않는다. */
+ const so=strengthsOf(p,R),picked=so?so.items.filter(x=>x.v===2||x.v===1).sort((a,b)=>b.v-a.v).map(x=>'실무자 확인: '+x.t+' ('+x.label+')'):[];
  const narr=((R.integrated&&R.integrated.strengths)||[]).map(s=>(s.label||'서술')+': '+String(s.text||'').replace(/^“|”$/g,''));
  const sc=((R.deep&&R.deep.strengths)||[]).map(s=>s.label+': '+s.text);
  const good=[...picked,...narr,...sc].filter((x,i,a)=>a.indexOf(x)===i).slice(0,6);
@@ -154,9 +144,9 @@ function aiPrompt(p,R,opt){
  a.forEach((v,i)=>{const n=i+1;if(isNum(v)&&v===0)zero.push(n);else detail.push('- '+itemLabel(p,n)+(SAFE().includes(n)?' (안전 문항)':''))});
  const bar=bars(R).map(b=>'- '+b.name+': '+(b.max?b.sum+'/'+b.max:'응답 없음')+(b.unknown?' · 미상 '+b.unknown:'')+' · 가장 높은 문항 '+(b.label||''));
  const {plans}=planDomains(p),doms=(st.domains||[]).map(i=>{const x=plans.find(z=>z.domain.i===i);return x?x.domain.name:''}).filter(Boolean);
- const cross=strengthCross(p,st.strengths||[]);
+ const so=strengthsOf(p,R),OSm=OS();
  const L=['# 역할','당신은 학교와 지역사회가 함께 청소년을 돕는 사례관리를 거드는 사회복지 실무 보조자입니다. 아래 자료는 OY-RALS 25문항 선별평가(0~4점, 미상) 결과이며 학생을 알아볼 수 있는 정보는 뺐습니다.','',
-  '# 꼭 지킬 것','- 점수, 단계, 안전 판정을 바꾸거나 새로 매기지 마세요. 아래 값을 그대로 씁니다.','- 진단명, 학대 단정, 원인 단정을 쓰지 마세요. 함께 나타난 응답은 "가설"이라고 적습니다.','- 자료에 없는 사실은 만들지 말고 "확인 필요"라고 적습니다.','- 0점은 "어려움 보고 없음"이지 강점이 아닙니다. 강점은 아래 [강점]에 있는 것만 씁니다.','- 미상 문항은 0점으로 보지 말고 확인할 일로 둡니다.',...(sf.state==='now'?['- 안전 신호가 있으니 답의 맨 앞에 오늘 할 안전 조치(직접 안전 면담, 보호자·전문기관 연결, 급하면 112·119)를 둡니다.']:[]),'',
+  '# 꼭 지킬 것','- 점수, 단계, 안전 판정을 바꾸거나 새로 매기지 마세요. 아래 값을 그대로 씁니다.','- 강점 평정은 점수·단계를 낮추는 근거로 쓰지 말고, 무엇으로 도울지를 정하는 데만 쓰세요.','- 진단명, 학대 단정, 원인 단정을 쓰지 마세요. 함께 나타난 응답은 "가설"이라고 적습니다.','- 자료에 없는 사실은 만들지 말고 "확인 필요"라고 적습니다.','- 0점은 "어려움 보고 없음"이지 강점이 아닙니다. 강점은 아래 [강점]에 있는 것만 씁니다.','- 미상 문항은 0점으로 보지 말고 확인할 일로 둡니다.',...(sf.state==='now'?['- 안전 신호가 있으니 답의 맨 앞에 오늘 할 안전 조치(직접 안전 면담, 보호자·전문기관 연결, 급하면 112·119)를 둡니다.']:[]),'',
   ...(pur.rules?['# 이 문서에서 더 지킬 것',...pur.rules,'']:[]),
   '# 사례 자료',
   '[안전] '+(sf.state==='now'?'안전 신호 있음 · 오늘 확인 필요'+(sf.first?' · '+sf.first:''):sf.state==='check'?'안전 문항 미상('+sf.open.join('·')+'번) · 확인 필요':'안전 문항 4개 모두 0점'),
@@ -167,7 +157,7 @@ function aiPrompt(p,R,opt){
   '[0점 문항 번호] '+(zero.length?zero.join(', '):'없음'),
   ...(g.unknown.length?['[미상] '+g.unknown.join(', ')+'번 · 확인 전']:[]),
   ...(doms.length?['[실무자가 먼저 다룰 영역] '+doms.join(', ')]:[]),
-  ...(cross.length?['[강점 · 실무자 확인]',...cross.map(c=>'- '+c.t+' → '+c.say)]:['[강점] 실무자가 고른 강점 없음']),
+  ...(OSm&&so?OSm.text(so,{includeMemo:!!o.includeNarrative}):['[강점·보호요인] 선택 문항을 고르지 않음']),
   ...((st.existing||'').trim()?['[이미 다니는 기관] '+st.existing.trim()]:[]),
   ...(st.chronic?['[지속 기간] 6개월 이상 이어진 어려움 (실무자 확인)'+((st.chronicNote||'').trim()?' · '+st.chronicNote.trim():'')+' · 단계는 바꾸지 말고 장기 계획에 반영']:[]),
   ...((st.cmp||'').trim()?['[재평가 비교 · 실무자가 불러온 지난 응답과 비교]',st.cmp.trim(),'(변화의 원인을 단정하지 말고, 사례 진행 점검 자료로만 쓰세요.)']:[]),
@@ -209,7 +199,7 @@ function referral(p,R,state){
   '사례 코드: '+((st.caseCode||'').trim()||'(적어 주세요)')+' · 학생 이름은 적지 않습니다',
   '의뢰 이유: '+(g.now.map(n=>n+'번 '+topic(n)+'(안전)').concat(g.act.map(n=>n+'번 '+topic(n))).join(', ')||'두드러진 어려움 없음'),
   ...(g.unknown.length?['확인 전(미상): '+g.unknown.map(n=>n+'번').join(', ')]:[]),
-  ...((st.strengths||[]).length?['강점(실무자 확인): '+STRENGTHS.filter(x=>st.strengths.includes(x.id)).map(x=>x.t).join(', ')]:[]),
+  ...((()=>{const so=strengthsOf(p,R);return so&&so.leverage.length?['강점(실무자 평정): '+so.leverage.map(x=>x.t+'('+x.label+')').join(', ')+' · '+so.level.t]:[]})()),
   ...chronic,
   '안전 확인: '+(sf.state==='now'?'안전 신호 있음 · '+(st.safetyDone||'확인 결과를 적어 주세요'):sf.state==='check'?'안전 문항 미상 · 확인 필요':'안전 문항 응답 없음'),
   '지원 우선순위(시스템): '+sp.title+(st.finalTier?' · 실무자 확인: '+st.finalTier+((st.finalWhy||'').trim()?' (이유: '+st.finalWhy.trim()+')':''):''),
@@ -224,7 +214,7 @@ function referral(p,R,state){
 function build(p,state){
  const R=OD().resolve(p),g=groups(p);
  return {version:VERSION,R,groups:g,bars:bars(R),support:support(R),safety:safety(p,R),core3:core3(p,R),map3:map3(p,R,g,state),
-  cells:cells(R),plan:planDomains(p),firstLink:firstLink(p,state),strengths:strengthCross(p,(state||{}).strengths||[])};
+  cells:cells(R),plan:planDomains(p),firstLink:firstLink(p,state),strengths:strengthsOf(p,R)};
 }
 /* ---------- 재평가 비교(2026-12-22 지훈 '재평가 비교') ----------
    지난번 응답 파일(25문항·안전확인만)과 이번 응답을 각각 OYDecision으로 따로 계산해 나란히 둔다.
@@ -298,6 +288,6 @@ function exportState(p,state){
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{}}};
 }
-const api=Object.freeze({VERSION,NAMES,STATUS,STRENGTHS,AI_PURPOSE,RPT_FIELDS,strengthCross,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);

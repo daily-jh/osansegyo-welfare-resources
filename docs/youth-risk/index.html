@@ -5,7 +5,7 @@
 <meta name="description" content="학생의 위기징후를 살피고 필요한 오산 지역자원과 지원을 연결하는 실무 도구입니다.">
 <link rel="icon" href="images/system-logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="oy-bundle-v13.css?v=20261217-btn1">
-<link rel="stylesheet" href="renewal-v1.css?v=20261222-design3">
+<link rel="stylesheet" href="renewal-v1.css?v=20261222-str1">
 <script defer src="criteria.js?v=20261028-review1"></script>
 <script defer src="oy-constants-v1.js?v=20261027-chain1"></script>
 <script defer src="weight-model.js?v=20261024-weight22"></script>
@@ -37,15 +37,15 @@
 <script defer src="oy-decision-v1.js?v=20261221-range6"></script>
 <script defer src="oy-school-link-v1.js?v=20261216-flow7"></script>
 <script defer src="oy-perspective-v1.js?v=20261221-strict1"></script>
-<script defer src="oy-final-report-v1.js?v=20261217-dedupe"></script>
+<script defer src="oy-final-report-v1.js?v=20261222-str1"></script>
 <script defer src="oy-safety-contacts-v1.js?v=20261124-er1"></script>
 <script defer src="oy-onepage-v1.js?v=20261216-flow7"></script>
 <script defer src="oy-scale-library-v1.js?v=20261029-ev1"></script>
 <script defer src="oy-ask-model-v1.js?v=20261210-gem1"></script>
 <script defer src="result-readout-v1.js?v=20261029-arch1"></script>
 <script defer src="practice-handoff-v1.js?v=20261027-review2"></script>
-<script defer src="renewal-model-v1.js?v=20261222-recheck1"></script>
-<script defer src="renewal-v1.js?v=20261222-design2"></script>
+<script defer src="oy-strengths-v1.js?v=20261222-str1"></script><script defer src="renewal-model-v1.js?v=20261222-str1"></script>
+<script defer src="renewal-v1.js?v=20261222-str1"></script>
 <script defer src="usage-config.js?v=20261028-fb1"></script>
 <script defer src="oy-feedback-v1.js?v=20261221-feedback8"></script>
 </head><body class="rn-body">
@@ -90,7 +90,7 @@
     <p class="rn-muted" id="rnRoleMsg" role="status">고르면 6단계 ‘역할별 한 장’이 그 역할로 먼저 열립니다. 고르지 않아도 됩니다.</p>
   </div>
   <ol class="rn-home-steps" aria-label="6단계 흐름">
-    <li><b>1</b><span>위기징후 평가</span><small>25문항과 강점</small></li>
+    <li><b>1</b><span>위기징후 평가</span><small>25문항과 강점(선택)</small></li>
     <li><b>2</b><span>핵심 결과</span><small>안전 확인·우선순위</small></li>
     <li><b>3</b><span>심층분석</span><small>척도·서술·통합</small></li>
     <li><b>4</b><span>지원계획</span><small>종합사정·생태도</small></li>
@@ -115,9 +115,9 @@
   <div class="rn-entry-credit"><a href="#rnRights">© 2026 김지훈 · 저작권 및 이용조건</a><span>응답은 자동으로 영구저장되지 않습니다. 자료가 필요하면 6단계나 화면 아래 ‘자료 보관’에서 내보내세요.</span></div>
 </section>
 <div class="rn-entry-safety" id="rnEntrySafety" role="note"><div><b>긴급 안전확인이 우선입니다.</b><p>즉각적인 위해가 있거나 학대가 의심되면 점수·평가 완료를 기다리지 않고 기관의 보호·신고 절차에 따릅니다. 현장 검토용 비표준화 도구로 진단·공식 판정을 대신하지 않습니다.</p></div><button type="button" class="rn-btn" id="rnHomeSafety">안전 확인으로 이동 →</button></div>
-<h2 id="rnAssessmentStart">1. 위기징후 평가 <small>응답하기</small></h2><p class="rn-lead">25문항에 점수나 미상을 고르세요. 모르는 문항은 미상으로 두면 됩니다. 0점으로 채우지 않습니다.</p>
-<section class="rn-card rn-strength" id="rnStrength" aria-labelledby="rnStrTitle"><h3 id="rnStrTitle">강점·바람 <small>선택</small></h3><p class="rn-muted">아는 강점을 누르거나 적어 주세요. 결과 화면에서 척도 응답과 교차해 보여 주고, 메모는 서술기록과 함께 읽습니다. 점수·판정은 바뀌지 않으며 저장되지 않습니다.</p><div class="rn-chips" id="rnStrChips"></div><label class="rn-field">강점·바람 메모<textarea id="rnStrText" rows="2" maxlength="1000" placeholder="예: 그림 그리기를 좋아하고 담임 선생님과 상담을 원함 (이름·연락처는 빼고)"></textarea></label></section>
-<iframe id="rnFrame" class="rn-frame" scrolling="no" src="assessment.html?v=20261205-field" title="25문항 응답"></iframe>
+<h2 id="rnAssessmentStart">1. 위기징후 평가 <small>응답하기</small></h2><p class="rn-lead">25문항에 점수나 미상을 고르세요. 모르는 문항은 미상으로 두면 됩니다. 0점으로 채우지 않습니다. 25문항 아래 <b>강점·보호요인 10문항</b>은 선택이며 점수·단계에는 들어가지 않습니다.</p>
+
+<iframe id="rnFrame" class="rn-frame" scrolling="no" src="assessment.html?v=20261222-str1" title="25문항 응답"></iframe>
 <p class="rn-status" id="rnStatus" aria-live="polite"></p></section>
 <section class="rn-screen" data-screen="2" hidden><h2>2. 핵심 결과 <small>한눈에 보기</small></h2><div id="rnS2"></div></section>
 <section class="rn-screen" data-screen="3" hidden><h2>3. 심층분석 <small>분석 읽기</small></h2><div id="rnS3"></div></section>

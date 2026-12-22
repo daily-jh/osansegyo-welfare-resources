@@ -11,6 +11,7 @@ on:
       - 'tests/oy-decision-chain.cjs'
       - 'tests/renewal-pilot.cjs'
       - 'tests/oy-recheck-20261222.cjs'
+      - 'tests/oy-strengths-20261222.cjs'
       - 'tests/oy-floor-range-20261221.cjs'
       - 'tests/oy-constants-drift.cjs'
       - 'tests/oy-css-bundle.cjs'
@@ -30,6 +31,7 @@ on:
       - 'tests/oy-decision-chain.cjs'
       - 'tests/renewal-pilot.cjs'
       - 'tests/oy-recheck-20261222.cjs'
+      - 'tests/oy-strengths-20261222.cjs'
       - 'tests/oy-floor-range-20261221.cjs'
       - 'tests/oy-constants-drift.cjs'
       - 'tests/oy-css-bundle.cjs'
@@ -113,6 +115,7 @@ jobs:
           node tests/oy-decision-chain.cjs
           node tests/renewal-pilot.cjs
           node tests/oy-recheck-20261222.cjs
+          node tests/oy-strengths-20261222.cjs
           node tests/oy-floor-range-20261221.cjs
           node tests/oy-constants-drift.cjs
           node tests/oy-css-bundle.cjs
