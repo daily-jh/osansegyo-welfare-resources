@@ -70,6 +70,21 @@ async function run(browser,name,width){
  await page.locator('.rn-home-more [data-homerole="team"]').click();
  assert.equal(await page.locator('.rn-home-more [data-homerole="team"]').getAttribute('aria-pressed'),'true');
  await page.evaluate(()=>scrollTo(0,0));
+ // 2026-12-22 지훈 '척도자료실 등 복원': 6단계 메뉴 끝 '+ 자료실'이 평가 전에도 같은 화면 안에서 열리고, 닫으면 보던 단계로 돌아간다.
+ await page.locator('#rnNav [data-lib]').click();await page.locator('#rnLib').waitFor({state:'visible'});
+ assert.equal(await page.locator('#rnNav [data-lib]').getAttribute('aria-pressed'),'true',tag+' 자료실 단추');
+ assert.equal(await page.locator('.rn-screen[data-screen="1"]').isVisible(),false,tag+' 자료실이 열리면 단계 화면 숨김');
+ assert.ok(await page.locator('#scaleLibraryArea .osl-card').count()>=10,tag+' 척도 목록');assert.equal(await page.locator('#rnLib .rn-libtools a').count(),7,tag+' 참고 도구');
+ await page.locator('#scaleLibraryArea [data-osl-level="h"]').click();assert.equal(await page.locator('#scaleLibraryArea [data-osl-level="h"]').getAttribute('aria-pressed'),'true');
+ assert.match(await page.locator('#rnNext').innerText(),/돌아가기: 위기징후 평가/,tag+' 돌아가기');
+ if(width===1280)await page.screenshot({path:path.join(out,tag+'-0-자료실.png')});
+ await page.locator('#rnNext').click();await page.locator('.rn-screen[data-screen="1"]').waitFor({state:'visible'});assert.equal(await page.locator('#rnLib').isVisible(),false);
+ // 첫 화면의 '척도 자료실' 바로가기도 새 탭이 아니라 같은 화면의 자료실을 연다.
+ await page.locator('.rn-entry-support a[href="scale-library.html#scales"]').click();await page.locator('#rnLib').waitFor({state:'visible'});await page.locator('#rnNav [data-lib]').click();await page.locator('.rn-screen[data-screen="1"]').waitFor({state:'visible'});
+ // 글자 크기: 가++를 고르면 불러온 평가 화면도 같은 비율로 커지고, 가로 돌리면 원래대로.
+ await page.locator('#rnView [data-size="xl"]').click();assert.equal(await page.evaluate(()=>document.getElementById('rnFrame').contentDocument.documentElement.style.getPropertyValue('zoom')),'1.25',tag+' 평가 화면 글자 크기');
+ await page.locator('#rnView [data-size="m"]').click();assert.equal(await page.evaluate(()=>document.getElementById('rnFrame').contentDocument.documentElement.style.getPropertyValue('zoom')),'',tag+' 글자 보통');
+ await page.evaluate(()=>scrollTo(0,0));
  const frame=page.frameLocator('#rnFrame');
  // 시범 화면은 위쪽 머리글과 아래쪽 이동 막대가 화면에 붙어 있어, 좌표로 누르면 막대를 누를 수 있다. 문항 단추를 직접 눌러 고른다.
  const pick=async loc=>{await loc.waitFor({state:'attached',timeout:12000});for(let k=0;k<3;k++){await loc.evaluate(el=>el.click());if(await loc.isChecked())return;await page.waitForTimeout(400)}assert.fail('문항을 고르지 못함')};

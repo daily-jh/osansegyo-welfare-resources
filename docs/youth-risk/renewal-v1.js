@@ -23,6 +23,35 @@ let hadResult=false,ecoNodes=null,ecoRev=-1,aiAnswer='';
 let rpt={};
 /* 재평가 비교(2026-12-22): 지난 응답 파일은 이 탭 메모리에만 둔다(저장소·주소에 남기지 않음). */
 let cmpPrev=null;
+/* 추가자료 · 척도 자료실(2026-12-22 지훈 '척도자료실 등 복원'): 이전 버전 7단계 메뉴 끝 '+ 추가자료'를 6단계 메뉴에 되살린다.
+   단계 흐름과 별개라 평가 전에도 열리고, 점수·판정·응답을 건드리지 않는다. 닫으면 보던 단계로 돌아간다. */
+let libOpen=false;
+function libLevel(){try{const g=frame.contentDocument.getElementById('studentGrade');return g&&window.OYScaleLibrary?OYScaleLibrary.levelOf(g.value):''}catch(_){return ''}}
+function openLib(){
+ const box=$('rnLib');if(!box)return;
+ libOpen=true;document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=true);box.hidden=false;document.body.classList.add('rn-lib-open');document.body.classList.remove('rn-wide');
+ try{mountLib()}catch(err){console.error(err)}
+ nav();const lb=$('rnLegacyBar');if(lb)lb.hidden=true;window.scrollTo({top:0,behavior:'instant'});
+ const h=box.querySelector('h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
+}
+function mountLib(){
+ const area=$('scaleLibraryArea');if(!area||!window.OYScaleLibrary)return;
+ if(!area.dataset.ready){area.innerHTML=OYScaleLibrary.html({level:libLevel()});area.dataset.ready='1';area.hidden=false;
+  area.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+   if(t.hasAttribute('data-osl-level'))libFilter(t.dataset.oslLevel);
+   else if(t.hasAttribute('data-osl-open')){const open=t.textContent.includes('펼치기');area.querySelectorAll('.osl-card').forEach(d=>{if(!d.hidden)d.open=open});t.textContent=open?'모두 접기':'모두 펼치기'}
+   else if(t.hasAttribute('data-osl-print')){area.querySelectorAll('.osl-card').forEach(d=>{if(!d.hidden)d.open=true});window.print()}
+   else if(t.hasAttribute('data-osl-csv')){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([OYScaleLibrary.csv()],{type:'text/csv;charset=utf-8'}));a.download='OY-RALS-scale-library-'+OYScaleLibrary.CHECKED+'.csv';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}});
+ }
+ libFilter(libLevel());
+}
+function libFilter(lv){
+ const area=$('scaleLibraryArea');if(!area)return;
+ area.querySelectorAll('[data-osl-level]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.oslLevel===lv)));
+ area.querySelectorAll('.osl-card').forEach(c=>{c.hidden=!!lv&&!c.dataset.levels.split(' ').includes(lv)});
+ area.querySelectorAll('.osl-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.osl-card')].some(c=>!c.hidden)});
+}
+function closeLib(){go(screen)}
 function cmpNow(){if(!cmpPrev||!p)return null;const k=p.caseContext||'';if(cmpNow.p!==p||cmpNow.q!==cmpPrev||cmpNow.k!==k){cmpNow.v=M.compare(cmpPrev,p);cmpNow.p=p;cmpNow.q=cmpPrev;cmpNow.k=k}return cmpNow.v}
 function cmpTxt(){try{const c=cmpNow();return c?M.compareText(c,cmpPrev.date):''}catch(_){return ''}}
 const st=()=>({...work,rpt:{...rpt},cmp:cmpTxt(),eco:p?(()=>{try{return ecoSeed().map(n=>({label:n.label,kind:n.kind,cohabit:!!n.cohabit,strength:n.strength,status:n.status}))}catch(_){return []}})():[]});
@@ -40,21 +69,23 @@ const safe=(f,fallback)=>{try{return f()}catch(e){console.warn('[renewal]',e);re
 function nav(){
  $('rnSaveAnswers').disabled=!p;
  $('rnTransfer').textContent=p?'':'평가 결과를 확인한 뒤 저장할 수 있습니다.';
- $('rnNav').innerHTML=SCREENS.map((n,i)=>'<button type="button" data-go="'+(i+1)+'" aria-label="'+(i+1)+'단계 '+n+'" aria-current="'+(screen===i+1?'step':'false')+'"'+(i&&!p?' disabled':'')+'><b>'+(i+1)+'</b><span>'+SHORT[i]+'</span></button>').join('');
+ $('rnNav').innerHTML=SCREENS.map((n,i)=>'<button type="button" data-go="'+(i+1)+'" aria-label="'+(i+1)+'단계 '+n+'" aria-current="'+(!libOpen&&screen===i+1?'step':'false')+'"'+(i&&!p?' disabled':'')+'><b>'+(i+1)+'</b><span>'+SHORT[i]+'</span></button>').join('')
+  +'<button type="button" class="rn-navlib" data-lib aria-pressed="'+libOpen+'" aria-label="추가자료 · 척도 자료실" title="평가 전에도 열 수 있는 참고 자료"><b>+</b><span>자료실</span></button>';
  $('rnPrev').disabled=screen===1;
- $('rnNow').textContent=screen+'/6 · '+SCREENS[screen-1];
- $('rnNext').textContent=screen===1?'응답 마치고 결과 보기':screen===6?'핵심 결과로':'다음: '+SCREENS[screen];
+ $('rnNow').textContent=libOpen?'추가자료 · 척도 자료실':screen+'/6 · '+SCREENS[screen-1];
+ $('rnNext').textContent=libOpen?'돌아가기: '+SCREENS[screen-1]:screen===1?'응답 마치고 결과 보기':screen===6?'핵심 결과로':'다음: '+SCREENS[screen];
 }
 function go(n){
  if(n>1&&!p){n=1}
+ if(libOpen){libOpen=false;document.body.classList.remove('rn-lib-open');const lb=$('rnLib');if(lb)lb.hidden=true}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
  const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);$('rnGlobalResources').hidden=n===1;topBar();
  const h=n===1?$('rnAssessmentStart'):document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
  window.scrollTo({top:0,behavior:'instant'});
 }
-$('rnNav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go)});
-$('rnPrev').onclick=()=>go(Math.max(1,screen-1));
+$('rnNav').addEventListener('click',e=>{if(e.target.closest('[data-lib]')){libOpen?closeLib():openLib();return}const b=e.target.closest('[data-go]');if(b&&!b.disabled)go(+b.dataset.go)});
+$('rnPrev').onclick=()=>{if(libOpen){closeLib();return}go(Math.max(1,screen-1))};
  $('rnBackTop').onclick=()=>window.scrollTo({top:0,behavior:'auto'});
  $('rnStartAssessment').onclick=e=>{
   e.preventDefault();const target=$('rnAssessmentStart');
@@ -86,7 +117,7 @@ $('rnPrev').onclick=()=>go(Math.max(1,screen-1));
   frame.scrollIntoView({block:'start'});
  };
 
-$('rnNext').onclick=()=>{if(screen===1){send({type:'youth-flow-calculate-v1'});return}go(screen===6?2:screen+1)};
+$('rnNext').onclick=()=>{if(libOpen){closeLib();return}if(screen===1){send({type:'youth-flow-calculate-v1'});return}go(screen===6?2:screen+1)};
 
 // Share only the classic response schema with the assessment frame.
 function answerFile(data){
@@ -162,7 +193,7 @@ function mountMap(){
  if(mapFrame&&mapKey===key){if(!host.contains(mapFrame))host.append(mapFrame);return}
  dropMap();mapKey=key;mapFrame=document.createElement('iframe');mapFrame.className='rn-frame rn-mapframe';mapFrame.title='지역자원연계 · 지원 연결지도';mapFrame.setAttribute('scrolling','no');
  mapFrame.src='support.html?v=20261221-renewal';host.append(mapFrame);
- mapFrame.addEventListener('load',()=>{const d=mapFrame&&mapFrame.contentDocument;if(!d||!d.body)return;skin(d);relabel(d.body);new MutationObserver(()=>relabel(d.body)).observe(d.body,{childList:true,subtree:true,characterData:false})});
+ mapFrame.addEventListener('load',()=>{const d=mapFrame&&mapFrame.contentDocument;if(!d||!d.body)return;skin(d);try{frameZoom()}catch(_){}relabel(d.body);new MutationObserver(()=>relabel(d.body)).observe(d.body,{childList:true,subtree:true,characterData:false})});
 }
 
 /* ---------- 지금 사이트의 단계 이름을 시범 6단계 이름으로 바꿔 보이기(2026-12-21 검수 P0) ----------
@@ -222,7 +253,7 @@ function skin(d){
  x.textContent='html,body,body *:not(svg):not(svg *){font-family:SUIT,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif!important}.usage-stats,body>.footer,footer.footer,#complete{display:none!important}';
  d.head.append(x);
 }
-frame.addEventListener('load',()=>{const d=frame.contentDocument;skin(d);if(d){d.addEventListener('change',progress,true);d.addEventListener('click',()=>setTimeout(progress,50),true)}setTimeout(progress,500)});
+frame.addEventListener('load',()=>{const d=frame.contentDocument;skin(d);try{frameZoom()}catch(_){}if(d){d.addEventListener('change',progress,true);d.addEventListener('click',()=>setTimeout(progress,50),true)}setTimeout(progress,500)});
 
 /* ---------- 늘 보이는 안전 띠 ---------- */
 function safetyBar(){
@@ -338,7 +369,7 @@ function searchGo(i){
  if(a.k==='go'){if(a.s>1&&!p){note.textContent='‘'+r.t+'’ 화면은 평가를 마친 뒤 열립니다. 아래에서 25문항부터 응답해 주세요.';return}close();if(a.key)ui[a.key]=a.tv;go(a.s);return}
  if(a.k==='item'){close();itemPop(a.n);return}
  if(a.k==='law'){close();lawPop(a.n);return}
- if(a.k==='doc'){close();window.open(a.href,'_blank','noopener');return}
+ if(a.k==='doc'){close();if(/^scale-library\.html/.test(a.href)){openLib();return}window.open(a.href,'_blank','noopener');return}
  if(a.k==='res'){close();window.open('../?q='+encodeURIComponent(a.q)+'#searchArea','_blank','noopener');note.textContent='복지자원 검색을 새 탭에서 열었습니다. 학생 응답은 보내지 않았습니다.';return}
  if(a.k==='do'){close();const v=a.v;
   if(v==='safety')$('rnHomeSafety').click();else if(v==='load')$('rnLoadAnswers').click();else if(v==='guide')$('rnGuideBtn').click();
@@ -847,6 +878,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
+ const la=e.target.closest('a[href^="scale-library.html"]');if(la&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openLib();return}
  if(e.target.closest('#rnLegacy')){openLegacy();return}
  if(e.target.closest('#rnQuickBtn')){openQuick();return}
  if(e.target.closest('#rnGuideBtn')){guidePop();return}
@@ -877,7 +909,9 @@ document.addEventListener('click',e=>{
 const root=document.documentElement;
 const applyView=()=>{let v={};try{v=JSON.parse(localStorage.getItem('oy-renewal-view')||'{}')}catch(_){}root.dataset.rnSize=v.size||'m';root.dataset.rnContrast=v.contrast?'1':'0';
  $('rnView').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.size?b.dataset.size===root.dataset.rnSize:!!v.contrast)));
- headH()};
+ headH();frameZoom()};
+/* 글자 크기(가+·가++)를 불러온 평가 화면·자원 지도에도 같은 비율로 적용한다(2026-12-22 지훈 '글자크기 살펴보기'). */
+function frameZoom(){const z={l:'1.12',xl:'1.25'}[document.documentElement.dataset.rnSize]||'';for(const f of [frame,mapFrame]){try{const d=f&&f.contentDocument;if(d&&d.documentElement){if(z)d.documentElement.style.setProperty('zoom',z);else d.documentElement.style.removeProperty('zoom')}}catch(_){}}}
 $('rnView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v={};try{v=JSON.parse(localStorage.getItem('oy-renewal-view')||'{}')}catch(_){}
  if(b.dataset.size)v.size=b.dataset.size;if(b.dataset.contrast!=null)v.contrast=!v.contrast;try{localStorage.setItem('oy-renewal-view',JSON.stringify(v))}catch(_){}applyView()});
 $('rnReset').onclick=()=>{if(!confirm('이 탭에 적은 실무 기록(지원계획 칸, 의뢰서, 판정 기록, 학맞통 양식)을 모두 지웁니다. 지운 내용은 되돌릴 수 없습니다. 지울까요?'))return;work=blank();if(model)work.domains=model.plan.defaults.slice();save();if(screen>1)render(screen)};
@@ -887,4 +921,5 @@ if(window.ResizeObserver){
  const layout=new ResizeObserver(()=>{headH();root.style.setProperty('--rn-bottom-h',document.querySelector('.rn-bottom').offsetHeight+'px')});
  layout.observe(document.querySelector('.rn-head'));layout.observe(document.querySelector('.rn-bottom'));
 }
+if(/[#&]scales\b/.test(location.hash||''))openLib();
 })();
