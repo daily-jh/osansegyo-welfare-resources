@@ -1,14 +1,14 @@
 ﻿org_id,service_id,범주,기관명,서비스명,확인사항,근거URL
-b45bc16582,SVC-00001,오산시,오산세교종합사회복지관,사례관리 및 서비스 연계,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/
-b45bc16582,SVC-00002,오산시,오산세교종합사회복지관,가족기능 강화,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/
-b45bc16582,SVC-00003,오산시,오산세교종합사회복지관,지역사회 돌봄 및 주민지원,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/
-b45bc16582,SVC-00004,오산시,오산세교종합사회복지관,주민조직화·자원개발,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/
-36cf6918f3,SVC-00005,오산시,오산종합사회복지관,통합사례관리,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://osanwelfare.co.kr/
-36cf6918f3,SVC-00006,오산시,오산종합사회복지관,가족·아동청소년 프로그램,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://osanwelfare.co.kr/
-36cf6918f3,SVC-00007,오산시,오산종합사회복지관,지역사회보호·주민조직화,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://osanwelfare.co.kr/
-2097512abd,SVC-00008,오산시,오산남부종합사회복지관,사례관리,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.ossw.or.kr/home/
-2097512abd,SVC-00009,오산시,오산남부종합사회복지관,아동·가족서비스,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.ossw.or.kr/home/
-2097512abd,SVC-00010,오산시,오산남부종합사회복지관,지역사회보호·나눔,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.ossw.or.kr/home/
+b45bc16582,SVC-00001,오산시,오산세교종합사회복지관,사례관리 및 서비스 연계,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/business/?act=sub1_1
+b45bc16582,SVC-00002,오산시,오산세교종합사회복지관,가족기능 강화,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/business/?act=sub2_1
+b45bc16582,SVC-00003,오산시,오산세교종합사회복지관,지역사회 돌봄 및 주민지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/business/?act=sub2_2
+b45bc16582,SVC-00004,오산시,오산세교종합사회복지관,주민조직화·자원개발,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osgwc.or.kr/business/?act=sub3_2
+36cf6918f3,SVC-00005,오산시,오산종합사회복지관,통합사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://osanwelfare.co.kr/business/?act=sub1
+36cf6918f3,SVC-00006,오산시,오산종합사회복지관,가족·아동청소년 프로그램,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://osanwelfare.co.kr/business/?act=sub2
+36cf6918f3,SVC-00007,오산시,오산종합사회복지관,지역사회보호·주민조직화,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://osanwelfare.co.kr/business/?act=sub2
+2097512abd,SVC-00008,오산시,오산남부종합사회복지관,사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.ossw.or.kr/?r=home&c=2/16
+2097512abd,SVC-00009,오산시,오산남부종합사회복지관,아동·가족서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.ossw.or.kr/?r=home&c=2/19
+2097512abd,SVC-00010,오산시,오산남부종합사회복지관,지역사회보호·나눔,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.ossw.or.kr/?r=home&c=2/19
 216d1bb00c,SVC-00011,오산시,오산시 중앙동 행정복지센터,기초생활보장·차상위 상담,기관별 공식 URL 확인 / 실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/main.do
 216d1bb00c,SVC-00012,오산시,오산시 중앙동 행정복지센터,긴급복지지원 상담,기관별 공식 URL 확인 / 실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/main.do
 216d1bb00c,SVC-00013,오산시,오산시 중앙동 행정복지센터,맞춤형복지·통합사례관리 연계,기관별 공식 URL 확인 / 실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/main.do
@@ -31,9 +31,9 @@ b89fdc14c6,SVC-00029,오산시,오산시정신건강복지센터,자살예방 �
 72c103f3f5,SVC-00030,오산시,오산시보건소,예방접종·모자보건,기관별 공식 URL 확인 / 실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/
 72c103f3f5,SVC-00031,오산시,오산시보건소,방문건강관리 및 만성질환 관리,기관별 공식 URL 확인 / 실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/
 72c103f3f5,SVC-00032,오산시,오산시보건소,치매안심센터,기관별 공식 URL 확인 / 실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인 / 욕구 영역 분류 확인,https://www.osan.go.kr/
-718d662023,SVC-00033,오산시,오산시장애인종합복지관,장애인 상담·사례관리,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/
-718d662023,SVC-00034,오산시,오산시장애인종합복지관,재활·평생교육·직업지원,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/
-718d662023,SVC-00035,오산시,오산시장애인종합복지관,장애인가족 지원,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/
+718d662023,SVC-00033,오산시,오산시장애인종합복지관,장애인 상담·사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osrc.or.kr/business03
+718d662023,SVC-00034,오산시,오산시장애인종합복지관,재활·평생교육·직업지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osrc.or.kr/business04
+718d662023,SVC-00035,오산시,오산시장애인종합복지관,장애인가족 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.osrc.or.kr/business01
 2cf31d5acc,SVC-00036,오산시,오산시하나울복지센터,발달장애인 평생교육,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/
 2cf31d5acc,SVC-00037,오산시,오산시하나울복지센터,가족·사회적응 지원,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인 / 욕구 영역 분류 확인,https://www.osan.go.kr/
 b1583330f2,SVC-00038,오산시,오산노인종합복지관,노인복지 상담 및 프로그램,실제 운영·접수 검증 필요 / 실제 확인일 미기록 / 오산 접수 가능 여부 확인,https://www.osan.go.kr/
@@ -263,10 +263,10 @@ ORG-N24-POLICE,SVC-N24-006,오산시,오산경찰서,학교전담경찰관·여�
 4f434688e9,SVC-SSIS-WLF00000687,경기도,경기도청,가정위탁 학습활동 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000687&wlfareInfoReldBztpCd=02
 4f434688e9,SVC-SSIS-WLF00000688,경기도,경기도청,결식아동 급식지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000688&wlfareInfoReldBztpCd=02
 4f434688e9,SVC-SSIS-WLF00005029,경기도,경기도청,경기남부청소년자립지원관,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005029&wlfareInfoReldBztpCd=02
-4f434688e9,SVC-SSIS-WLF00004990,경기도,경기도청,경기도 농어민 기회소득,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004990&wlfareInfoReldBztpCd=02
-4f434688e9,SVC-SSIS-WLF00006107,경기도,경기도청,경기도 분만취약지 임산부 교통비 지원사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006107&wlfareInfoReldBztpCd=02
+4f434688e9,SVC-SSIS-WLF00004990,경기도,경기도청,경기도 농어민 기회소득,실제 운영·접수 검증 필요,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004990&wlfareInfoReldBztpCd=02
+4f434688e9,SVC-SSIS-WLF00006107,경기도,경기도청,경기도 분만취약지 임산부 교통비 지원사업,실제 운영·접수 검증 필요,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006107&wlfareInfoReldBztpCd=02
 4f434688e9,SVC-SSIS-WLF00001361,경기도,경기도청,경기도 산후조리비 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001361&wlfareInfoReldBztpCd=02
-4f434688e9,SVC-SSIS-WLF00005270,경기도,경기도청,경기도 소규모 노후주택 집수리 지원사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005270&wlfareInfoReldBztpCd=02
+4f434688e9,SVC-SSIS-WLF00005270,경기도,경기도청,경기도 소규모 노후주택 집수리 지원사업,실제 운영·접수 검증 필요,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005270&wlfareInfoReldBztpCd=02
 4f434688e9,SVC-SSIS-WLF00004768,경기도,경기도청,경기도 소상공인 사업정리 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004768&wlfareInfoReldBztpCd=02
 4f434688e9,SVC-SSIS-WLF00004473,경기도,경기도청,경기도 어린이·청소년 교통비 지원 사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004473&wlfareInfoReldBztpCd=02
 4f434688e9,SVC-SSIS-WLF00003575,경기도,경기도청,경기도 의약품 안전사용 환경조성 사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003575&wlfareInfoReldBztpCd=02
@@ -698,3 +698,47 @@ ORG-NC26-HSDARD,SVC-NC30-042,경기도,화성시동탄아르딤복지관,직업�
 ORG-NC26-HSDARD,SVC-NC30-043,경기도,화성시동탄아르딤복지관,사례지원·가족지원·심리상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://dt-ardim.or.kr/
 ORG-NC26-HSDARD,SVC-NC30-044,경기도,화성시동탄아르딤복지관,장난감도서관,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://dt-ardim.or.kr/
 ORG-NC26-HSDARD,SVC-NC30-045,경기도,화성시동탄아르딤복지관,동탄아르딤 주간보호센터,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://dt-ardim.or.kr/
+ORG-NC26-HSDSEN,SVC-NC31-001,경기도,화성시동탄노인복지관,노인상담·전문상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/cnslt.do
+ORG-NC26-HSDSEN,SVC-NC31-002,경기도,화성시동탄노인복지관,사전연명의료의향서 상담·등록,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/cnslt.do
+ORG-NC26-HSDSEN,SVC-NC31-003,경기도,화성시동탄노인복지관,노인 사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/manage.do
+ORG-NC26-HSDSEN,SVC-NC31-004,경기도,화성시동탄노인복지관,경로식당 무료급식·재가노인 식사배달,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/manage.do
+ORG-NC26-HSDSEN,SVC-NC31-005,경기도,화성시동탄노인복지관,통증치료·건강관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/health.do
+ORG-NC26-HSDSEN,SVC-NC31-006,경기도,화성시동탄노인복지관,노인일자리 및 사회활동지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/job.do
+ORG-NC26-HSDSEN,SVC-NC31-007,경기도,화성시동탄노인복지관,노인맞춤돌봄서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/clmser.do
+ORG-NC26-HSDSEN,SVC-NC31-008,경기도,화성시동탄노인복지관,응급안전안심서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.dtsenior.or.kr/bsns/emgncy.do
+ORG-NC26-HSSSEN,SVC-NC31-009,경기도,화성시남부노인복지관,노인 상담·정보제공,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hssenior.or.kr/biz1
+ORG-NC26-HSSSEN,SVC-NC31-010,경기도,화성시남부노인복지관,사례관리·지역사회돌봄,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hssenior.or.kr/biz5
+ORG-NC26-HSSSEN,SVC-NC31-011,경기도,화성시남부노인복지관,노인일자리 및 사회활동지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hssenior.or.kr/biz10
+ORG-NC26-HSSSEN,SVC-NC31-012,경기도,화성시남부노인복지관,노인맞춤돌봄서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hssenior.or.kr/biz11
+ORG-NC26-HSSSEN,SVC-NC31-013,경기도,화성시남부노인복지관,노인 주간보호센터,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.hssenior.or.kr/center2_1
+ORG-NC26-HSJJH,SVC-NC31-014,경기도,화성시정조효노인복지관,노인 이용상담,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_01.do
+ORG-NC26-HSJJH,SVC-NC31-015,경기도,화성시정조효노인복지관,사례관리·지역사회돌봄,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_03.do
+ORG-NC26-HSJJH,SVC-NC31-016,경기도,화성시정조효노인복지관,경로식당 무료급식·재가노인 식사배달,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_03.do
+ORG-NC26-HSJJH,SVC-NC31-017,경기도,화성시정조효노인복지관,건강생활지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_04.do
+ORG-NC26-HSJJH,SVC-NC31-018,경기도,화성시정조효노인복지관,노인일자리 및 사회활동지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_08.do
+ORG-NC26-HSJJH,SVC-NC31-019,경기도,화성시정조효노인복지관,노인맞춤돌봄서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_09.do
+ORG-NC26-HSJJH,SVC-NC31-020,경기도,화성시정조효노인복지관,노인맞춤특화서비스(고립·우울),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_09.do
+ORG-NC26-HSJJH,SVC-NC31-021,경기도,화성시정조효노인복지관,응급안전안심서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://jjhyo.or.kr/sub02/sub02_10.do
+ORG-NC26-SWNS,SVC-NC31-022,경기도,능실종합사회복지관,맞춤형 사례관리,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+ORG-NC26-SWNS,SVC-NC31-023,경기도,능실종합사회복지관,위기개입·경제적 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+ORG-NC26-SWNS,SVC-NC31-024,경기도,능실종합사회복지관,무료급식(경로식당·도시락 배달),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+ORG-NC26-SWNS,SVC-NC31-025,경기도,능실종합사회복지관,노인맞춤돌봄서비스,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+ORG-NC26-SWNS,SVC-NC31-026,경기도,능실종합사회복지관,꿈디자이너·히어로마인드(아동·청소년),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+ORG-NC26-SWNS,SVC-NC31-027,경기도,능실종합사회복지관,능실문화학교,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+ORG-NC26-SWNS,SVC-NC31-028,경기도,능실종합사회복지관,"신장장애·투석 주민 사회참여 「투, 게더」",실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/special-biz
+ORG-NC26-SWNS,SVC-NC31-029,경기도,능실종합사회복지관,22단지 안전지킴(수도검침 안부확인),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/special-biz
+ORG-NC26-SWNS,SVC-NC31-030,경기도,능실종합사회복지관,주민 공동체·건강 모임,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+ORG-NC26-SWNS,SVC-NC31-031,경기도,능실종합사회복지관,자원봉사 연계,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://nssw.kr/p/area-biz
+b45bc16582,SVC-OS32-001,오산시,오산세교종합사회복지관,복지 사각지대 위기가정 발굴·지원 「이웃의 재발견」,실제 운영·접수 검증 필요,https://www.osgwc.or.kr/business/?act=sub1_2
+b45bc16582,SVC-OS32-002,오산시,오산세교종합사회복지관,1인 청년 여성 안심 지원 「우리 동네 보안관」,실제 운영·접수 검증 필요,https://www.osgwc.or.kr/business/?act=sub2_1
+b45bc16582,SVC-OS32-003,오산시,오산세교종합사회복지관,위기청소년 지원 「하이파이브」,실제 운영·접수 검증 필요,https://www.osgwc.or.kr/business/?act=sub2_1
+b45bc16582,SVC-OS32-004,오산시,오산세교종합사회복지관,안경 지원 「세교 시력지킴이」,실제 운영·접수 검증 필요,https://www.osgwc.or.kr/business/?act=sub2_2
+b45bc16582,SVC-OS32-005,오산시,오산세교종합사회복지관,다문화가정 지원 「다정다감」「다함께 찬찬찬」,실제 운영·접수 검증 필요,https://www.osgwc.or.kr/business/?act=sub2_3
+b45bc16582,SVC-OS32-006,오산시,오산세교종합사회복지관,성인문해·평생학습마을,실제 운영·접수 검증 필요,https://www.osgwc.or.kr/business/?act=sub2_4
+36cf6918f3,SVC-OS32-007,오산시,오산종합사회복지관,중앙동 우리동네복지관 「오색동네」,실제 운영·접수 검증 필요,https://osanwelfare.co.kr/special/?act=sub1
+36cf6918f3,SVC-OS32-008,오산시,오산종합사회복지관,독거노인·장애인 응급안전안심서비스,실제 운영·접수 검증 필요,https://osanwelfare.co.kr/special/?act=sub3
+718d662023,SVC-OS32-009,오산시,오산시장애인종합복지관,성인장애인 평생교육·문화여가,실제 운영·접수 검증 필요,https://www.osrc.or.kr/business02
+718d662023,SVC-OS32-010,오산시,오산시장애인종합복지관,보조기구 대여·시각장애인 정보제공,실제 운영·접수 검증 필요,https://www.osrc.or.kr/business03
+2097512abd,SVC-OS32-011,오산시,오산남부종합사회복지관,경계선 지능인 자립지원 「꽃피다」,실제 운영·접수 검증 필요,https://www.ossw.or.kr/?r=home&c=2/19
+2097512abd,SVC-OS32-012,오산시,오산남부종합사회복지관,초등 건강 스포츠 「오산슛돌이」·탄소중립 주민활동,실제 운영·접수 검증 필요,https://www.ossw.or.kr/?r=home&c=2/19
+718d662023,SVC-OS32-013,오산시,오산시장애인종합복지관,장애아동·청소년 발달지원·치료,실제 운영·접수 검증 필요,https://www.osrc.or.kr/business01

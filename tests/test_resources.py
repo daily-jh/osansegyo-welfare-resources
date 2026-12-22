@@ -38,7 +38,7 @@ class Resources(unittest.TestCase):
         self.change('services.csv',lambda rs:rs[1].update(service_id=rs[0]['service_id']))
         with self.assertRaises(ValueError):b.generate()
     def test_verified_requires_evidence(self):
-        self.change('services.csv',lambda rs:rs[0].update(verification_status='확인완료'))
+        self.change('services.csv',lambda rs:rs[0].update(verification_status='확인완료',verified_on='',verification_method=''))
         with self.assertRaises(ValueError):b.generate()
     def test_unknown_tag_and_bad_date_rejected(self):
         self.change('services.csv',lambda rs:rs[0].update(tags_need='없는 분류'))
