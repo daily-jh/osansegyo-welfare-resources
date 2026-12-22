@@ -39,6 +39,19 @@ async function run(browser,name,width){
  assert.match(await rights.innerText(),/상업적 재사용은 사전 서면 허락/);
  assert.equal(await rights.locator('a[href="usage-terms.html"]').count(),1);
  assert.equal(await page.locator('.rn-entry-credit a').getAttribute('href'),'#rnRights');
+ // 2026-12-22: 이전 버전 첫 화면 구성(두 줄 큰 제목·그림·역할 카드·단계 안내·복지자원 띠)을 옮겼다.
+ assert.match(await page.locator('#rnEntryTitle').innerText(),/오산 청소년[\s\S]*위기징후 평가연계 시스템/);
+ assert.equal(await page.locator('.rn-home-steps li').count(),6,tag+' 6단계 흐름');
+ assert.equal(await page.locator('.rn-rolecard').count(),3,tag+' 역할 카드');
+ await page.screenshot({path:path.join(out,tag+'-0-첫화면.png')});
+ await page.locator('.rn-rolecard[data-homerole="edu"]').click();
+ assert.equal(await page.locator('.rn-rolecard[data-homerole="edu"]').getAttribute('aria-pressed'),'true',tag+' 역할 고름');
+ assert.match(await page.locator('#rnRoleMsg').innerText(),/교육복지사/);
+ await page.locator('.rn-rolecard[data-homerole="edu"]').click();
+ assert.equal(await page.locator('.rn-rolecard[data-homerole="edu"]').getAttribute('aria-pressed'),'false',tag+' 다시 누르면 풀림');
+ await page.locator('.rn-home-more [data-homerole="team"]').click();
+ assert.equal(await page.locator('.rn-home-more [data-homerole="team"]').getAttribute('aria-pressed'),'true');
+ await page.evaluate(()=>scrollTo(0,0));
  const frame=page.frameLocator('#rnFrame');
  // 시범 화면은 위쪽 머리글과 아래쪽 이동 막대가 화면에 붙어 있어, 좌표로 누르면 막대를 누를 수 있다. 문항 단추를 직접 눌러 고른다.
  const pick=async loc=>{await loc.waitFor({state:'attached',timeout:12000});for(let k=0;k<3;k++){await loc.evaluate(el=>el.click());if(await loc.isChecked())return;await page.waitForTimeout(400)}assert.fail('문항을 고르지 못함')};
@@ -74,6 +87,20 @@ async function run(browser,name,width){
  assert.match(s2,/실무자 확인: 믿고 이야기하는 어른이 있음/,tag+' 고른 강점');assert.equal(await page.locator('#rnS2 .rn-cross li').count(),1,tag+' 강점 교차');assert.doesNotMatch(s2,/보고 없음:/,tag+' 0점은 강점 아님');
  if(name==='calm'){assert.match(s2,/미상 1개/,tag+' 미상 표시');assert.equal(await page.locator('#rnSafety').isVisible(),false)}
  await page.screenshot({path:path.join(out,tag+'-2-한눈에.png'),fullPage:true});
+ // 2026-12-22 재평가 비교: 지난 응답 파일(가상)을 불러와 지난번과 이번을 나란히 본다. 저장하지 않는다.
+ assert.match(await page.locator('#rnCmp').innerText(),/재평가 비교/);
+ const prevAns=c.answers.map((v,i)=>i===8?(v==='unknown'?1:Math.max(0,v-1)):i===12?(v==='unknown'?0:v):v);prevAns[24]='unknown';
+ await page.locator('#rnCmpFile').setInputFiles({name:'prev.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({format:'osan-youth-risk-backup-v1',savedOn:'2026-11-03',answers:prevAns,explicit:[],followups:{}}))});
+ await page.locator('#rnCmp.rn-cmp-has').waitFor({timeout:8000});
+ const cmp=await page.locator('#rnCmp').innerText();
+ assert.match(cmp,/지난 평가 2026-11-03/,tag+' 비교 날짜');assert.match(cmp,/지원 우선순위/);assert.match(cmp,/미상 → 확인/);
+ if(c.answers[8]!=='unknown'&&c.answers[8]>0)assert.match(cmp,/어려움이 늘어난 문항/,tag+' 늘어난 문항');
+ assert.equal(await page.evaluate(()=>JSON.stringify({...sessionStorage}).includes('2026-11-03')),false,tag+' 비교 파일은 저장 안 함');
+ await page.screenshot({path:path.join(out,tag+'-2-재평가비교.png'),fullPage:true});
+ await page.locator('#rnCmpFile').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"format":"x"}')});
+ await page.waitForFunction(()=>/읽을 수 없는 파일/.test(document.getElementById('rnCmpMsg')?.textContent||''));
+ assert.equal(await page.locator('#rnCmp.rn-cmp-has').count(),1,tag+' 잘못된 파일은 기존 비교 유지');
+ if(name==='calm'){await page.locator('#rnCmp [data-cmp="clear"]').click();assert.equal(await page.locator('#rnCmp.rn-cmp-has').count(),0,tag+' 비교 닫기')}
  await page.locator('#rnExisting').fill('가상 청소년센터');await page.locator('#rnExisting').dispatchEvent('change');
  assert.match(await page.locator('#rnS2').innerText(),/이미 다니는 곳: 가상 청소년센터/);
  const tab=async(k,v)=>{await page.locator('[data-tab="'+k+'"][data-tv="'+v+'"]').click();await page.waitForTimeout(300)};
@@ -169,7 +196,9 @@ async function run(browser,name,width){
  await page.screenshot({path:path.join(out,tag+'-6-의뢰서.png'),fullPage:true});
  await tab('s6','ai');
  if(c.note)assert.doesNotMatch(await page.locator('#rnAi').innerText(),/동생을 돌보느라/,tag+' AI 요청문 기본은 서술 없음');
- assert.match(await page.locator('#rnAi').innerText(),/\[0점 문항 번호\]/);assert.match(await page.locator('#rnAi').innerText(),/# 답 형식/);
+ assert.match(await page.locator('#rnAi').innerText(),/\[0점 문항 번호\]/);
+ if(name==='safety')assert.match(await page.locator('#rnAi').innerText(),/\[재평가 비교 · 실무자가 불러온 지난 응답과 비교\]/,tag+' AI 요청문에 비교 요약');
+ else assert.doesNotMatch(await page.locator('#rnAi').innerText(),/재평가 비교/,tag+' 닫으면 요청문에서 빠짐');assert.match(await page.locator('#rnAi').innerText(),/# 답 형식/);
  await page.locator('#rnS6 [data-aip="interview"]').click();assert.match(await page.locator('#rnAi').innerText(),/면담 질문/);
  // 7차: 사례판정회의 사례보고서 요청문. 확인 정보 칸에 적으면 요청문에 바로 들어간다(저장 안 함).
  await page.locator('#rnS6 [data-aip="report"]').click();await page.locator('#rnS6 [data-rpt="income"]').waitFor();
@@ -187,6 +216,7 @@ async function run(browser,name,width){
  const over=await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);assert.ok(over<=2,tag+' 가로 넘침 '+over);
  await page.screenshot({path:path.join(out,tag+'-6-최종보고서.png')});
  await tab('s6','role');
+ assert.equal(await page.locator('#rnS6 .rn-tabs [data-role="team"]').getAttribute('aria-pressed'),'true',tag+' 첫 화면에서 고른 역할이 먼저');
  assert.ok(await page.locator('#rnS6 .rn-tabs button').count()>=2,tag+' 역할별 한 장');
  // 2026-12-21 검수 P0: 역할 이름은 한 장의 역할과 같아야 한다(team = 학맞통 지원팀, cwc = 사회복지관 실무자).
  await page.locator('#rnS6 .rn-tabs [data-role="team"]').click();
