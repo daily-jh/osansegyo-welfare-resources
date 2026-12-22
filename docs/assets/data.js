@@ -135,34 +135,25 @@ window.WELFARE_DATA = {
       "services": [
         {
           "id": "SVC-00001",
-          "name": "사례관리",
+          "name": "사례관리 및 서비스 연계",
           "category": "사례관리",
-          "target": "경제·건강·주거·가족관계·돌봄 등 복합적인 어려움으로 지속적인 상담과 자원 연계가 필요한 오산시 주민",
+          "target": "복합적 어려움을 겪는 지역주민",
           "description": "초기상담 후 사례관리 여부를 함께 검토하고, 개별지원계획 수립·공공·민간 서비스 연계·정기상담·사후관리. 지역사랑팀 031-290-8507.",
           "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
           "operation": "오산세교종합사회복지관 누리집 「사례관리기능 「사례관리사업」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
-            "target": [
-              "위기가구",
-              "가족·한부모",
-              "1인가구"
-            ],
+            "target": [],
             "need": [
               "사례관리"
             ],
             "form": [
-              "상담",
-              "서비스 제공"
+              "상담"
             ],
-            "intake": [
-              "직접 방문",
-              "전화",
-              "동 행정복지센터 경유"
-            ]
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.osgwc.or.kr/business/?act=sub1_1",
           "verification": {
             "status": "사업별 확인 필요",
@@ -176,33 +167,27 @@ window.WELFARE_DATA = {
         },
         {
           "id": "SVC-00002",
-          "name": "가족기능강화(양육자·부부·북한이탈주민)",
-          "category": "가족지원",
-          "target": "36개월 미만 자녀 양육자, 은퇴 전후 부부, 오산시 거주 북한이탈주민 등(프로그램별)",
+          "name": "가족기능 강화",
+          "category": "가족·아동",
+          "target": "아동·청소년·가족",
           "description": "양육자 정서돌봄·애착 프로그램 「육아 쉼표, 행복 느낌표」, 부부관계 프로그램 「당신 뿐이고」, 북한이탈주민 욕구조사·지원. 지역공감팀 031-290-8508.",
           "method": "복지관 전화 문의, 모집 공지 확인.",
           "operation": "오산세교종합사회복지관 누리집 「서비스제공기능 「가족기능강화사업」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "가족·한부모",
-              "영유아",
-              "다문화"
+              "아동",
+              "청소년",
+              "가족·한부모"
             ],
             "need": [
-              "가족지원",
-              "정신건강"
+              "가족지원"
             ],
-            "form": [
-              "서비스 제공"
-            ],
-            "intake": [
-              "전화",
-              "직접 방문"
-            ]
+            "form": [],
+            "intake": []
           },
-          "operationType": "시즌",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.osgwc.or.kr/business/?act=sub2_1",
           "verification": {
             "status": "사업별 확인 필요",
@@ -216,36 +201,25 @@ window.WELFARE_DATA = {
         },
         {
           "id": "SVC-00003",
-          "name": "지역사회보호(급식·생활·정서 지원)",
+          "name": "지역사회 돌봄 및 주민지원",
           "category": "돌봄·생활",
-          "target": "저소득·복지 사각지대 가정, 돌봄이 필요한 1인가구 노인 등",
+          "target": "지역 내 취약계층",
           "description": "세교 맛-잇다 봉사단 밑반찬 배달, 특식·김장·사랑의 베이커리, 후원금·품, 이미용·세탁·장보기 생활편의, 1인가구 노인 정서지원 「마음돌봄, 함께돌아봄」. 지역사랑팀 031-290-8506.",
           "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
           "operation": "오산세교종합사회복지관 누리집 「서비스제공기능 「지역사회보호사업」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "위기가구",
-              "노인",
-              "1인가구"
+              "위기가구"
             ],
             "need": [
-              "소득·생계",
-              "돌봄",
-              "정신건강"
+              "돌봄"
             ],
-            "form": [
-              "현물",
-              "서비스 제공"
-            ],
-            "intake": [
-              "직접 방문",
-              "전화",
-              "동 행정복지센터 경유"
-            ]
+            "form": [],
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.osgwc.or.kr/business/?act=sub2_2",
           "verification": {
             "status": "사업별 확인 필요",
@@ -260,33 +234,22 @@ window.WELFARE_DATA = {
         {
           "id": "SVC-00004",
           "name": "주민조직화·자원개발",
-          "category": "지역참여·자원봉사",
-          "target": "지역주민, 후원자·자원봉사자, 기업·단체",
+          "category": "지역협력",
+          "target": "지역주민·자원봉사자",
           "description": "주민동아리 지원, 주민교육·축제, 권익옹호 주민모임, 그린 히어로 환경활동, 후원·자원봉사자 개발과 교육, 나눔바자회. 지역공감팀 031-290-8513, 031-290-8517.",
           "method": "복지관 전화 문의, 누리집 후원·자원봉사 신청.",
           "operation": "오산세교종합사회복지관 누리집 「지역조직화기능 「주민조직화」「자원개발 및 관리」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
-            "target": [
-              "중장년",
-              "청년",
-              "노인"
-            ],
+            "target": [],
             "need": [
               "지역참여·자원봉사"
             ],
-            "form": [
-              "서비스 제공",
-              "정보 제공"
-            ],
-            "intake": [
-              "전화",
-              "온라인",
-              "직접 방문"
-            ]
+            "form": [],
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.osgwc.or.kr/business/?act=sub3_2",
           "verification": {
             "status": "사업별 확인 필요",
@@ -573,34 +536,27 @@ window.WELFARE_DATA = {
       "services": [
         {
           "id": "SVC-00005",
-          "name": "사례관리(마중물)",
+          "name": "통합사례관리",
           "category": "사례관리",
-          "target": "경제·신체·심리·사회적 어려움이 있는 지역주민",
+          "target": "위기·취약가구",
           "description": "전문 상담과 지역사회 자원 개발·연계·조정으로 문제 해결과 역량 강화를 돕는 사례관리. 주변 이웃 추천도 받음. 031-378-2740.",
           "method": "복지관 전화·방문 상담, 누리집 사각지대 추천.",
           "operation": "오산종합사회복지관 누리집 「사업안내 「사례관리기능」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "위기가구",
-              "가족·한부모",
-              "1인가구"
+              "위기가구"
             ],
             "need": [
               "사례관리"
             ],
             "form": [
-              "상담",
-              "서비스 제공"
+              "상담"
             ],
-            "intake": [
-              "직접 방문",
-              "전화",
-              "온라인"
-            ]
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://osanwelfare.co.kr/business/?act=sub1",
           "verification": {
             "status": "사업별 확인 필요",
@@ -614,9 +570,9 @@ window.WELFARE_DATA = {
         },
         {
           "id": "SVC-00006",
-          "name": "가족기능강화·교육문화",
-          "category": "가족지원",
-          "target": "지역 아동·청소년·가족, 성인, 어르신",
+          "name": "가족·아동청소년 프로그램",
+          "category": "가족·아동",
+          "target": "지역 아동·가족",
           "description": "부모교육·부모모임, 꿈디자이너 사업, 아동·청소년·성인 교육문화 프로그램, 노인 여가대학·문해교실. 031-378-2740.",
           "method": "누리집 교육문화 프로그램 안내·신청게시판 확인.",
           "operation": "오산종합사회복지관 누리집 「사업안내 「서비스제공기능」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
@@ -624,25 +580,16 @@ window.WELFARE_DATA = {
           "tags": {
             "target": [
               "아동",
-              "청소년",
-              "가족·한부모",
-              "노인"
+              "가족·한부모"
             ],
             "need": [
-              "가족지원",
-              "교육"
+              "가족지원"
             ],
-            "form": [
-              "서비스 제공"
-            ],
-            "intake": [
-              "온라인",
-              "직접 방문",
-              "전화"
-            ]
+            "form": [],
+            "intake": []
           },
-          "operationType": "시즌",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://osanwelfare.co.kr/business/?act=sub2",
           "verification": {
             "status": "사업별 확인 필요",
@@ -665,26 +612,16 @@ window.WELFARE_DATA = {
           "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "위기가구",
-              "노인",
-              "장애인"
+              "위기가구"
             ],
             "need": [
-              "소득·생계",
-              "돌봄",
-              "지역참여·자원봉사"
+              "돌봄"
             ],
-            "form": [
-              "현물",
-              "서비스 제공"
-            ],
-            "intake": [
-              "직접 방문",
-              "전화"
-            ]
+            "form": [],
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://osanwelfare.co.kr/business/?act=sub2",
           "verification": {
             "status": "사업별 확인 필요",
@@ -817,33 +754,23 @@ window.WELFARE_DATA = {
           "id": "SVC-00008",
           "name": "사례관리",
           "category": "사례관리",
-          "target": "국민기초생활수급자·차상위·저소득 등 복합적인 욕구가 있는 대원동·초평동 주민",
+          "target": "복합적 욕구가 있는 가구",
           "description": "사례발굴, 1:1 사례개입, 전문가 슈퍼비전·솔루션회의, 위기·저소득 가정 지원, 밑반찬·후원물품 등 서비스 연계. 연중 수시. 사례관리과 031-376-6193~6.",
           "method": "복지관 전화·방문 상담 또는 동 행정복지센터 연계.",
           "operation": "오산남부종합사회복지관 누리집 「사업소개 「사례관리사업」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
-            "target": [
-              "위기가구",
-              "가족·한부모"
-            ],
+            "target": [],
             "need": [
-              "사례관리",
-              "소득·생계"
+              "사례관리"
             ],
             "form": [
-              "상담",
-              "서비스 제공",
-              "현물"
+              "상담"
             ],
-            "intake": [
-              "직접 방문",
-              "전화",
-              "동 행정복지센터 경유"
-            ]
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.ossw.or.kr/?r=home&c=2/16",
           "verification": {
             "status": "사업별 확인 필요",
@@ -857,6 +784,74 @@ window.WELFARE_DATA = {
         },
         {
           "id": "SVC-00009",
+          "name": "아동·가족서비스",
+          "category": "가족·아동",
+          "target": "아동·청소년·가족",
+          "description": "가족기능 강화와 돌봄·교육 프로그램",
+          "method": "복지관 상담",
+          "operation": "오산남부종합사회복지관 누리집 「사업소개 「특화사업」 꽃피다」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
+          "tags": {
+            "target": [
+              "아동",
+              "청소년",
+              "가족·한부모"
+            ],
+            "need": [
+              "가족지원",
+              "돌봄",
+              "교육"
+            ],
+            "form": [],
+            "intake": []
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.ossw.or.kr/?r=home&c=2/19",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산남부종합사회복지관 누리집 「사업소개 「특화사업」 꽃피다」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-00010",
+          "name": "지역사회보호·나눔",
+          "category": "돌봄·생활",
+          "target": "지역 취약계층",
+          "description": "일상생활지원·후원·지역자원 연계",
+          "method": "복지관 사업별 상담",
+          "operation": "오산남부종합사회복지관 누리집 「사업소개 「특화사업」」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [],
+            "intake": []
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.ossw.or.kr/?r=home&c=2/19",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산남부종합사회복지관 누리집 「사업소개 「특화사업」」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-OS32-011",
           "name": "경계선 지능인 자립지원 「꽃피다」",
           "category": "교육·청소년",
           "target": "경계선 지능으로 진단된 중1~고3 청소년, 경계선 지능 성인(사업기간 2024-11~2027-11)",
@@ -898,7 +893,7 @@ window.WELFARE_DATA = {
           "rounds": []
         },
         {
-          "id": "SVC-00010",
+          "id": "SVC-OS32-012",
           "name": "초등 건강 스포츠 「오산슛돌이」·탄소중립 주민활동",
           "category": "지역참여·자원봉사",
           "target": "초등학생(오산슛돌이 24명), 지역주민(탄소중립 오산)",
@@ -2999,35 +2994,28 @@ window.WELFARE_DATA = {
       "services": [
         {
           "id": "SVC-00033",
-          "name": "장애인 사례관리·권익옹호",
+          "name": "장애인 상담·사례관리",
           "category": "사례관리",
-          "target": "지역사회 장애인과 가족",
+          "target": "장애인·가족",
           "description": "당사자와 함께 희망사항을 정하고 이루는 사례관리, 권익옹호 상담·교육, 시민옹호인 「짝꿍」, 외출·식생활·주거·의료 일상생활지원. 대표 031-290-8560.",
           "method": "복지관 전화·방문 상담(누리집 문의상담).",
           "operation": "오산장애인종합복지관 누리집 「사업안내 지역사회지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "장애인",
-              "가족·한부모"
+              "가족·한부모",
+              "장애인"
             ],
             "need": [
-              "사례관리",
-              "안전·권리보호",
-              "돌봄"
+              "사례관리"
             ],
             "form": [
-              "상담",
-              "서비스 제공"
+              "상담"
             ],
-            "intake": [
-              "직접 방문",
-              "전화",
-              "온라인"
-            ]
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.osrc.or.kr/business03",
           "verification": {
             "status": "사업별 확인 필요",
@@ -3041,33 +3029,27 @@ window.WELFARE_DATA = {
         },
         {
           "id": "SVC-00034",
-          "name": "장애인 직업재활·취업지원",
-          "category": "고용·자립",
-          "target": "만 15세 이상 장애인(직업평가), 만 18세 이상 등록장애인(구직·취업), 만 18세 이상 지적·자폐성 장애인(직업적응훈련)",
+          "name": "재활·평생교육·직업지원",
+          "category": "장애인",
+          "target": "장애인·가족",
           "description": "직업상담·직업평가, 직업적응훈련(월~금 9:30~16:30, 15명), 구직상담·취업알선·현장훈련, 취업 후 적응지원, 중증장애인 지원고용. 대표 031-290-8560.",
           "method": "복지관 전화·방문 상담.",
           "operation": "오산장애인종합복지관 누리집 「사업안내 직업지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "장애인",
-              "청년",
-              "중장년"
+              "가족·한부모",
+              "장애인"
             ],
             "need": [
+              "교육",
               "고용·자립"
             ],
-            "form": [
-              "상담",
-              "서비스 제공"
-            ],
-            "intake": [
-              "직접 방문",
-              "전화"
-            ]
+            "form": [],
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.osrc.or.kr/business04",
           "verification": {
             "status": "사업별 확인 필요",
@@ -3081,33 +3063,28 @@ window.WELFARE_DATA = {
         },
         {
           "id": "SVC-00035",
-          "name": "장애아동·청소년 발달지원과 장애인가족 지원",
+          "name": "장애인가족 지원",
           "category": "장애인",
-          "target": "오산시에 사는 발달지연이거나 장애 등록한 아동·청소년(치료는 24개월 이상, 오산시 거주자만)",
-          "description": "개인별지원계획 수립, 감각통합·작업·언어·놀이·미술 치료 회당 24,000원, 물리치료 회당 12,000원(주 1~2회, 1년), 아동·청소년의 장애인가족 구성원 지원. 대표 031-290-8560.",
-          "method": "복지관 내방 접수.",
+          "target": "장애인 가족",
+          "description": "가족상담·돌봄부담 완화 프로그램",
+          "method": "기관별 프로그램 신청",
           "operation": "오산장애인종합복지관 누리집 「사업안내 아동청소년지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
           "editedOn": "2026-12-22",
           "tags": {
             "target": [
-              "아동",
-              "청소년",
+              "가족·한부모",
               "장애인"
             ],
             "need": [
-              "의료·건강",
-              "교육",
-              "가족지원"
+              "돌봄"
             ],
             "form": [
-              "서비스 제공"
+              "상담"
             ],
-            "intake": [
-              "직접 방문"
-            ]
+            "intake": []
           },
-          "operationType": "상시",
-          "localAvailable": "가능",
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
           "source": "https://www.osrc.or.kr/business01",
           "verification": {
             "status": "사업별 확인 필요",
@@ -3192,6 +3169,46 @@ window.WELFARE_DATA = {
             "status": "사업별 확인 필요",
             "date": "2026-12-22",
             "method": "오산장애인종합복지관 누리집 「사업안내 지역사회지원팀」 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-22"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-OS32-013",
+          "name": "장애아동·청소년 발달지원·치료",
+          "category": "장애인",
+          "target": "오산시에 사는 발달지연이거나 장애 등록한 아동·청소년(치료는 24개월 이상, 오산시 거주자만)",
+          "description": "개인별지원계획 수립, 감각통합·작업·언어·놀이·미술 치료 회당 24,000원, 물리치료 회당 12,000원(주 1~2회, 1년). 대표 031-290-8560.",
+          "method": "복지관 내방 접수.",
+          "operation": "오산장애인종합복지관 누리집 「사업안내 아동청소년지원팀」 확인(2026-12-22). 실제 접수·대상은 기관 확인.",
+          "editedOn": "2026-12-22",
+          "tags": {
+            "target": [
+              "아동",
+              "청소년",
+              "장애인"
+            ],
+            "need": [
+              "의료·건강",
+              "교육",
+              "가족지원"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.osrc.or.kr/business01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-22",
+            "method": "오산장애인종합복지관 누리집 「사업안내 아동청소년지원팀」 대조",
             "by": "자료 관리자",
             "next": "2027-03-22"
           },
