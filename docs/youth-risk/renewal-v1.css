@@ -861,3 +861,5 @@ html[data-rn-contrast="1"]{--rn-shadow:none}
 .rn-osl .osl-refs{display:none}
 @media (max-width:640px){.rn-osl .osl-card>summary{grid-template-columns:minmax(0,1fr);padding-right:28px}.rn-osl .osl-head h2{font-size:1.35em}}
 @media print{body.rn-lib-open .rn-head,body.rn-lib-open .rn-bottom,body.rn-lib-open .rn-libtools,body.rn-lib-open .rn-pilot,body.rn-lib-open .rn-support-end{display:none!important}.rn-osl{border:0;padding:0}.rn-osl .osl-card>summary::after{display:none}}
+/* 자료실 제목은 열 때 화면 읽기 프로그램을 위해 초점만 옮기고, 테두리는 그리지 않는다(2026-12-22 실제 화면 확인) */
+.rn-lib>h2:focus,.rn-lib>h2:focus-visible{outline:none!important;box-shadow:none!important}
