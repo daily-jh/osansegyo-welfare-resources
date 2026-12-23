@@ -900,3 +900,54 @@ html[data-rn-contrast="1"]{--rn-shadow:none}
 .rn-askai{margin-top:14px;border-top:1px solid var(--rn-line);padding-top:10px}
 .rn-figsave{margin:6px 0 0;text-align:right}
 @media print{.rn-figsave,.rn-vacts{display:none!important}}
+
+/* ---------- 2026-12-23 포커스 표시·입력칸 다듬기(지훈 "글자 쓸 때 네모칸 세련되게, 다른 부분도") ----------
+   예전 디자인 묶음(oy-bundle-v13.css)의 :where(button,a,input,select,textarea):focus-visible{outline:3px solid ... !important}가
+   새 화면의 둥근 검색창·입력칸 안에 각진 파란 네모를 그렸다. 새 화면에서는 모양을 따라가는 은은한 테두리 하나로 통일한다.
+   마우스로 누를 때는 보이지 않고, 키보드로 옮겨 다닐 때만 보인다(:focus-visible). 키보드 사용자를 위한 표시는 없애지 않는다. */
+.rn-body{--rn-ring:color-mix(in srgb,var(--rn-accent) 22%,transparent);--rn-ring-strong:color-mix(in srgb,var(--rn-accent) 70%,#fff)}
+html[data-rn-contrast="1"] .rn-body{--rn-ring:#0033cc55;--rn-ring-strong:#0033cc}
+/* 1) 글을 쓰는 칸: 네모 외곽선 대신 칸 테두리 색 + 바깥 은은한 빛 */
+.rn-body :where(input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=file]),select,textarea):focus,
+.rn-body :where(input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=file]),select,textarea):focus-visible{
+ outline:0!important;outline-offset:0!important;border-color:var(--rn-accent)!important;box-shadow:0 0 0 4px var(--rn-ring)!important}
+/* 둥근 상자 안에 든 칸(검색창 등)은 칸 자체에는 아무것도 그리지 않고, 둥근 상자가 빛난다 */
+.rn-body .rn-search-box input:focus,.rn-body .rn-search-box input:focus-visible{border:0!important;box-shadow:none!important;outline:0!important}
+.rn-body .rn-search-box{transition:border-color .15s,box-shadow .2s}
+.rn-body .rn-search-box:focus-within{border-color:var(--rn-accent);box-shadow:0 0 0 5px var(--rn-ring),0 12px 32px -18px rgba(21,32,46,.45)}
+/* 2) 단추·링크·접기 제목: 모양(둥근 모서리)을 따라가는 2px 테두리, 2px 띄움 */
+.rn-body :is(button,a,summary,[role=button],[tabindex]:not([tabindex="-1"])):focus-visible{
+ outline:2px solid var(--rn-ring-strong)!important;outline-offset:2px!important;box-shadow:0 0 0 6px var(--rn-ring)!important}
+.rn-body :is(button,a,summary,[role=button]):focus:not(:focus-visible){outline:0!important;box-shadow:none}
+/* 3) 고르는 칸(라디오·체크): 둥근 빛만 */
+.rn-body :is(input[type=radio],input[type=checkbox]):focus-visible{outline:2px solid var(--rn-ring-strong)!important;outline-offset:2px!important}
+.rn-body :is(input[type=radio],input[type=checkbox]){accent-color:var(--rn-accent)}
+/* 4) 그림 안 눌러 보는 상자(생태도·가계도 등 SVG)는 상자 모양 그대로 */
+.rn-body svg :focus-visible{outline:0!important;box-shadow:none!important}
+.rn-body svg [tabindex]:focus-visible>:is(rect,circle,ellipse,path:first-child){stroke:var(--rn-accent);stroke-width:3}
+/* 5) 입력칸 공통 모양: 같은 둥근 모서리·테두리·마우스 올림 */
+.rn-body :where(.rn-field,.rn-pedit,.rn-hmt,.rn-ecofree,.rn-ecolist,.rn-cmp,.rn-s6,.rn-card) :where(input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea){
+ border:1px solid var(--rn-line2);border-radius:10px;background:#fff;transition:border-color .15s,box-shadow .2s}
+.rn-body :where(.rn-field,.rn-pedit,.rn-hmt,.rn-ecofree,.rn-ecolist,.rn-cmp,.rn-s6,.rn-card) :where(input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea):hover:not(:focus){border-color:color-mix(in srgb,var(--rn-accent) 45%,var(--rn-line2))}
+.rn-body ::placeholder{color:#9aa6b5;opacity:1}
+/* 제목으로 옮겨 가는 이동(스크린리더용 포커스)은 테두리 없이 */
+.rn-body :is(h1,h2,h3,h4)[tabindex="-1"]:focus{outline:0!important;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){.rn-body .rn-search-box,.rn-body :is(input,select,textarea){transition:none}}
+.rn-body .rn-search-box input{border:0!important;border-radius:0!important;background:transparent!important}
+/* 2026-12-23 검수: 5단계 '오늘 연락처' 두 칸 배열에서 옆 칸 높이만큼 전화 단추가 세로로 늘어나던 것 */
+.rn-cgroup>ul>li{align-content:start}
+.rn-ctels{align-items:flex-start}
+.rn-ctel{display:inline-flex;align-items:center;min-height:32px;line-height:1.2}
+/* 2026-12-23 가계도·생태도 표준 표기(oy-geno-eco-v1.js) */
+.rn-ecometa{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0 4px;padding:10px 12px;border:1px solid var(--rn-line);border-radius:12px;background:var(--rn-soft)}
+.rn-ecometa label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.95em}
+.rn-ecometa select{font:inherit;font-size:.95em;border:1px solid var(--rn-line2);border-radius:10px;padding:6px 10px;background:#fff}
+.rn-geno,.rn-ecofig{margin:0 0 16px;border:1px solid var(--rn-line);border-radius:14px;background:#fff;padding:8px}
+.rn-figscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.rn-ecogrid .rn-figscroll svg,.rn-dlg-body .rn-figscroll svg{display:block;width:100%;height:auto;min-width:600px}
+.rn-ecolist li label{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:640px){.rn-ecogrid .rn-figscroll svg,.rn-dlg-body .rn-figscroll svg{min-width:640px}}
+/* 그림 두 장을 넓게: 그림은 위에 한 줄씩, 사람·기관 목록은 그 아래 여러 칸 */
+.rn-eco .rn-ecogrid{grid-template-columns:1fr}
+.rn-eco .rn-ecogrid #rnEcoSvg{max-width:1000px;width:100%;margin:0 auto}
+.rn-eco .rn-ecolist{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}

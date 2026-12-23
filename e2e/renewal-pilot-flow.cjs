@@ -23,7 +23,7 @@ async function run(browser,name,width){
  // 2026-12-21: 새 화면이 OY-RALS 첫 화면(index.html)이 되었다. 이전 버전은 classic.html.
  await page.goto(base,{waitUntil:'networkidle'});
  await page.waitForFunction(()=>document.getElementById('rnFrame').contentDocument?.readyState==='complete',null,{timeout:20000});
- assert.match(await page.locator('.rn-pilot').innerText(),/새 화면/);assert.equal(await page.locator('.rn-pilot a[href="classic.html"]').count(),1,tag+' 이전 버전 링크');
+ assert.match(await page.locator('.rn-pilot').innerText(),/실명·연락처/);assert.equal(await page.locator('.rn-pilot a[href="classic.html"]').count(),1,tag+' 이전 버전 링크');
  assert.equal(await page.locator('#rnNav [data-go="2"]').isDisabled(),true,tag+' 응답 전에는 2~6 닫힘');
  // First-screen tools are available without an assessment; no student data is attached.
  assert.equal(await page.locator('.rn-resource a').getAttribute('href'),'../');

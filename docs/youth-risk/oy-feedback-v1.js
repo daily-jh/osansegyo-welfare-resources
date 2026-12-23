@@ -56,10 +56,12 @@ function mount(){
  const renewal=!!$('rnNav');
  if(renewal){
   // Keep server-compatible values while displaying the renewal screens.
-  const names=['1. 위기징후 평가','3. 심층분석 · 척도','3. 심층분석 · 서술기록','3. 심층분석 · 통합사정','5. 지역자원 연계','4. 지원계획 · 학교','4. 지원계획 · 교육지원청','4. 지원계획 · 기관','6. 보고서 및 의뢰서','척도 자료실','전체·기타'];
+  // 2026-12-23 검수: 새 화면의 실제 탭 이름으로 보인다. 보내는 값(서버 허용 목록)은 그대로 둔다.
+  const opts=[['1. 위기징후 평가',0],['2. 핵심 결과',10],['3. 심층분석 · 척도분석',1],['3. 심층분석 · 서술기록 분석',2],['3. 심층분석 · 통합사정·판정 근거',3],
+   ['4. 지원계획 · 종합 정리·가계도·생태도',3],['4. 지원계획 · 학교 지원 계획',5],['4. 지원계획 · 학맞통 양식',6],['4. 지원계획 · 기관 사례관리 계획',7],
+   ['5. 지역자원 연계 · 연락처·지도',4],['6. 보고서 · 의뢰서·역할별 한 장',8],['6. 보고서 · 사례관리 서식·최종보고서',8],['6. 보고서 · AI 요청문·내보내기',8],['자료실 · 척도 자료실',9],['전체·기타',10]];
   const select=$('oyfbArea');
-  select.replaceChildren(...[0,1,2,3,5,6,7,4,8,9,10].map(i=>new Option(names[i],AREAS[i])));
-  select.add(new Option('2. 핵심 결과','전체·기타'),1);
+  select.replaceChildren(...opts.map(([name,i])=>new Option(name,AREAS[i])));
  }
  const setKind=k=>{kind=k;box.querySelectorAll('[data-oyfb-kind]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.oyfbKind===k)));
   $('oyfbRating').hidden=k!=='review';$('oyfbPicks').hidden=k!=='review';$('oyfbAreaWrap').hidden=k!=='report';$('oyfbExpert').hidden=k!=='expert';$('oyfbRole').closest('label').hidden=k==='expert';

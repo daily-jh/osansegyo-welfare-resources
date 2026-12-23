@@ -1,4 +1,4 @@
-/* OY-RALS 리뉴얼 시범(6화면) 화면 · 2026-12-20
+/* OY-RALS 6단계 화면(2026-12-20 리뉴얼 시범으로 시작, 2026-12-21부터 첫 화면 index.html) · 2026-12-20
    응답하기 → 한눈에 보기 → 분석 읽기 → 함께 정리하기 → 연결하기 → 기록하고 내보내기
    - 점수·판정은 기존 엔진(OYDecision 외)을 그대로 쓴다. 이 파일은 보여 주는 순서와 실무 기록만 다룬다.
    - 응답은 지금 사이트와 같은 assessment.html을 iframe으로 불러 받는다.
@@ -215,10 +215,12 @@ const RELABEL=[
  [/0?5 지역자원\s?(연계\s?)?지도/g,'5 지역자원 연계'],[/0?5 지역자원\s?연계/g,'5 지역자원 연계'],
  [/0?6 (기관별|학교|교육지원청|기관|복지관·기관) 개입방안/g,'6 보고서 및 의뢰서(역할별 한 장)'],[/0?7 최종\s?보고서/g,'6 보고서 및 의뢰서(최종보고서)'],
  [/0?1 (위기징후 )?선별평가/g,'1 위기징후 평가'],[/0?1·0?3·0?4 화면/g,'2 핵심 결과·3 심층분석 화면'],[/(0?[1-4]·)?0?4 화면/g,'3 심층분석 화면'],[/0?6 교육지원청/g,'6 역할별 한 장(학맞통 지원팀)'],
- [/0?5 지도/g,'5 지역자원 연계'],[/04에서 고른/g,'4 지원계획에서 고른'],[/04 선택/g,'4 지원계획 선택'],[/ · 복지관·기관의 「개입계획 수립」·「사례회의·진행관리」/g,' · 4 지원계획(기관 사례관리 계획)'],[/\bCt\b/g,'학생']];
+ [/0?5 지도/g,'5 지역자원 연계'],[/04에서 고른/g,'4 지원계획에서 고른'],[/04 선택/g,'4 지원계획 선택'],[/ · 복지관·기관의 「개입계획 수립」·「사례회의·진행관리」/g,' · 4 지원계획(기관 사례관리 계획)'],[/\bCt\b/g,'학생'],
+ /* 2026-12-23 검수: 불러온 화면·공통 모듈에 남은 예전 이름(1차 결과·선별평가) */
+ [/1차 응답 기반/g,'응답 기반'],[/1차 분석 근거 문항/g,'분석 근거 문항'],[/1차 결과 시각화/g,'핵심 결과 시각화'],[/1차 결과의/g,'핵심 결과의'],[/1차 평가 시작/g,'평가 시작'],[/선별평가/g,'위기징후 평가']];
 function relabel(rootEl){
  if(!rootEl)return;const doc=rootEl.ownerDocument||document,w=doc.createTreeWalker(rootEl,NodeFilter.SHOW_TEXT);let n;
- while((n=w.nextNode())){const t=n.nodeValue;if(!/0[1-7]|Ct|「개입/.test(t))continue;let v=t;for(const [re,to] of RELABEL)v=v.replace(re,to);if(v!==t)n.nodeValue=v}
+ while((n=w.nextNode())){const t=n.nodeValue;if(!/0[1-7]|Ct|「개입|1차 |선별평가/.test(t))continue;let v=t;for(const [re,to] of RELABEL)v=v.replace(re,to);if(v!==t)n.nodeValue=v}
 }
 /* 지금 사이트용 단추(자세히 · 02 척도분석 등)를 시범 화면으로 잇는다. 옛 단계 번호 → [화면, 이동할 곳]. */
 const STEP_TO={'0':[1],'1':[3,'rnA1'],'9':[3,'rnA2'],'10':[3,'rnA3'],'2':[5],'3':[6,'rnRole','cwc'],'6':[6,'rnRole','edu'],'8':[6,'rnRole','team'],'7':[6,'rnFinal']};
@@ -261,10 +263,23 @@ function toFirstOpen(){
 /* 불러온 화면(iframe)도 같은 글꼴로, 겹치는 완료 단추·이용현황은 숨긴다(완료는 아래 '응답 마치고 결과 보기'가 대신 누른다). */
 function skin(d){
  if(!d||!d.head||d.getElementById('rnSkin'))return;const x=d.createElement('style');x.id='rnSkin';
- x.textContent='html,body,body *:not(svg):not(svg *){font-family:SUIT,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif!important}.usage-stats,body>.footer,footer.footer,#complete{display:none!important}';
+ x.textContent='html,body,body *:not(svg):not(svg *){font-family:SUIT,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif!important}.usage-stats,body>.footer,footer.footer,#complete{display:none!important}'
+  /* 2026-12-23 포커스 표시: 불러온 화면 안의 각진 파란 네모(예전 공통 규칙)를 새 화면과 같은 은은한 테두리로 */
+  +'html input:not([type=radio]):not([type=checkbox]):focus-visible,html select:focus-visible,html textarea:focus-visible,html input:not([type=radio]):not([type=checkbox]):focus,html select:focus,html textarea:focus{outline:0!important;outline-offset:0!important;border-color:#3b63d5!important;box-shadow:0 0 0 4px rgba(59,99,213,.2)!important}'
+  +'html :is(button,a,summary,[role=button],label):focus-visible,html input:is([type=radio],[type=checkbox]):focus-visible{outline:2px solid #7d98e6!important;outline-offset:2px!important;box-shadow:0 0 0 6px rgba(59,99,213,.16)!important}'
+  +'html :is(button,a,summary):focus:not(:focus-visible){outline:0!important}'
+  /* 예전 7단계의 '02 · 척도 응답' 번호를 새 단계 번호로 */
+  +'html #assessment .panel-head .eyebrow::before{content:"1 · "!important}'
+  /* 학생 이름 칸: 새 화면은 이름을 어디에도 쓰지 않는다(이전 버전의 인쇄용 칸). 실명 입력 안내와 어긋나므로 숨긴다. */
+  +'html label[for=studentName],html #studentName{display:none!important}'
+  +'@media (min-width:901px){html .privacy>div:first-child:has(#studentGrade){grid-template-columns:repeat(3,minmax(0,1fr))!important}'
+  +'html .privacy>div:first-child:has(#studentGrade)>label[for=studentGrade]{grid-area:1/1!important}html .privacy>div:first-child:has(#studentGrade)>#studentGrade{grid-area:2/1!important}'
+  +'html .privacy>div:first-child:has(#studentGrade)>label[for=studentGender]{grid-area:1/2!important}html .privacy>div:first-child:has(#studentGrade)>#studentGender{grid-area:2/2!important}'
+  +'html .privacy>div:first-child:has(#studentGrade)>label[for=studentDong]{grid-area:1/3!important}html .privacy>div:first-child:has(#studentGrade)>#studentDong{grid-area:2/3!important}'
+  +'html .privacy>div:first-child:has(#studentGrade)>#studentGradeHelp{grid-row:3!important;grid-column:1/2!important}html .privacy>div:first-child:has(#studentGrade)>small:not(#studentGradeHelp){grid-row:3!important;grid-column:2/4!important}html .privacy>div:first-child:has(#studentGrade)>#welfareZoneHint{grid-row:4!important;grid-column:2/4!important}}';
  d.head.append(x);
 }
-frame.addEventListener('load',()=>{const d=frame.contentDocument;skin(d);try{frameZoom()}catch(_){}if(d){d.addEventListener('change',progress,true);d.addEventListener('click',()=>setTimeout(progress,50),true)}setTimeout(progress,500)});
+frame.addEventListener('load',()=>{const d=frame.contentDocument;skin(d);try{if(d&&d.body){relabel(d.body);new MutationObserver(()=>relabel(d.body)).observe(d.body,{childList:true,subtree:true})}}catch(_){}try{frameZoom()}catch(_){}if(d){d.addEventListener('change',progress,true);d.addEventListener('click',()=>setTimeout(progress,50),true)}setTimeout(progress,500)});
 
 /* ---------- 늘 보이는 안전 띠 ---------- */
 function safetyBar(){
@@ -601,22 +616,53 @@ function reportToc(box){
 /* 참고 창: 다른 화면의 도식을 이 자리에서 띄워 본다. */
 /* 가계도·생태도: 응답·서술에서 읽은 초안에 실무자가 사람·기관을 바로 더하고 고친다(2026-12-21 지훈 5차).
    관계 정보라 저장하지 않는다. 새로고침하면 처음 초안으로 돌아간다. */
+let ecoMeta={studentSex:'U',parents:'확인 전'};
 function ecoSeed(){
- if(ecoNodes&&ecoRev===rev)return ecoNodes;ecoRev=rev;
+ if(ecoNodes&&ecoRev===rev)return ecoNodes;ecoRev=rev;ecoMeta={studentSex:'U',parents:'확인 전'};
  try{const a=window.OYModelGateway&&OYModelGateway.analyze?OYModelGateway.analyze(p):null;ecoNodes=a&&window.OYRelations?OYRelations.seed(a):[]}catch(e){console.warn(e);ecoNodes=[]}
  return ecoNodes;
 }
-function ecomap(){try{return window.OYRelations?OYRelations.svg(ecoSeed(),true):''}catch(e){console.warn(e);return ''}}
+/* 2026-12-23 지훈 "가계도 생태도 제대로": 표준 표기법 가계도(세대·성별·부부선·동거 테두리)와 생태도(가운데 원·관계선·자원 흐름)를 따로 그린다(oy-geno-eco-v1.js).
+   이전 버전 화면은 relations-v88.js의 관계도를 그대로 쓴다. 생태도 양옆 사정 정보는 판정 모델의 영역 이름·강점 이름만 쓴다(점수·서술 원문 없음). */
+function ecoInfo(){
+ if(!model)return {};
+ const concerns=(model.bars||[]).filter(b=>b&&b.max&&(b.ratio>=.5||(b.safety&&b.ratio>0))).sort((a,b)=>(b.safety?1:0)-(a.safety?1:0)||b.ratio-a.ratio).map(b=>b.name).slice(0,4);
+ const so=model.strengths,strengths=so&&so.leverage?so.leverage.map(x=>x.t).slice(0,4):[];
+ /* 2026-12-23 지훈 "거주동과 연결하여 복지자원 추천된 기관들이 나오게": 5단계 지역자원 연계와 같은 추천(거주 행정동·먼저 다룰 영역)을 영역마다 2곳까지.
+    추천은 연결 전 후보라 생태도에서 점선 원·'추천'으로 따로 보인다. 실무자가 목록에서 더하면 실제 연결로 바뀐다. */
+ const doms=(Array.isArray(work.domains)&&work.domains.length?work.domains:(model.plan&&model.plan.defaults)||[]),seen=new Set(),recommend=[];
+ for(const i of doms){let c=[];try{c=M.candidates(p,i)||[]}catch(_){}
+  const d=((model.plan&&model.plan.plans)||[]).find(x=>x.domain&&x.domain.i===i);
+  for(const r of c.slice(0,2)){const name=String(r['기관명']||r.name||'').trim();if(!name||seen.has(name))continue;seen.add(name);recommend.push({label:name,domain:d?d.domain.name:''})}
+  if(recommend.length>=5)break}
+ const dong=(p.student&&p.student.dong)||'';
+ return {concerns,strengths,recommend:recommend.slice(0,5),dongNote:'추천 기준: '+(dong&&dong!=='미확인'?dong:'거주 동 미선택(오산 전체)')+' · 먼저 다룰 영역 '+doms.length+'곳 · 5단계와 같은 추천'};
+}
+function ecomap(){
+ try{
+  if(!window.OYGenoEco)return window.OYRelations?OYRelations.svg(ecoSeed(),true):'';
+  const n=ecoSeed();
+  return '<figure class="rn-geno"><div class="rn-figscroll">'+OYGenoEco.genogram(n,ecoMeta)+'</div></figure><figure class="rn-ecofig"><div class="rn-figscroll">'+OYGenoEco.ecomap(n,ecoMeta,ecoInfo())+'</div></figure>';
+ }catch(e){console.warn(e);return ''}
+}
 const ECO_FAM=['어머니','아버지','보호자','할머니','할아버지','형제자매','동생','언니·누나','오빠·형'];
 const ECO_SVC=[['담임교사','학교'],['학교 상담교사(Wee)','학교'],['교육복지사','학교'],['사회복지관','복지기관'],['청소년상담복지센터','복지기관'],['정신건강복지센터','공공기관'],['행정복지센터','공공기관'],['친구','비공식 지지인']];
 const ECO_STR=['미확인','강한 지지','보통 지지','약한 지지','갈등','단절'];
+const ECO_SEX=[['','자동'],['M','남'],['F','여'],['U','확인 전']],ECO_FLOW=[['','흐름 없음'],['in','기관 → 학생'],['out','학생 → 기관'],['both','서로 주고받음']],ECO_SIDE=[['','확인 전'],['father','아버지 쪽'],['mother','어머니 쪽']];
+const ecoOpt=(list,v)=>list.map(([k,t])=>'<option value="'+k+'"'+((v||'')===k?' selected':'')+'>'+t+'</option>').join('');
 function ecoEditor(){
  const n=ecoSeed();
+ const G=window.OYGenoEco,isGrand=x=>G&&G.classify(x.label).role==='grand';
  const row=(x,i)=>'<li><b>'+esc(x.label)+'</b><span class="rn-muted">'+(x.kind==='family'?'가족':esc(x.sector||'기관'))+'</span><label>연결<select data-eco="'+i+'.strength">'+ECO_STR.map(v=>'<option'+((x.strength||'미확인')===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label>'
+  +(x.kind==='family'&&G?'<label>성별<select data-eco="'+i+'.sex">'+ecoOpt(ECO_SEX,x.sex)+'</select></label>'+(isGrand(x)?'<label>쪽<select data-eco="'+i+'.side">'+ecoOpt(ECO_SIDE,x.side)+'</select></label>':'')
+   +'<label class="rn-check"><input type="checkbox" data-eco="'+i+'.dead"'+(x.event==='사망'?' checked':'')+'> 사망</label>':'')
+  +(x.kind!=='family'&&G?'<label>자원 흐름<select data-eco="'+i+'.flow">'+ecoOpt(ECO_FLOW,x.flow)+'</select></label>':'')
   +(x.kind==='family'?'<label class="rn-check"><input type="checkbox" data-eco="'+i+'.cohabit"'+(x.cohabit?' checked':'')+'> 동거 확인</label>':'')
   +'<label class="rn-check"><input type="checkbox" data-eco="'+i+'.ok"'+(x.status==='실무자 확인'?' checked':'')+'> 실무자 확인</label><button type="button" class="rn-btn rn-ghost" data-eco-del="'+i+'">빼기</button></li>';
- return '<section class="rn-card rn-eco"><h3>가계도·생태도 (바로 고치기)</h3><p class="rn-muted">응답에서 읽은 초안에 사람·기관을 더하면 그림이 바로 바뀝니다. 실명 대신 관계명을 쓰세요. 저장되지 않습니다.</p>'
+ return '<section class="rn-card rn-eco"><h3>가계도·생태도 (바로 고치기)</h3><p class="rn-muted">응답에서 읽은 초안에 사람·기관을 더하면 가계도와 생태도가 바로 바뀝니다. 오른쪽 목록의 연결·성별·동거·자원 흐름을 고르면 선과 기호가 바뀝니다. 실명 대신 관계명을 쓰세요. 저장되지 않습니다.</p>'
+  +(window.OYGenoEco?'<div class="rn-ecometa"><label>대상 학생 성별<select data-ecometa="studentSex">'+ecoOpt(ECO_SEX.slice(1),ecoMeta.studentSex)+'</select></label><label>부모 관계<select data-ecometa="parents">'+['확인 전','혼인·함께 삶','별거','이혼'].map(v=>'<option'+(ecoMeta.parents===v?' selected':'')+'>'+v+'</option>').join('')+'</select></label></div>':'')
   +'<div class="rn-ecoadd"><p><b>가족 더하기</b></p><div class="rn-chips">'+ECO_FAM.map(v=>'<button type="button" data-eco-add="family" data-v="'+esc(v)+'">+ '+esc(v)+'</button>').join('')+'</div>'
+  +(()=>{const r=ecoInfo().recommend||[];return r.length?'<p><b>거주 동 추천 기관 더하기</b> <span class="rn-muted">5단계 지역자원 연계와 같은 추천입니다. 더하면 생태도에서 실제 연결로 바뀝니다.</span></p><div class="rn-chips">'+r.filter(x=>!ecoSeed().some(n=>n.label===x.label)).map(x=>'<button type="button" data-eco-add="service" data-sec="추천 기관" data-v="'+esc(x.label)+'">+ '+esc(x.label)+(x.domain?' · '+esc(x.domain):'')+'</button>').join('')+'</div>':''})()
   +'<p><b>기관·지지인 더하기</b></p><div class="rn-chips">'+ECO_SVC.map(([v,sec])=>'<button type="button" data-eco-add="service" data-sec="'+esc(sec)+'" data-v="'+esc(v)+'">+ '+esc(v)+'</button>').join('')+'</div>'
   +'<div class="rn-ecofree"><select id="rnEcoKind"><option value="family">가족</option><option value="service">기관·지지인</option></select><input id="rnEcoLabel" maxlength="30" placeholder="직접 적기 (예: 이모, 지역아동센터)"><select id="rnEcoStr">'+ECO_STR.map(v=>'<option>'+v+'</option>').join('')+'</select><button type="button" class="rn-btn" data-eco-add="free">더하기</button></div></div>'
   +'<div class="rn-ecogrid"><div id="rnEcoSvg"></div><div><h4>그림에 있는 사람·기관 ('+n.length+')</h4>'+(n.length?'<ul class="rn-ecolist">'+n.map(row).join('')+'</ul>':'<p class="rn-muted">아직 없습니다. 위에서 더해 주세요.</p>')+'</div></div></section>';
@@ -682,9 +728,9 @@ function refPop(id,href,title){
   +(s&&s.kind==='law'?'<p class="rn-muted">법적 판단은 관할 기관이 합니다. 조문은 원문에서 확인해 주세요.</p>':''));
 }
 function lawPop(n){
- pop('학생맞춤통합지원법 제'+n+'조','<p>'+esc(LAWNOTE[n]||'')+'</p><p class="rn-muted">위 설명은 이 시범판이 양식 칸을 잡을 때 쓴 요약입니다. 정확한 조문은 원문에서 확인해 주세요.</p><p><a class="rn-btn" href="'+LAWURL+'" target="_blank" rel="noopener noreferrer">법 원문 열기 (국가법령정보센터) ↗</a></p>');
+ pop('학생맞춤통합지원법 제'+n+'조','<p>'+esc(LAWNOTE[n]||'')+'</p><p class="rn-muted">위 설명은 이 시스템이 양식 칸을 잡을 때 쓴 요약입니다. 정확한 조문은 원문에서 확인해 주세요.</p><p><a class="rn-btn" href="'+LAWURL+'" target="_blank" rel="noopener noreferrer">법 원문 열기 (국가법령정보센터) ↗</a></p>');
 }
-const POPS={eco:['가계도·생태도 (초안)',()=>'<p class="rn-muted">응답에서 읽어 낸 관계·동거·이용 상태로 그린 초안입니다. 면담으로 확인해 고쳐 주세요.</p>'+(ecomap()||'<p class="rn-muted">그림을 만들 자료가 없습니다.</p>')],
+const POPS={eco:['가계도·생태도 (초안)',()=>'<p class="rn-muted">응답에서 읽어 낸 관계·동거·이용 상태로 그린 초안입니다. 4단계 지원계획의 「가계도·생태도」에서 고칠 수 있습니다. 면담으로 확인해 고쳐 주세요.</p>'+(ecomap()||'<p class="rn-muted">그림을 만들 자료가 없습니다.</p>')],
  cells:['판정 근거 6칸',()=>cellsHtml()],
  bars:['영역별 응답',()=>barsHtml()],
  strinfo:['강점 종합 판단 근거',()=>strInfo()],
@@ -942,7 +988,8 @@ document.addEventListener('change',e=>{
  if(t.dataset.dom!=null){const i=+t.dataset.dom,set=new Set(work.domains||[]);t.checked?set.add(i):set.delete(i);work.domains=[...set];save();dropMap();if(screen===5||screen===4){const keep=!!t.closest('details.rn-dompick[open]');render(screen);if(keep){const d=document.querySelector('.rn-dompick');if(d)d.open=true}}return}
  if(t.dataset.link){const L={...(work.links[t.dataset.link]||{})};L[t.dataset.lk]=t.dataset.lk==='status'?(+t.value<0?undefined:+t.value):t.value;work.links={...work.links,[t.dataset.link]:L};save();return}
  if(t.dataset.pe){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
- if(t.dataset.eco){const [i,k]=t.dataset.eco.split('.'),n=ecoSeed()[+i];if(n){if(k==='ok')n.status=t.checked?'실무자 확인':'관계 언급·미확인';else if(k==='cohabit')n.cohabit=t.checked;else n[k]=t.value;ecoDraw()}return}
+ if(t.dataset.ecometa){ecoMeta[t.dataset.ecometa]=t.value;ecoDraw();return}
+ if(t.dataset.eco){const [i,k]=t.dataset.eco.split('.'),n=ecoSeed()[+i];if(n){if(k==='ok')n.status=t.checked?'실무자 확인':'관계 언급·미확인';else if(k==='cohabit')n.cohabit=t.checked;else if(k==='dead')n.event=t.checked?'사망':'';else n[k]=t.value;ecoDraw()}return}
  if(t.dataset.w){setPath(t.dataset.w,t.type==='checkbox'?t.checked:t.value);save();if(screen===4&&t.dataset.w==='chronic'){render(4);return}if(screen===6&&['finalTier','aiNarr'].includes(t.dataset.w))render(6);else if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}return}
  if(t.id==='rnExisting'){work.existing=t.value.trim();save();render(2)}
 });
