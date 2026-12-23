@@ -16,7 +16,7 @@ const ROLE_KEYS=['teacher','edu','team','cwc','child','admin'];
 const roleName=k=>(window.OYOnePage&&OYOnePage.SCOPE&&OYOnePage.SCOPE[k]&&OYOnePage.SCOPE[k].name)||k;
 let p=null,model=null,screen=1;
 /* 화면 안 탭 자리(2026-12-21 지훈 3차 의견: 심층분석·지원계획·연계·보고서를 탭으로 나눔). 저장하지 않는다. */
-const ui={s3:'scale',s3scale:0,s3int:0,s4:'sum',s5:'contacts',s6:'refer'};
+const ui={s3:'scale',s3scale:0,s3int:0,s4:'sum',s5:'contacts',s6:'refer',s6f:'assess'};
 /* 강점·보호요인은 평가 화면 25문항 아래 선택 문항으로 옮겼다(2026-12-22). 값은 p.strengths로 오고 저장하지 않는다. */
 let hadResult=false,ecoNodes=null,ecoRev=-1,aiAnswer='';
 /* 사례보고서 요청문용 실무자 입력(rpt)은 서술기록처럼 이 탭 메모리에만 둔다(저장·내보내기 안 함). */
@@ -55,9 +55,9 @@ function closeLib(){go(screen)}
 function cmpNow(){if(!cmpPrev||!p)return null;const k=p.caseContext||'';if(cmpNow.p!==p||cmpNow.q!==cmpPrev||cmpNow.k!==k){cmpNow.v=M.compare(cmpPrev,p);cmpNow.p=p;cmpNow.q=cmpPrev;cmpNow.k=k}return cmpNow.v}
 function cmpTxt(){try{const c=cmpNow();return c?M.compareText(c,cmpPrev.date):''}catch(_){return ''}}
 const st=()=>({...work,rpt:{...rpt},cmp:cmpTxt(),eco:p?(()=>{try{return ecoSeed().map(n=>({label:n.label,kind:n.kind,cohabit:!!n.cohabit,strength:n.strength,status:n.status}))}catch(_){return []}})():[]});
-const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:'',lead:'',when:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',rolePicked:false,aiNarr:false,aiPurpose:'plan',judge:{by:'',reviewer:'',date:'',meeting:''},planEdits:{},hm:{},referMode:'internal',consentOk:false,chronic:false,chronicNote:''});
+const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:'',lead:'',when:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',rolePicked:false,aiNarr:false,aiPurpose:'plan',judge:{by:'',reviewer:'',date:'',meeting:''},planEdits:{},hm:{},referMode:'internal',consentOk:false,chronic:false,chronicNote:'',linkage:{status:'',who:'',date:'',note:''}});
 let work=blank();
-try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&typeof s==='object')work={...blank(),...s,decision:{...blank().decision,...(s.decision||{})},scales:{...blank().scales,...(s.scales||{})},judge:{...blank().judge,...(s.judge||{})},planEdits:{...(s.planEdits||{})},hm:{...(s.hm||{})}}}catch(_){}
+try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&typeof s==='object')work={...blank(),...s,decision:{...blank().decision,...(s.decision||{})},scales:{...blank().scales,...(s.scales||{})},judge:{...blank().judge,...(s.judge||{})},planEdits:{...(s.planEdits||{})},hm:{...(s.hm||{})},linkage:{...blank().linkage,...(s.linkage||{})}}}catch(_){}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(work))}catch(_){}};
 const frame=$('rnFrame');
 let mapFrame=null,mapKey='',rev=0;
@@ -110,6 +110,9 @@ $('rnPrev').onclick=()=>{if(libOpen){closeLib();return}go(Math.max(1,screen-1))}
  const callBtn=$('rnHomeCalls');if(callBtn)callBtn.onclick=()=>pop('지금 바로 전화','<p>생명·신체가 위험하면 <b>112·119가 먼저</b>입니다. 평가를 마칠 때까지 기다리지 않습니다.</p><ul class="rn-calls">'+CALLS.map(([n,l,d,red])=>'<li><a class="rn-btn'+(red?' rn-call-red':'')+'" href="tel:'+n+'" aria-label="'+esc(l)+' '+n+' 전화 걸기"><b>'+n+'</b> '+esc(l)+'</a> <span class="rn-muted">'+esc(d)+'</span></li>').join('')+'</ul>');
  /* 2026-12-23 검수: 이전 화면의 '저장 안 한 응답' 경고 복원. 응답은 새로고침하면 사라지므로 결과가 있을 때만 묻는다. */
  window.addEventListener('beforeunload',e=>{if(p){e.preventDefault();e.returnValue=''}});
+ /* 2026-12-23 리뉴얼: 연구보고서는 추가자료 안 목록으로, 오프라인 열기는 예전 화면처럼 https에서만 등록한다(학생 응답은 보관하지 않음). */
+ const repBtn=$('rnHomeReports');if(repBtn)repBtn.onclick=ev=>{ev.preventDefault();openLib();setTimeout(()=>{const r=$('rnReports');if(r)r.scrollIntoView({block:'start'})},60)};
+ if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>{navigator.serviceWorker.register('../oy-sw.js',{scope:'../'}).then(()=>{const n=$('rnOffline');if(n)n.hidden=false}).catch(()=>{})});
  $('rnHomeSafety').onclick=()=>{
   try{const panel=frame.contentDocument.getElementById('safety');
    if(panel&&panel.getClientRects().length){
@@ -189,7 +192,10 @@ window.addEventListener('message',e=>{
 /* ---------- 지역자원연계 지도(지금 사이트의 support.html을 그대로 불러온다) ---------- */
 function mapPayload(){
  let d=p;try{d={...p,narrativeSafety:window.OYNarrativeInterpretation&&OYNarrativeInterpretation.safetySummary?OYNarrativeInterpretation.safetySummary(p):null}}catch(_){d=p}
- return {...d,type:'youth-support-data-v1',includedDomains:(work.domains||[]).slice(),flowRevision:rev,linkageReviewStatus:'연계 후보 검토 전',renewalPilot:true};
+ return {...d,type:'youth-support-data-v1',includedDomains:(work.domains||[]).slice(),flowRevision:rev,linkageReviewStatus:linkStatus(),renewalPilot:true};
+}
+/* 5단계 연계 검토 기록을 예전 화면과 같은 문구로 지도·관점 화면에 넘긴다. 후보 검토는 실제 접수·이용이 아니다. */
+function linkStatus(){const s=(work.linkage||{}).status;return s==='후보 검토 완료'?'기관·접수 확인사항 검토 (연락·접수·이용 미확정)':s==='긴급 보호 우선 · 연계 보류'?'긴급 보호 우선 · 연계 검토 보류':'연계 후보 검토 전';
 }
 function dropMap(){if(mapFrame){mapFrame.remove();mapFrame=null;mapKey=''}}
 function mountMap(){
@@ -277,7 +283,7 @@ const QUICK=()=>{const hasN=!!(p&&String(p.caseContext||'').trim());return [
  {s:3,t:'심층분석',d:'척도·서술·통합사정',kids:[['s3','scale','척도분석'],hasN?['s3','narr','서술기록 분석']:null,['s3','int','통합사정'],['s3','cells','판정 근거 6칸']].filter(Boolean)},
  {s:4,t:'종합사정 및 지원계획',d:'종합 정리·생태도·계획·학맞통',kids:[['s4','sum','종합 정리'],['s4','eco','가계도·생태도'],['s4','agency','기관 사례관리 계획'],['s4','school','학교 지원 계획'],['s4','hm','학맞통 양식']]},
  {s:5,t:'지역자원 연계',d:'연락처·기관 지도·학교에 전할 것',kids:[['s5','contacts','오늘 연락처'],['s5','map','지역자원 연계'],['s5','school','학교에 전할 것']]},
- {s:6,t:'보고서 및 의뢰서',d:'의뢰서·역할별 한 장·최종보고서·AI',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','파일 저장']]}]};
+ {s:6,t:'보고서 및 의뢰서',d:'의뢰서·사례관리 서식·최종보고서·AI·ZIP',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','forms','사례관리 서식'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','내보내기 (ZIP·TXT·JSON)']]}]};
 function quickRows(q){
  const rows=[];QUICK().forEach(x=>{rows.push({s:x.s,t:x.t,d:x.d,top:true});(x.kids||[]).forEach(k=>rows.push({s:x.s,t:k[2],d:x.t,key:k[0],tv:k[1]}))});
  const ql=String(q||'').trim().replace(/\s+/g,''),hit=r=>r.t.replace(/\s+/g,'').includes(ql);
@@ -781,13 +787,21 @@ function contactsHtml(){
   const parts=String(r.t||'').split(' · ').filter(Boolean),ns=nums((r.b||'')+' '+(r.t||''));
   return '<li><div class="rn-cname">'+esc(r.b)+'</div>'+(parts.length>1?'<ul class="rn-cparts">'+parts.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':parts.length?'<div class="rn-cdesc">'+esc(parts[0])+'</div>':'')+(ns.length?'<div class="rn-ctels">'+ns.map(n=>'<a class="rn-ctel" href="tel:'+esc(n.replace(/-/g,''))+'">전화 '+esc(n)+'</a>').join('')+'</div>':'')+'</li>'}).join('')+'</ul></section>').join('')+'</div>';
 }
+/* 연계 검토 기록(예전 05단계 '검토 완료·긴급 보호 우선 보류'를 담당자·확인일과 함께 남긴다). 6단계 서식과 ZIP에 들어간다. */
+function linkageCard(){
+ const L=work.linkage||{},F=window.OYRenewalForms,opts=F?F.LINK_REVIEW:['검토 전','후보 검토 완료','긴급 보호 우선 · 연계 보류'],cur=opts.includes(L.status)?L.status:'검토 전';
+ return '<section class="rn-card rn-linkrec"><h3>연계 검토 기록</h3><p class="rn-muted">기관 후보를 살펴본 뒤 표시해 두세요. 후보를 검토했다고 실제 문의·접수·이용이 된 것은 아닙니다. 6단계 진행·점검 기록과 내보내기 파일에 들어갑니다.</p>'
+  +'<div class="rn-chips">'+opts.map(o=>'<button type="button" data-lrev="'+esc(o)+'" aria-pressed="'+(o===cur)+'">'+esc(o)+'</button>').join('')+'</div>'
+  +'<div class="rn-two"><label class="rn-field">검토한 사람<input data-w="linkage.who" value="'+esc(L.who||'')+'" placeholder="예: 사례관리 담당"></label><label class="rn-field">확인일<input data-w="linkage.date" value="'+esc(L.date||'')+'" placeholder="예: 2026-12-23"></label></div>'
+  +'<label class="rn-field">연락한 곳·결과 (선택)<input data-w="linkage.note" value="'+esc(L.note||'')+'" placeholder="예: 청소년상담복지센터 문의, 1월 첫 주 접수 상담"></label></section>';
+}
 function s5(){
  const items=[['contacts','오늘 연락처'],['map','지역자원 연계'],['school','학교에 전할 것']];fix('s5',items);
  let body='';
  if(ui.s5==='contacts')body=contactsHtml();
  if(ui.s5==='map')body=(work.existing?'<section class="rn-card"><h3>이미 다니는 곳</h3><p><b>'+esc(work.existing)+'</b> · 새 기관보다 먼저 이야기해 보세요.</p></section>':'')
   +'<details class="rn-card rn-dompick"'+((work.domains||[]).length?'':' open')+'><summary>먼저 다룰 영역 ('+((work.domains||[]).length?(work.domains||[]).map(i=>{const x=model.plan.plans.find(z=>z.domain.i===i);return x?x.domain.name:''}).filter(Boolean).join(' · '):'고르지 않음')+') · 바꾸기</summary><p class="rn-muted">4단계 지원계획과 같은 선택입니다. 여기서 바꾸면 4단계 영역별 지원계획과 학맞통 양식도 같이 바뀝니다.</p>'+domPicker()+'</details>'
-  +'<div class="rn-cardhead rn-mapbar"><p class="rn-lead">영역별 기관, 지도와 목록, 접수 확인을 여기서 봅니다.</p><span><button type="button" class="rn-btn" data-mapact="printMap">지도·기관 카드 인쇄·PDF</button> <button type="button" class="rn-btn" data-mapact="saveMap">지도 그림 PNG 저장</button></span></div><p class="rn-muted" id="rnMapMsg" role="status"></p><div id="rnMapArea" class="rn-maparea"></div>';
+  +'<div class="rn-cardhead rn-mapbar"><p class="rn-lead">영역별 기관, 지도와 목록, 접수 확인을 여기서 봅니다.</p><span><button type="button" class="rn-btn" data-mapact="printMap">지도·기관 카드 인쇄·PDF</button> <button type="button" class="rn-btn" data-mapact="saveMap">지도 그림 PNG 저장</button></span></div><p class="rn-muted" id="rnMapMsg" role="status"></p><div id="rnMapArea" class="rn-maparea"></div>'+linkageCard();
  if(ui.s5==='school')body='<p class="rn-lead">학교(담임교사·교육복지사)에 전할 내용을 따로 모았습니다.</p><div class="rn-block">'+safe(()=>OYSchoolLink.html(OYSchoolLink.build(p)))+'</div>';
  return tabbar('s5',items)+body;
 }
@@ -795,8 +809,25 @@ function refRows(txt){
  const lines=txt.split('\n'),head=lines.shift(),foot=lines.pop();
  return '<table class="rn-reftable"><caption>'+esc(head)+'</caption><tbody>'+lines.map(l=>{const k=l.indexOf(': ');return k>0?'<tr'+(l.startsWith('보내기 전 확인')?' class="rn-refgate"':'')+'><th>'+esc(l.slice(0,k))+'</th><td>'+esc(l.slice(k+2))+'</td></tr>':'<tr><td colspan="2">'+esc(l)+'</td></tr>'}).join('')+'</tbody></table><p class="rn-muted">'+esc(foot)+'</p>';
 }
+/* 6단계 사례관리 서식(예전 기관 실무자료를 새 판정 모델에서 바로 만든다). */
+function formsHtml(){
+ const F=window.OYRenewalForms;if(!F)return '<p class="rn-muted">서식을 불러오지 못했습니다. 새로고침해 주세요.</p>';
+ const kind=F.KINDS.some(k=>k[0]===ui.s6f)?ui.s6f:'assess',f=safe(()=>F.build(kind,p,model,st()),null);
+ return '<section class="rn-card rn-explain"><h3>사례관리 서식</h3><p>2~5단계 결과와 4·5단계에 적은 칸으로 복지관 사례관리 서식 초안을 만듭니다. 빈 칸은 "(적어 주세요)"로 남고, 인쇄한 뒤 손으로 채워도 됩니다. 학생 이름과 서술기록은 들어가지 않습니다.</p>'
+  +'<div class="rn-chips">'+F.KINDS.map(([k,n])=>'<button type="button" data-form="'+k+'" aria-pressed="'+(k===kind)+'">'+esc(n)+'</button>').join('')+'</div><p class="rn-muted">통합 사례보고서는 옆 탭 최종보고서(A4 2쪽)를 씁니다.</p></section>'
+  +(f?'<div class="rn-formbar"><button type="button" class="rn-btn rn-primary" data-print="rnForm">인쇄·PDF 저장</button><button type="button" class="rn-btn" data-copy="rnFormTxt">글로 복사</button></div><section class="rn-card rn-form" id="rnForm">'+F.html(f)+'</section><pre id="rnFormTxt" hidden>'+esc(F.text(f))+'</pre>':'<p class="rn-muted">서식을 만들지 못했습니다.</p>');
+}
+const AI_SITES=[['chatgpt','ChatGPT','https://chatgpt.com/'],['claude','Claude','https://claude.ai/new'],['gemini','Gemini','https://gemini.google.com/app']];
+const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+function dl(name,blob){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+function aiNow(){const pur=M.AI_PURPOSE[work.aiPurpose]?work.aiPurpose:'plan';return M.aiPrompt(p,model.R,{includeNarrative:false,purpose:pur,state:st()})}
+function exportFiles(){
+ const F=window.OYRenewalForms,s=st(),day=today();
+ return F.files(p,model,s,{day,referral:M.referral(p,model.R,s),ai:aiNow(),json:JSON.stringify(M.exportState(p,{...work,savedAt:new Date().toISOString()}),null,2)});
+}
+function fileName(ext){const c=String(work.caseCode||'').trim().replace(/[^\w\-가-힣]+/g,'-').slice(0,40);return 'OY-RALS-'+(c||'case')+'-'+today()+'.'+ext}
 function s6(){
- const items=[['refer','기관 의뢰서'],['role','역할별 한 장'],['final','최종보고서'],['ai','AI 요청문'],['file','파일 저장']];fix('s6',items);
+ const items=[['refer','기관 의뢰서'],['role','역할별 한 장'],['forms','사례관리 서식'],['final','최종보고서'],['ai','AI 요청문'],['file','내보내기']];fix('s6',items);
  const sp=model.support,role=ROLE_KEYS.includes(work.role)?work.role:'teacher';
  let body='';
  if(ui.s6==='refer'){
@@ -815,9 +846,12 @@ function s6(){
  if(ui.s6==='ai'){const pur=M.AI_PURPOSE[work.aiPurpose]?work.aiPurpose:'plan',ai=M.aiPrompt(p,model.R,{includeNarrative:!!work.aiNarr,purpose:pur,state:st()});
   const rptCard=pur==='report'?'<section class="rn-card rn-rpt"><h3>사례보고서에 넣을 확인 정보 (선택)</h3><p class="rn-muted">복지관 원양식 칸을 채울 때 쓰는 자료입니다. 아는 것만 적으면 요청문에 바로 들어가고, 빈 칸은 AI가 "확인 필요"로 남깁니다. 이 칸은 저장되지 않고, 이름·연락처·주소는 적지 않습니다. 가계도·생태도 칸과 4단계 지원계획 칸에 적은 내용도 함께 들어갑니다.</p><div class="rn-rptgrid">'+M.RPT_FIELDS.map(([k,t])=>'<label class="rn-field">'+esc(t)+'<textarea data-rpt="'+k+'" rows="2">'+esc(rpt[k]||'')+'</textarea></label>').join('')+'</div></section>':'';
   body='<section class="rn-card"><h3>1. 무엇을 받을까요?</h3><div class="rn-chips">'+Object.keys(M.AI_PURPOSE).map(k=>'<button type="button" data-aip="'+k+'" aria-pressed="'+(k===pur)+'">'+esc(M.AI_PURPOSE[k].name)+'</button>').join('')+'</div><p class="rn-muted">요청문에는 판정 값, 영역별 합계, 1~4점·미상 문항, 고른 강점, 지킬 규칙, 답 모양(제목과 표)이 들어갑니다. 학생 이름은 들어가지 않고, 서술기록은 고른 경우에만 넣습니다.</p><label class="rn-check"><input type="checkbox" data-w="aiNarr"'+(work.aiNarr?' checked':'')+'> 서술기록도 넣기 (기관 AI 사용 규정 확인)</label></section>'+rptCard
-  +'<section class="rn-card"><div class="rn-cardhead"><h3>2. 요청문 복사</h3><button type="button" class="rn-btn rn-primary" data-copy="rnAi">요청문 복사</button></div><pre class="rn-pre" id="rnAi">'+esc(ai)+'</pre></section>'
+  +'<section class="rn-card"><div class="rn-cardhead"><h3>2. 요청문 복사</h3><button type="button" class="rn-btn rn-primary" data-copy="rnAi">요청문 복사</button></div><p class="rn-aiopen"><span class="rn-muted">복사하고 바로 열기</span>'+AI_SITES.map(([k,n])=>'<button type="button" class="rn-btn" data-aiopen="'+k+'">'+n+' ↗</button>').join('')+'</p><p class="rn-muted" id="rnAiOpenMsg" role="status"></p><pre class="rn-pre" id="rnAi">'+esc(ai)+'</pre></section>'
   +'<section class="rn-card"><h3>3. AI 답 붙여넣기</h3><p class="rn-muted">ChatGPT·Gemini·Claude 등에서 받은 답을 붙여 넣으면 표와 제목을 정리해 보여 주고, 화면 판정과 다른 단계가 있는지 살펴봅니다. 저장되지 않습니다.</p><textarea id="rnAiIn" rows="6" placeholder="AI 답을 여기에 붙여 넣으세요">'+esc(aiAnswer)+'</textarea><div id="rnAiOut"></div></section>';}
- if(ui.s6==='file')body='<section class="rn-card"><h3>파일로 남기기</h3><p class="rn-muted">문항 응답과 실무 기록을 JSON으로 내려받습니다. 서술기록과 학생 이름은 넣지 않습니다.</p><button type="button" class="rn-btn" id="rnJson">JSON 내려받기</button></section>';
+ if(ui.s6==='forms')body=formsHtml();
+ if(ui.s6==='file')body='<section class="rn-card"><h3>한 번에 보관 (ZIP)</h3><p class="rn-muted">사례사정지·서비스계획서·사례회의 안건·진행·점검 기록(HTML), 기관 의뢰서, AI 요청문, 25문항 응답(CSV), 다시 불러올 JSON을 한 파일로 내려받습니다. 학생 이름과 서술기록은 넣지 않습니다.</p><button type="button" class="rn-btn rn-primary" id="rnZip">ZIP 내려받기</button></section>'
+  +'<section class="rn-card"><h3>글자만 (TXT)</h3><p class="rn-muted">서식 네 가지와 의뢰서를 글자만 담은 파일 하나로 내려받습니다. 메일이나 기관 문서에 붙여 쓰기 좋습니다.</p><button type="button" class="rn-btn" id="rnTxt">결과 TXT 내려받기</button></section>'
+  +'<section class="rn-card"><h3>다시 불러오기용 (JSON)</h3><p class="rn-muted">문항 응답과 실무 기록을 JSON으로 내려받습니다. 서술기록과 학생 이름은 넣지 않습니다.</p><button type="button" class="rn-btn" id="rnJson">JSON 내려받기</button></section><p class="rn-muted" id="rnFileMsg" role="status"></p>';
  return tabbar('s6',items)+body;
 }
 
@@ -907,6 +941,15 @@ document.addEventListener('click',e=>{
  const j=e.target.closest('[data-jump]');if(j){go(+j.dataset.jump);return}
  const ch=e.target.closest('[data-chip]');if(ch&&p){const k=ch.dataset.chip,v=ch.dataset.v;work.decision={...work.decision,[k]:work.decision[k]===v?'':v};save();render(4);return}
  const r=e.target.closest('[data-role]');if(r){work.role=r.dataset.role;save();render(6);return}
+ const fm=e.target.closest('[data-form]');if(fm&&p){ui.s6f=fm.dataset.form;render(6);return}
+ const lv=e.target.closest('[data-lrev]');if(lv&&p){work.linkage={...(work.linkage||{}),status:lv.dataset.lrev};save();lv.parentNode.querySelectorAll('[data-lrev]').forEach(b=>b.setAttribute('aria-pressed',String(b===lv)));if(mapFrame)try{send({...mapPayload()},mapFrame)}catch(_){}return}
+ const ao=e.target.closest('[data-aiopen]');if(ao&&p){const site=AI_SITES.find(x=>x[0]===ao.dataset.aiopen),pre=$('rnAi'),msg=$('rnAiOpenMsg');if(!site||!pre)return;
+  /* 복사를 먼저 시작하고(이 창에 초점이 있을 때), 새 창은 누른 그 순간에 연다(팝업 차단 방지). */
+  const say=x=>{if(msg)msg.textContent=x},job=navigator.clipboard?navigator.clipboard.writeText(pre.textContent):Promise.reject();
+  window.open(site[2],'_blank','noopener');
+  job.then(()=>say('요청문을 복사했습니다. '+site[1]+' 입력창에 붙여 넣어 주세요.'),()=>say('복사하지 못했습니다. 위 "요청문 복사"를 누르거나 글을 길게 눌러 복사해 주세요.'));return}
+ if(e.target.id==='rnZip'&&p){const msg=$('rnFileMsg');try{if(!window.YouthBundle||!window.OYRenewalForms)throw Error('no');dl(fileName('zip'),new Blob([YouthBundle.zip(exportFiles())],{type:'application/zip'}));if(msg)msg.textContent='ZIP을 내려받았습니다. 기관 보관 규정에 맞춰 보관해 주세요.'}catch(err){console.warn(err);if(msg)msg.textContent='ZIP을 만들지 못했습니다. TXT나 JSON으로 내려받아 주세요.'}return}
+ if(e.target.id==='rnTxt'&&p){const msg=$('rnFileMsg');try{const s=st();dl(fileName('txt'),new Blob(['\ufeff'+OYRenewalForms.summaryText(p,model,s,{day:today(),referral:M.referral(p,model.R,s)})],{type:'text/plain;charset=utf-8'}));if(msg)msg.textContent='결과 TXT를 내려받았습니다.'}catch(err){console.warn(err);if(msg)msg.textContent='TXT를 만들지 못했습니다.'}return}
  const c=e.target.closest('[data-copy]');if(c){const txt=$(c.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent='복사했습니다'},()=>{c.textContent='복사하지 못했습니다. 글을 길게 눌러 복사해 주세요'});return}
  if(e.target.id==='rnJson'){const data=M.exportState(p,{...work,savedAt:new Date().toISOString()});const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='oy-rals-renewal-'+(work.caseCode||'case')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 });

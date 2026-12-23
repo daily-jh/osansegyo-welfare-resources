@@ -220,6 +220,10 @@ async function run(browser,name,width){
  if(name==='safety')await sf.locator('#serviceCards .service-card').first().waitFor({timeout:25000});
  await page.waitForTimeout(800);
  await page.screenshot({path:path.join(out,tag+'-5-연계.png'),fullPage:true});
+ // 2026-12-23 리뉴얼: 이전 05단계의 연계 검토 기록(검토 완료·긴급 보호 우선 보류, 담당자·확인일)을 5단계에 둔다.
+ await page.locator('#rnS5 [data-lrev="후보 검토 완료"]').click();
+ assert.equal(await page.locator('#rnS5 [data-lrev="후보 검토 완료"]').getAttribute('aria-pressed'),'true',tag+' 연계 검토 표시');
+ await page.locator('#rnS5 [data-w="linkage.who"]').fill('가상 담당');
  await tab('s5','school');assert.ok((await page.locator('#rnS5').innerText()).length>100,tag+' 학교에 전할 것');
  // 6 보고서 및 의뢰서: 기관 의뢰서 설명과 표, 역할별 한 장, 최종보고서 항목, AI 요청문, 파일.
  await page.locator('#rnNext').click();await page.locator('#rnRefView').waitFor();
@@ -253,6 +257,22 @@ async function run(browser,name,width){
  await page.locator('#rnS6 [data-aip="interview"]').click();
  await page.locator('#rnAiIn').fill('## 1. 한 줄 요약\n가상 요약입니다.\n| 할 일 | 맡을 곳 |\n|---|---|\n| 안전 면담 | 담임 |\n지원 우선순위는 9단계');await page.waitForTimeout(400);
  assert.equal(await page.locator('#rnAiOut table').count(),1,tag+' AI 답 표 정리');
+ // 2026-12-23 리뉴얼: 요청문 복사하고 바로 열기, 사례관리 서식 4종, 내보내기(ZIP·TXT).
+ assert.equal(await page.locator('#rnS6 [data-aiopen]').count(),3,tag+' AI 열기 단추');
+ await tab('s6','forms');
+ for(const k of ['plan','meeting','check','assess']){await page.locator('#rnS6 [data-form="'+k+'"]').click();await page.waitForTimeout(150);await page.locator('#rnForm .rn-form-title').waitFor();
+  if(k==='check')assert.match(await page.locator('#rnForm').innerText(),/후보 검토 완료[\s\S]*가상 담당/,tag+' 점검 기록에 연계 검토');
+  if(c.note)assert.doesNotMatch(await page.locator('#rnForm').innerText(),/동생을 돌보느라/,tag+' 서식에 서술 없음')}
+ assert.match(await page.locator('#rnForm').innerText(),/T-0001/,tag+' 사정지에 사례 코드');
+ await page.screenshot({path:path.join(out,tag+'-6-서식.png'),fullPage:true});
+ await tab('s6','file');
+ const [dz]=await Promise.all([page.waitForEvent('download'),page.locator('#rnZip').click()]);
+ assert.match(dz.suggestedFilename(),/^OY-RALS-T-0001-\d{4}-\d{2}-\d{2}\.zip$/,tag+' ZIP 이름');
+ const zb=fs.readFileSync(await dz.path());assert.equal(zb.readUInt32LE(0),0x04034b50,tag+' ZIP 형식');
+ for(const n of ['README.txt','01-case-assessment.html','04-progress-check.html','05-referral.txt','07-responses.csv','case.json'])assert.ok(zb.includes(Buffer.from(n)),tag+' ZIP에 '+n);
+ const [dt]=await Promise.all([page.waitForEvent('download'),page.locator('#rnTxt').click()]);
+ const tt=fs.readFileSync(await dt.path(),'utf8');assert.match(tt,/사례사정지[\s\S]*서비스계획서[\s\S]*사례회의 안건[\s\S]*진행·점검 기록[\s\S]*기관 의뢰서/,tag+' 결과 TXT');
+ if(c.note)assert.doesNotMatch(tt,/동생을 돌보느라/,tag+' TXT에 서술 없음');
  await tab('s6','final');await page.locator('#rnS6 .rn-toc2').waitFor({timeout:10000});
  // 최종보고서: 1·2쪽에 같은 보조 블록이 두 번 나오지 않고, 화면 밖으로 넘치지 않는다(2026-12-21 검수 1·2번).
  const dup=await page.evaluate(()=>{const t=[...document.querySelectorAll('#rnFinalBody h3')].map(h=>h.textContent.trim());return t.filter((x,i)=>t.indexOf(x)!==i)});
