@@ -1,12 +1,13 @@
 /* Research report download menu (top right of the header).
    Fills every [data-report-download] element. data-base is the path to docs/reports/ from the page. */
 (function(){'use strict';
-const VERSION='20261125-qa1';
-const EDITION='개정판 · 2026.10.29';
+const VERSION='20261223-cur1';
+const EDITION='현행화판 · 2026.12.23';
 const FILES=[
- {title:'연구·기술검토 보고서',note:'척도·모델·자원연계·타당화 계획',stem:'oy-rals-research-report-rev-20261125',name:'OY-RALS_연구기술검토보고서_개정판_20261125'},
- {title:'해설 및 실무판정지침',note:'문항별 해석카드·결과 화면 읽는 법',stem:'oy-rals-practice-guide-rev-20261125',name:'OY-RALS_해설및실무판정지침_개정판_20261125'},
- {title:'모델·자원·AI 구조도',note:'A4 가로 · 화면과 모듈 대응',stem:'oy-rals-architecture-diagram-rev-20261125',name:'OY-RALS_모델자원AI구조도_개정판_20261125'},
+ {title:'현행 기준 운영·해설서',note:'6단계 화면·판정 규칙·가계도·생태도 표기',stem:'oy-rals-current-guide-20261223',name:'OY-RALS_현행기준운영해설서_20261223'},
+ {title:'연구·기술검토 보고서',note:'척도·모델·자원연계·타당화 계획',stem:'oy-rals-research-report-rev-20261223',name:'OY-RALS_연구기술검토보고서_현행화판_20261223'},
+ {title:'해설 및 실무판정지침',note:'문항별 해석카드·결과 화면 읽는 법',stem:'oy-rals-practice-guide-rev-20261223',name:'OY-RALS_해설및실무판정지침_현행화판_20261223'},
+ {title:'모델·자원·AI 구조도',note:'A4 가로 · 화면과 모듈 대응',stem:'oy-rals-architecture-diagram-rev-20261223',name:'OY-RALS_모델자원AI구조도_현행화판_20261223'},
  {title:'후속 시스템화 운영설계',note:'데이터 표준·연계 상태·검증 로드맵',stem:'oy-rals-operations-design-rev-20261029',name:'OY-RALS_후속시스템화운영설계_개정판_20261029'},
  {title:'현장평가 양식',note:'종이 25문항·수기 판정·자원연계 서식(인쇄용)',stem:'oy-rals-field-form-rev-20261029',name:'OY-RALS_현장평가양식_개정판_20261029',pdfOnly:true}
 ];

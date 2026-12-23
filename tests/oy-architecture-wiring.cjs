@@ -38,8 +38,9 @@ for(const i of [4,5])assert.ok(!stages.includes('data-oy-step="'+i+'"'),'retired
 assert.ok(page.includes('assessmentFrame'),'assessment iframe required');
 assert.ok(page.includes('mapArea'),'original regional resource map required');
 assert.ok(page.includes('bundleIncludeContext'),'explicit contextual export selection');
-assert.ok(/STEP 05<\/span><h3>최종 보고서/.test(guide)&&!guide.includes('STEP 06'),'guide lists five steps ending with 05 final report');
-for(const key of ['id="architecture"','STEP 01','STEP 02','STEP 03','STEP 04','OYModelGateway','CORE','SUPPORT-5','ICSI','NCB','OY-CIE','K-CARR','ICMS','Relations','자원연계'])assert.ok(guide.includes(key),'guide missing '+key);
+// 2026-12-23: 작동방법 안내는 6단계 새 화면 기준(STEP 1~6, 마지막은 보고서). 이전 버전 메뉴는 대응표로 남는다.
+assert.ok(/STEP 6<\/span><h3>보고서/.test(guide)&&!guide.includes('STEP 7'),'guide lists six steps ending with 6 report');assert.ok(guide.includes('이전 버전 메뉴와 새 단계 대응'),'guide maps the previous menu to the six steps');
+for(const key of ['id="architecture"','STEP 1','STEP 2','STEP 3','STEP 4','STEP 5','OYModelGateway','CORE','SUPPORT-5','ICSI','NCB','OY-CIE','K-CARR','ICMS','Relations','자원연계'])assert.ok(guide.includes(key),'guide missing '+key);
 const gateway=require(path.join(dir,'model-gateway-v90.js'));
 const states=gateway.status();assert.equal(states.length,9);
 states.forEach(s=>assert.equal(s.loaded,true,s.id+' disconnected'));
@@ -47,4 +48,4 @@ const main=read('flow.js'),ai=read('oy-ask-panel-v1.js'),vis=read('stage-insight
 for(const part of ['youth-flow-complete-v1','youth-flow-invalid-v1','OYUnsavedGuard','beforeunload','exportBackup'])assert.ok(main.includes(part),'flow missing '+part);
 assert.ok(ai.includes('oy-ask-ok')&&vis.includes('oy-viz-copy-reviewed'),'PII review required for AI copy');
 assert.ok(map.includes('alternativesFor')&&map.includes('최종검토일')&&map.includes('확인 출처'),'resource fallback and provenance');
-console.log('PASS production architecture: '+states.length+' linked gateway contracts, '+dependencies.length+' script dependencies, five steps, safety, backup, privacy and referral fallback.');
+console.log('PASS production architecture: '+states.length+' linked gateway contracts, '+dependencies.length+' script dependencies, six steps, safety, backup, privacy and referral fallback.');

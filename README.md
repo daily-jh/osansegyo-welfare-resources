@@ -1,5 +1,16 @@
 # 오산 복지자원 찾기 | 오산시·경기도·전국 공공·민간자원 통합검색
 
+## OY-RALS 현재 기준 · 2026-12-23
+
+청소년 위기징후 평가연계 시스템(`docs/youth-risk/`)의 지금 기준입니다. 아래쪽 V7.0·v2.2 등 10월 절은 변경 이력으로 남겨 둡니다.
+
+- **화면**: `youth-risk/index.html`이 6단계 새 화면입니다(1 위기징후 평가 · 2 핵심 결과 · 3 심층분석 · 4 지원계획 · 5 자원 연계 · 6 보고서, + 자료실). 이전 7단계 화면은 `classic.html`로 그대로 두고, 결과의 「이전 버전으로 자세히 보기」가 같은 응답을 저장 없이 넘깁니다. `renewal.html`은 첫 화면으로 이동합니다.
+- **판정**: CORE(`criteria.js`)가 원점수·미상·안전판정의 원본이며 공식 판정입니다. 지원 우선순위 5단계는 `integrated-index-v1.js` 1.1.0(2026-12-21 승인 6차: 안전 문항이 아닌 4점 문항·2점 이상 영역 4곳 이상 → 최소 3단계, 미상은 0점으로 채우지 않고 잠정 X~Y단계 범위), 판정 사슬은 `oy-decision-v1.js` 1.2.0입니다. 새 화면 결과 모델(`renewal-model-v1.js`)은 점수·판정을 다시 계산하지 않습니다.
+- **새 화면 모듈**: `renewal-v1.js`(화면)·`renewal-model-v1.js`(결과 모델)·`renewal-forms-v1.js`(사례관리 서식 4종·ZIP·TXT)·`renewal-figures-v1.js`(그림 PNG)·`oy-geno-eco-v1.js`(표준 표기 가계도·생태도, 외부체계 영역별 색, 거주 동 추천 기관)·`oy-strengths-v1.js`(강점·보호요인 10문항).
+- **개인정보**: 입력은 서버에 저장하지 않습니다. 응답 파일(JSON)은 25문항·안전확인·강점 평정만 담고, ZIP·그림·AI 요청문에 학생 이름이 들어가지 않으며 서술은 직접 고를 때만 AI 요청문에 들어갑니다.
+- **문서**: [현행 기준 운영·해설서](docs/youth-risk/OY-RALS-CURRENT-GUIDE-20261223.md) (PDF·Word: `docs/reports/oy-rals-current-guide-20261223.*`), 연구보고서·해설지침·구조도 현행화판(`docs/reports/*-rev-20261223.*`), [시스템 작동방법](docs/youth-risk/system-method.html), [검수·검증 결과](docs/youth-risk/verification.html). `docs/youth-risk/*.md`의 날짜 붙은 감사·검수 문서는 당시 기록입니다.
+- **시험**: `tests/renewal-pilot.cjs`(가상 100사례 판정 대조), `tests/oy-geno-eco-20261223.cjs`, `e2e/renewal-pilot-flow.cjs`(넓은 화면·휴대폰) 등 `oy-rals-*` 워크플로가 PR마다 돕니다.
+
 ## OY-RALS V7.0 통합 · 2026-10-24
 
 [모델 등록부](docs/youth-risk/model-registry-v7.json) · [통합·검수·롤백 기록](docs/youth-risk/MODEL-INTEGRATION-v7.md) · [시스템 작동방법](docs/youth-risk/system-method.html)
