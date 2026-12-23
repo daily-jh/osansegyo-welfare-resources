@@ -56,100 +56,115 @@ function label(x,y,lines,o){
  const op=o||{};let out='';lines.filter(Boolean).forEach((t,i)=>{out+='<text x="'+x+'" y="'+(y+i*17)+'" text-anchor="middle" font-size="'+(i?12.5:14.5)+'" font-weight="'+(i?400:700)+'" fill="'+(i?SUB:(op.ghost?MUTE:INK))+'">'+esc(t)+'</text>'});return out;
 }
 const cut=(t,n)=>{t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t};
+/* 2026-12-23 지훈 "선을 좀 곡선으로": 꺾이는 선은 모서리를 둥글게(r), 닫힌 테두리도 둥근 모서리로 그린다. pts=[[x,y],...] */
+const f1=n=>Math.round(n*10)/10;
+function roundPath(pts,r,closed){
+ const P=pts.filter((p,i)=>!i||p[0]!==pts[i-1][0]||p[1]!==pts[i-1][1]);if(P.length<2)return '';
+ const n=P.length,at=i=>P[(i+n)%n];let d='';
+ const corner=(i)=>{const a=at(i-1),b=at(i),c=at(i+1),l1=Math.hypot(b[0]-a[0],b[1]-a[1])||1,l2=Math.hypot(c[0]-b[0],c[1]-b[1])||1,k=Math.min(r,l1/2,l2/2);
+  return [[b[0]+(a[0]-b[0])*k/l1,b[1]+(a[1]-b[1])*k/l1],b,[b[0]+(c[0]-b[0])*k/l2,b[1]+(c[1]-b[1])*k/l2]]};
+ if(!closed){d='M'+f1(P[0][0])+' '+f1(P[0][1]);for(let i=1;i<n-1;i++){const [s1,b,e]=corner(i);d+='L'+f1(s1[0])+' '+f1(s1[1])+'Q'+f1(b[0])+' '+f1(b[1])+' '+f1(e[0])+' '+f1(e[1])}d+='L'+f1(P[n-1][0])+' '+f1(P[n-1][1]);return d}
+ const c0=corner(0);d='M'+f1(c0[2][0])+' '+f1(c0[2][1]);for(let i=1;i<=n;i++){const [s1,b,e]=corner(i);d+='L'+f1(s1[0])+' '+f1(s1[1])+'Q'+f1(b[0])+' '+f1(b[1])+' '+f1(e[0])+' '+f1(e[1])}return d+'Z';
+}
+/* 두 점 사이를 부드럽게 휘는 곡선(이차 베지어). bend는 길이 대비 휨 정도(+/-로 방향). */
+function curve(a,b,bend){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,k=bend*L;
+ return {c:[mx-dy/L*k,my+dx/L*k],d:'M'+f1(a[0])+' '+f1(a[1])+'Q'+f1(mx-dy/L*k)+' '+f1(my+dx/L*k)+' '+f1(b[0])+' '+f1(b[1])}}
+const qAt=(a,c,b,t)=>[(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0],(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]];
+const qTan=(a,c,b,t)=>{const x=2*(1-t)*(c[0]-a[0])+2*t*(b[0]-c[0]),y=2*(1-t)*(c[1]-a[1])+2*t*(b[1]-c[1]),L=Math.hypot(x,y)||1;return [x/L,y/L]};
 
 /* 가계도. nodes: [{kind:'family',label,sex?,event?('사망'),cohabit,side?}], meta: {studentSex:'M'|'F'|'U', parents:'확인 전'|'혼인·함께 삶'|'별거'|'이혼'} */
 function genogram(nodes,meta){
  const m=meta||{},fam=(nodes||[]).filter(n=>n&&n.kind==='family'&&String(n.label||'').trim()).slice(0,24);
- const W=960,G0=96,G1=262,G2=436,S=44;
+ /* 2026-12-23 지훈 "가계도 중심선도 제대로": 표준 가계도 선 규칙
+    · 혼인선 정가운데에서 자녀선이 곧게 내려와 형제 가로선의 정가운데에 닿는다(형제 줄은 혼인선 가운데를 중심으로 배치).
+    · 조부모는 부부로 그 자녀(부모) 바로 위에 두고, 조부모 혼인선 가운데에서 부모 기호 위 가운데로 곧게 내려온다. 한 분만 있으면 배우자 자리를 흐린 점선으로.
+    · 별거 / · 이혼 // 은 자녀선과 겹치지 않게 혼인선 왼쪽 구간 가운데에.
+    · 동거 테두리는 세대마다 가로로 감싸고 세대 사이는 곧게 이어 붙인 둥근 모서리 테두리(선과 비스듬히 겹치지 않음).
+    · 기호 크기(44)와 이름 위치(기호 아래 가운데)는 모든 세대가 같다. 꺾이는 선은 모서리를 둥글게. */
+ const W=960,S=44,G0=104,G1=284,G2=468,LBL=S/2+36,H=720;
  const parts={grand:[],father:null,mother:null,guardian:[],kin:[],step:[],old:[],young:[],sib:[],kin2:[]};
  fam.forEach((n,i)=>{const c=classify(n.label),rec={n,i,c,sex:sexOf(n)};
   if(c.role==='father'&&!parts.father)parts.father=rec;else if(c.role==='mother'&&!parts.mother)parts.mother=rec;
   else if(c.role==='grand')parts.grand.push(rec);else if(c.role==='guardian')parts.guardian.push(rec);
   else if(c.role==='step')parts.step.push(rec);else if(c.role==='sib')(c.order==='old'?parts.old:c.order==='young'?parts.young:parts.sib).push(rec);
   else if(c.role==='kin2')parts.kin2.push(rec);else parts.kin.push(rec)});
- const FX=370,MX=590,MID=(FX+MX)/2,lineY=G1+S/2+22,sibY=G2-S/2-26;
- const out=[],pos=[];/* pos: 동거 테두리용 [x,y,rec] */
- out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' 672" width="'+W+'" height="672" font-family="'+esc(FONT)+'" role="img" aria-label="가계도">');
- out.push('<rect width="'+W+'" height="672" fill="#ffffff"/>');
+ const FX=330,MX=630,MID=(FX+MX)/2,lineY=G1+S/2+14,sibY=G2-S/2-30;
+ const out=[],pos=[];
+ out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="'+esc(FONT)+'" role="img" aria-label="가계도">');
+ out.push('<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>');
  out.push('<text x="28" y="40" font-size="22" font-weight="700" fill="'+INK+'">가계도</text><text x="112" y="40" font-size="13.5" fill="'+SUB+'">세대별 가족 구조 · 관계명만 씁니다 · 면담으로 확인해 고쳐 주세요</text>');
- [['조부모',G0],['부모',G1],['자녀',G2]].forEach(([t,y])=>out.push('<text x="28" y="'+(y+5)+'" font-size="12.5" fill="'+MUTE+'">'+t+' 세대</text>'));
+ [['조부모 세대',G0],['부모 세대',G1],['자녀 세대',G2]].forEach(([t,y])=>out.push('<text x="22" y="'+(y-S/2-8)+'" font-size="12.5" fill="'+MUTE+'">'+t+'</text>'));
  const dead=r=>r&&r.n.event==='사망';
- const nameLines=(r,extra)=>[cut(r.n.label,9),[r.n.cohabit?'동거':'',r.n.status==='실무자 확인'?'':'확인 전',extra].filter(Boolean).join(' · ')];
- /* 부모 자리(정보 없으면 흐린 점선) */
- const parent=(r,x,sex,role)=>{
-  if(r){out.push(symbol(x,G1,sex,{s:S,dead:dead(r)}),label(x,G1+S/2+38,nameLines(r)));pos.push([x,G1,r])}
-  else out.push(symbol(x,G1,sex,{s:S,ghost:1}),label(x,G1+S/2+38,[role+' (정보 없음)'],{ghost:1}));
- };
- parent(parts.father,FX,parts.father?parts.father.sex:'M','아버지');parent(parts.mother,MX,parts.mother?parts.mother.sex:'F','어머니');
- /* 부부선: 두 기호 아래에서 내려와 가로로 잇는다. 별거 /, 이혼 // */
- const rel=m.parents||'확인 전',ghostLine=!parts.father||!parts.mother;
- out.push('<path d="M'+FX+' '+(G1+S/2)+'V'+lineY+'H'+MX+'V'+(G1+S/2)+'" fill="none" stroke="'+(ghostLine?'#b6c1cf':LINE)+'" stroke-width="2"'+(ghostLine||rel==='확인 전'?' stroke-dasharray="6 4"':'')+'/>');
- if(rel==='별거'||rel==='이혼'){const n=rel==='이혼'?2:1;for(let k=0;k<n;k++){const x=MID-14+k*12;out.push('<path d="M'+(x-7)+' '+(lineY+11)+'L'+(x+7)+' '+(lineY-11)+'" stroke="'+INK+'" stroke-width="2.2"/>')}}
- out.push('<text x="'+(MID+(rel==='별거'||rel==='이혼'?18:0))+'" y="'+(lineY-8)+'" text-anchor="'+(rel==='별거'||rel==='이혼'?'start':'middle')+'" font-size="12" fill="'+SUB+'">'+esc(rel==='확인 전'?'부모 관계 확인 전':rel)+'</text>');
- /* 자녀선: 부부선 가운데에서 내려와 형제 줄로 */
+ const lines=(r,extra)=>[cut(r.n.label,9),[r.n.cohabit?'동거':'',r.n.status==='실무자 확인'?'':'확인 전',extra].filter(Boolean).join(' · ')];
+ const person=(x,y,r,sex,extra,o)=>{const op=o||{};
+  if(r){out.push(symbol(x,y,sex,{s:S,dead:dead(r),target:op.target,fill:op.fill}),label(x,y+LBL+(op.target?6:0),op.target?['대상 학생','(Ct)']:lines(r,extra)));pos.push([x,y,r])}
+  else out.push(symbol(x,y,sex,{s:S,ghost:1}),label(x,y+LBL,[op.ghostLabel||'정보 없음'],{ghost:1}))};
+ const couple=(x1,x2,y,rel,ghost)=>{const ly=y+S/2+14;
+  out.push('<path d="'+roundPath([[x1,y+S/2],[x1,ly],[x2,ly],[x2,y+S/2]],12)+'" fill="none" stroke="'+(ghost?'#b6c1cf':LINE)+'" stroke-width="2"'+(ghost||rel==='확인 전'?' stroke-dasharray="6 4"':'')+'/>');
+  return ly};
+ /* 부모 세대 */
+ person(FX,G1,parts.father,parts.father?parts.father.sex:'M','',{ghostLabel:'아버지 (정보 없음)'});
+ person(MX,G1,parts.mother,parts.mother?parts.mother.sex:'F','',{ghostLabel:'어머니 (정보 없음)'});
+ const rel=m.parents||'확인 전';couple(FX,MX,G1,rel,!parts.father||!parts.mother);
+ const markX=(FX+MID)/2;
+ if(rel==='별거'||rel==='이혼'){const n=rel==='이혼'?2:1;for(let k=0;k<n;k++){const x=markX-(n-1)*6+k*12;out.push('<path d="M'+(x-7)+' '+(lineY+11)+'L'+(x+7)+' '+(lineY-11)+'" stroke="'+INK+'" stroke-width="2.2" stroke-linecap="round"/>')}}
+ out.push('<text x="'+markX+'" y="'+(lineY-18)+'" text-anchor="middle" font-size="12" fill="'+SUB+'">'+esc(rel==='확인 전'?'부모 관계 확인 전':rel)+'</text>');
+ /* 자녀 세대: 혼인선 가운데(MID)를 중심으로 손위 → 대상 학생 → 손아래 → 순서 확인 전 */
  const kids=[...parts.old.map(r=>({r})),{target:1},...parts.young.map(r=>({r})),...parts.sib.map(r=>({r}))];
- const step=Math.min(150,Math.max(96,(W-200)/Math.max(1,kids.length))),ti=parts.old.length;
- let x0=MID-ti*step;const lo=Math.max(150,Math.min(x0,W-80-(kids.length-1)*step));
- kids.forEach((k,i)=>{k.x=lo+i*step});
- const tx=kids[ti].x,minX=Math.min(...kids.map(k=>k.x)),maxX=Math.max(...kids.map(k=>k.x));
+ const step=Math.min(150,Math.max(104,(W-260)/Math.max(1,kids.length)));
+ let x0=MID-(kids.length-1)*step/2;x0=Math.max(140,Math.min(x0,W-70-(kids.length-1)*step));
+ kids.forEach((k,i)=>{k.x=x0+i*step});
+ const L0=kids[0].x,R0=kids[kids.length-1].x,top=k=>G2-S/2-(k.target?6:0);
  out.push('<path d="M'+MID+' '+lineY+'V'+sibY+'" stroke="'+LINE+'" stroke-width="2"/>');
- out.push('<path d="M'+Math.min(minX,MID)+' '+sibY+'H'+Math.max(maxX,MID)+'" stroke="'+LINE+'" stroke-width="2"/>');
- kids.forEach(k=>{out.push('<path d="M'+k.x+' '+sibY+'V'+(G2-S/2-(k.target?6:0))+'" stroke="'+LINE+'" stroke-width="2"/>');
-  if(k.target){out.push(symbol(k.x,G2,m.studentSex||'U',{s:S,target:1,fill:'#eef3ff'}),label(k.x,G2+S/2+42,['대상 학생','(Ct)']));pos.push([k.x,G2,{n:{cohabit:true},target:1}])}
-  else{out.push(symbol(k.x,G2,k.r.sex,{s:S,dead:dead(k.r)}),label(k.x,G2+S/2+38,nameLines(k.r,k.r.c.order==='old'?'손위':k.r.c.order==='young'?'손아래':'순서 확인')));pos.push([k.x,G2,k.r])}});
- /* 조부모: 쪽이 정해지면 그 부모 위에, 아니면 가운데. 부부로 묶고 그 부모에게 내려 잇는다. */
- const sideOf=r=>r.n.side||r.c.side||'';
- const bySide={father:[],mother:[],'':[]};parts.grand.forEach(r=>(bySide[sideOf(r)]||bySide['']).push(r));
+ if(kids.length===1)out.push('<path d="'+roundPath([[MID,sibY],[kids[0].x,sibY],[kids[0].x,top(kids[0])]],12)+'" fill="none" stroke="'+LINE+'" stroke-width="2"/>');
+ else{out.push('<path d="'+roundPath([[L0,top(kids[0])],[L0,sibY],[R0,sibY],[R0,top(kids[kids.length-1])]],12)+'" fill="none" stroke="'+LINE+'" stroke-width="2"/>');
+  kids.slice(1,-1).forEach(k=>out.push('<path d="M'+k.x+' '+sibY+'V'+top(k)+'" stroke="'+LINE+'" stroke-width="2"/>'))}
+ kids.forEach(k=>{if(k.target){person(k.x,G2,{n:{cohabit:true},target:1},m.studentSex||'U','',{target:1,fill:'#eef3ff'});pos[pos.length-1][2]={n:{cohabit:true},target:1}}
+  else person(k.x,G2,k.r,k.r.sex,k.r.c.order==='old'?'손위':k.r.c.order==='young'?'손아래':'순서 확인')});
+ /* 조부모: 쪽이 정해진 부부는 그 부모 바로 위, 정해지지 않은 부부는 혼인선 가운데 위(점선, 확인 필요) */
+ const sideOf=r=>r.n.side||r.c.side||'';const by={father:[],mother:[],'':[]};parts.grand.forEach(r=>(by[sideOf(r)]||by['']).push(r));
+ const GP=62;
  const pair=(list,cx,toX,unknown)=>{if(!list.length)return;
-  const gm=list.filter(r=>r.sex!=='F'),gf=list.filter(r=>r.sex==='F'),row=[...gm.slice(0,1),...gf.slice(0,1)],rest=list.filter(r=>!row.includes(r));
-  const xs=row.length===2?[cx-62,cx+62]:[cx];
-  row.forEach((r,i)=>{const left=row.length===2?i===0:cx<MID,lx=xs[i]+(left?-30:30),nl=nameLines(r);
-   out.push(symbol(xs[i],G0,r.sex,{s:40,dead:dead(r)}));
-   nl.filter(Boolean).forEach((t,j)=>out.push('<text x="'+lx+'" y="'+(G0-2+j*17)+'" text-anchor="'+(left?'end':'start')+'" font-size="'+(j?12.5:14.5)+'" font-weight="'+(j?400:700)+'" fill="'+(j?SUB:INK)+'">'+esc(t)+'</text>'));
-   pos.push([xs[i],G0,r])});
-  const ly=G0+20+60;
-  if(row.length===2)out.push('<path d="M'+xs[0]+' '+(G0+20)+'V'+(G0+20+8)+'H'+xs[1]+'V'+(G0+20)+'" fill="none" stroke="'+LINE+'" stroke-width="2"/>');
-  const dx=row.length===2?cx:xs[0],dy=row.length===2?G0+28:G0+20;
-  if(unknown)out.push('<path d="M'+dx+' '+dy+'V'+(G1-S/2-30)+'" stroke="#9fb0c4" stroke-width="1.6" stroke-dasharray="4 4"/><text x="'+(dx+8)+'" y="'+(G1-S/2-34)+'" font-size="11.5" fill="'+MUTE+'">어느 쪽 조부모인지 확인</text>');
-  else out.push('<path d="M'+dx+' '+dy+'V'+(ly+10)+'H'+toX+'V'+(G1-S/2)+'" fill="none" stroke="'+LINE+'" stroke-width="2"/>');
-  rest.forEach((r,i)=>{const x=cx+(row.length===2?124:70)+i*70;out.push(symbol(x,G0,r.sex,{s:34,dead:dead(r)}),label(x,G0+17+32,[cut(r.n.label,7)]));pos.push([x,G0,r])});
+  const gm=list.find(r=>r.sex!=='F'),gf=list.find(r=>r.sex==='F'),rest=list.filter(r=>r!==gm&&r!==gf);
+  person(cx-GP,G0,gm||null,'M','',{ghostLabel:'정보 없음'});person(cx+GP,G0,gf||null,'F','',{ghostLabel:'정보 없음'});
+  const ly=couple(cx-GP,cx+GP,G0,'혼인',!(gm&&gf));
+  if(unknown)out.push('<path d="M'+cx+' '+ly+'V'+(G1-S/2-30)+'" stroke="#9fb0c4" stroke-width="1.6" stroke-dasharray="4 4"/><text x="'+cx+'" y="'+(G1-S/2-12)+'" text-anchor="middle" font-size="11.5" fill="'+MUTE+'">어느 쪽 조부모인지 확인</text>');
+  else out.push('<path d="'+roundPath([[cx,ly],[cx,(ly+G1-S/2)/2],[toX,(ly+G1-S/2)/2],[toX,G1-S/2]],14)+'" fill="none" stroke="'+LINE+'" stroke-width="2"/>');
+  rest.forEach((r,i)=>person(cx+GP+120+i*110,G0,r,r.sex,''));
  };
- pair(bySide.father,FX-40,FX);pair(bySide.mother,MX+40,MX);pair(bySide[''],bySide.father.length||bySide.mother.length?(bySide.father.length?MX+40:FX-40):MID,MID,true);
- /* 보호자·친척·새부모: 부모 세대 바깥쪽. 연결 대상이 정해지면 그 부모에게, 아니면 학생에게 점선 */
- const outer=[...parts.step,...parts.guardian,...parts.kin,...parts.kin2];
- const L=[],R=[];outer.forEach(r=>{const sd=r.n.side||r.c.side;(sd==='father'?L:sd==='mother'?R:(L.length<=R.length?L:R)).push(r)});
- const place=(list,dir)=>list.forEach((r,i)=>{const x=dir<0?FX-150-i*112:MX+150+i*112,y=r.c.gen===2?G2:G1;if(x<70||x>W-60)return;
-  out.push(symbol(x,y,r.sex,{s:40,dead:dead(r)}),label(x,y+20+36,nameLines(r,r.c.role==='guardian'?'보호':r.c.role==='step'?'재혼 가정':'')));pos.push([x,y,r]);
-  const to=r.c.role==='guardian'?[tx,G2-S/2-8]:(r.n.side||r.c.side)==='father'?[FX-S/2,G1]:(r.n.side||r.c.side)==='mother'?[MX+S/2,G1]:[tx,G2-S/2-8];
-  out.push(r.c.role==='guardian'?'<path d="M'+x+' '+(y+20+50)+'V'+G2+'H'+(tx-(dir<0?36:-36))+'" fill="none" stroke="#9fb0c4" stroke-width="1.6" stroke-dasharray="3 5"/><text x="'+(x+(dir<0?6:-6))+'" y="'+(G2-6)+'" text-anchor="'+(dir<0?'start':'end')+'" font-size="11.5" fill="'+MUTE+'">보호·양육</text>'
-   :'<path d="M'+(x+(dir<0?20:-20))+' '+y+'L'+to[0]+' '+to[1]+'" stroke="#9fb0c4" stroke-width="1.6" stroke-dasharray="3 5"/>')});
- place(L,-1);place(R,1);
- /* 동거 테두리: 동거로 고른 사람과 대상 학생을 하나의 점선으로 감싼다(볼록 껍질).
-    껍질 안에 동거가 아닌 사람이 들어가면 오해가 생기므로, 그때는 세대별로 붙어 있는 동거 묶음마다 따로 감싼다. */
- const co=pos.filter(([,,r])=>r&&r.n&&r.n.cohabit),others=pos.filter(([,,r])=>!(r&&r.n&&r.n.cohabit));
- const boxOf=([x,y,r])=>{const w=r&&r.target?44:y===G0?36:62;return [[x-w,y-40],[x+w,y-40],[x+w,y+(y===G2?86:y===G0?30:74)],[x-w,y+(y===G2?86:y===G0?30:74)]]};
- const hull=pts=>{pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
-  for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}
-  for(const p of pts.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}
-  return lo.slice(0,-1).concat(up.slice(0,-1))};
- const inside=(poly,[x,y])=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c};
- const draw=poly=>out.push('<path d="M'+poly.map(p=>p[0].toFixed(0)+' '+p[1].toFixed(0)).join('L')+'Z" fill="none" stroke="#3b63d5" stroke-width="1.8" stroke-dasharray="8 6" stroke-linejoin="round"/>');
+ const both=by.father.length&&by.mother.length;
+ pair(by.father,both?FX-40:FX,FX);pair(by.mother,both?MX+40:MX,MX);
+ if(by[''].length)pair(by[''],by.father.length?MX+40:by.mother.length?FX-40:MID,MID,true);
+ /* 보호자·친척·새부모: 부모 세대 바깥쪽 */
+ const outer=[...parts.kin,...parts.step,...parts.kin2,...parts.guardian];
+ const Ls=[],Rs=[];outer.forEach(r=>{const sd=r.n.side||r.c.side;(sd==='father'?Ls:sd==='mother'?Rs:(Ls.length<=Rs.length?Ls:Rs)).push(r)});
+ const tx=kids.find(k=>k.target).x;
+ const place=(list,dir)=>list.forEach((r,i)=>{const x=dir<0?FX-130-i*104:MX+130+i*104,y=r.c.gen===2?G2:G1;if(x<118||x>W-70)return;
+  person(x,y,r,r.sex,r.c.role==='guardian'?'보호':r.c.role==='step'?'재혼 가정':'');
+  const sd=r.n.side||r.c.side;
+  if(r.c.role==='guardian'){const g=curve([x,y+LBL+26],[tx+(dir<0?-S/2-8:S/2+8),G2-S/2-8],dir<0?-.18:.18);out.push('<path d="'+g.d+'" fill="none" stroke="#9fb0c4" stroke-width="1.6" stroke-dasharray="3 5"/><text x="'+(x+(dir<0?10:-10))+'" y="'+(y+LBL+44)+'" text-anchor="'+(dir<0?'start':'end')+'" font-size="11.5" fill="'+MUTE+'">보호·양육</text>')}
+  else{const to=sd==='father'?[FX-S/2-4,G1]:sd==='mother'?[MX+S/2+4,G1]:[tx,G2-S/2-8];out.push('<path d="'+curve([x+(dir<0?S/2:-S/2),y],to,dir<0?-.16:.16).d+'" fill="none" stroke="#9fb0c4" stroke-width="1.6" stroke-dasharray="3 5"/>')}});
+ place(Ls,-1);place(Rs,1);
+ /* 동거 테두리 */
+ const co=pos.filter(([,,r])=>r&&r.n&&r.n.cohabit);
  if(co.length>1){
-  const H1=hull(co.flatMap(boxOf));
-  if(!others.some(p=>inside(H1,p))){draw(H1);const top=H1.reduce((a,b)=>b[1]<a[1]||(b[1]===a[1]&&b[0]>a[0])?b:a);out.push('<text x="'+(top[0]+6)+'" y="'+(top[1]+14)+'" font-size="12" fill="#3b63d5">동거</text>')}
-  else{[...new Set(co.map(p=>p[1]))].forEach(y=>{const row=pos.filter(p=>p[1]===y).sort((a,b)=>a[0]-b[0]);let run=[];
-    const flush=()=>{if(run.length){draw(hull(run.flatMap(boxOf)));run=[]}};
-    row.forEach(p=>{if(p[2]&&p[2].n&&p[2].n.cohabit)run.push(p);else flush()});flush()});
-   out.push('<text x="'+(W-30)+'" y="40" text-anchor="end" font-size="12" fill="#3b63d5">점선 테두리 = 동거(세대별로 나눠 표시)</text>')}}
+  const rows=[...new Set(co.map(p=>p[1]))].sort((a,b)=>a-b).map(y=>{const xs=co.filter(p=>p[1]===y).map(p=>p[0]);return {y,a:Math.min(...xs)-74,b:Math.max(...xs)+74,t:y-S/2-14,u:y+LBL+(y===G2?38:24)}});
+  for(let i=0;i+1<rows.length;i++){const A=rows[i],B=rows[i+1];if(B.b<A.a+90)B.b=A.a+90;if(B.a>A.b-90)B.a=A.b-90}
+  const n=rows.length-1,mid=i=>(rows[i].u+rows[i+1].t)/2,pts=[[rows[0].a,rows[0].t],[rows[0].b,rows[0].t]];
+  for(let i=0;i<n;i++){pts.push([rows[i].b,mid(i)],[rows[i+1].b,mid(i)])}
+  pts.push([rows[n].b,rows[n].u],[rows[n].a,rows[n].u]);
+  for(let i=n-1;i>=0;i--){pts.push([rows[i+1].a,mid(i)],[rows[i].a,mid(i)])}
+  out.push('<path d="'+roundPath(pts,18,true)+'" fill="none" stroke="#3b63d5" stroke-width="1.8" stroke-dasharray="8 6"/>');
+  out.push('<text x="'+(rows[0].a+10)+'" y="'+(rows[0].t+16)+'" font-size="12" fill="#3b63d5">동거</text>')}
  /* 범례 */
- const ly=612;out.push('<line x1="24" y1="'+(ly-22)+'" x2="'+(W-24)+'" y2="'+(ly-22)+'" stroke="#e1e6ee"/>');
+ const ly=H-92;out.push('<line x1="24" y1="'+(ly-24)+'" x2="'+(W-24)+'" y2="'+(ly-24)+'" stroke="#e1e6ee"/>');
  let lx=30;const item=(svg,t,w)=>{out.push(svg(lx),'<text x="'+(lx+30)+'" y="'+(ly+5)+'" font-size="12.5" fill="'+SUB+'">'+t+'</text>');lx+=w};
  item(x=>symbol(x+10,ly,'M',{s:18}),'남성',72);item(x=>symbol(x+10,ly,'F',{s:18}),'여성',72);item(x=>'<path d="M'+(x+10)+' '+(ly-11)+'L'+(x+21)+' '+ly+'L'+(x+10)+' '+(ly+11)+'L'+(x-1)+' '+ly+'Z" fill="#fff" stroke="'+LINE+'" stroke-width="1.6"/>','성별 확인 전',112);
  item(x=>'<rect x="'+(x+2)+'" y="'+(ly-8)+'" width="16" height="16" fill="#fff" stroke="'+LINE+'" stroke-width="1.6"/><rect x="'+(x-2)+'" y="'+(ly-12)+'" width="24" height="24" fill="none" stroke="'+LINE+'" stroke-width="1.6"/>','대상 학생',96);
  item(x=>'<path d="M'+x+' '+(ly-9)+'L'+(x+20)+' '+(ly+9)+'M'+(x+20)+' '+(ly-9)+'L'+x+' '+(ly+9)+'" stroke="'+INK+'" stroke-width="2"/>','사망',72);
  item(x=>'<path d="M'+(x-2)+' '+ly+'H'+(x+24)+'M'+(x+8)+' '+(ly+8)+'L'+(x+14)+' '+(ly-8)+'" stroke="'+INK+'" stroke-width="1.8"/>','별거',72);
  item(x=>'<path d="M'+(x-2)+' '+ly+'H'+(x+24)+'M'+(x+4)+' '+(ly+8)+'L'+(x+10)+' '+(ly-8)+'M'+(x+12)+' '+(ly+8)+'L'+(x+18)+' '+(ly-8)+'" stroke="'+INK+'" stroke-width="1.8"/>','이혼',72);
- item(x=>'<rect x="'+(x-2)+'" y="'+(ly-10)+'" width="26" height="20" rx="4" fill="none" stroke="#3b63d5" stroke-width="1.6" stroke-dasharray="5 4"/>','동거 가족',96);
+ item(x=>'<rect x="'+(x-2)+'" y="'+(ly-10)+'" width="26" height="20" rx="7" fill="none" stroke="#3b63d5" stroke-width="1.6" stroke-dasharray="5 4"/>','동거 가족',96);
  item(x=>symbol(x+10,ly,'M',{s:18,ghost:1}),'정보 없음',96);
  out.push('<text x="30" y="'+(ly+38)+'" font-size="12" fill="'+MUTE+'">OY-RALS · 관계명만 쓰고 이름·서술기록은 넣지 않습니다 · 혼인·친생 관계는 실무자가 확인한 것만 확정합니다</text>');
  out.push('</svg>');return out.join('');
@@ -159,21 +174,26 @@ function genogram(nodes,meta){
 const STYLE={
  '강한 지지':{w:5.5,c:'#2f5bb7'},'보통 지지':{w:2.6,c:'#2f5bb7'},'약한 지지':{w:2,c:'#2f5bb7',dash:'8 6'},
  '갈등':{w:2.2,c:'#c0392b',hatch:1},'단절':{w:2,c:'#8a97a8',cut:1},'미확인':{w:1.6,c:'#a5b1c2',dash:'2 5'}};
-function relLine(a,b,strength,flow){
+function relLine(a,b,strength,flow,bendIn){
  const st=STYLE[strength]||STYLE['미확인'],dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
  const p1=[a[0]+ux*a[2],a[1]+uy*a[2]],p2=[b[0]-ux*b[2],b[1]-uy*b[2]];
+ /* 곡선: 가운데에서 바깥으로 살짝 휘게(왼쪽 원은 한쪽, 오른쪽 원은 반대쪽으로) */
+ const bend=bendIn!=null?bendIn:(dx>=0?-.12:.12),C=curve(p1,p2,bend),c=C.c;
  const me=flow==='in'||flow==='both'?' marker-start="url(#oge-arrow)"':'',ms=flow==='out'||flow==='both'?' marker-end="url(#oge-arrow)"':'';
  let out='';
- if(st.cut){const mx=(p1[0]+p2[0])/2,my=(p1[1]+p2[1])/2,g=9;
-  out+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+(mx-ux*g).toFixed(1)+'" y2="'+(my-uy*g).toFixed(1)+'" stroke="'+st.c+'" stroke-width="'+st.w+'"'+me+'/>'
-   +'<line x1="'+(mx+ux*g).toFixed(1)+'" y1="'+(my+uy*g).toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="'+st.c+'" stroke-width="'+st.w+'"'+ms+'/>';
-  [-g,g].forEach(o=>{const cx=mx+ux*o,cy=my+uy*o;out+='<line x1="'+(cx-uy*9).toFixed(1)+'" y1="'+(cy+ux*9).toFixed(1)+'" x2="'+(cx+uy*9).toFixed(1)+'" y2="'+(cy-ux*9).toFixed(1)+'" stroke="'+st.c+'" stroke-width="2.2"/>'});return out}
- out+='<line x1="'+p1[0].toFixed(1)+'" y1="'+p1[1].toFixed(1)+'" x2="'+p2[0].toFixed(1)+'" y2="'+p2[1].toFixed(1)+'" stroke="'+st.c+'" stroke-width="'+st.w+'"'+(st.dash?' stroke-dasharray="'+st.dash+'"':'')+me+ms+'/>';
- if(st.hatch){const L=Math.hypot(p2[0]-p1[0],p2[1]-p1[1]);for(let t=16;t<L-12;t+=14){const cx=p1[0]+ux*t,cy=p1[1]+uy*t;out+='<line x1="'+(cx-uy*7+ux*3).toFixed(1)+'" y1="'+(cy+ux*7+uy*3).toFixed(1)+'" x2="'+(cx+uy*7-ux*3).toFixed(1)+'" y2="'+(cy-ux*7-uy*3).toFixed(1)+'" stroke="'+st.c+'" stroke-width="1.8"/>'}}
+ if(st.cut){/* 단절: 곡선을 가운데에서 끊고 두 줄 막대 */
+  const t1=.44,t2=.56,m1=qAt(p1,c,p2,t1),m2=qAt(p1,c,p2,t2),cA=[(p1[0]+c[0])/2,(p1[1]+c[1])/2],cB=[(c[0]+p2[0])/2,(c[1]+p2[1])/2];
+  out+='<path d="M'+f1(p1[0])+' '+f1(p1[1])+'Q'+f1(cA[0]*0+ (p1[0]+ (c[0]-p1[0])*t1))+' '+f1(p1[1]+(c[1]-p1[1])*t1)+' '+f1(m1[0])+' '+f1(m1[1])+'" fill="none" stroke="'+st.c+'" stroke-width="'+st.w+'"'+me+'/>'
+   +'<path d="M'+f1(m2[0])+' '+f1(m2[1])+'Q'+f1(c[0]+(p2[0]-c[0])*t2)+' '+f1(c[1]+(p2[1]-c[1])*t2)+' '+f1(p2[0])+' '+f1(p2[1])+'" fill="none" stroke="'+st.c+'" stroke-width="'+st.w+'"'+ms+'/>';
+  [t1,t2].forEach(t=>{const m=qAt(p1,c,p2,t),tg=qTan(p1,c,p2,t);out+='<line x1="'+f1(m[0]-tg[1]*9)+'" y1="'+f1(m[1]+tg[0]*9)+'" x2="'+f1(m[0]+tg[1]*9)+'" y2="'+f1(m[1]-tg[0]*9)+'" stroke="'+st.c+'" stroke-width="2.2" stroke-linecap="round"/>'});return out}
+ out+='<path d="'+C.d+'" fill="none" stroke="'+st.c+'" stroke-width="'+st.w+'" stroke-linecap="round"'+(st.dash?' stroke-dasharray="'+st.dash+'"':'')+me+ms+'/>';
+ if(st.hatch){/* 갈등: 곡선을 따라 빗금 */const L=len,n=Math.max(1,Math.floor((L-28)/14));for(let i=0;i<n;i++){const t=(16+i*14)/L;if(t>.95)break;const m=qAt(p1,c,p2,t),tg=qTan(p1,c,p2,t);
+  out+='<line x1="'+f1(m[0]-tg[1]*7+tg[0]*3)+'" y1="'+f1(m[1]+tg[0]*7+tg[1]*3)+'" x2="'+f1(m[0]+tg[1]*7-tg[0]*3)+'" y2="'+f1(m[1]-tg[0]*7-tg[1]*3)+'" stroke="'+st.c+'" stroke-width="1.8" stroke-linecap="round"/>'}}
  return out;
 }
 function recLine(a,b,color){const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy)||1,ux=dx/len,uy=dy/len;
- return '<line x1="'+(a[0]+ux*a[2]).toFixed(1)+'" y1="'+(a[1]+uy*a[2]).toFixed(1)+'" x2="'+(b[0]-ux*b[2]).toFixed(1)+'" y2="'+(b[1]-uy*b[2]).toFixed(1)+'" stroke="'+color+'" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/>'}
+ const C=curve([a[0]+ux*a[2],a[1]+uy*a[2]],[b[0]-ux*b[2],b[1]-uy*b[2]],dx>=0?-.12:.12);
+ return '<path d="'+C.d+'" fill="none" stroke="'+color+'" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/>'}
 function lines3(t,n){const out=[];t=String(t||'');while(t&&out.length<3){out.push(t.slice(0,n));t=t.slice(n)}if(t)out[2]=out[2].slice(0,n-1)+'…';return out}
 function wrap(t,n){t=String(t||'');if(t.length<=n)return [t];const cut=t.lastIndexOf(' ',n)>2?t.lastIndexOf(' ',n):n;return [t.slice(0,cut).trim(),cut2(t.slice(cut).trim(),n)]}
 const cut2=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
@@ -247,9 +267,9 @@ function ecomap(nodes,meta,info){
  box(18,'사정 정보 · 주요 어려움',inf.concerns,'평가 결과에서 채워집니다','warn');box(W-188,'강점 · 보호요인',inf.strengths,'강점 평정 전','ok');
  /* 범례 */
  const ly=H-106;out.push('<line x1="24" y1="'+(ly-26)+'" x2="'+(W-24)+'" y2="'+(ly-26)+'" stroke="#e1e6ee"/>');
- let lx=30;const sample=(k,t,w)=>{out.push(relLine([lx-40,ly,40],[lx+40+40,ly,40],k,''),'<text x="'+(lx+48)+'" y="'+(ly+5)+'" font-size="12.5" fill="'+SUB+'">'+t+'</text>');lx+=w};
+ let lx=30;const sample=(k,t,w)=>{out.push(relLine([lx-40,ly+3,40],[lx+40+40,ly+3,40],k,'',.14),'<text x="'+(lx+48)+'" y="'+(ly+5)+'" font-size="12.5" fill="'+SUB+'">'+t+'</text>');lx+=w};
  sample('강한 지지','강한 관계',128);sample('보통 지지','보통',92);sample('약한 지지','약한 관계',128);sample('갈등','갈등·스트레스',150);sample('단절','단절',90);sample('미확인','미확인',100);
- out.push('<line x1="'+(lx-2)+'" y1="'+ly+'" x2="'+(lx+38)+'" y2="'+ly+'" stroke="#2f5bb7" stroke-width="2.4" marker-end="url(#oge-arrow)"/><text x="'+(lx+46)+'" y="'+(ly+5)+'" font-size="12.5" fill="'+SUB+'">자원 흐름</text>');
+ out.push('<path d="'+curve([lx-2,ly+3],[lx+38,ly+3],.14).d+'" fill="none" stroke="#2f5bb7" stroke-width="2.4" marker-end="url(#oge-arrow)"/><text x="'+(lx+46)+'" y="'+(ly+5)+'" font-size="12.5" fill="'+SUB+'">자원 흐름</text>');
  let cx2=30;const cy2=ly+32;
  usedCats.forEach(c=>{out.push('<circle cx="'+(cx2+8)+'" cy="'+cy2+'" r="8" fill="'+c.fill+'" stroke="'+c.stroke+'" stroke-width="1.8"/><text x="'+(cx2+22)+'" y="'+(cy2+4.5)+'" font-size="12.5" fill="'+SUB+'">'+esc(c.t)+'</text>');cx2+=34+c.t.length*12.5});
  if(rec.length){out.push('<circle cx="'+(cx2+8)+'" cy="'+cy2+'" r="8" fill="#fff" stroke="'+MUTE+'" stroke-width="1.8" stroke-dasharray="3 3"/><text x="'+(cx2+22)+'" y="'+(cy2+4.5)+'" font-size="12.5" fill="'+SUB+'">추천 기관(연결 전)</text>')}

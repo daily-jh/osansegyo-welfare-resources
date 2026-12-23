@@ -17,10 +17,12 @@ const fam=[{kind:'family',label:'어머니',cohabit:true,status:'실무자 확�
 const g=G.genogram(fam,{parents:'이혼',studentSex:'F'});
 assert.match(g,/^<svg[^>]+aria-label="가계도"/);
 for(const t of ['조부모 세대','부모 세대','자녀 세대','대상 학생','(Ct)','이혼','남성','여성','성별 확인 전','동거 가족','사망'])assert.ok(g.includes(t),'가계도에 '+t);
-assert.equal((g.match(/<circle[^>]*cx="\d+(\.\d+)?" cy="436"/g)||[]).filter(x=>!/fill="none"/.test(x)).length>=1,true,'여학생 대상 원');
+assert.equal((g.match(/<circle[^>]*cx="\d+(\.\d+)?" cy="468"/g)||[]).filter(x=>!/fill="none"/.test(x)).length>=1,true,'여학생 대상 원');
 assert.ok((g.match(/fill="none" stroke="#33475c"/g)||[]).length>=1,'대상 학생 바깥 이중선');
 assert.ok(/stroke="#3b63d5" stroke-width="1.8" stroke-dasharray="8 6"/.test(g),'동거 점선 테두리');
 assert.ok(!/undefined|NaN/.test(g),'가계도 값 누락 없음');
+// 중심선: 부모 혼인선 정가운데(x=480)에서 자녀선이 곧게 내려와 형제 가로선 정가운데에 닿는다
+assert.ok(g.includes('M480 320V416'),'혼인선 가운데에서 형제선 가운데로 곧은 자녀선');
 // 부모가 없으면 흐린 점선 자리와 '정보 없음'
 const g2=G.genogram([{kind:'family',label:'보호자',cohabit:true}],{});
 assert.match(g2,/아버지 \(정보 없음\)/);assert.match(g2,/어머니 \(정보 없음\)/);assert.match(g2,/보호·양육/);
