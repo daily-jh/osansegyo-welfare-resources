@@ -105,6 +105,11 @@ $('rnPrev').onclick=()=>{if(libOpen){closeLib();return}go(Math.max(1,screen-1))}
  homeRoles.run=homeRoles;window.setTimeout(homeRoles,0);
  // Scroll to the safety panel in the same-origin assessment frame, retaining answers.
  $('rnHomeSafetyTop').onclick=()=>$('rnHomeSafety').click();
+ /* 2026-12-23 검수: 이전 첫 화면의 '긴급 전화' 창 복원(번호는 oy-entry-popups-v1.js CALLS와 같음). 평가 전에도 바로 건다. */
+ const CALLS=[['112','경찰','범죄·학대·실종 긴급',1],['119','소방','응급·화재',1],['109','자살 위기','24시간 상담'],['1388','청소년','24시간 상담'],['117','학교폭력','신고·상담'],['1366','여성폭력','가정·성폭력·스토킹'],['129','복지 위기','긴급복지 상담']];
+ const callBtn=$('rnHomeCalls');if(callBtn)callBtn.onclick=()=>pop('지금 바로 전화','<p>생명·신체가 위험하면 <b>112·119가 먼저</b>입니다. 평가를 마칠 때까지 기다리지 않습니다.</p><ul class="rn-calls">'+CALLS.map(([n,l,d,red])=>'<li><a class="rn-btn'+(red?' rn-call-red':'')+'" href="tel:'+n+'" aria-label="'+esc(l)+' '+n+' 전화 걸기"><b>'+n+'</b> '+esc(l)+'</a> <span class="rn-muted">'+esc(d)+'</span></li>').join('')+'</ul>');
+ /* 2026-12-23 검수: 이전 화면의 '저장 안 한 응답' 경고 복원. 응답은 새로고침하면 사라지므로 결과가 있을 때만 묻는다. */
+ window.addEventListener('beforeunload',e=>{if(p){e.preventDefault();e.returnValue=''}});
  $('rnHomeSafety').onclick=()=>{
   try{const panel=frame.contentDocument.getElementById('safety');
    if(panel&&panel.getClientRects().length){
@@ -782,7 +787,7 @@ function s5(){
  if(ui.s5==='contacts')body=contactsHtml();
  if(ui.s5==='map')body=(work.existing?'<section class="rn-card"><h3>이미 다니는 곳</h3><p><b>'+esc(work.existing)+'</b> · 새 기관보다 먼저 이야기해 보세요.</p></section>':'')
   +'<details class="rn-card rn-dompick"'+((work.domains||[]).length?'':' open')+'><summary>먼저 다룰 영역 ('+((work.domains||[]).length?(work.domains||[]).map(i=>{const x=model.plan.plans.find(z=>z.domain.i===i);return x?x.domain.name:''}).filter(Boolean).join(' · '):'고르지 않음')+') · 바꾸기</summary><p class="rn-muted">4단계 지원계획과 같은 선택입니다. 여기서 바꾸면 4단계 영역별 지원계획과 학맞통 양식도 같이 바뀝니다.</p>'+domPicker()+'</details>'
-  +'<p class="rn-lead">지금 사이트의 지역자원연계 화면을 그대로 씁니다. 영역별 기관, 지도와 목록, 접수 확인이 여기 있습니다.</p><div id="rnMapArea" class="rn-maparea"></div>';
+  +'<div class="rn-cardhead rn-mapbar"><p class="rn-lead">영역별 기관, 지도와 목록, 접수 확인을 여기서 봅니다.</p><span><button type="button" class="rn-btn" data-mapact="printMap">지도·기관 카드 인쇄·PDF</button> <button type="button" class="rn-btn" data-mapact="saveMap">지도 그림 PNG 저장</button></span></div><p class="rn-muted" id="rnMapMsg" role="status"></p><div id="rnMapArea" class="rn-maparea"></div>';
  if(ui.s5==='school')body='<p class="rn-lead">학교(담임교사·교육복지사)에 전할 내용을 따로 모았습니다.</p><div class="rn-block">'+safe(()=>OYSchoolLink.html(OYSchoolLink.build(p)))+'</div>';
  return tabbar('s5',items)+body;
 }
@@ -890,6 +895,7 @@ document.addEventListener('click',e=>{
  const ed=e.target.closest('[data-eco-del]');if(ed&&p){ecoSeed().splice(+ed.dataset.ecoDel,1);render(4);return}
  const ap=e.target.closest('[data-aip]');if(ap&&p){work.aiPurpose=ap.dataset.aip;save();render(6);return}
  if(e.target.closest('[data-final-print]')){printFinal();return}
+ const ma=e.target.closest('[data-mapact]');if(ma){let b=null;try{b=mapFrame&&mapFrame.contentDocument&&mapFrame.contentDocument.getElementById(ma.dataset.mapact)}catch(_){}if(b)b.click();else{const m=$('rnMapMsg');if(m)m.textContent='지도가 아직 열리지 않았습니다. 지도가 보인 뒤 다시 눌러 주세요.'}return}
  const pr=e.target.closest('[data-print]');if(pr){printPart(pr.dataset.print);return}
  const er=e.target.closest('.rn-eref');if(er&&p){refPop(er.dataset.ref,'','');return}
  const ir=e.target.closest('.rn-iref');if(ir&&p){itemPop(+ir.dataset.item);return}
