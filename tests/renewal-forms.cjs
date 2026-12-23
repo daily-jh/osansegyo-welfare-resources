@@ -41,4 +41,18 @@ assert.equal(M.exportState(p0,{linkage:{status:'긴급 보호 우선 · 연계 �
 /* 서식의 HTML 글자는 모두 이스케이프된다. */
 const m0=M.build(p0,{});
 assert.ok(!F.html(F.build('meeting',p0,m0,{caseCode:'<b>x</b>',judge:{meeting:'"<img>"'}})).includes('<img>'));
-console.log('PASS 사례관리 서식·내보내기 · 가상 '+cases.length+'사례');
+/* 2026-12-23 리뉴얼 2: 영역별 응답 그림(SVG)과 궁금한 것 묻기(OYAskModel)는 모델 값을 그대로 쓴다. */
+const G=require(path.join(SRC,'renewal-figures-v1.js'));
+const A=require(path.join(SRC,'oy-ask-model-v1.js'));
+for(const c of cases.slice(0,40)){
+ const p=payload(c),m=M.build(p,{});
+ const svg=G.barsSvg(m.bars,{title:'영역별 응답',sub:m.support.title});
+ assert.match(svg,/^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 900 \d+"/);
+ assert.ok(!svg.includes(SECRET)&&!/<script/i.test(svg),'그림에 서술·스크립트 없음');
+ for(const b of m.bars)if(b.max){const pct=Math.round(b.ratio*100);assert.ok(svg.includes(b.sum+'/'+b.max+' · '+pct+'%'),'막대 값 = 모델 값 '+b.name)}
+ for(const f of A.FAQ){const a=A.answer(m.R.deep,f.id,m.R);assert.ok(a&&typeof a.text==='string'&&a.text.length>0,'빠른 답 '+f.id)}
+ const noN=M.build({...p,caseContext:''},{}),pr=A.prompt({r:noN.R.deep,chain:m.R,sectionTitle:'x',sectionText:A.answer(noN.R.deep,'first',m.R).text,question:'q'});
+ assert.ok(!pr.includes(SECRET),'AI 요청문에 서술 없음');
+}
+assert.ok(!G.barsSvg([{name:'<b>',sum:1,max:4,ratio:.25,unknown:0}],{title:'"x"'}).includes('<b>'),'그림 글자 이스케이프');
+console.log('PASS 사례관리 서식·내보내기·그림·묻기 · 가상 '+cases.length+'사례');

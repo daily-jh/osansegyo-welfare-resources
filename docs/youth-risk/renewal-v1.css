@@ -891,3 +891,12 @@ html[data-rn-contrast="1"]{--rn-shadow:none}
 .rn-replinks{display:flex;gap:6px;flex-shrink:0}.rn-replinks a{padding:4px 10px;border:1px solid var(--rn-line);border-radius:999px;text-decoration:none;color:var(--rn-ink);font-size:.88em}
 .rn-replinks a:hover{border-color:#9fd4cb;background:#f4fbf9}
 @media print{#rn-print-root .rn-tw{overflow:visible}}
+/* 2026-12-23 리뉴얼 2: 궁금한 것 묻기·그림 저장 */
+.rn-vacts{display:flex;flex-direction:column;gap:6px;flex:none}
+.rn-verdict .rn-vask{border-color:var(--rn-line2);color:var(--rn-ink)}
+@media (max-width:720px){.rn-vacts{width:100%;flex-direction:row}.rn-vacts .rn-vbtn{flex:1;width:auto}}
+.rn-askq{margin:8px 0 12px}
+.rn-askans .rn-pre{max-height:46vh;overflow:auto;white-space:pre-wrap}
+.rn-askai{margin-top:14px;border-top:1px solid var(--rn-line);padding-top:10px}
+.rn-figsave{margin:6px 0 0;text-align:right}
+@media print{.rn-figsave,.rn-vacts{display:none!important}}

@@ -192,6 +192,11 @@ async function run(browser,name,width){
  await page.locator('#rnS4 [data-eco-add="service"][data-v="담임교사"]').click();await page.waitForTimeout(200);
  assert.equal(await page.locator('#rnS4 .rn-ecolist li').count(),ecoN+1,tag+' 생태도에 더하기');assert.match(await page.locator('#rnEcoSvg').innerHTML(),/담임교사/);
  await page.screenshot({path:path.join(out,tag+'-4-생태도.png'),fullPage:true});
+ // 2026-12-23 리뉴얼 2: 화면 그림마다 '그림 저장 (PNG)'이 붙고, 다시 그려도 단추가 하나만 남는다.
+ await page.locator('#rnS4 [data-figsvg]').first().waitFor({timeout:5000});
+ assert.equal(await page.locator('#rnS4 [data-figsvg]').count(),await page.locator('#rnS4 svg[data-fig^="f"]').count(),tag+' 그림마다 저장 단추 하나');
+ const [fe]=await Promise.all([page.waitForEvent('download'),page.locator('#rnS4 [data-figsvg]').first().click()]);
+ const pe=fs.readFileSync(await fe.path());assert.equal(pe.readUInt32BE(0),0x89504e47,tag+' 생태도 PNG');assert.ok(pe.readUInt32BE(16)>=2000,tag+' 생태도 가로 2000px 이상');
  await tab('s4','hm');assert.equal(await page.locator('#rnS4 .rn-hm').count(),4,tag+' 학맞통 양식 4장');
  if(name==='safety')assert.match(await page.locator('#rnS4 .rn-hm').nth(2).innerText(),/가상 담당 교사/,tag+' 계획 칸이 양식으로');
  await page.screenshot({path:path.join(out,tag+'-4-학맞통.png'),fullPage:true});
@@ -257,6 +262,17 @@ async function run(browser,name,width){
  await page.locator('#rnS6 [data-aip="interview"]').click();
  await page.locator('#rnAiIn').fill('## 1. 한 줄 요약\n가상 요약입니다.\n| 할 일 | 맡을 곳 |\n|---|---|\n| 안전 면담 | 담임 |\n지원 우선순위는 9단계');await page.waitForTimeout(400);
  assert.equal(await page.locator('#rnAiOut table').count(),1,tag+' AI 답 표 정리');
+ // 2026-12-23 리뉴얼 2: 판정 띠의 '궁금한 것 묻기'(예전 AI에 묻기 빠른 답)와 영역별 응답 그림 저장.
+ await page.locator('.rn-verdict [data-ask]').click();await page.locator('#rnDlg #rnAskTxt').waitFor();
+ assert.ok((await page.locator('#rnDlg [data-askq]').count())>=6,tag+' 묻기 질문 목록');
+ assert.match(await page.locator('#rnAskTxt').innerText(),/\S{10}/,tag+' 빠른 답');
+ await page.locator('#rnDlg [data-askq="agenda"]').click();await page.locator('#rnDlg [data-askq="agenda"][aria-pressed="true"]').waitFor();
+ assert.match(await page.locator('#rnAskTxt').innerText(),/안건|회의/,tag+' 회의 안건 답');
+ await page.locator('#rnDlg [data-dlg-close]').click();
+ await page.locator('#rnNav [data-go="2"]').click();await page.locator('#rnS2 [data-figbars]').waitFor();
+ const [fb]=await Promise.all([page.waitForEvent('download'),page.locator('#rnS2 [data-figbars]').click()]);
+ const pb=fs.readFileSync(await fb.path());assert.equal(pb.readUInt32BE(0),0x89504e47,tag+' 그림 PNG');assert.ok(pb.readUInt32BE(16)>=2000,tag+' 그림 가로 2000px 이상');
+ await page.locator('#rnNav [data-go="6"]').click();await page.locator('#rnS6 [data-tab="s6"]').first().waitFor();await tab('s6','ai');
  // 2026-12-23 리뉴얼: 요청문 복사하고 바로 열기, 사례관리 서식 4종, 내보내기(ZIP·TXT).
  assert.equal(await page.locator('#rnS6 [data-aiopen]').count(),3,tag+' AI 열기 단추');
  await tab('s6','forms');
