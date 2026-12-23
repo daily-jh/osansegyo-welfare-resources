@@ -318,7 +318,7 @@ function topBar(){
  const s=model.safety,sp=model.support,tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
  const head=s.state==='now'?'오늘 안전 확인':s.state==='check'?'안전 문항 확인 필요':'이번 응답 안전 신호 없음';
  const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':'')+'"></i>').join('');
- v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p><div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+'">'+seg+'</div></div><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button></section>'
+ v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p><div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
   +(screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
@@ -468,7 +468,7 @@ function s2(){
   +'<section class="rn-card"><div class="rn-cardhead"><h3>분석 핵심 세 줄</h3><button type="button" class="rn-link" data-jump="3">심층분석 전체 보기 →</button></div>'+core+'</section>'
   +strengthCard()
   +'<div class="rn-two">'
-  +'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 응답</h3>'+popBtn('barsinfo','막대 읽는 법')+'</div>'+barsHtml()+'</section>'
+  +'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 응답</h3><span>'+popBtn('barsinfo','막대 읽는 법')+' <button type="button" class="rn-popbtn" data-figbars>그림 저장 (PNG)</button></span></div>'+barsHtml()+'</section>'
   +'<div><section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요?<input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section></div>'
   +'</div>';
 }
@@ -809,6 +809,41 @@ function refRows(txt){
  const lines=txt.split('\n'),head=lines.shift(),foot=lines.pop();
  return '<table class="rn-reftable"><caption>'+esc(head)+'</caption><tbody>'+lines.map(l=>{const k=l.indexOf(': ');return k>0?'<tr'+(l.startsWith('보내기 전 확인')?' class="rn-refgate"':'')+'><th>'+esc(l.slice(0,k))+'</th><td>'+esc(l.slice(k+2))+'</td></tr>':'<tr><td colspan="2">'+esc(l)+'</td></tr>'}).join('')+'</tbody></table><p class="rn-muted">'+esc(foot)+'</p>';
 }
+/* 궁금한 것 묻기(2026-12-23 지훈 "남은 두 가지도"): 예전 'AI에 묻기' 빠른 답을 모든 단계의 판정 띠에서 연다.
+   답은 OYAskModel이 심층분석 해석지(R.deep)와 판정 사슬(R)에서 그대로 가져오며 새 문장을 만들지 않는다.
+   AI에 더 묻기 요청문은 서술기록 없이 다시 만든 해석지로 만든다(학생 이름·서술 제외). */
+function askAnswer(id,deep){try{const a=OYAskModel.answer(deep||model.R.deep,id,model.R);return a&&a.text?a.text:String(a||'')}catch(e){console.warn(e);return ''}}
+function askPop(id){
+ if(!window.OYAskModel||!model)return;const A=OYAskModel,f=A.FAQ.find(x=>x.id===id)||A.FAQ[0],txt=askAnswer(f.id);
+ pop('궁금한 것 묻기','<p class="rn-muted">이 학생의 결과로 자주 묻는 질문에 바로 답합니다. 답은 3단계 심층분석 해석지에서 가져오며, 판정은 바꾸지 않습니다.</p>'
+  +'<div class="rn-chips rn-askq">'+A.FAQ.map(x=>'<button type="button" data-askq="'+x.id+'" aria-pressed="'+(x.id===f.id)+'">'+esc(x.label)+'</button>').join('')+'</div>'
+  +'<section class="rn-askans"><div class="rn-cardhead"><h4>'+esc(f.label)+'</h4><button type="button" class="rn-btn" data-copy="rnAskTxt">답 복사</button></div><pre class="rn-pre" id="rnAskTxt">'+esc(txt||'이 질문은 지금 결과로 답할 내용이 없습니다.')+'</pre></section>'
+  +'<section class="rn-askai"><h4>AI에 더 묻기</h4><p class="rn-muted">더 궁금한 것을 적으면 위 답과 판정을 붙인 요청문을 만들어 복사합니다. 학생 이름과 서술기록은 넣지 않습니다.</p><label class="rn-field">질문 (선택)<textarea id="rnAskQ" rows="2" data-askid="'+f.id+'" placeholder="예: 보호자 연락이 위험할 때 학교는 무엇부터 하나요?"></textarea></label>'
+  +'<p class="rn-aiopen"><button type="button" class="rn-btn rn-primary" data-askai="copy">요청문 복사</button>'+AI_SITES.map(([k,n])=>'<button type="button" class="rn-btn" data-askai="'+k+'">복사하고 '+n+' 열기 ↗</button>').join('')+'</p><p class="rn-muted" id="rnAskMsg" role="status"></p></section>');
+}
+function askAi(kind){
+ const A=window.OYAskModel,q=$('rnAskQ'),msg=$('rnAskMsg');if(!A||!q)return;const say=x=>{if(msg)msg.textContent=x};
+ const id=q.dataset.askid,f=A.FAQ.find(x=>x.id===id)||A.FAQ[0];
+ let deep=model.R.deep;if(String(p.caseContext||'').trim()){try{deep=M.build({...p,caseContext:''},st()).R.deep}catch(_){}}
+ let text='';try{text=A.prompt({r:deep,chain:model.R,sectionTitle:f.label,sectionText:askAnswer(f.id,deep),question:q.value.slice(0,1000)})}catch(e){console.warn(e);say('요청문을 만들지 못했습니다.');return}
+ const job=navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject(),site=AI_SITES.find(x=>x[0]===kind);
+ if(site)window.open(site[2],'_blank','noopener');
+ job.then(()=>say('요청문을 복사했습니다.'+(site?' '+site[1]+' 입력창에 붙여 넣어 주세요.':'')),()=>say('복사하지 못했습니다. 브라우저의 클립보드 권한을 확인해 주세요.'));
+}
+/* 단계별 그림 고해상도 저장: 화면에 그려진 큰 그림(가계도·생태도, 관점별 그림, 척도 그림 등)마다 저장 단추를 붙인다. */
+let figSeq=0;
+function figButtons(){
+ if(!window.OYRenewalFigures)return;
+ document.querySelectorAll('.rn-figsave [data-figsvg]').forEach(x=>{if(!document.querySelector('svg[data-fig="'+x.dataset.figsvg+'"]'))x.parentNode.remove()});
+ document.querySelectorAll('.rn-screen svg:not([data-fig])').forEach(svg=>{
+  if(svg.closest('#rnFinalBody,button,.rn-verdict,.rn-nav,.rn-figsave'))return;const w=OYRenewalFigures.sizeOf(svg).w;if(w<300){svg.dataset.fig='skip';return}
+  const id='f'+(++figSeq);svg.dataset.fig=id;const head=svg.closest('section,details,.rn-card,.rn-block');const h=head&&head.querySelector('h3,h4,summary');
+  const name=(svg.getAttribute('aria-label')||(h&&h.textContent)||'그림').replace(/\s+/g,' ').trim().slice(0,40);
+  const b=document.createElement('p');b.className='rn-figsave';b.innerHTML='<button type="button" class="rn-popbtn" data-figsvg="'+id+'" data-name="'+esc(name)+'">그림 저장 (PNG)</button>';
+  (svg.parentNode&&svg.parentNode.children.length===1&&svg.parentNode.tagName!=='MAIN'?svg.parentNode:svg).after(b);
+ });
+}
+new MutationObserver(()=>{clearTimeout(figButtons.t);figButtons.t=setTimeout(figButtons,200)}).observe(document.body,{childList:true,subtree:true});
 /* 6단계 사례관리 서식(예전 기관 실무자료를 새 판정 모델에서 바로 만든다). */
 function formsHtml(){
  const F=window.OYRenewalForms;if(!F)return '<p class="rn-muted">서식을 불러오지 못했습니다. 새로고침해 주세요.</p>';
@@ -927,6 +962,11 @@ document.addEventListener('click',e=>{
  const ch2=e.target.closest('[data-chap]');if(ch2&&p){ui[ch2.dataset.chap]=+ch2.dataset.ci;render(screen);window.scrollTo({top:0,behavior:'instant'});return}
  const ea=e.target.closest('[data-eco-add]');if(ea&&p){const k=ea.dataset.ecoAdd;if(k==='free')ecoAdd($('rnEcoKind').value,$('rnEcoLabel').value,'기타',$('rnEcoStr').value);else ecoAdd(k,ea.dataset.v,ea.dataset.sec);return}
  const ed=e.target.closest('[data-eco-del]');if(ed&&p){ecoSeed().splice(+ed.dataset.ecoDel,1);render(4);return}
+ if(e.target.closest('[data-ask]')&&p){askPop('first');return}
+ const aq=e.target.closest('[data-askq]');if(aq&&p){askPop(aq.dataset.askq);return}
+ const aa=e.target.closest('[data-askai]');if(aa&&p){askAi(aa.dataset.askai);return}
+ if(e.target.closest('[data-figbars]')&&p){const F=window.OYRenewalFigures;if(F)F.png(F.barsSvg(model.bars,{title:'영역별 응답 · OY-RALS',sub:'지원 우선순위 '+model.support.title+' · '+model.support.level}),'OY-RALS-영역별-응답');return}
+ const fg=e.target.closest('[data-figsvg]');if(fg){const F=window.OYRenewalFigures,svg=document.querySelector('svg[data-fig="'+fg.dataset.figsvg+'"]');if(F&&svg){fg.disabled=true;F.png(svg,'OY-RALS-'+(fg.dataset.name||'그림')).then(ok=>{fg.disabled=false;fg.textContent=ok?'저장했습니다 · 다시 저장':'저장하지 못했습니다 · 다시 시도'})}return}
  const ap=e.target.closest('[data-aip]');if(ap&&p){work.aiPurpose=ap.dataset.aip;save();render(6);return}
  if(e.target.closest('[data-final-print]')){printFinal();return}
  const ma=e.target.closest('[data-mapact]');if(ma){let b=null;try{b=mapFrame&&mapFrame.contentDocument&&mapFrame.contentDocument.getElementById(ma.dataset.mapact)}catch(_){}if(b)b.click();else{const m=$('rnMapMsg');if(m)m.textContent='지도가 아직 열리지 않았습니다. 지도가 보인 뒤 다시 눌러 주세요.'}return}
