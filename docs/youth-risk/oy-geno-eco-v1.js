@@ -97,7 +97,7 @@ function genogram(nodes,meta){
  const dead=r=>r&&r.n.event==='사망';
  const lines=(r,extra)=>[cut(r.n.label,9),[r.n.cohabit?'동거':'',r.n.status==='실무자 확인'?'':'확인 전',extra].filter(Boolean).join(' · ')];
  const person=(x,y,r,sex,extra,o)=>{const op=o||{};
-  if(r){out.push(symbol(x,y,sex,{s:S,dead:dead(r),target:op.target,fill:op.fill}),label(x,y+LBL+(op.target?6:0),op.target?['대상 학생','(Ct)']:lines(r,extra)));pos.push([x,y,r])}
+  if(r){out.push(symbol(x,y,sex,{s:S,dead:dead(r),target:op.target,fill:op.fill}),label(x,y+LBL,op.target?['대상 학생','(Ct)']:lines(r,extra)));pos.push([x,y,r])}
   else out.push(symbol(x,y,sex,{s:S,ghost:1}),label(x,y+LBL,[op.ghostLabel||'정보 없음'],{ghost:1}))};
  const couple=(x1,x2,y,rel,ghost)=>{const ly=y+S/2+14;
   out.push('<path d="'+roundPath([[x1,y+S/2],[x1,ly],[x2,ly],[x2,y+S/2]],12)+'" fill="none" stroke="'+(ghost?'#b6c1cf':LINE)+'" stroke-width="2"'+(ghost||rel==='확인 전'?' stroke-dasharray="6 4"':'')+'/>');
