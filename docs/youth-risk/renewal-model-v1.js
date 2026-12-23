@@ -191,7 +191,7 @@ function referral(p,R,state){
  const st=state||{},g=groups(p),sp=support(R),sf=safety(p,R),to=(st.referTo||'').trim(),ask=(st.referAsk||'').trim();
  const linked=Object.entries(st.links||{}).filter(([,v])=>v&&isNum(v.status)).map(([name,v])=>name+' · '+STATUS[v.status]);
  const ext=st.referMode==='external',consentOk=!!st.consentOk;
- const head=ext?'청소년 위기징후 평가 외부 의뢰 요약 (OY-RALS 시범)':'청소년 위기징후 평가 내부 연계 요청 (OY-RALS 시범)';
+ const head=ext?'청소년 위기징후 평가 외부 의뢰 요약 (OY-RALS)':'청소년 위기징후 평가 내부 연계 요청 (OY-RALS)';
  const gate=ext&&!consentOk?[sf.state==='now'?'보내기 전 확인: 안전 신호가 있어 신고·보호 절차는 동의와 관계없이 먼저 진행합니다. 그 밖의 정보 공유는 동의 범위를 확인하세요.':'보내기 전 확인: 학생·보호자 정보 공유 동의를 아직 확인하지 않았습니다. 동의를 받은 뒤 보내세요.']:[];
  const chronic=st.chronic?['지속 기간: 6개월 이상 이어진 어려움 (실무자 확인)'+((st.chronicNote||'').trim()?' · '+st.chronicNote.trim():'')]:[];
  return [head,...gate,
