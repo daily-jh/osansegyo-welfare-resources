@@ -265,7 +265,7 @@ async function run(browser,name,width){
  // 2026-12-23 리뉴얼 2: 판정 띠의 '궁금한 것 묻기'(예전 AI에 묻기 빠른 답)와 영역별 응답 그림 저장.
  await page.locator('.rn-verdict [data-ask]').click();await page.locator('#rnDlg #rnAskTxt').waitFor();
  assert.ok((await page.locator('#rnDlg [data-askq]').count())>=6,tag+' 묻기 질문 목록');
- assert.match(await page.locator('#rnAskTxt').innerText(),/\S{10}/,tag+' 빠른 답');
+ assert.match(await page.locator('#rnAskTxt').innerText(),/^첫 행동: \S/,tag+' 빠른 답');
  await page.locator('#rnDlg [data-askq="agenda"]').click();await page.locator('#rnDlg [data-askq="agenda"][aria-pressed="true"]').waitFor();
  assert.match(await page.locator('#rnAskTxt').innerText(),/안건|회의/,tag+' 회의 안건 답');
  await page.locator('#rnDlg [data-dlg-close]').click();
