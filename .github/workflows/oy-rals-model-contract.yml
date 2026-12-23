@@ -10,6 +10,7 @@ on:
       - 'tests/oy-architecture-wiring.cjs'
       - 'tests/oy-decision-chain.cjs'
       - 'tests/renewal-pilot.cjs'
+      - 'tests/renewal-forms.cjs'
       - 'tests/oy-recheck-20261222.cjs'
       - 'tests/oy-strengths-20261222.cjs'
       - 'tests/oy-floor-range-20261221.cjs'
@@ -30,6 +31,7 @@ on:
       - 'tests/oy-architecture-wiring.cjs'
       - 'tests/oy-decision-chain.cjs'
       - 'tests/renewal-pilot.cjs'
+      - 'tests/renewal-forms.cjs'
       - 'tests/oy-recheck-20261222.cjs'
       - 'tests/oy-strengths-20261222.cjs'
       - 'tests/oy-floor-range-20261221.cjs'
@@ -114,6 +116,7 @@ jobs:
           node tests/oy-evidence.cjs
           node tests/oy-decision-chain.cjs
           node tests/renewal-pilot.cjs
+          node tests/renewal-forms.cjs
           node tests/oy-recheck-20261222.cjs
           node tests/oy-strengths-20261222.cjs
           node tests/oy-floor-range-20261221.cjs

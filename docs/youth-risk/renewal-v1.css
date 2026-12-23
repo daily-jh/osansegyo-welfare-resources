@@ -872,3 +872,22 @@ html[data-rn-contrast="1"]{--rn-shadow:none}
 .rn-calls li{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rn-calls a.rn-btn{min-width:9em;text-decoration:none}
 .rn-calls a.rn-call-red{border-color:#c0392b;color:#b42318}
+/* 2026-12-23 리뉴얼: 사례관리 서식·내보내기·연계 검토 기록·연구보고서 */
+.rn-formbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin:0 0 8px}
+.rn-form h3.rn-form-title{margin:0 0 6px}.rn-form h3 small{font-weight:400;color:var(--rn-mute);font-size:.7em}
+.rn-form-sec h4{margin:16px 0 6px;font-size:1em}
+.rn-formtable{border-collapse:collapse;width:100%;font-size:.95em}
+.rn-formtable th,.rn-formtable td{border:1px solid var(--rn-line);padding:7px 9px;text-align:left;vertical-align:top}
+.rn-formtable tbody th{width:28%;background:var(--rn-soft,#f3f6f8);font-weight:600}
+.rn-formgrid thead th{background:var(--rn-soft,#f3f6f8)}
+.rn-form-sec ol,.rn-form-sec ul{margin:4px 0 0;padding-left:1.4em}
+.rn-form-foot{margin-top:14px}
+.rn-aiopen{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 8px}
+.rn-linkrec{margin-top:12px}
+.rn-reports{margin:8px 0 20px}.rn-reports h3 small{font-weight:400;color:var(--rn-mute);font-size:.75em}
+.rn-replist{list-style:none;margin:8px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.rn-replist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--rn-line);border-radius:var(--rn-r);background:var(--rn-card)}
+.rn-replist li div{display:flex;flex-direction:column}.rn-replist li span:not(.rn-replinks){font-size:.86em;color:var(--rn-mute)}
+.rn-replinks{display:flex;gap:6px;flex-shrink:0}.rn-replinks a{padding:4px 10px;border:1px solid var(--rn-line);border-radius:999px;text-decoration:none;color:var(--rn-ink);font-size:.88em}
+.rn-replinks a:hover{border-color:#9fd4cb;background:#f4fbf9}
+@media print{#rn-print-root .rn-tw{overflow:visible}}
