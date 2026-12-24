@@ -8,10 +8,11 @@ const H = require('../docs/assets/hub-search-model.js'), { ANSWERS } = require('
 const C = require('../docs/care/care-data.js'), W = require('../docs/assets/welfare-tools-model.js'), S = require('../docs/assets/search-model.js');
 
 // 1) 답 카드 전화번호는 원자료(긴급 전화 목록·기관 이름·기관 전화)에 있는 번호만
-const known = new Set([...C.hotlines.map(h => h.num), ...D.organizations.flatMap(o => [o.phone, ...(o.name.match(/\d{3,4}(?:-\d{4})?/g) || [])])].filter(Boolean));
+//    (2026-12-24: 서비스별 접수창구 전화도 원자료로 본다. 예: 재난심리 전국 1670-9512, 적십자 경기지사 031-230-1600)
+const known = new Set([...C.hotlines.map(h => h.num), ...D.organizations.flatMap(o => [o.phone, ...(o.name.match(/\d{3,4}(?:-\d{4})?/g) || []), ...o.services.flatMap(s => (s.contacts || []).map(c => c.phone))])].filter(Boolean));
 for (const a of ANSWERS) {
   assert.ok(a.title && a.what && a.keys.length && a.phones.length, a.id);
-  for (const [n] of a.phones) assert.ok(known.has(n), a.id + ' 전화 ' + n + ' 원자료에 없음');
+  for (const [n] of a.phones.concat((a.more || []).flatMap(m => m.phones || []))) assert.ok(known.has(n), a.id + ' 전화 ' + n + ' 원자료에 없음');
   for (const [, href] of a.links || []) if (!href.startsWith('?')) assert.ok(fs.existsSync(path.join('docs', href.split('#')[0].split('?')[0] || 'index.html')) || fs.existsSync(path.join('docs', href.split('#')[0], 'index.html')), a.id + ' ' + href);
 }
 const ans = q => (H.answerFor(ANSWERS, q) || {}).id;

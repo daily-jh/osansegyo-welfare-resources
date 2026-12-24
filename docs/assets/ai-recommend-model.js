@@ -39,6 +39,28 @@ const REGION_WORDS={
  '화성시':['화성','동탄','봉담','향남','병점','남양','우정읍','송산','진안동','반월동','기배동','화산동','정남','마도','서신','새솔','비봉','매송'],
  '평택시':['평택','송탄','안중','포승','팽성','비전동','고덕','서정동','지제','청북','현덕','오성면','진위']
 };
+// 화재·재난 피해(2026-12-24 반영안): 상황 글에 재난 말이 있으면 재난 자원(이재민 구호·임시거처·긴급복지 주거·피해신고·재난심리)을 앞에 둔다.
+// 감지기·소화기·예방·차량·보험·재난적의료비 같은 말이 있으면 재난으로 보지 않는다(기존 결과 그대로).
+const DISASTER_RE=/(화재|주택\s*전손|불이\s*났|불났|불이\s*나|집에\s*불|집이\s*(다\s*)?타|전소|반소|산불|재난|재해|이재민|일시\s*대피|침수|수해|홍수|태풍|호우|폭우|물난리|집이\s*잠|풍수해|대설|폭설|붕괴|지진|산사태|구호물|임시\s*거처|임시\s*거소|임시\s*주거)/;
+const DISASTER_NOT_RE=/(감지기|소화기|경보기|예방|점검|차량|자동차|오토바이|보험|재난적\s*의료비|전소득)/;
+const DISASTER_NOW_RE=/(지금\s*불|불이\s*번|불길|갇혔|갇혀|구조\s*요청|연기가|고립|물이\s*차오)/;
+const DISASTER_HAY=/(이재민|재난피해|재난 피해|재해구호|재난구호|임시주거시설|임시거소|임시거처|화재증명원|화재피해가정|사유재산|재난심리|재난 경험)/;
+// 재난 상황 안에서 먼저 연결할 곳(반영안 우선순위). 등록 서비스 ID로 적고, 없는 ID는 건너뛴다.
+// 기본: 시청 이재민 임시거처 → 긴급복지 주거 → 구호물품. 상황 글에 함께 있는 말에 따라 학교·1388·129·피해신고·재난심리를 올린다.
+const DISASTER_FIRST={'SVC-D26-001':8,'SVC-SSIS-WLF00000917':5,'SVC-SSIS-WLF00003786':4};
+const DISASTER_CONTEXT=[
+ {re:/(학생|통학|등교|학교|수업|교복)/,ids:{'SVC-D26-007':16}},
+ {re:/(혼자|보호자\s*(가\s*)?없|보호자와\s*연락|부모(님)?\s*(가|이)?\s*없|아이만)/,ids:{'SVC-SSIS-WLF00003236':16},needYouth:true},
+ {re:/(밤|야간|새벽|휴일|주말|공휴일|명절)/,ids:{'SVC-Z26-003':14}},
+ {re:/(불안|잠을?\s*못|불면|트라우마|심리|목격|무서워|악몽)/,ids:{'SVC-NC25-032':18}},
+ {re:/(피해\s*신고|재산\s*피해|침수|폭우|태풍|호우|대설|폭설|홍수|수해)/,ids:{'SVC-D26-003':14}},
+ {re:/(증명원|증빙|확인서)/,ids:{'SVC-D26-005':16}},
+ {re:/(지원금|구호금|희망브리지)/,ids:{'SVC-D26-006':14}},
+ {re:/(쉼터|대피소|비상\s*급수|단수)/,ids:{'SVC-D26-002':14}}
+];
+// 쉼터·대피소·비상급수만 찾는 글(재난 피해가 아님): 안전지도 안내를 먼저 보여 준다.
+const SHELTER_RE=/((한파|무더위|폭염|미세먼지)\s*쉼터|대피소|대피\s*시설|비상\s*급수)/;
+const DISASTER_NAME=/(이재민|재난|재해|화재|사유재산|대피소)/;
 // 대상을 좁힌 서비스(장애·아동·노인 등)는 상황에 그 대상이 없으면 뒤로 보낸다.
 const NARROW_TARGETS=['영유아','아동','청소년','청년','노인','장애인','다문화','가족·한부모','질환'];
 const NARROW_NAME=/(가정폭력|성폭력|폭력피해|피해자|학대|장애|아동|청소년|어린이|소아|노인|어르신|산모|임신|출산|다문화|외국인|이주|독립유공자|국가유공자|한부모|청년|학생|백혈병|심장병|희귀)/;
@@ -174,7 +196,11 @@ function detect(text){
   // 돈이 모자라다는 말(의료비·병원비 부족 등)이면 비용을 대 주는 사업을 진료·상담보다 앞에 둔다.
   const money=/(비가|비용|병원비|의료비|치료비|약값|생활비|돈이|돈을|부족|못\s*내|밀려|밀렸)/.test(t);
   let region='';for(const [city,ws] of Object.entries(REGION_WORDS)){if(ws.some(w=>t.includes(norm(w)))){region=city;break}}
-  return {needs,targets,words,urgent,region,money,person:person(text)};
+  const disaster=DISASTER_RE.test(t)&&!DISASTER_NOT_RE.test(t);
+  // 재난이면 머물 곳·생활 문제로 읽는다(분류 칩에도 보인다).
+  if(disaster)for(const n of ['주거','소득·생계'])if(!needs.includes(n))needs.push(n);
+  const disasterContext=disaster?DISASTER_CONTEXT.filter(c=>c.re.test(t)&&(!c.needYouth||/(학생|청소년|아이|자녀|아동|미성년|중학|고등|초등|10대)/.test(t))):[];
+  return {needs,targets,words,disasterContext,shelter:SHELTER_RE.test(t),urgent:urgent||disaster&&DISASTER_NOW_RE.test(t),region,money,disaster,disasterNow:disaster&&DISASTER_NOW_RE.test(t),person:person(text)};
 }
 // 이름·주민번호·전화·주소처럼 사람을 알아볼 수 있는 내용이 있는지 본다. 있으면 AI 요청문을 막는다.
 function privacy(text){
@@ -202,8 +228,8 @@ function regionScore(o,region){
   return 2;
 }
 function recommend(data,text,opt){
-  opt=opt||{};const limit=opt.limit||6,perOrg=opt.perOrg||2;
-  const d=detect(text);if(!d.needs.length&&!d.targets.length&&!d.words.length)return {detected:d,items:[]};
+  opt=opt||{};const limit=opt.limit||6;
+  const d=detect(text);const perOrg=opt.perOrg||(d.disaster?3:2);if(!d.needs.length&&!d.targets.length&&!d.words.length)return {detected:d,items:[]};
   const rows=[];
   for(const o of (data&&data.organizations)||[]){
     for(const s of o.services||[]){
@@ -227,7 +253,12 @@ function recommend(data,text,opt){
       let kw=0;for(const w of d.words){if(w.length>=2&&hay.includes(w)){kw++;if(kw>=3)break}}score+=kw;
       // 적은 말(의료비 등)이 서비스 이름에 그대로 있으면 더 높게 본다.
       const sname=norm(s.name);let nh=0;for(const w of d.words){if(w.length>=2&&sname.includes(w))nh++}score+=Math.min(nh,2)*3;
-      if(!nm.length&&!tm.length&&kw<2)continue;
+      // 재난 상황이면 재난 자원을 크게 앞으로, 재난 말이 없는 같은 분류 서비스는 조금 뒤로.
+      const dz=d.disaster&&DISASTER_HAY.test(hay)||d.shelter&&s.id==='SVC-D26-002';
+      if(d.shelter&&s.id==='SVC-D26-002')score+=30;
+      if(d.disaster){score+=dz?12:-2;score+=DISASTER_FIRST[s.id]||0;for(const c of d.disasterContext||[])score+=c.ids[s.id]?c.ids[s.id]+12:0}
+      else if(!d.shelter&&DISASTER_NAME.test(s.name)&&!/재난적/.test(s.name))score-=8;// 재난이 아닌 주거·생계 상황에 이재민 사업이 앞서지 않게
+      if(!nm.length&&!tm.length&&kw<2&&!dz)continue;
       score+=regionScore(o,d.region);
       const f=fitOf(d.person,eligibility(s));
       if(f.fit==='out')continue;
@@ -253,6 +284,7 @@ function prompt(text,result,opt){
    '- 후보 목록에 없는 기관·서비스·전화번호를 지어내지 마세요. 더 필요하면 "찾아볼 곳"으로 분야만 적어 주세요.',
    '- 자격이나 선정 여부를 단정하지 마세요. 소득·재산·나이·거주지 같은 조건은 "기관에 확인할 것"으로 적어 주세요.',
    '- 위험(자살·학대·폭력)이 보이면 맨 앞에 112·119·109 등 긴급 연락을 먼저 적어 주세요.',
+   ...(result&&result.detected&&result.detected.disaster?['- 화재·재난 상황입니다. 불이 번지거나 구조가 필요하면 119를 맨 앞에 적고, 숙박·지원금 지급이나 시설 입소를 약속하지 마세요. 공고형 사업은 "공고·접수 확인 필요"로 적어 주세요.']:[]),
    '',
    '[답 형식]',
    '1) 먼저 연락할 곳 1~3곳: 기관·서비스, 고른 이유 한 줄, 연락할 때 물어볼 것',

@@ -4,6 +4,10 @@
   const aliases=[['어르신','노인','고령'],['위기가정','위기가구'],['정신건강','마음건강'],['주거지원','주거'],['의료비','치료비']];
   /* 현장 말 → 자료에 쓰인 말(한쪽 방향). 실무자가 쓰는 일상어로 찾아도 기관 소개·서비스 설명에 있는 말로 넓혀 찾는다.
      왼쪽 말이 검색어 안에 들어 있으면(예: '게임중독', '죽고 싶어요') 오른쪽 말 중 하나만 있어도 결과에 넣는다. */
+  // 재난 쪽으로 넓히지 않을 말: 예방·장비·차량·보험·다른 제도 이름(검색어 전체에서 본다).
+  const DISASTER_NOT=['감지기','소화기','경보기','예방','점검','차량','자동차','중고차','오토바이','보험','재난적의료비','재난적 의료비','전소득','재해보험','풍수해보험'];
+  // 더 좁은 뜻(증명서·지원금·심리·구호물품)으로 찾을 때는 재난 전체로 넓히지 않고 그 말에 맞는 자원만 넓힌다.
+  const DISASTER_SPECIFIC=DISASTER_NOT.concat(['화재증명','화재확인서','화재피해증명','증빙','증명원','지원금','구호금','희망브리지','재난심리','트라우마','불안','목격','구호물','구호키트','구호세트']);
   const fieldWords=[
     [['자해','자살','죽고싶','죽고 싶','극단적','극단선택','손목'],['자살','생명','정신건강위기','정신건강복지','청소년상담']],
     [['우울','불안','공황','트라우마','스트레스','마음이힘','마음이 힘'],['정신건강복지','심리','청소년상담']],
@@ -35,7 +39,18 @@
     [['교복','장학금'],['교복','장학']],
     [['자퇴','학업중단','학교밖'],['학교밖','꿈드림']],
     [['초등학생','중학생','고등학생','초등학교','중학교','고등학교','초중고','재학생'],['청소년','아동','학생']],
-    [['쌀','라면','식료품','기저귀','분유','생필품','생활용품'],['푸드뱅크','식품','현물']]
+    [['쌀','라면','식료품','기저귀','분유','생필품','생활용품'],['푸드뱅크','식품','현물']],
+    /* 화재·재난 피해(2026-12-24 반영안). '화재'만 치면 감지기 같은 예방 서비스만 나오고, '전소·침수·이재민' 같은 말은 0건이었다.
+       세 번째 칸은 이 말이 검색어에 함께 있으면 넓히지 않는 말이다(화재감지기·소화기·차량 전손·재난적의료비·전소득은 원래 결과 그대로). */
+    [['화재','불이 났','불났','불이났','집에 불','집이 탔','집이 다 타','전소','반소','주택 전손','화재 전손','산불','지금 불이','불이 번','재난','재해','사회재난','자연재해','이재민','일시대피','긴급구호','재난구호','재해구호','붕괴','지진','산사태'],
+     ['이재민','재난피해','재해구호','재난구호','임시주거시설','구호물품'],DISASTER_SPECIFIC],
+    [['침수','수해','홍수','태풍','호우','폭우','물난리','집이 잠겼','집이 잠겨','풍수해','대설','폭설','설해','재산피해신고','피해신고'],['이재민','재난피해','사유재산피해','구호물품'],DISASTER_SPECIFIC],
+    [['임시거처','임시거소','임시숙소','임시주거','긴급숙박','주거상실','거주 불가','거주불가','숙박비','잘 곳이 없','갈 곳이 없','집을 잃','집에 못 들어','오늘 잘 곳','당장 잘 곳'],['임시거소','임시주거시설','임시거처']],
+    [['화재증명원','화재확인서','화재피해증명','화재 증빙','화재증명'],['화재증명원']],
+    [['화재지원금','화재피해지원금','희망브리지','화재 구호금','화재구호금'],['화재피해가정','화재증명원']],
+    [['구호물자','구호물품','구호키트','응급구호','구호세트','이재민 생필품'],['구호물품','구호물자','재해구호']],
+    [['재난심리','화재 트라우마','화재 후 불안','재난 목격','수해 후 불안','산불 불면','재난 후 불안'],['재난심리','재난경험']],
+    [['한파쉼터','무더위쉼터','폭염쉼터','미세먼지쉼터','비상급수','대피소','옥외대피','대피시설'],['한파쉼터','무더위쉼터','대피소','비상급수']]
   ];
   /* 한 글자 말(술·빚·밥·굶·쌀)은 낱말 첫머리에서만 찾는다. '수술비·미술·기술'이 '술'로 잡혀 중독 기관이 섞이던 문제(2026-11-12). */
   const keyHit=(q,k)=>{const key=norm(k);if(key.length>1)return q.includes(key);return q.split(/[^가-힣a-z0-9]+/).some(t=>t.startsWith(key))};
@@ -44,15 +59,17 @@
      PC 약 0.9초, 휴대폰 4초씩 멈췄다. 같은 검색어의 해석과 서비스별 검색 대상 글은 한 번만 만들어 두고 다시 쓴다(결과는 같음). */
   const swCache=new Map(),qCache=new Map(),hayCache=new Map();
   const remember=(map,key,make)=>{if(map.has(key))return map.get(key);const v=make();if(map.size>400)map.clear();map.set(key,v);return v};
-  function suggestWords(keyword){const q=norm(keyword);if(!q)return [];return remember(swCache,q,()=>{const out=[];
-    fieldWords.forEach(([keys,targets])=>{if(keys.some(k=>keyHit(q,k)))targets.forEach(t=>{if(!out.includes(t))out.push(t)})});
+  // context: 낱말 하나를 넓힐 때도 '넓히지 않을 말'은 검색어 전체에서 찾는다(예: '화재 감지기'의 '화재').
+  function suggestWords(keyword,context){const q=norm(keyword);if(!q)return [];const ctx=context==null?q:norm(context);return remember(swCache,q+'\u0001'+ctx,()=>{const out=[];
+    fieldWords.forEach(([keys,targets,not])=>{if(not&&not.some(k=>ctx.includes(norm(k))))return;if(keys.some(k=>keyHit(q,k)))targets.forEach(t=>{if(!out.includes(t))out.push(t)})});
     return out}).slice();
   }
   // 검색어를 한 번만 풀어 둔다: 전체 말, 넓혀 찾을 말, 낱말별(동의어·넓힌 말 포함) 후보.
   function compile(keyword){const q=String(keyword||'').trim();return remember(qCache,q,()=>({
-    whole:norm(q),wide:suggestWords(q).map(norm),
-    tokens:q.split(/\s+/).map(token=>{const group=aliases.find(g=>g.includes(token));return (group||[token]).concat(suggestWords(token)).map(norm)})}))}
-  function hit(hay,c){if(hay.includes(c.whole))return true;if(c.wide.some(x=>hay.includes(x)))return true;return c.tokens.every(alts=>alts.some(x=>hay.includes(x)))}
+    whole:norm(q),wide:suggestWords(q).map(norm),spaced:/\s/.test(q)&&q.split(/\s+/).every(t=>[...t].length===1),
+    tokens:q.split(/\s+/).map(token=>{const group=aliases.find(g=>g.includes(token));return (group||[token]).concat(suggestWords(token,q)).map(norm)})}))}
+  /* '화 재'처럼 한 글자씩 띄어 쓴 검색어는 낱말별로 나누지 않고 붙여 쓴 말로만 찾는다(한 글자 '화'·'재'가 거의 모든 서비스에 맞아 65곳이 나오던 문제, 2026-12-24). */
+  function hit(hay,c){if(hay.includes(c.whole))return true;if(c.wide.some(x=>hay.includes(x)))return true;if(c.spaced)return false;return c.tokens.every(alts=>alts.some(x=>hay.includes(x)))}
   function queryMatch(text,keyword){if(!String(keyword||'').trim())return true;return hit(remember(hayCache,String(text??''),()=>norm(text)),compile(keyword))}
   // 서비스마다 검색 대상 글(기관 이름·유형·서비스 설명·꼬리표)을 한 번만 정규화해 둔다.
   const svcHay=new WeakMap(),svcHit=new WeakMap();

@@ -1,6 +1,6 @@
 /* © 2026 오산세교종합사회복지관 김지훈 팀장. All rights reserved. */
 window.WELFARE_DATA = {
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "schemaVersion": 2,
   "tiers": [
     {
@@ -998,7 +998,7 @@ window.WELFARE_DATA = {
       "scope": "오산시",
       "tier": "osan",
       "tierCity": "",
-      "reviewed": "2026-11-25",
+      "reviewed": "2026-12-24",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -1447,10 +1447,10 @@ window.WELFARE_DATA = {
           "name": "재해 이재민 구호물품 지원",
           "category": "경제·긴급",
           "target": "세부 자격은 복지로 상세 안내 확인",
-          "description": "재해를 입은 이재민과 재해가 예상되는 일시대피자에 대해 구호를 실시함으로써 이재민과 일시대피자 보호와 생활안정 도모",
-          "method": "담당: 경기도 오산시 복지교육국 희망복지과. 오산시 사업은 시 담당부서 또는 주소지 행정복지센터에 문의.",
-          "operation": "복지로 상세 안내 확인(2026-12-22, 최종 수정일 2026-10-13). 현재 접수·예산·선정은 담당부서 확인.",
-          "editedOn": "2026-11-24",
+          "description": "재해를 입은 이재민과 재해가 예상되는 일시대피자에 대해 구호를 실시함으로써 이재민과 일시대피자 보호와 생활안정 도모. 화재·침수·태풍 등 재난 피해로 대피한 주민이 이불·옷·위생용품 같은 긴급 구호물품을 문의하는 창구입니다(숙박비 지원 사업과 다름).",
+          "method": "담당: 경기도 오산시 복지교육국 희망복지과. 오산시 사업은 시 담당부서 또는 주소지 행정복지센터에 문의. 전화는 오산시청 031-8036-8036에서 피해 주소·인원을 말하고 이재민 구호 담당 연결을 요청.",
+          "operation": "복지로 상세 안내 확인(2026-12-22, 최종 수정일 2026-10-13). 현재 접수·예산·선정은 담당부서 확인. 실무 확인: 개별 화재 해당 여부, 물품 종류·전달 장소, 이미 받은 물품.",
+          "editedOn": "2026-12-24",
           "tags": {
             "target": [
               "위기가구"
@@ -1994,6 +1994,46 @@ window.WELFARE_DATA = {
               "verified_on": "2026-12-20"
             }
           ],
+          "rounds": []
+        },
+        {
+          "id": "SVC-D26-001",
+          "name": "재난 이재민 임시거처·구호 연결",
+          "category": "경제·긴급",
+          "target": "화재·재해로 집에서 지낼 수 없게 된 오산시 주민(가족 동반 포함)",
+          "description": "화재·침수 등 재난 피해로 주거가 불가능할 때 당일 대피처, 가족이 함께 머물 임시거처, 이재민 구호 담당 연결을 요청하는 창구입니다. 지정 임시주거시설과 오늘 개방된 시설은 다를 수 있습니다.",
+          "method": "오산시청 대표 031-8036-8036에 피해 주소·현재 위치·인원·오늘 잘 곳이 있는지를 말하고 이재민 구호(재난구호) 담당과 관할 동 연결을 요청. 불이 번지거나 구조가 필요하면 119 먼저.",
+          "operation": "실무 확인: 피해지와 현재 위치, 인원, 이동지원, 머물 수 있는 기간, 시설 개방·입소 가능 여부. 관내 숙박비 상시 지급으로 안내하지 않음(2018년 다수 피해 화재의 숙박 제공은 당시 결정 사례).",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "주거",
+              "안전·권리보호",
+              "소득·생계"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.osan.go.kr/",
+          "verification": {
+            "status": "미확인",
+            "date": "2026-12-24",
+            "method": "공개자료 대조(시청 대표전화·복지로 재해 이재민 구호 사업·재해구호 일반 절차); 임시거처 운영 방식과 담당 직통번호 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
           "rounds": []
         }
       ],
@@ -3987,7 +4027,7 @@ window.WELFARE_DATA = {
       "scope": "경기도",
       "tier": "gyeonggi",
       "tierCity": "",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-24",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -3996,10 +4036,10 @@ window.WELFARE_DATA = {
           "name": "경기도형 긴급복지(무한돌봄)",
           "category": "경제·긴급",
           "target": "경기도 위기가구",
-          "description": "위기사유·소득·재산 심사를 통한 생계·의료·주거 등 긴급지원",
-          "method": "거주지 시·군·동 행정기관",
-          "operation": "2026 기준 확인",
-          "editedOn": "2026-10-20",
+          "description": "위기사유·소득·재산 심사를 통한 생계·의료·주거 등 긴급지원. 공적 지원 뒤에도 주거·생활 위기가 남은 경기도민(화재·재난 피해 포함)도 상담합니다.",
+          "method": "거주지 시·군·동 행정기관 전화 상담은 경기도 긴급복지위기상담 콜센터 031-120 또는 긴급복지 핫라인 010-4419-7722 → 주소지 동 연결.",
+          "operation": "2026 기준 확인 실무 확인: 세부 지원 금액·중복 여부는 주소지 동 확인.",
+          "editedOn": "2026-12-24",
           "tags": {
             "target": [
               "위기가구"
@@ -4022,7 +4062,21 @@ window.WELFARE_DATA = {
             "by": "",
             "next": ""
           },
-          "contacts": [],
+          "contacts": [
+            {
+              "contact_id": "CON-SVC-00050-HOTLINE",
+              "owner_type": "service",
+              "owner_id": "SVC-00050",
+              "dept": "경기도 긴급복지 핫라인",
+              "phone": "010-4419-7722",
+              "fax": "",
+              "email": "",
+              "hours": "",
+              "note": "공개 사업 접수창구",
+              "source_url": "https://www.gg.go.kr/welfarehotline/main.do",
+              "verified_on": "2026-12-24"
+            }
+          ],
           "rounds": []
         },
         {
@@ -4060,10 +4114,10 @@ window.WELFARE_DATA = {
           "name": "경기도 긴급복지 상담",
           "category": "경제·긴급",
           "target": "복지 사각지대 위기가구",
-          "description": "긴급복지 상담·지원 경로 안내",
-          "method": "경기도 콜센터 120",
+          "description": "긴급복지 상담·지원 경로 안내. 화재·재난 피해 뒤 제도 이용이 어려운 경우도 상담 경로를 안내합니다.",
+          "method": "경기도 콜센터 120. 경기도 긴급복지 핫라인 010-4419-7722.",
           "operation": "상시 상담",
-          "editedOn": "2026-10-20",
+          "editedOn": "2026-12-24",
           "tags": {
             "target": [
               "위기가구"
@@ -9226,7 +9280,7 @@ window.WELFARE_DATA = {
       "scope": "전국 민간",
       "tier": "national-private",
       "tierCity": "",
-      "reviewed": "2026-10-20",
+      "reviewed": "2026-12-24",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -9235,10 +9289,10 @@ window.WELFARE_DATA = {
           "name": "위기가정 긴급지원",
           "category": "경제·긴급",
           "target": "재난·생계·의료 위기가구",
-          "description": "희망풍차·긴급구호 등 지역별 지원사업",
+          "description": "희망풍차·긴급구호 등 지역별 지원사업. 화재·풍수해 이재민 긴급구호는 대한적십자사 경기지사 재난구호로 따로 안내합니다.",
           "method": "경기지사·봉사회 상담",
           "operation": "사업별 확인",
-          "editedOn": "2026-10-20",
+          "editedOn": "2026-12-24",
           "tags": {
             "target": [
               "위기가구"
@@ -9292,6 +9346,60 @@ window.WELFARE_DATA = {
             "next": ""
           },
           "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-D26-004",
+          "name": "경기지사 재난구호(이재민 긴급구호)",
+          "category": "경제·긴급",
+          "target": "화재·풍수해 등 재난 피해를 입은 경기도 이재민",
+          "description": "재난이 나면 이재민 긴급구호와 구호물자(임시 거처용 에어텐트·쉘터, 혹서기·혹한기 물품, 이동세탁·급식차량)를 지원합니다. 위기가정 긴급지원(희망풍차)과는 다른 재난 피해 구호 경로입니다.",
+          "method": "대한적십자사 경기지사 대표 031-230-1600에서 구호 담당 연결 요청. 시청·동을 통한 연계를 함께 진행. 1577-8179는 후원 문의 번호.",
+          "operation": "실무 확인: 개별 화재가 구호 대상인지, 지원 물품과 전달 방법, 시청 구호와 중복 여부.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "소득·생계",
+              "주거",
+              "안전·권리보호"
+            ],
+            "form": [
+              "현물",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://festival.redcross.or.kr/gyeonggi/cm/conts/contsView.do?contsId=1206&mi=1675",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "대한적십자사 경기지사 구호사업 공식 안내 웹 열람(대표번호 031-230-1600); 개별 사례 지원 여부 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [
+            {
+              "contact_id": "CON-SVC-D26-004",
+              "owner_type": "service",
+              "owner_id": "SVC-D26-004",
+              "dept": "대한적십자사 경기지사 대표(구호 담당 연결 요청)",
+              "phone": "031-230-1600",
+              "fax": "",
+              "email": "krc206@redcross.or.kr",
+              "hours": "",
+              "note": "공개 사업 접수창구",
+              "source_url": "https://festival.redcross.or.kr/gyeonggi/cm/conts/contsView.do?contsId=1206&mi=1675",
+              "verified_on": "2026-12-24"
+            }
+          ],
           "rounds": []
         }
       ],
@@ -13990,7 +14098,7 @@ window.WELFARE_DATA = {
       "scope": "전국 공공",
       "tier": "national-public",
       "tierCity": "",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-24",
       "status": "운영중",
       "jurisdiction": "사업별 관할·접수기준 확인",
       "services": [
@@ -16042,10 +16150,10 @@ window.WELFARE_DATA = {
           "name": "긴급복지 생계지원",
           "category": "경제·긴급",
           "target": "저소득 등(세부 자격은 공식 안내 확인)",
-          "description": "생계곤란 등의 위기상황에 처하여 도움이 필요한 사람을 일시적으로 신속하게 지원함으로써 위기상황에서 벗어나도록 합니다.",
-          "method": "담당: 보건복지부. 세부 신청 절차는 복지로 상세 안내 확인.",
-          "operation": "복지로 상세 안내 확인(2026-12-22, 최종 수정일 2026-03-30). 현재 접수·예산·선정은 담당부서 확인.",
-          "editedOn": "2026-11-24",
+          "description": "생계곤란 등의 위기상황에 처하여 도움이 필요한 사람을 일시적으로 신속하게 지원함으로써 위기상황에서 벗어나도록 합니다. 재난 피해 이후 식비·의복비 등 기본생활 유지가 어려울 때도 생계지원을 상담합니다.",
+          "method": "담당: 보건복지부. 세부 신청 절차는 복지로 상세 안내 확인. 관할 동 행정복지센터 또는 129.",
+          "operation": "복지로 상세 안내 확인(2026-12-22, 최종 수정일 2026-03-30). 현재 접수·예산·선정은 담당부서 확인. 실무 확인: 기존 생계급여와 지원 내용 대조. 주거지원과 함께 지급되는지는 심사로 정해짐.",
+          "editedOn": "2026-12-24",
           "tags": {
             "target": [
               "위기가구"
@@ -16144,10 +16252,10 @@ window.WELFARE_DATA = {
           "name": "긴급복지 주거지원",
           "category": "경제·긴급",
           "target": "저소득 등(세부 자격은 공식 안내 확인)",
-          "description": "생계곤란 등의 위기상황에 처하여 도움이 필요한 경우 일시적으로 신속하게 지원함으로써 위기상황에서 벗어날 수 있도록 지원합니다.",
-          "method": "담당: 보건복지부. 세부 신청 절차는 복지로 상세 안내 확인.",
-          "operation": "복지로 상세 안내 확인(2026-12-22, 최종 수정일 2026-03-30). 현재 접수·예산·선정은 담당부서 확인.",
-          "editedOn": "2026-11-24",
+          "description": "생계곤란 등의 위기상황에 처하여 도움이 필요한 경우 일시적으로 신속하게 지원함으로써 위기상황에서 벗어날 수 있도록 지원합니다. 화재·자연재해 등 재난 피해로 살던 집에서 생활하기 어려워진 경우에도 임시거소 제공 또는 그 비용 지원을 검토합니다(긴급복지지원법 제9조 주거지원).",
+          "method": "담당: 보건복지부. 세부 신청 절차는 복지로 상세 안내 확인. 서류 준비 전에 관할 동 행정복지센터나 129(긴급복지 24시간)에 먼저 상담.",
+          "operation": "복지로 상세 안내 확인(2026-12-22, 최종 수정일 2026-03-30). 현재 접수·예산·선정은 담당부서 확인. 실무 확인: 위기사유, 소득·재산, 기존 주거급여와 같은 지원을 받는지. 숙박비 상시 지급이 아님.",
+          "editedOn": "2026-12-24",
           "tags": {
             "target": [
               "위기가구"
@@ -24264,7 +24372,7 @@ window.WELFARE_DATA = {
       "scope": "경기도",
       "tier": "gyeonggi",
       "tierCity": "",
-      "reviewed": "2026-11-25",
+      "reviewed": "2026-12-24",
       "status": "미확인",
       "jurisdiction": "경기도 광역",
       "services": [
@@ -24273,10 +24381,10 @@ window.WELFARE_DATA = {
           "name": "재난 경험자 심리 상담",
           "category": "정신건강",
           "target": "재난·사고를 겪은 주민",
-          "description": "재난 경험자 심리 상담·회복 지원. 대상 재난 범위와 이용 방법은 센터에 확인.",
-          "method": "센터 전화로 상담 신청.",
-          "operation": "행정안전부 재난심리회복지원센터 현황(공공데이터포털) 확인(2026-11-25). 실제 접수·대상은 기관 확인.",
-          "editedOn": "2026-11-25",
+          "description": "화재·수해·사고 등 재난 피해를 겪은 당사자·가족·목격자·구호 참여자의 심리 상담과 회복을 돕고, 필요하면 전문기관에 연계합니다. 대상 재난 범위와 이용 방법은 센터에 확인.",
+          "method": "센터 전화로 상담 신청. 전국 대표번호 1670-9512로 가까운 센터 연결을 요청할 수 있습니다(무료).",
+          "operation": "행정안전부 재난심리회복지원센터 현황(공공데이터포털) 확인(2026-11-25). 실제 접수·대상은 기관 확인. 전국번호 1670-9512는 복지로 행정안전부 안내(2024-07-02 게시)로 대조(2026-12-24). 센터 원번호는 최신 확인 전까지 그대로 둠.",
+          "editedOn": "2026-12-24",
           "tags": {
             "target": [
               "위기가구",
@@ -24303,7 +24411,21 @@ window.WELFARE_DATA = {
             "by": "자료 관리자",
             "next": "2027-02-24"
           },
-          "contacts": [],
+          "contacts": [
+            {
+              "contact_id": "CON-SVC-NC25-032",
+              "owner_type": "service",
+              "owner_id": "SVC-NC25-032",
+              "dept": "재난심리회복지원 전국 대표번호",
+              "phone": "1670-9512",
+              "fax": "",
+              "email": "",
+              "hours": "",
+              "note": "공개 사업 접수창구",
+              "source_url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306906_1118.html",
+              "verified_on": "2026-12-24"
+            }
+          ],
           "rounds": []
         }
       ],
@@ -37614,6 +37736,345 @@ window.WELFARE_DATA = {
       "addressStatus": "공식",
       "addressCheckedOn": "2026-12-17",
       "addressNote": "대한법률구조공단 누리집 「지부·출장소 안내」 2026-12-17 확인. 관할: 오산·화성(공단 누리집 표기)"
+    },
+    {
+      "id": "ORG-D26-SAFE24",
+      "name": "행정안전부 국민안전24",
+      "level": "민간",
+      "kind": "전국 공공 재난안전포털",
+      "summary": "행정안전부 재난안전 포털. 안전지도에서 이재민 임시주거시설·한파·무더위쉼터·대피소·비상급수시설 위치를 찾고, 등록된 재난의 사유재산 피해를 온라인으로 신고한다.",
+      "site": "https://www.safekorea.go.kr/",
+      "phone": "",
+      "source": "https://www.safekorea.go.kr/safekorea-kor/flsm/flsm/facilitiesSafteyMap.do",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-D26-002",
+          "name": "안전지도 임시주거시설·쉼터·대피소 찾기",
+          "category": "주거",
+          "target": "거주지를 잃은 이재민, 폭염·한파에 쉴 곳이 필요한 주민, 단수·지진 등에 대비하는 주민",
+          "description": "국민안전24 안전지도에서 이재민 임시주거시설, 한파쉼터·무더위쉼터, 지진 옥외대피소 등 대피소, 단수 때 쓰는 비상급수시설 위치를 지역별로 찾습니다. 재난 피해 뒤 머물 곳을 찾을 때 지도와 함께 시청에 개방 여부를 확인합니다.",
+          "method": "국민안전24 안전지도 → 대피시설 → 시설 종류(임시주거시설·한파쉼터·무더위쉼터·비상급수시설) → 경기도 오산시 선택 후 운영기관 확인.",
+          "operation": "실무 확인: 지정 시설과 현재 개방 시설은 다름. 쉼터·대피소·임시주거시설은 용도가 다르므로 밤샘 숙소가 필요하면 오산시청 이재민 구호 담당에 확인. 숙박을 약속하는 안내가 아님.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구",
+              "노인",
+              "1인가구"
+            ],
+            "need": [
+              "주거",
+              "안전·권리보호"
+            ],
+            "form": [
+              "정보 제공"
+            ],
+            "intake": [
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.safekorea.go.kr/safekorea-kor/flsm/flsm/facilitiesSafteyMap.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "공식 공개 안내 웹 열람(안전지도 시설 종류 확인); 오산 시설별 현재 개방 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-D26-003",
+          "name": "재난 사유재산 피해신고",
+          "category": "경제·긴급",
+          "target": "호우·침수·태풍·대설 등 등록된 자연재난·사회재난으로 주택 등 사유재산 피해를 입은 주민",
+          "description": "등록된 재난으로 주택·농작물 등 사유재산 피해를 입었을 때 국민안전24에서 온라인으로 피해를 신고합니다. 포털 안내 기준 신고 기한은 재난이 끝난 날부터 10일 이내입니다. 개별 주택화재는 여기에 해당하지 않을 수 있습니다.",
+          "method": "국민안전24 재난지원 → 사유재산피해신고(신규등록 후 접수 단추까지 눌러야 시·군에 전달). 외국인은 행정복지센터에서 신고. 서식 문의는 시·군(오산시청 031-8036-8036).",
+          "operation": "실무 확인: 해당 재난이 목록에 등록됐는지, 재난 시작·종료일, 신고 기한, 접수 완료 여부. 개별 주택화재에 일괄 적용하지 않음.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "소득·생계",
+              "주거"
+            ],
+            "form": [
+              "정보 제공"
+            ],
+            "intake": [
+              "온라인",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://safekorea.go.kr/safekorea-kor/dspo/prdm/privatePropertyDamageReportForm.do?menuSn=70",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "공식 공개 안내 웹 열람(신고 기한 10일·접수 방법); 개별 재난 등록 여부는 그때 확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-SAFE24",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-SAFE24",
+        "dept": "국민안전24(대표 문의번호 미확인)",
+        "phone": "",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.safekorea.go.kr/",
+        "verified_on": ""
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-D26-OSANFIRE",
+      "name": "오산소방서",
+      "level": "오산시",
+      "kind": "소방관서",
+      "summary": "오산시 소방관서. 화재·구조·구급 신고는 119. 화재증명원 발급(정부24·방문·FAX) 접수·처리 기관.",
+      "site": "https://119.gg.go.kr/osan/",
+      "phone": "031-8059-7119",
+      "source": "https://119.gg.go.kr/osan/",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "오산시",
+      "services": [
+        {
+          "id": "SVC-D26-005",
+          "name": "화재증명원 발급",
+          "category": "법률·금융",
+          "target": "화재 피해 사실 증명이 필요한 사람(누구나 신청)",
+          "description": "화재가 났다는 사실과 피해 물건 등을 증명하는 민원서류(화재피해 증빙)입니다. 수수료와 구비서류가 없고, 근무시간 안에 즉시(3시간) 처리됩니다. 지원기관이 요구하는 서류 이름과 화재조사 반영 시점을 먼저 확인하세요.",
+          "method": "정부24 「화재증명원 발급신청」 또는 관할 소방서 방문·FAX·모바일. 오산은 오산소방서(문헌공로 30). 긴급 대피·안전 확보가 먼저.",
+          "operation": "실무 확인: 지원기관 요구 서류명, 화재조사 완료 전 발급 범위.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "안전·권리보호",
+              "법률·금융"
+            ],
+            "form": [
+              "정보 제공"
+            ],
+            "intake": [
+              "온라인",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=16600000055",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "정부24 민원 안내 웹 열람(수수료 없음·즉시 처리·처리기관 소방서)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-OSANFIRE",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-OSANFIRE",
+        "dept": "오산소방서 대표(화재·구조·구급 신고는 119)",
+        "phone": "031-8059-7119",
+        "fax": "031-280-8787",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://119.gg.go.kr/osan/",
+        "verified_on": "2026-12-24"
+      },
+      "address": "경기도 오산시 문헌공로 30",
+      "addressSource": "https://119.gg.go.kr/osan/",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-24",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-D26-HOPEBR",
+      "name": "희망브리지 전국재해구호협회",
+      "level": "민간",
+      "kind": "재해구호 민간단체",
+      "summary": "재해구호 민간단체. 화재피해가정 지원 등 재난 피해 가구 지원사업을 공고로 운영하며, 신청은 행정복지센터·소방서가 추천해 이메일로 접수한다.",
+      "site": "https://www.hopebridge.or.kr/",
+      "phone": "",
+      "source": "https://www.dongnae.go.kr/dong/board/view.dongnae?boardId=BBS_0000172&dataSid=889852&menuCd=DOM_000001111003001000&startPage=18",
+      "scope": "전국 민간",
+      "tier": "national-private",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "미확인",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-D26-006",
+          "name": "화재피해가정 지원사업(2026 공고 · 접수 확인 필요)",
+          "category": "경제·긴급",
+          "target": "화재로 인명 또는 주택 피해를 입은 중위소득 120% 이하 가정(2026년 공고 기준)",
+          "description": "2026년 공고(타 지자체 게시) 기준으로 화재 피해 가정에 가구당 150만~200만원을 안내하고 일상안전키트를 보냅니다. 지급을 보장하지 않으며 오산 접수 여부·남은 예산·대상 여부는 추천기관이 확인합니다.",
+          "method": "개인이 직접 신청하지 않고 행정복지센터 또는 소방서가 희망브리지 구호사업 이메일(hope119@hopebridge.or.kr)로 신청. 먼저 주소지 동 행정복지센터 복지담당에 추천 가능 여부 문의.",
+          "operation": "2026 공고 · 접수 확인 필요. 실무 확인: 오산 접수, 잔여예산, 화재일 기준, 피해 정도, 다른 지원과 중복 제한. 2027년에는 최신 공고를 다시 확인하기 전까지 과거 공고로 봄. 희망브리지·LH 재난피해세대 임시주거(2025년 실적)는 현재 신청처 미확인이라 싣지 않음.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구",
+              "가족·한부모"
+            ],
+            "need": [
+              "소득·생계",
+              "주거"
+            ],
+            "form": [
+              "현금",
+              "현물"
+            ],
+            "intake": [
+              "동 행정복지센터 경유",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "확인 필요",
+          "source": "https://www.dongnae.go.kr/dong/board/view.dongnae?boardId=BBS_0000172&dataSid=889852&menuCd=DOM_000001111003001000&startPage=18",
+          "verification": {
+            "status": "미확인",
+            "date": "2026-12-24",
+            "method": "공개자료 대조(부산 동래구 사직2동 게시 2026-02-27 공고); 오산 접수·예산·기간 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-HOPEBR",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-HOPEBR",
+        "dept": "구호사업파트(신청은 행정복지센터·소방서 경유)",
+        "phone": "",
+        "fax": "",
+        "email": "hope119@hopebridge.or.kr",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.dongnae.go.kr/dong/board/view.dongnae?boardId=BBS_0000172&dataSid=889852&menuCd=DOM_000001111003001000&startPage=18",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-D26-GOEHSTEAM",
+      "name": "화성오산교육지원청 학생맞춤통합지원팀",
+      "level": "오산시",
+      "kind": "교육행정",
+      "summary": "화성오산교육지원청 학생맞춤통합지원(교육복지안전망) 담당. 오산 학교의 학생맞춤온콜 자문·사례접수, 긴급지원·사례회의를 맡는다. 특수교육지원센터·Wee센터와 다른 창구.",
+      "site": "https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196",
+      "phone": "031-371-0760",
+      "source": "https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "화성·오산(오산 담당 별도)",
+      "services": [
+        {
+          "id": "SVC-D26-007",
+          "name": "학생맞춤온콜 자문·사례접수(오산)",
+          "category": "교육·청소년",
+          "target": "오산 관내 초·중·고 학교(집을 잃고 임시로 지내는 곳에서 통학·출석·학습이 어려워진 학생 포함)",
+          "description": "학교 담당자가 위기 학생 지원을 교육지원청과 협의하는 자문·사례접수 창구입니다. 불이 나거나 물에 잠겨 집을 잃고 임시로 지내는 곳에서 통학이 어렵거나 학습물품을 잃은 학생의 학교 지원도 여기서 협의합니다. 교통비·교복·학습기기 지원은 협의 항목이며 지급이 정해진 것은 아닙니다.",
+          "method": "학교 담당자(담임·교육복지사 등)와 먼저 협의한 뒤 학생맞춤통합지원팀 오산 담당 031-371-0760으로 자문·사례접수.",
+          "operation": "실무 확인: 함께 지낼 보호자, 통학 거리, 등교일, 필요한 학습물품. 특수교육지원센터·Wee센터와 다른 창구.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "아동",
+              "청소년",
+              "기관·실무자"
+            ],
+            "need": [
+              "교육",
+              "사례관리"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "화성오산교육지원청 업무분장 공개 화면 열람(학생맞춤온콜 자문·사례접수(오산) 031-371-0760)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-GOEHSTEAM",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-GOEHSTEAM",
+        "dept": "학생맞춤온콜 자문·사례접수(오산)",
+        "phone": "031-371-0760",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
     }
   ]
 };

@@ -24,7 +24,8 @@ ready(function(){
     const d=last.detected;
     const chips=[...(d.region?['사는 곳 '+d.region]:[]),...d.targets,...d.needs].map(x=>'<span class="ai-rec-chip">'+esc(x)+'</span>').join('');
     let html='';
-    if(d.urgent)html+='<p class="ai-rec-urgent"><b>지금 위험하면 먼저 전화하세요.</b> 112(범죄·학대·폭력), 119(응급), 109(자살예방 상담, 24시간)</p>';
+    if(d.disaster)html+='<p class="ai-rec-urgent"><b>불이 나고 있거나 구조·응급처치가 필요하면 119에 먼저 신고하세요.</b> 대피 후 머물 곳·구호물품은 오산시청 031-8036-8036(이재민 구호 담당 연결), 긴급복지 상담은 129(24시간)입니다.</p>';
+    else if(d.urgent)html+='<p class="ai-rec-urgent"><b>지금 위험하면 먼저 전화하세요.</b> 112(범죄·학대·폭력), 119(응급), 109(자살예방 상담, 24시간)</p>';
     html+='<p class="ai-rec-read">'+(chips?'읽은 내용: '+chips:'대상·도움 종류를 읽지 못해 적은 말로만 찾았습니다.')+'</p>';
     if(!last.items.length){html+='<p class="ai-rec-empty">맞는 서비스를 찾지 못했습니다. 다른 말로 적거나 아래 「조건으로 좁혀 보기」를 써 보세요.</p>'}
     else html+='<ol class="ai-rec-list">'+last.items.map(r=>{

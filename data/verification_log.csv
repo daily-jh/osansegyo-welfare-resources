@@ -908,3 +908,13 @@ service,SVC-OS32-010,2026-12-22,오산장애인종합복지관 누리집 「사�
 service,SVC-OS32-011,2026-12-22,오산남부종합사회복지관 누리집 「사업소개 「특화사업」 꽃피다」 확인,자료 관리자,사업별 확인 필요,https://www.ossw.or.kr/?r=home&c=2/19,2027-03-22
 service,SVC-OS32-012,2026-12-22,오산남부종합사회복지관 누리집 「사업소개 「특화사업」」 확인,자료 관리자,사업별 확인 필요,https://www.ossw.or.kr/?r=home&c=2/19,2027-03-22
 service,SVC-OS32-013,2026-12-22,오산장애인종합복지관 누리집 「사업안내 아동청소년지원팀」 확인,자료 관리자,사업별 확인 필요,https://www.osrc.or.kr/business01,2027-03-22
+service,SVC-D26-001,2026-12-24,공개자료 대조(시청 대표전화·복지로 재해 이재민 구호 사업·재해구호 일반 절차); 임시거처 운영 방식과 담당 직통번호 미확인,자료 관리자,미확인,https://www.osan.go.kr/,2027-03-24
+service,SVC-D26-002,2026-12-24,공식 공개 안내 웹 열람(안전지도 시설 종류 확인); 오산 시설별 현재 개방 미확인,자료 관리자,사업별 확인 필요,https://www.safekorea.go.kr/safekorea-kor/flsm/flsm/facilitiesSafteyMap.do,2027-03-24
+service,SVC-D26-003,2026-12-24,공식 공개 안내 웹 열람(신고 기한 10일·접수 방법); 개별 재난 등록 여부는 그때 확인,자료 관리자,사업별 확인 필요,https://safekorea.go.kr/safekorea-kor/dspo/prdm/privatePropertyDamageReportForm.do?menuSn=70,2027-03-24
+service,SVC-D26-004,2026-12-24,대한적십자사 경기지사 구호사업 공식 안내 웹 열람(대표번호 031-230-1600); 개별 사례 지원 여부 미확인,자료 관리자,사업별 확인 필요,https://festival.redcross.or.kr/gyeonggi/cm/conts/contsView.do?contsId=1206&mi=1675,2027-03-24
+service,SVC-D26-005,2026-12-24,정부24 민원 안내 웹 열람(수수료 없음·즉시 처리·처리기관 소방서),자료 관리자,사업별 확인 필요,https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=16600000055,2027-03-24
+service,SVC-D26-006,2026-12-24,공개자료 대조(부산 동래구 사직2동 게시 2026-02-27 공고); 오산 접수·예산·기간 미확인,자료 관리자,미확인,https://www.dongnae.go.kr/dong/board/view.dongnae?boardId=BBS_0000172&dataSid=889852&menuCd=DOM_000001111003001000&startPage=18,2027-01-31
+service,SVC-D26-007,2026-12-24,화성오산교육지원청 업무분장 공개 화면 열람(학생맞춤온콜 자문·사례접수(오산) 031-371-0760),자료 관리자,사업별 확인 필요,https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196,2027-03-24
+service,SVC-NC25-032,2026-12-24,복지로 행정안전부 재난심리회복지원 안내(1670-9512) 대조,자료 관리자,사업별 확인 필요,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306906_1118.html,2027-02-24
+service,SVC-00050,2026-12-24,경기도 긴급복지 핫라인 누리집(031-120·010-4419-7722) 대조,자료 관리자,미확인,https://www.gg.go.kr/welfarehotline/main.do,2027-03-24
+organization,ORG-D26-OSANFIRE,2026-12-24,오산소방서 누리집 주소·대표전화 열람,자료 관리자,사업별 확인 필요,https://119.gg.go.kr/osan/,2027-03-24
