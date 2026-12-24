@@ -17,7 +17,7 @@ const coverOf=(page,sel)=>page.evaluate(sel=>{const out=[];for(const el of docum
   el.scrollIntoView({block:'end'});const q=el.getBoundingClientRect();const pts=[[q.left+q.width/2,q.top+q.height/2],[q.right-4,q.bottom-4]];
   for(const [x,y] of pts){if(y<0||y>=innerHeight||x<0||x>=innerWidth)continue;const top=document.elementFromPoint(x,y);if(top&&top!==el&&!el.contains(top)&&!top.contains(el)){const f=top.closest('[class],[id]');out.push((el.getAttribute('aria-label')||el.textContent||'').trim().slice(0,24)+' ← '+(f?(f.id?'#'+f.id:'.'+String(f.className).split(' ')[0]):top.tagName));break}}}
  return out},sel);
-async function tabWalk(page,n){const rows=[];for(let i=0;i<n;i++){await page.keyboard.press('Tab');{let y=-1;for(let k=0;k<12;k++){await page.waitForTimeout(120);const ny=await page.evaluate(()=>scrollY);if(ny===y)break;y=ny}}rows.push(await page.evaluate(()=>{let a=document.activeElement;if(!a||a===document.body)return null;
+async function tabWalk(page,n){const rows=[];for(let i=0;i<n;i++){await page.keyboard.press('Tab');{let y=-1;for(let k=0;k<12;k++){await page.waitForTimeout(120);const ny=await page.evaluate(()=>scrollY);if(ny===y)break;y=ny}await page.waitForTimeout(400)}rows.push(await page.evaluate(()=>{let a=document.activeElement;if(!a||a===document.body)return null;
   // 초점이 iframe 안에 있으면 안쪽 요소의 위치를 바깥 화면 좌표로 바꿔 잰다.
   let dx=0,dy=0,frameEl=null;while(a&&a.tagName==='IFRAME'){let inner=null;try{inner=a.contentDocument&&a.contentDocument.activeElement}catch{}if(!inner||inner===a.contentDocument.body)break;const fr=a.getBoundingClientRect();dx+=fr.left;dy+=fr.top;frameEl=frameEl||a;a=inner}
   const q=a.getBoundingClientRect(),r={top:q.top+dy,bottom:q.bottom+dy,left:q.left+dx,right:q.right+dx,width:q.width,height:q.height};
