@@ -918,3 +918,11 @@ service,SVC-D26-007,2026-12-24,화성오산교육지원청 업무분장 공개 �
 service,SVC-NC25-032,2026-12-24,복지로 행정안전부 재난심리회복지원 안내(1670-9512) 대조,자료 관리자,사업별 확인 필요,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306906_1118.html,2027-02-24
 service,SVC-00050,2026-12-24,경기도 긴급복지 핫라인 누리집(031-120·010-4419-7722) 대조,자료 관리자,미확인,https://www.gg.go.kr/welfarehotline/main.do,2027-03-24
 organization,ORG-D26-OSANFIRE,2026-12-24,오산소방서 누리집 주소·대표전화 열람,자료 관리자,사업별 확인 필요,https://119.gg.go.kr/osan/,2027-03-24
+service,SVC-D26-008,2026-12-24,정책브리핑 행정안전부 보도자료(2025-07-30 재난대책비 교부) 웹 열람; 재난별 지급 기준은 그때 확인,자료 관리자,사업별 확인 필요,https://m.korea.kr/news/policyNewsView.do?newsId=148946848,2027-03-24
+service,SVC-D26-009,2026-12-24,"행정안전부 풍수해·지진재해보험 보험료 안내(2026년 기준) 웹 열람, 경기도 도정 안내(2026-05)·정책브리핑(2026-11-23) 대조",자료 관리자,사업별 확인 필요,https://www.mois.go.kr/frt/sub/a06/b11/insurancePremium/screen.do,2027-03-24
+service,SVC-D26-010,2026-12-24,"재난보험24 시민안전보험 조회(오산시, 2024-06-10~2025-06-09 보장분) 웹 열람, 민간 정책정보(2026 항목) 대조; 현재 보장 기간·금액 미확인",자료 관리자,사업별 확인 필요,https://www.ins24.go.kr/safeInsrnc/search/view.do?grntPdBgngDt=&pageIndex=5&lcgvrNlkgNo=679&upOrgCd=6410000&orgCd=4000000,2027-03-24
+service,SVC-D26-011,2026-12-24,공개자료 대조(보험사 발표 기사 2026-01-28·YTN 2026-01-20); 2026-12-18 이후 갱신·접수번호 미확인,자료 관리자,미확인,https://www.smarttoday.co.kr/ko-kr/articles/102308,2027-01-31
+service,SVC-D26-012,2026-12-24,"정책브리핑 소방청 보도(2026-01-21, 2025년 화재 피해 864가구 지원) 웹 열람; 오산소방서 운영 방식 미확인",자료 관리자,미확인,https://m.korea.kr/news/policyNewsView.do?newsId=148958374,2027-03-24
+service,SVC-D26-013,2026-12-24,국세청 보도자료(2026-08-09 호우 피해 세정지원) 웹 열람; 개별 재해 적용은 세무서 확인,자료 관리자,사업별 확인 필요,https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1353907,2027-03-24
+service,SVC-D26-014,2026-12-24,정책브리핑 중소벤처기업부 보도(2026-10-06 재해특례)·찾기쉬운생활법령(2026 소상공인 정책자금 통합공고) 웹 열람,자료 관리자,사업별 확인 필요,https://www.korea.kr/news/policyNewsView.do?newsId=148973061,2027-03-24
+service,SVC-D26-015,2026-12-24,공개자료 대조(데일리메디 2026-08-25 건보공단 특별재난지역 대책 보도); 공단 공식 안내 원문 미열람,자료 관리자,사업별 확인 필요,https://www.dailymedi.com/news/news_view.php?wr_id=939783,2027-03-24

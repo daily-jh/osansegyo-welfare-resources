@@ -265,3 +265,10 @@ CON-ORG-D26-GOEHSTEAM,organization,ORG-D26-GOEHSTEAM,학생맞춤온콜 자문·
 CON-SVC-D26-004,service,SVC-D26-004,대한적십자사 경기지사 대표(구호 담당 연결 요청),031-230-1600,,krc206@redcross.or.kr,,공개 사업 접수창구,https://festival.redcross.or.kr/gyeonggi/cm/conts/contsView.do?contsId=1206&mi=1675,2026-12-24
 CON-SVC-NC25-032,service,SVC-NC25-032,재난심리회복지원 전국 대표번호,1670-9512,,,,공개 사업 접수창구,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306906_1118.html,2026-12-24
 CON-SVC-00050-HOTLINE,service,SVC-00050,경기도 긴급복지 핫라인,010-4419-7722,,,,공개 사업 접수창구,https://www.gg.go.kr/welfarehotline/main.do,2026-12-24
+CON-ORG-D26-MOIS,organization,ORG-D26-MOIS,재난복구지원국 복구지원과(재난지원금 제도),044-205-5314,,,,대표전화,https://m.korea.kr/news/policyNewsView.do?newsId=148946848,2026-12-24
+CON-ORG-D26-NTS,organization,ORG-D26-NTS,국세상담센터,126,,,,대표전화,https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1353907,2026-12-24
+CON-ORG-D26-SEMAS,organization,ORG-D26-SEMAS,소상공인통합콜센터,1533-0100,,,,대표전화,https://www.korea.kr/news/policyNewsView.do?newsId=148973061,2026-12-24
+CON-ORG-D26-NHIS,organization,ORG-D26-NHIS,국민건강보험공단 고객센터,1577-1000,,,,대표전화,https://www.nhis.or.kr/,2026-12-24
+CON-SVC-D26-009,service,SVC-D26-009,소상공인 단체가입(중소기업중앙회),1522-7975,,,,공개 사업 접수창구,https://www.korea.kr/multi/visualNewsView.do?newsId=148976325,2026-12-24
+CON-SVC-D26-010,service,SVC-D26-010,시민안전보험 청구(한국지방재정공제회 접수센터),1577-5939,,,,공개 사업 접수창구,https://www.ins24.go.kr/safeInsrnc/search/view.do?grntPdBgngDt=&pageIndex=5&lcgvrNlkgNo=679&upOrgCd=6410000&orgCd=4000000,2026-12-24
+CON-SVC-D26-010-CITY,service,SVC-D26-010,오산시청 안전정책과(2024년 공개 기준),031-8036-7802,,,,공개 사업 접수창구,https://www.ins24.go.kr/safeInsrnc/search/view.do?grntPdBgngDt=&pageIndex=5&lcgvrNlkgNo=679&upOrgCd=6410000&orgCd=4000000,2026-12-24
