@@ -17,6 +17,7 @@ on:
       - 'e2e/a11y-mobile-20261224.cjs'
       - 'docs/assets/open-at-top.js'
       - 'e2e/renewal-pilot-flow.cjs'
+      - 'e2e/real-click-flow.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
       - 'docs/assets/ai-recommend.js'
@@ -44,6 +45,7 @@ on:
       - 'e2e/a11y-mobile-20261224.cjs'
       - 'docs/assets/open-at-top.js'
       - 'e2e/renewal-pilot-flow.cjs'
+      - 'e2e/real-click-flow.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
       - 'docs/assets/ai-recommend.js'
@@ -93,6 +95,8 @@ jobs:
         run: node e2e/youth-cross-lens-flow.cjs
       - name: OY-RALS main (index.html, six screens, classic.html handoff) with and without a safety signal, on a wide screen and a phone
         run: node e2e/renewal-pilot-flow.cjs
+      - name: Real mouse and touch clicks on all 25 items, keyboard focus, safety jump, pending list, strengths and report (wide and phone)
+        run: node e2e/real-click-flow.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
         run: node e2e/home-usage-footer.cjs
       - name: Verify case assessment, plan, map, PDF print on desktop and mobile

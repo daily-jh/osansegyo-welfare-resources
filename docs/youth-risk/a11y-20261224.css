@@ -1,4 +1,0 @@
-/* © 2026 오산세교종합사회복지관 김지훈 팀장. 접근성 보완(2026-12-24 이음 검수 P3).
-   위쪽 고정 머리글(--rn-head-h)과 아래 고정 막대(--rn-bottom-h, renewal-v1.js가 실제 높이로 채움)에
-   키보드로 옮긴 초점이 가리지 않도록, 초점을 따라 화면이 움직일 때 위아래로 그만큼 여백을 둔다. 점수·판정과 무관. */
-html{scroll-padding-top:calc(var(--rn-head-h,110px) + 16px);scroll-padding-bottom:calc(var(--rn-bottom-h,76px) + 16px)}
