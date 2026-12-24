@@ -162,6 +162,39 @@ class PublicApiRefresh(unittest.TestCase):
         self.assertEqual(status2['runs']['ssis-local:osan']['lastSuccessAt'], NOW)
         self.assertIn('오산시 청소년 교통비 지원', {r['name'] for r in payload2['items']})
 
+    def test_required_run_goes_first_and_network_failure_is_retried_once(self):
+        # 2026-12-21: 느린 서버가 시간을 다 쓰는 동안 필수(오산) 수집이 접속 시간 초과로 실패했다 → 필수 먼저, 접속 실패는 한 번 더.
+        import urllib.error
+        order, calls = [], {}
+        ok = xml([{'servId': 'L1', 'servNm': '청소년 심리상담', 'sggNm': '오산시', 'ctpvNm': '경기도', 'servDgst': '상담'}])
+
+        def fetch(source, params, key):
+            rid = source['id']
+            order.append(rid)
+            calls[rid] = calls.get(rid, 0) + 1
+            if rid == 'ssis-local' and calls[rid] == 1:
+                raise urllib.error.URLError('timed out')
+            if rid == 'ssis-local':
+                return ok
+            raise ValueError('not under test')
+        status, _, failures = p.run(self.config, self.tmp, NOW, env={'DATA_GO_KR_KEY': 'test', 'GG_OPENAPI_KEY': 'test'},
+                                    fetcher=fetch, odcloud_getter=lambda url: (_ for _ in ()).throw(ValueError('no odcloud')))
+        self.assertEqual(order[0], 'ssis-local', 'required 오산 run is collected first')
+        self.assertNotIn('ssis-local:osan', failures)
+        state = status['runs']['ssis-local:osan']
+        self.assertEqual(state['lastError'], '')
+        self.assertEqual(state['retried'], '다시 시도해 성공')
+
+    def test_network_failure_twice_stays_failed_and_keeps_first_error(self):
+        import urllib.error
+
+        def fetch(source, params, key):
+            raise urllib.error.URLError('timed out')
+        status, _, failures = p.run(self.config, self.tmp, NOW, env={'DATA_GO_KR_KEY': 'test', 'GG_OPENAPI_KEY': 'test'},
+                                    fetcher=fetch, odcloud_getter=lambda url: (_ for _ in ()).throw(ValueError('no odcloud')))
+        self.assertIn('ssis-local:osan', failures)
+        self.assertEqual(status['runs']['ssis-local:osan']['retried'], '다시 시도했지만 실패')
+
     def test_api_error_payload_is_failure_not_empty_success(self):
         self.fixtures_ok()
         self.write('ssis-local-osan-p1.xml', b'<OpenAPI_ServiceResponse><cmmMsgHeader><returnReasonCode>30</returnReasonCode>'

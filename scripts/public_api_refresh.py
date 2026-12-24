@@ -354,68 +354,114 @@ def run(config, root, now, fixtures=None, env=os.environ, fetcher=None, odcloud_
     db = load_db(root)
     kept_prev = previous.get('items', [])
     fresh, done_runs, failures = [], set(), []
+    resolved = {}
+    # 2026-12-21: 느린 기관 서버가 시간 한도를 다 쓰는 동안 필수(오산) 수집이 접속 시간 초과로 실패했다.
+    # 필수 수집을 먼저 하고, 접속 문제(시간 초과·연결 끊김·5xx)로 실패한 수집은 남은 시간 안에서 한 번 더 시도한다.
+    jobs = []
     for source in config['sources']:
         if not source.get('enabled'):
             continue
-        key = env.get(source['keyEnv'], '')
         for regionrun in source['regionRuns']:
-            run_id = run_key(source, regionrun)
-            state = status['runs'].setdefault(run_id, {})
-            state.update(lastAttemptAt=now, source=source['name'], region=config['regions'][regionrun['region']]['label'],
-                         required=bool(source.get('required') and config['regions'][regionrun['region']].get('required')))
-            try:
-                if deadline is not None and clock() > deadline:
-                    raise TimeoutError('전체 수집 시간 한도를 넘어 이번 실행에서 건너뜀(지난 결과 유지)')
-                if not fixtures and not key:
-                    raise ValueError(f"인증키 없음({source['keyEnv']} 비밀값 미등록)")
-                if not source.get('endpoint'):
-                    raise ValueError('호출 주소 미설정')
-                if source.get('odcloud') and not fixtures and not source.get('_resolved'):
-                    source = dict(source, endpoint=resolve_odcloud(source, odcloud_getter), _resolved=True)
-                    state['endpoint'] = source['endpoint'].rsplit('/api/', 1)[-1]
-                items = []
-                for page in range(1, source['maxPages'] + 1):
-                    if deadline is not None and page > 1 and clock() > deadline:
-                        raise TimeoutError(f'전체 수집 시간 한도를 넘어 {page}쪽부터 건너뜀(이번 결과 저장 안 함)')
-                    params = dict(source.get('params', {}))
-                    params.update(regionrun.get('params', {}))
-                    params[source['pageParam']] = page
-                    params[source['sizeParam']] = source['pageSize']
-                    if fixtures:
-                        raw = fetch_fixture(fixtures, source, regionrun.get('key', regionrun['region']), page)
-                        if raw is None:
-                            break
-                        batch, total = parse(raw, source['format'], source['itemPath'])
-                    else:
-                        for attempt in range(2):
-                            raw = (fetcher or fetch_live)(source, params, key)
-                            try:
-                                batch, total = parse(raw, source['format'], source['itemPath'])
-                                break
-                            except ApiResponseError as exc:
-                                if source['id'] != 'hira-mental-clinic' or exc.code != '99' or attempt:
-                                    raise
-                                import time
-                                time.sleep(1)
-                    items.extend(batch)
-                    if len(batch) < source['pageSize'] or (total is not None and len(items) >= total):
+            req = bool(source.get('required') and config['regions'][regionrun['region']].get('required'))
+            jobs.append((not req, len(jobs), source, regionrun))
+    jobs.sort(key=lambda j: (j[0], j[1]))
+
+    def collect(source, regionrun):
+        key = env.get(source['keyEnv'], '')
+        run_id = run_key(source, regionrun)
+        state = status['runs'].setdefault(run_id, {})
+        state.update(lastAttemptAt=now, source=source['name'], region=config['regions'][regionrun['region']]['label'],
+                     required=bool(source.get('required') and config['regions'][regionrun['region']].get('required')))
+        if source['id'] in resolved:
+            source = resolved[source['id']]
+        try:
+            if deadline is not None and clock() > deadline:
+                raise TimeoutError('전체 수집 시간 한도를 넘어 이번 실행에서 건너뜀(지난 결과 유지)')
+            if not fixtures and not key:
+                raise ValueError(f"인증키 없음({source['keyEnv']} 비밀값 미등록)")
+            if not source.get('endpoint'):
+                raise ValueError('호출 주소 미설정')
+            if source.get('odcloud') and not fixtures and not source.get('_resolved'):
+                source = dict(source, endpoint=resolve_odcloud(source, odcloud_getter), _resolved=True)
+                resolved[source['id']] = source
+                state['endpoint'] = source['endpoint'].rsplit('/api/', 1)[-1]
+            items = []
+            for page in range(1, source['maxPages'] + 1):
+                if deadline is not None and page > 1 and clock() > deadline:
+                    raise TimeoutError(f'전체 수집 시간 한도를 넘어 {page}쪽부터 건너뜀(이번 결과 저장 안 함)')
+                params = dict(source.get('params', {}))
+                params.update(regionrun.get('params', {}))
+                params[source['pageParam']] = page
+                params[source['sizeParam']] = source['pageSize']
+                if fixtures:
+                    raw = fetch_fixture(fixtures, source, regionrun.get('key', regionrun['region']), page)
+                    if raw is None:
                         break
-                if not items:
-                    raise ValueError('응답 0건(성공으로 기록하지 않음)')
-                recs = []
-                for item in items:
-                    rec = normalise(item, source, regionrun['region'])
-                    if keep(rec, regionrun, source, config):
-                        rec['kind_of_source'] = source['kind']
-                        rec['run'] = run_id
-                        recs.append(rec)
-                fresh.extend(compare(recs, db))
-                state.update(lastSuccessAt=now, lastError='', received=len(items), kept=len(recs))
-                done_runs.add(run_id)
-            except Exception as exc:  # noqa: BLE001 - every failure is recorded, never raised
-                state['lastError'] = redact(f'{type(exc).__name__}: {exc}', secrets)[:300]
-                if state['required']:
-                    failures.append(run_id)
+                    batch, total = parse(raw, source['format'], source['itemPath'])
+                else:
+                    for attempt in range(2):
+                        raw = (fetcher or fetch_live)(source, params, key)
+                        try:
+                            batch, total = parse(raw, source['format'], source['itemPath'])
+                            break
+                        except ApiResponseError as exc:
+                            if source['id'] != 'hira-mental-clinic' or exc.code != '99' or attempt:
+                                raise
+                            import time
+                            time.sleep(1)
+                items.extend(batch)
+                if len(batch) < source['pageSize'] or (total is not None and len(items) >= total):
+                    break
+            if not items:
+                raise ValueError('응답 0건(성공으로 기록하지 않음)')
+            recs = []
+            for item in items:
+                rec = normalise(item, source, regionrun['region'])
+                if keep(rec, regionrun, source, config):
+                    rec['kind_of_source'] = source['kind']
+                    rec['run'] = run_id
+                    recs.append(rec)
+            fresh.extend(compare(recs, db))
+            state.update(lastSuccessAt=now, lastError='', received=len(items), kept=len(recs))
+            done_runs.add(run_id)
+            return None
+        except Exception as exc:  # noqa: BLE001 - every failure is recorded, never raised
+            state['lastError'] = redact(f'{type(exc).__name__}: {exc}', secrets)[:300]
+            return exc
+
+    def network_error(exc):
+        import urllib.error
+        if isinstance(exc, urllib.error.HTTPError):
+            return exc.code >= 500
+        if isinstance(exc, TimeoutError) and '시간 한도' in str(exc):
+            return False
+        return isinstance(exc, (urllib.error.URLError, TimeoutError, OSError)) and not isinstance(exc, (ValueError, ApiResponseError))
+
+    retry = []
+    for _, _, source, regionrun in jobs:
+        status['runs'].get(run_key(source, regionrun), {}).pop('retried', None)
+        exc = collect(source, regionrun)
+        if exc is not None and network_error(exc):
+            retry.append((source, regionrun))
+    wait = float(env.get('PUBLIC_API_RETRY_WAIT') or 0)
+    if retry and (deadline is None or clock() + wait < deadline):
+        if wait and not fixtures:
+            import time as _sleep
+            _sleep.sleep(wait)
+        for source, regionrun in retry:
+            if deadline is not None and clock() > deadline:
+                break
+            state = status['runs'][run_key(source, regionrun)]
+            first = state.get('lastError', '')
+            exc = collect(source, regionrun)
+            state['retried'] = '다시 시도해 성공' if exc is None else '다시 시도했지만 실패'
+            if exc is not None and first and first not in state['lastError']:
+                state['lastError'] = (state['lastError'] + ' / 첫 시도: ' + first)[:300]
+    for _, _, source, regionrun in jobs:
+        run_id = run_key(source, regionrun)
+        st = status['runs'].get(run_id, {})
+        if st.get('required') and run_id not in done_runs:
+            failures.append(run_id)
     # keep earlier candidates of runs that failed this time
     carried = [r for r in kept_prev if (r.get('run') or f"{r['source']}:{r['region']}") not in done_runs]
     region_of = {k: v['label'] for k, v in config['regions'].items()}
