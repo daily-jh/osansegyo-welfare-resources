@@ -961,3 +961,6 @@ html[data-rn-contrast="1"] .rn-body{--rn-ring:#0033cc55;--rn-ring-strong:#0033cc
 .rn-comp th,.rn-comp td{border-bottom:1px solid #e3e8ef;padding:.4rem .5rem;text-align:left;vertical-align:top}
 .rn-comp td:nth-child(2),.rn-comp td:nth-child(3){white-space:nowrap}
 @media (max-width:600px){.rn-comp{display:block;overflow-x:auto}}
+/* 2026-12-24 실제 클릭·키보드 검수: 평가 틀(높이 자동, 바깥 페이지가 스크롤)에서 초점·이동이 고정 머리와 하단 바 밑에 숨지 않게
+   바깥 페이지 스크롤에 머리·하단 바 높이만큼 여백을 둔다. */
+html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
