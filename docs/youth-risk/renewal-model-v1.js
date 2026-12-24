@@ -35,19 +35,26 @@ function groups(p){
   if(S.includes(n))out.now.push(n);else if(v>=3)out.act.push(n);else out.watch.push(n)});
  return out;
 }
-function bars(R){
- const S=SAFE();
- return ((R.deep&&R.deep.profile)||[]).map(d=>{const max=d.known*4;return {name:d.name,sum:d.sum,max,ratio:max?d.sum/max:null,unknown:(d.unknown||[]).length,
-  safety:(d.items||[]).some(n=>S.includes(n)&&(d.positive||[]).includes(n)),label:d.label}});
+function bars(R,p){
+ const S=SAFE(),cp=compOf(p);
+ return ((R.deep&&R.deep.profile)||[]).map(d=>{const max=d.known*4,c=cp&&cp.rows.find(r=>r.items.join()===(d.items||[]).join());return {name:d.name,sum:d.sum,max,ratio:max?d.sum/max:null,unknown:(d.unknown||[]).length,
+  safety:(d.items||[]).some(n=>S.includes(n)&&(d.positive||[]).includes(n)),label:d.label,
+  comp:c&&c.risk>0&&c.state!=='na'?{state:c.state,net:c.net,shift:c.shift,say:c.say}:null}});
 }
+/* 2026-12-24 강점 보완 값(oy-strengths-v1 complement). 강점을 하나라도 고른 경우에만 쓴다. 점수·단계·안전 판정은 바꾸지 않는다. */
+function compOf(p){const S=OS();if(!S||!S.complement||!p||!p.strengths)return null;try{const c=S.complement(p.strengths,p.answers);return c&&c.rated?c:null}catch(_){return null}}
 function support(R){
  const t=R.tier;
  return {tier:t,provisional:!!R.provisional,status:t==null?'undetermined':R.provisional?'provisional':'set',
   title:t==null?'단계 미확정'+(R.tierRange?' · 잠정 '+(R.tierRange.lo===R.tierRange.hi?R.tierRange.lo:R.tierRange.lo+'~'+R.tierRange.hi)+'단계':''):t+'단계 '+NAMES[t-1]+(R.provisional?' (잠정)':''),
   range:R.tierRange||null,
   why:(R.cells&&R.cells[2]&&R.cells[2].why)||'',level:R.levelOpen?'미확정 · 잠정 '+R.level.name:R.level.name,
-  pending:(R.pending||[]).slice()};
+  pending:(R.pending||[]).slice(),narrOnly:narrOnly(R),
+  check:(()=>{const n=narrOnly(R);return n.length?'서술에는 있는데 점수는 0: '+n.slice(0,3).map(x=>x.n+'번 '+x.topic).join(', ')+(n.length>3?' 외 '+(n.length-3)+'개':'')+' · 점수를 다시 확인해 주세요':''})()};
 }
+/* 2026-12-24 1만 건 검수: 25문항을 0으로 두었는데 서술에 현재 어려움이 적힌 문항. 단계는 점수대로 두고, 다시 확인할 곳으로 보인다. */
+function narrOnly(R){const rows=(R.integrated&&R.integrated.compare&&R.integrated.compare.rows)||[];
+ return rows.filter(x=>(x.kind==='narrative'||x.kind==='fill')&&x.value===0&&!x.safety).map(x=>({n:x.n,topic:x.topic}))}
 function safety(p,R){
  const ex=(p.explicit||[]).slice(),now=R.urgent||ex.length>0,open=(R.safetyOpen||[]).slice();
  let contacts=[];try{const sc=SC();contacts=sc?sc.fromChain(R,ex)||[]:[]}catch(_){contacts=[]}
@@ -61,7 +68,11 @@ function safety(p,R){
 function planDomains(p){try{const a=PL().analyze(p),plans=a.plans||[],base=(a.defaultDomains||[]).slice();
  const add=plans.filter(x=>x.domain&&((+x.domain.peak||0)>=3||x.domain.safety)).map(x=>x.domain.i);
  const order=plans.map(x=>x.domain.i),set=new Set([...base,...add]);
- return {plans,defaults:order.filter(i=>set.has(i)),engineDefaults:base}}catch(_){return {plans:[],defaults:[],engineDefaults:[]}}}
+ // 2026-12-24 강점 보완: 강점을 고른 경우 먼저 다룰 영역 순서를 '보완 후 지원 필요'로 정한다(안전 응답 영역은 늘 먼저). 고르는 영역 자체는 같다.
+ const cp=compOf(p),rank=cp?new Map(cp.order.map((i,k)=>[i,k])):null;
+ const defaults=order.filter(i=>set.has(i));
+ if(rank)defaults.sort((x,y)=>(rank.has(x)?rank.get(x):99)-(rank.has(y)?rank.get(y):99)||order.indexOf(x)-order.indexOf(y));
+ return {plans,defaults,engineDefaults:base,complemented:!!rank}}catch(_){return {plans:[],defaults:[],engineDefaults:[]}}}
 function candidates(p,domainIndex){
  const {plans}=planDomains(p),g=plans.find(x=>x.domain&&x.domain.i===domainIndex),ym=YM();
  if(!g||!ym||!Array.isArray(p.resources)||!p.resources.length)return [];
@@ -142,7 +153,7 @@ function aiPrompt(p,R,opt){
  const o=opt||{},a=p.answers||[],sp=support(R),sf=safety(p,R),g=groups(p),pur=AI_PURPOSE[o.purpose]||AI_PURPOSE.plan,st=o.state||{};
  const zero=[],detail=[];
  a.forEach((v,i)=>{const n=i+1;if(isNum(v)&&v===0)zero.push(n);else detail.push('- '+itemLabel(p,n)+(SAFE().includes(n)?' (안전 문항)':''))});
- const bar=bars(R).map(b=>'- '+b.name+': '+(b.max?b.sum+'/'+b.max:'응답 없음')+(b.unknown?' · 미상 '+b.unknown:'')+' · 가장 높은 문항 '+(b.label||''));
+ const bar=bars(R,p).map(b=>'- '+b.name+': '+(b.max?b.sum+'/'+b.max:'응답 없음')+(b.unknown?' · 미상 '+b.unknown:'')+' · 가장 높은 문항 '+(b.label||''));
  const {plans}=planDomains(p),doms=(st.domains||[]).map(i=>{const x=plans.find(z=>z.domain.i===i);return x?x.domain.name:''}).filter(Boolean);
  const so=strengthsOf(p,R),OSm=OS();
  const L=['# 역할','당신은 학교와 지역사회가 함께 청소년을 돕는 사례관리를 거드는 사회복지 실무 보조자입니다. 아래 자료는 OY-RALS 25문항 위기징후 평가(선별 도구, 0~4점, 미상) 결과이며 학생을 알아볼 수 있는 정보는 뺐습니다.','',
@@ -150,7 +161,7 @@ function aiPrompt(p,R,opt){
   ...(pur.rules?['# 이 문서에서 더 지킬 것',...pur.rules,'']:[]),
   '# 사례 자료',
   '[안전] '+(sf.state==='now'?'안전 신호 있음 · 오늘 확인 필요'+(sf.first?' · '+sf.first:''):sf.state==='check'?'안전 문항 미상('+sf.open.join('·')+'번) · 확인 필요':'안전 문항 4개 모두 0점'),
-  '[지원 우선순위] '+sp.title+(sp.why?' ('+sp.why+')':''),'[개입 수준] '+sp.level,
+  '[지원 우선순위] '+sp.title+(sp.why?' ('+sp.why+')':''),...(sp.check?['[다시 확인] '+sp.check]:[]),'[개입 수준] '+sp.level,
   ...(R.lead?['[진행 제안] '+R.lead+(R.pathway?' · '+R.pathway:'')]:[]),
   '[영역별 응답 합계]',...bar,
   '[1~4점·미상 문항]',...(detail.length?detail:['- 없음']),
@@ -213,7 +224,7 @@ function referral(p,R,state){
 }
 function build(p,state){
  const R=OD().resolve(p),g=groups(p);
- return {version:VERSION,R,groups:g,bars:bars(R),support:support(R),safety:safety(p,R),core3:core3(p,R),map3:map3(p,R,g,state),
+ return {version:VERSION,R,groups:g,bars:bars(R,p),support:support(R),safety:safety(p,R),core3:core3(p,R),map3:map3(p,R,g,state),
   cells:cells(R),plan:planDomains(p),firstLink:firstLink(p,state),strengths:strengthsOf(p,R)};
 }
 /* ---------- 재평가 비교(2026-12-22 지훈 '재평가 비교') ----------

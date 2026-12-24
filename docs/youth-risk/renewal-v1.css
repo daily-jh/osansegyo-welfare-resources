@@ -951,3 +951,13 @@ html[data-rn-contrast="1"] .rn-body{--rn-ring:#0033cc55;--rn-ring-strong:#0033cc
 .rn-eco .rn-ecogrid{grid-template-columns:1fr}
 .rn-eco .rn-ecogrid #rnEcoSvg{max-width:1000px;width:100%;margin:0 auto}
 .rn-eco .rn-ecolist{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+
+/* 2026-12-24 강점 보완 값·서술 다시 확인 */
+.rn-vnote{margin:.35rem 0 0;font-size:.92em;color:#8a4b00;background:#fff6e6;border-radius:8px;padding:.35rem .6rem;display:inline-block}
+.rn-bars .rn-bs{grid-column:2/-1;display:block;font-size:max(12px,.8em);color:var(--rn-sub,#55657a);margin-top:-6px}
+@media (max-width:520px){.rn-bars .rn-bs{grid-column:1/-1;margin-top:-4px}}
+.rn-bars .rn-bs-held{color:#1f7a4d}.rn-bars .rn-bs-thin{color:#b3261e}
+.rn-comp{width:100%;border-collapse:collapse;font-size:.92em;margin:.4rem 0}
+.rn-comp th,.rn-comp td{border-bottom:1px solid #e3e8ef;padding:.4rem .5rem;text-align:left;vertical-align:top}
+.rn-comp td:nth-child(2),.rn-comp td:nth-child(3){white-space:nowrap}
+@media (max-width:600px){.rn-comp{display:block;overflow-x:auto}}

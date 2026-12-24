@@ -333,7 +333,7 @@ function topBar(){
  const s=model.safety,sp=model.support,tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
  const head=s.state==='now'?'오늘 안전 확인':s.state==='check'?'안전 문항 확인 필요':'이번 응답 안전 신호 없음';
  const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':'')+'"></i>').join('');
- v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p><div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
+ v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
   +(screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
@@ -559,9 +559,18 @@ function strengthCard(){
   +'<div><h4>쓸 강점</h4>'+(lev?'<ul class="rn-strlist">'+lev+'</ul>':'<p class="rn-muted">아직 쓸 수 있는 강점이 확인되지 않았습니다.</p>')+'</div>'
   +'<div><h4>키울 강점</h4>'+(gap?'<ul class="rn-strlist">'+gap+'</ul>':'<p class="rn-muted">아직 약하다고 고른 강점이 없습니다.</p>')
   +(ask?'<h4>면담에서 물어볼 강점</h4><ul class="rn-strlist">'+ask+'</ul>':'')+'</div></div>'
+  +compHtml(so)
   +(other.length?'<h4>서술·척도에서 보인 강점</h4>'+list(other,''):'')
   +(String(so.memo||'').trim()?'<p class="rn-muted">학생이 말한 강점·바람 메모가 있습니다. 6 기록하기의 AI 요청문에는 서술기록 포함을 고를 때만 들어갑니다.</p>':'')
   +'<p class="rn-muted">'+esc(so.guard)+'</p></section>';
+}
+/* 2026-12-24 강점 보완 값: 응답이 있는 영역마다 받쳐 줄 강점과 보완 후 지원 필요를 보인다. 단계·안전 판정과 무관. */
+function compHtml(so){
+ const c=so&&so.complement;if(!c)return '';const rows=c.rows.filter(r=>r.risk>0&&r.state!=='na');if(!rows.length)return '';
+ const B={held:['green','뚜렷이 받침'],some:['blue','일부 받침'],thin:['red','받침 약함'],open:['gray','확인 전']};
+ return '<h4>영역별 강점 보완</h4><table class="rn-comp"><thead><tr><th scope="col">영역</th><th scope="col">응답</th><th scope="col">보완 후</th><th scope="col">받쳐 줄 강점</th></tr></thead><tbody>'
+  +c.order.map(i=>rows.find(r=>r.i===i)).filter(Boolean).map(r=>'<tr><th scope="row">'+esc(r.name)+(r.safety?' <em>안전</em>':'')+'</th><td>'+Math.round(r.risk*100)+'%</td><td>'+Math.round(r.net*100)+'%</td><td><span class="rn-badge rn-bd-'+B[r.state][0]+'">'+B[r.state][1]+'</span> '+esc(r.say.replace(/^받쳐 줄 강점 (뚜렷함|일부): /,''))+'</td></tr>').join('')
+  +'</tbody></table><p class="rn-muted">위에서부터 먼저 다룰 순서입니다. '+esc(c.guard)+'</p>';
 }
 /* 3 심층분석: 평정한 강점과 반대 방향 25문항을 나란히 본다(보여 주기용, 판정과 무관). */
 function crossCard(){
@@ -748,7 +757,7 @@ const popBtn=(k,label)=>'<button type="button" class="rn-popbtn" data-pop="'+k+'
 const cellsHtml=()=>'<div class="rn-cells">'+model.cells.map(c=>'<div><small>'+esc(c.name)+'</small><b>'+esc(c.value)+'</b><p>'+esc(c.why)+'</p></div>').join('')+'</div>';
 function barsHtml(){
  const BAND=r=>r==null?'':r<.25?'낮음':r<.5?'주의':r<.75?'상승':'현저';
- return '<ul class="rn-bars">'+model.bars.map(b=>{const pct=b.ratio==null?null:Math.round(b.ratio*100);return '<li class="rn-b-'+({낮음:'low',주의:'mid',상승:'up',현저:'high'}[BAND(b.ratio)]||'none')+'"><span class="rn-bn">'+esc(b.name)+(b.safety?' <em>안전</em>':'')+'</span><span class="rn-bar"><i style="width:'+(pct||0)+'%"></i></span><span class="rn-bv">'+(b.max?b.sum+'/'+b.max+' · '+pct+'% '+BAND(b.ratio)+' 구간':'응답 없음')+(b.unknown?' · 미상 '+b.unknown:'')+'</span><span class="rn-bp">가장 높은 문항 기준: '+esc(b.label||'')+'</span></li>'}).join('')+'</ul>';
+ return '<ul class="rn-bars">'+model.bars.map(b=>{const pct=b.ratio==null?null:Math.round(b.ratio*100);return '<li class="rn-b-'+({낮음:'low',주의:'mid',상승:'up',현저:'high'}[BAND(b.ratio)]||'none')+'"><span class="rn-bn">'+esc(b.name)+(b.safety?' <em>안전</em>':'')+'</span><span class="rn-bar"><i style="width:'+(pct||0)+'%"></i></span><span class="rn-bv">'+(b.max?b.sum+'/'+b.max+' · '+pct+'% '+BAND(b.ratio)+' 구간':'응답 없음')+(b.unknown?' · 미상 '+b.unknown:'')+'</span><span class="rn-bp">가장 높은 문항 기준: '+esc(b.label||'')+'</span>'+(b.comp?'<span class="rn-bs rn-bs-'+b.comp.state+'">강점 보완 '+(b.comp.shift>0?'+':'')+b.comp.shift+'%p · '+esc(b.comp.say)+'</span>':'')+'</li>'}).join('')+'</ul>';
 }
 
 function s3(){

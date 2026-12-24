@@ -7,7 +7,7 @@
    - rel은 그 강점과 반대 방향을 묻는 25문항 번호다. 교차 확인은 보여 주기용이다. */
 (function(root){
 'use strict';
-const VERSION='1.0.0-20261222';
+const VERSION='1.1.0-20261224';
 const ITEMS=[
  {id:'adult',g:'ext',t:'믿고 이야기하는 어른',q:'힘들 때 이야기할 수 있는 어른(교사·이웃·친척·상담자)이 있나요?',rel:[23],
   use:'그 어른을 정기 만남과 안전계획의 연락 대상으로 정합니다.',build:'학생이 고른 어른 한 명과 연결합니다(담임·상담교사·멘토).'},
@@ -17,7 +17,7 @@ const ITEMS=[
   use:'또래 활동·동아리를 지지 통로로 씁니다.',build:'안전한 또래 활동 하나를 함께 찾습니다.'},
  {id:'school',g:'ext',t:'학교와의 연결',q:'학교에 오려는 마음, 좋아하는 수업이나 교사가 있나요?',rel:[9,10,11],
   use:'출결·학습 지원의 동기로 씁니다.',build:'학교 안에서 작은 성공 경험 하나를 만듭니다.'},
- {id:'service',g:'ext',t:'이미 이어진 기관·지역 활동',q:'꾸준히 다니는 기관·센터·지역 활동이 있나요?',rel:[21,23],
+ {id:'service',g:'ext',t:'이미 이어진 기관·지역 활동',q:'꾸준히 다니는 기관·센터·지역 활동이 있나요?',rel:[15,21,23],
   use:'그 기관과 역할을 나누고 서비스가 겹치지 않게 합니다.',build:'비용 부담 없이 다닐 수 있는 지역 활동을 연결합니다.'},
  {id:'interest',g:'int',t:'흥미·재능·좋아하는 활동',q:'좋아하거나 잘하는 활동(운동·그림·음악·게임 제작 등)이 있나요?',rel:[22,24],
   use:'흥미 활동을 참여와 관계의 입구로 씁니다.',build:'학생이 해 보고 싶은 활동을 물어 하나를 시작합니다.'},
@@ -93,6 +93,35 @@ function approach(tier,lvl){
           :'어려움은 적지만 보호요인이 약합니다. 동아리·멘토 같은 작은 연결로 예방적 지원을 권합니다.',
   none:rich?'단계가 확정되면 지원 수준에 맞춰 강점을 디딤돌로 씁니다.':'단계가 확정되면 지원 수준과 함께 보호요인 보강 목표를 넣습니다.'}[band];
 }
+/* 2026-12-24 지훈: "강점에 대한 부분이 척도 지표에 대응, 보완하는 값으로 기능하게".
+   10개 영역마다 그 영역 문항(rel)과 맞닿은 강점을 모아 "받쳐 줄 힘"(0~1)을 내고, 영역 응답 비율과 함께 "보완 후 지원 필요"를 낸다.
+   - 뚜렷한 강점은 필요를 최대 1/4까지 덜어 보이고, 관련 강점이 모두 약하면 1/4 더 높여 보인다(보호요인 결핍).
+   - 안전 문항(1·2·7·25)에 응답이 있는 영역은 강점이 있어도 덜어 보이지 않는다.
+   - 이 값은 같은 단계 안에서 먼저 다룰 영역 순서와 지원 방법을 정하는 데만 쓴다. CORE 점수·지원 우선순위 단계·안전 판정은 바꾸지 않는다. */
+const DOMS=[['아동학대·보호',[1,2]],['학교폭력·또래 안전',[3,4,5]],['자해·정서·정신건강',[6,7,8]],['학습·출결',[9,10,11]],['행동·건강 안전',[12,13]],
+ ['장애·발달 및 접근성',[14,15]],['가족·돌봄',[16,17,18]],['경제·주거',[19,20,21]],['관계·지지체계',[22,23]],['디지털·온라인 안전',[24,25]]];
+const SAFE_ITEMS=[1,2,7,25];
+function complement(data,answers){
+ const d=clean(data),rt=(d&&d.ratings)||{},a=answers||[];
+ const rows=DOMS.map(([name,its],i)=>{
+  const kn=its.filter(n=>isNum(a[n-1])),sum=kn.reduce((t,n)=>t+a[n-1],0),risk=kn.length?sum/(4*kn.length):null,peak=kn.reduce((m,n)=>Math.max(m,a[n-1]),0);
+  const safety=its.some(n=>SAFE_ITEMS.includes(n)&&isNum(a[n-1])&&a[n-1]>=1);
+  const st=ITEMS.filter(x=>x.rel.some(n=>its.includes(n))).map(x=>{const v=Object.prototype.hasOwnProperty.call(rt,x.id)?rt[x.id]:null;return {id:x.id,t:x.t,v,label:v==null?'고르지 않음':RATE.find(r=>r.v===v).t}});
+  const vals=st.map(x=>x.v).filter(isNum),support=vals.length?vals.reduce((t,v)=>t+v,0)/(2*vals.length):null;
+  const state=!st.length?'na':support==null?'open':support>=.75?'held':support>0?'some':'thin';
+  let net=risk;
+  if(risk!=null&&risk>0&&support!=null){net=support===0?Math.min(1,risk*1.25):risk*(1-.25*support);if(safety)net=Math.max(risk,net)}
+  const best=st.filter(x=>isNum(x.v)&&x.v>=1).sort((p,q)=>q.v-p.v).map(x=>x.t+'('+x.label+')');
+  const say=!(risk>0)?'':state==='held'?'받쳐 줄 강점 뚜렷함: '+best.slice(0,2).join(', ')+(safety?' · 안전 응답이 있어 필요는 덜어 보지 않음':'')
+   :state==='some'?'받쳐 줄 강점 일부: '+best.slice(0,2).join(', ')+(safety?' · 안전 응답이 있어 필요는 덜어 보지 않음':'')
+   :state==='thin'?'받쳐 줄 강점이 약함 · 보호요인 보강을 함께 계획':state==='open'?'관련 강점 확인 전 · 면담에서 물어봄':'맞닿은 강점 문항 없음';
+  return {i,name,items:its.slice(),risk:risk==null?null:Math.round(risk*100)/100,peak,safety,strengths:st,support:support==null?null:Math.round(support*100)/100,state,
+   net:net==null?null:Math.round(net*100)/100,shift:risk!=null&&net!=null?Math.round((net-risk)*100):0,say};
+ });
+ const rated=Object.keys(rt).length>0;
+ return {rated,rows,order:rows.filter(r=>r.risk>0).sort((p,q)=>(q.safety?1:0)-(p.safety?1:0)||(q.net-p.net)||p.i-q.i).map(r=>r.i),
+  guard:'강점 보완 값은 같은 단계 안에서 먼저 다룰 영역과 지원 방법을 정할 때만 씁니다. 점수·단계·안전 판정은 바꾸지 않습니다.'};
+}
 /* 종합 판단. data = clean() 결과(또는 원본), answers = 25문항, R = OYDecision.resolve 결과(선택), safe = 안전 신호 여부(선택) */
 function synth(data,answers,R,safe){
  const d=clean(data),rt=(d&&d.ratings)||{},memo=(d&&d.memo)||'';
@@ -124,9 +153,10 @@ function synth(data,answers,R,safe){
  const gaps=items.filter(x=>x.v===0).sort((a,b)=>(a.tone==='gap'?0:1)-(b.tone==='gap'?0:1)||(a.id==='adult'?-1:0)).slice(0,3).map(x=>({id:x.id,t:x.t,build:x.build,tone:x.tone,say:x.say}));
  const ask=items.filter(x=>x.v==='unknown').map(x=>({id:x.id,t:x.t,q:ITEMS.find(y=>y.id===x.id).q}));
  const tier=R&&R.tier!=null?R.tier:null;
- return {version:VERSION,level:{k:lvl,t:LV[lvl]},index,counts:cnt,ext,int,balance,key,approach:approach(tier,lvl),
+ const comp=lvl==='none'?null:complement(d,answers);
+ return {version:VERSION,level:{k:lvl,t:LV[lvl]},index,counts:cnt,ext,int,balance,key,approach:approach(tier,lvl),complement:comp,
   items,leverage,gaps,ask,memo,coverage:rated.length?Math.round(known.length/ITEMS.length*100):0,
-  guard:'강점은 위험 점수·지원 단계·안전 판정을 낮추지 않습니다. 같은 단계 안에서 무엇으로 도울지를 정하는 데 씁니다.'};
+  guard:'강점은 위험 점수·지원 단계·안전 판정을 낮추지 않습니다. 영역마다 받쳐 줄 힘을 보완 값으로 더해, 같은 단계 안에서 먼저 다룰 영역과 무엇으로 도울지를 정하는 데 씁니다.'};
 }
 function headline(s){
  if(!s||s.level.k==='none')return '강점 문항 고르지 않음 (선택)';
@@ -135,16 +165,17 @@ function headline(s){
 /* AI 요청문·보고서용 글. 메모는 서술기록처럼 다뤄 includeMemo일 때만 넣는다. */
 function text(s,opt){
  const o=opt||{};if(!s||s.level.k==='none')return ['[강점·보호요인] 선택 문항을 고르지 않음'];
- const L=['[강점·보호요인 종합 · 실무자 평정, 점수·단계에는 쓰지 않음]','- 판단: '+headline(s),
+ const L=['[강점·보호요인 종합 · 실무자 평정, 점수·단계에는 쓰지 않고 영역 보완 값으로 씀]','- 판단: '+headline(s),
   ...(s.balance?['- 균형: '+s.balance]:[]),...(s.key?['- 핵심 보호요인: '+s.key]:[]),...(s.approach?['- 지원 방향: '+s.approach]:[]),
   ...s.leverage.map(x=>'- 쓸 강점: '+x.t+'('+x.label+') → '+x.use+(x.tone==='diff'?' · '+x.say:'')),
   ...s.gaps.map(x=>'- 키울 강점: '+x.t+' → '+x.build),
   ...(s.ask.length?['- 확인할 강점(미상): '+s.ask.map(x=>x.t).join(', ')]:[]),
+  ...((s.complement&&s.complement.rows||[]).filter(r=>r.risk>0&&r.state!=='na').map(r=>'- 영역 보완: '+r.name+' 응답 '+Math.round(r.risk*100)+'% → 보완 후 '+Math.round(r.net*100)+'% · '+r.say)),
   '- '+s.guard];
  if(o.includeMemo&&String(s.memo||'').trim())L.push('[학생이 말한 강점·바람 · 작성자가 포함을 선택함]',String(s.memo).slice(0,MEMO_MAX));
  return L;
 }
-const api=Object.freeze({VERSION,ITEMS,RATE,GROUP,SOURCES,MEMO_MAX,clean,synth,headline,text,cross,approach});
+const api=Object.freeze({VERSION,ITEMS,RATE,GROUP,SOURCES,MEMO_MAX,DOMS,clean,synth,headline,text,cross,approach,complement});
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.OYStrengths=api;
 })(typeof window!=='undefined'?window:globalThis);

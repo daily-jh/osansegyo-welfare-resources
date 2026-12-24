@@ -83,7 +83,7 @@ for(const c of cases){
     if(m.safety.state==='now'||ps.answers.some((v,i)=>[0,1,6,24].includes(i)&&typeof v==='number'&&v>=1))assert.ok(m.strengths.key,c.id+' key');
   } else assert.equal(m.strengths.level.k,'none');
   const ai=M.aiPrompt(ps,R1,{purpose:'plan'}),aiN=M.aiPrompt(ps,R1,{purpose:'plan',includeNarrative:true});
-  if(ps.strengths){assert.match(ai,/\[강점·보호요인 종합 · 실무자 평정, 점수·단계에는 쓰지 않음\]/,c.id);assert.match(ai,/낮추지 않습니다/)}
+  if(ps.strengths){assert.match(ai,/\[강점·보호요인 종합 · 실무자 평정, 점수·단계에는 쓰지 않고 영역 보완 값으로 씀\]/,c.id);assert.match(ai,/낮추지 않습니다/)}
   else assert.match(ai,/\[강점·보호요인\] 선택 문항을 고르지 않음/);
   if(sv.memo){assert.equal(ai.includes('비밀메모'),false,c.id+' memo 기본 제외');assert.ok(aiN.includes('비밀메모'),c.id+' memo 포함 선택')}
   const ref=M.referral(ps,R1,{});assert.equal(ref.includes('비밀메모'),false,c.id+' ref memo');
