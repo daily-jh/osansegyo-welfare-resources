@@ -13,6 +13,8 @@ on:
       - 'tests/renewal-forms.cjs'
       - 'tests/oy-recheck-20261222.cjs'
       - 'tests/oy-strengths-20261222.cjs'
+      - 'tests/oy-strengths-complement-20261224.cjs'
+      - 'scripts/oy-rals-10k-audit.cjs'
       - 'tests/oy-floor-range-20261221.cjs'
       - 'tests/oy-constants-drift.cjs'
       - 'tests/oy-css-bundle.cjs'
@@ -34,6 +36,8 @@ on:
       - 'tests/renewal-forms.cjs'
       - 'tests/oy-recheck-20261222.cjs'
       - 'tests/oy-strengths-20261222.cjs'
+      - 'tests/oy-strengths-complement-20261224.cjs'
+      - 'scripts/oy-rals-10k-audit.cjs'
       - 'tests/oy-floor-range-20261221.cjs'
       - 'tests/oy-constants-drift.cjs'
       - 'tests/oy-css-bundle.cjs'
@@ -120,6 +124,7 @@ jobs:
           node tests/oy-recheck-20261222.cjs
           node tests/oy-strengths-20261222.cjs
           node tests/oy-geno-eco-20261223.cjs
+          node tests/oy-strengths-complement-20261224.cjs
           node tests/oy-floor-range-20261221.cjs
           node tests/oy-constants-drift.cjs
           node tests/oy-css-bundle.cjs
