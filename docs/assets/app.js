@@ -299,6 +299,8 @@
   $('#sheetLink')?.addEventListener('click',async()=>{if(!selected.size)return;try{await navigator.clipboard.writeText(sheetUrl());toast('연계 시트 링크를 복사했습니다. 받는 분이 열면 같은 기관이 선택됩니다.')}catch{toast('브라우저 주소창의 링크를 직접 복사해 주세요: '+sheetUrl())}});
   $('#sheetCsv')?.addEventListener('click',()=>{if(!selected.size)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sheetCsv()],{type:'text/csv;charset=utf-8'}));a.download='연계시트_'+model.today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('선택한 기관 '+selected.size+'곳을 CSV로 저장했습니다.')});
   function openSharedSheet(){try{const v=new URL(location.href).searchParams.get('sheet');if(!v)return;const ids=[...new Set(v.split(',').map(x=>x.trim()).filter(x=>/^[A-Za-z0-9_-]{1,40}$/.test(x)))].filter(id=>all.some(o=>o.id===id)).slice(0,5);if(!ids.length)return;ids.forEach(id=>selected.add(id));render();$('#printCount').textContent=selected.size;$('#printSheet').disabled=false;$('#printSheet').click()}catch{}}
+  // 접근성(2026-12-24 P3): 휴대폰에서 위에 붙는 검색 막대(.finder-bar) 높이를 재서, Tab으로 옮긴 결과 카드의 초점이 그 막대에 가리지 않게 한다(home-v10.css).
+  {const fb=document.querySelector('.finder-bar');if(fb){const setH=()=>document.documentElement.style.setProperty('--finder-h',Math.ceil(fb.getBoundingClientRect().height)+'px');setH();if('ResizeObserver' in window)new ResizeObserver(setH).observe(fb)}}
   readURL();
   window.ProgramFeed?.load(data).then(()=>{render();dashboard()});
   render();dashboard();openSharedSheet();if(location.hash.startsWith('#org='))openDeepLink();window.addEventListener('hashchange',openDeepLink);
