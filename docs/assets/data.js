@@ -2035,6 +2035,69 @@ window.WELFARE_DATA = {
           },
           "contacts": [],
           "rounds": []
+        },
+        {
+          "id": "SVC-D26-010",
+          "name": "오산시 시민안전보험(자동 가입)",
+          "category": "경제·긴급",
+          "target": "오산시에 주민등록된 시민(등록 외국인 포함). 따로 신청하지 않아도 가입됨",
+          "description": "오산시가 보험료를 내고 시민 모두를 가입시키는 보험입니다. 자연재난·사회재난 사망, 화재·붕괴·폭발 사망·후유장해, 화상 수술비, 대중교통 사고, 스쿨존 교통사고 치료비, 익사, 강도, 개물림, 성폭력 상해 등을 보장합니다. 보장 항목과 금액은 해마다 바뀌므로 사고가 난 날 기준으로 확인합니다.",
+          "method": "사고 뒤 한국지방재정공제회 접수센터 1577-5939에 직접 청구(진단서 등 서류 첨부). 보장 내용 문의는 오산시청 안전정책과 031-8036-7802(2024년 공개 기준).",
+          "operation": "실무 확인: 사고일의 보장 기간·항목, 청구 기한과 서류, 사고 당시 오산시 주민등록 여부. 금액은 공개 자료마다 달라 화면에 적지 않음.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [],
+            "need": [
+              "안전·권리보호",
+              "소득·생계"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "전화",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.ins24.go.kr/safeInsrnc/search/view.do?grntPdBgngDt=&pageIndex=5&lcgvrNlkgNo=679&upOrgCd=6410000&orgCd=4000000",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "재난보험24 시민안전보험 조회(오산시, 2024-06-10~2025-06-09 보장분) 웹 열람, 민간 정책정보(2026 항목) 대조; 현재 보장 기간·금액 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [
+            {
+              "contact_id": "CON-SVC-D26-010",
+              "owner_type": "service",
+              "owner_id": "SVC-D26-010",
+              "dept": "시민안전보험 청구(한국지방재정공제회 접수센터)",
+              "phone": "1577-5939",
+              "fax": "",
+              "email": "",
+              "hours": "",
+              "note": "공개 사업 접수창구",
+              "source_url": "https://www.ins24.go.kr/safeInsrnc/search/view.do?grntPdBgngDt=&pageIndex=5&lcgvrNlkgNo=679&upOrgCd=6410000&orgCd=4000000",
+              "verified_on": "2026-12-24"
+            },
+            {
+              "contact_id": "CON-SVC-D26-010-CITY",
+              "owner_type": "service",
+              "owner_id": "SVC-D26-010",
+              "dept": "오산시청 안전정책과(2024년 공개 기준)",
+              "phone": "031-8036-7802",
+              "fax": "",
+              "email": "",
+              "hours": "",
+              "note": "공개 사업 접수창구",
+              "source_url": "https://www.ins24.go.kr/safeInsrnc/search/view.do?grntPdBgngDt=&pageIndex=5&lcgvrNlkgNo=679&upOrgCd=6410000&orgCd=4000000",
+              "verified_on": "2026-12-24"
+            }
+          ],
+          "rounds": []
         }
       ],
       "contact": {
@@ -6462,6 +6525,44 @@ window.WELFARE_DATA = {
             "method": "복지로 상세 페이지(최종 수정일 2026-07-11) 서비스명·개요 대조; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
             "next": "2027-03-22"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-D26-011",
+          "name": "경기도 취약계층 주택화재 안심보험(자동 가입 · 갱신 확인 필요)",
+          "category": "경제·긴급",
+          "target": "경기도에 사는 기초생활수급자·차상위계층(주민등록 주소에 실제로 사는 가구)",
+          "description": "경기도와 시·군이 보험료를 전액 내고 취약계층 가구를 자동 가입시키는 주택화재보험입니다. 2025-12-18~2026-12-17 보장분 기준으로 주택 건물 피해 최대 3천만원, 가재도구 최대 700만원, 이웃집 피해 배상책임 최대 1억원, 임시 거주비 하루 20만원(최대 200만원)을 안내했습니다. 2026-12-18 이후 갱신 여부와 보장 내용은 확인 중이며 지급을 보장하지 않습니다.",
+          "method": "불이 난 뒤 주소지 동 행정복지센터 복지담당 또는 경기도콜센터 031-120에 주택화재 안심보험 청구 방법을 문의. 주소지와 실제 거주지가 다르거나 수급·차상위 자격을 잃으면 받을 수 없음.",
+          "operation": "갱신 확인 필요. 실무 확인: 화재일의 보장 기간, 보험사 접수센터 번호, 시설 입소자·고시원 등 주택 외 거주 여부, 다른 보험과의 관계. 임시 거주비는 시청 이재민 구호와 함께 묻기.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "주거",
+              "소득·생계"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "동 행정복지센터 경유",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.smarttoday.co.kr/ko-kr/articles/102308",
+          "verification": {
+            "status": "미확인",
+            "date": "2026-12-24",
+            "method": "공개자료 대조(보험사 발표 기사 2026-01-28·YTN 2026-01-20); 2026-12-18 이후 갱신·접수번호 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
           },
           "contacts": [],
           "rounds": []
@@ -37903,6 +38004,48 @@ window.WELFARE_DATA = {
           },
           "contacts": [],
           "rounds": []
+        },
+        {
+          "id": "SVC-D26-012",
+          "name": "화재피해주민 지원 연계(임시숙소·긴급생활비·구호키트)",
+          "category": "경제·긴급",
+          "target": "화재로 집이나 생계를 잃은 주민(소방 화재조사로 피해 확인)",
+          "description": "소방청과 시·도 소방본부가 화재 피해 가구에 호텔 등 단기 임시숙소, 긴급생활비, 위생용품·의약품 구호키트, 임대주택 같은 장기 임시주거 연계, 저소득 가구 주택 복구, 잔해 정리, 안전보험 청구 도움을 LH·희망브리지 등과 함께 연계합니다(2025년 864가구). 지원 여부와 내용은 피해마다 정해지며 보장되지 않습니다.",
+          "method": "화재 현장이나 화재조사 때 소방관에게 피해주민 지원을 요청하거나, 오산소방서 대표 031-8059-7119에 화재피해주민 지원 담당 연결을 요청. 오산시청 재난구호 담당(031-8036-8036)과 함께 진행.",
+          "operation": "실무 확인: 오산소방서의 현재 지원 방식과 담당, 임시숙소 기간, 시청 구호·희망브리지 지원과의 중복. 숙박·지원금 지급을 약속하지 않음.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "주거",
+              "소득·생계",
+              "안전·권리보호"
+            ],
+            "form": [
+              "현물",
+              "현금",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://m.korea.kr/news/policyNewsView.do?newsId=148958374",
+          "verification": {
+            "status": "미확인",
+            "date": "2026-12-24",
+            "method": "정책브리핑 소방청 보도(2026-01-21, 2025년 화재 피해 864가구 지원) 웹 열람; 오산소방서 운영 방식 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
         }
       ],
       "contact": {
@@ -38068,6 +38211,360 @@ window.WELFARE_DATA = {
         "hours": "",
         "note": "대표전화",
         "source_url": "https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-D26-MOIS",
+      "name": "행정안전부 재난복구·재난보험",
+      "level": "민간",
+      "kind": "전국 공공 재난복구 주관기관",
+      "summary": "자연재난 피해 재난지원금(주택 복구비·인명피해 구호금)과 풍수해·지진재해보험·시민안전보험 등 재난보험 제도를 맡는 중앙부처. 피해 신고·지급은 시·군·동이 처리한다.",
+      "site": "https://www.mois.go.kr/",
+      "phone": "044-205-5314",
+      "source": "https://www.mois.go.kr/frt/sub/a06/b11/insurancePremium/screen.do",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-D26-008",
+          "name": "자연재난 재난지원금(주택 피해·인명피해 구호금)",
+          "category": "경제·긴급",
+          "target": "호우·태풍·대설 등 등록된 자연재난(일부 사회재난 포함)으로 주택이 부서지거나 물에 잠기고, 사람이 다치거나 숨진 피해 가구",
+          "description": "재난 피해신고와 시·군 피해조사를 거쳐 주택 복구비, 인명피해 구호금 같은 재난지원금을 지급하는 제도입니다. 금액과 대상은 재난마다 피해 정도에 따라 정해지고 지급이 보장되지 않으며, 집 한 곳에서 난 불 같은 개별 사고는 대상이 아닐 수 있습니다.",
+          "method": "먼저 국민안전24 사유재산 피해신고(재난이 끝난 날부터 10일 이내) 또는 주소지 동 행정복지센터·시청(오산시청 031-8036-8036)에 피해를 신고. 지급 여부와 금액은 피해조사 뒤 시·군이 안내.",
+          "operation": "실무 확인: 해당 재난이 지원 대상으로 정해졌는지, 피해조사 결과(전파·반파·침수 등), 지급 시기. 지급을 약속하는 안내가 아님. 행정안전부 재난복구지원국 복구지원과 044-205-5314(2025-07-30 보도자료 기재).",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "소득·생계",
+              "주거"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "온라인",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://m.korea.kr/news/policyNewsView.do?newsId=148946848",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "정책브리핑 행정안전부 보도자료(2025-07-30 재난대책비 교부) 웹 열람; 재난별 지급 기준은 그때 확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-D26-009",
+          "name": "풍수해·지진재해보험(정부 보험료 지원)",
+          "category": "주거",
+          "target": "주택(단독·공동) 소유자·세입자, 온실, 소상공인 상가·공장(수급자·재해취약지역·경제취약계층은 지원 비율이 더 높음)",
+          "description": "태풍·홍수·호우·대설·지진 등으로 집이나 가게가 피해를 입으면 복구비를 보장하는 정책보험입니다. 보험료의 55% 이상을 정부와 지자체가 내 주고, 수급자·재해취약지역은 약 87%, 경제취약계층 전부지원 대상은 100%를 지원합니다(2026년 기준). 2026년 전국 평균 주택 정액형은 소유자 36,900원(최대 8,000만원), 세입자 20,400원(최대 1,200만원)입니다. 피해가 나기 전에 가입해야 합니다.",
+          "method": "풍수해보험을 파는 민영 손해보험사 8곳(경기도 도정 안내 2026-05 기준)에 전화·온라인으로 가입. 소상공인은 중소기업중앙회 단체가입(1522-7975). 세입자·취약계층 단체가입은 시청 재난관리 부서나 동 행정복지센터에 문의(경기도콜센터 031-120).",
+          "operation": "실무 확인: 주택 형태·소유/세입 여부, 수급자·재해취약지역 해당 여부(지원 비율), 가입 시기. 불에 탄 피해는 이 보험 대상이 아니므로 시민안전보험·취약계층 주택 안심보험 등 다른 보장을 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구",
+              "노인",
+              "1인가구"
+            ],
+            "need": [
+              "주거",
+              "소득·생계"
+            ],
+            "form": [
+              "정보 제공"
+            ],
+            "intake": [
+              "전화",
+              "온라인",
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.mois.go.kr/frt/sub/a06/b11/insurancePremium/screen.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "행정안전부 풍수해·지진재해보험 보험료 안내(2026년 기준) 웹 열람, 경기도 도정 안내(2026-05)·정책브리핑(2026-11-23) 대조",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [
+            {
+              "contact_id": "CON-SVC-D26-009",
+              "owner_type": "service",
+              "owner_id": "SVC-D26-009",
+              "dept": "소상공인 단체가입(중소기업중앙회)",
+              "phone": "1522-7975",
+              "fax": "",
+              "email": "",
+              "hours": "",
+              "note": "공개 사업 접수창구",
+              "source_url": "https://www.korea.kr/multi/visualNewsView.do?newsId=148976325",
+              "verified_on": "2026-12-24"
+            }
+          ],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-MOIS",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-MOIS",
+        "dept": "재난복구지원국 복구지원과(재난지원금 제도)",
+        "phone": "044-205-5314",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://m.korea.kr/news/policyNewsView.do?newsId=148946848",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-D26-NTS",
+      "name": "국세청 재해 피해 세정지원",
+      "level": "민간",
+      "kind": "전국 공공 세무행정",
+      "summary": "화재·풍수해 등 재해 피해 납세자의 신고·납부기한 연장, 압류·매각 유예, 재해손실세액공제를 처리한다. 상담 126.",
+      "site": "https://www.nts.go.kr/",
+      "phone": "126",
+      "source": "https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1353907",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-D26-013",
+          "name": "재해 피해 세정지원(납부기한 연장·재해손실세액공제)",
+          "category": "법률·금융",
+          "target": "화재·풍수해 등 재해로 사업용 자산을 잃었거나 세금을 내기 어려워진 납세자(개인·사업자)",
+          "description": "재난 피해 납세자는 세금 신고·납부기한 연장, 체납 압류·매각 유예를 신청할 수 있습니다(특별재난지역 사례 최대 2년). 사업용 자산을 20% 이상 잃은 사업자는 잃은 비율만큼 소득세·법인세를 빼 주는 재해손실세액공제를 재해가 난 날부터 3개월 안에 신청합니다.",
+          "method": "홈택스(신고·납부기한 연장 신청, 국세 민원서류 찾기) 또는 관할 세무서 방문·우편. 상담은 국세상담센터 126.",
+          "operation": "실무 확인: 개별 화재 등 일반 재해에 적용되는 범위, 신청 기한(재해손실세액공제 3개월), 필요한 피해 증빙(화재증명원 등).",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "법률·금융",
+              "소득·생계"
+            ],
+            "form": [
+              "정보 제공"
+            ],
+            "intake": [
+              "온라인",
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1353907",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "국세청 보도자료(2026-08-09 호우 피해 세정지원) 웹 열람; 개별 재해 적용은 세무서 확인",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-NTS",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-NTS",
+        "dept": "국세상담센터",
+        "phone": "126",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1353907",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-D26-SEMAS",
+      "name": "소상공인시장진흥공단 소상공인 정책자금",
+      "level": "민간",
+      "kind": "전국 공공 소상공인 지원기관",
+      "summary": "재해확인증을 받은 피해 소상공인의 긴급경영안정자금(재해) 등 정책자금 상담·접수. 소상공인통합콜센터 1533-0100.",
+      "site": "https://www.semas.or.kr/",
+      "phone": "1533-0100",
+      "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148973061",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-D26-014",
+          "name": "재해 피해 소상공인 긴급경영안정자금",
+          "category": "경제·긴급",
+          "target": "화재·풍수해 등 재해로 가게·공장 피해를 입고 시·군에서 재해확인증을 받은 소상공인",
+          "description": "재해 피해 소상공인에게 운영자금을 빌려주는 정책자금(대출)입니다. 2026년 공고 기준 최대 1억원·연 2.0% 고정금리이며, 재해특례가 적용된 지역은 최대 3억원·연 1.4~1.5%로 안내된 사례가 있습니다. 심사가 있고 지급을 보장하지 않습니다.",
+          "method": "먼저 가게가 있는 시·군(오산시청 031-8036-8036)에 피해를 신고하고 재해확인증을 발급받은 뒤 소상공인통합콜센터 1533-0100 또는 소상공인정책자금 누리집에서 신청.",
+          "operation": "실무 확인: 재해확인증 발급 부서, 그해 공고의 한도·금리, 기존 대출 만기연장 여부. 2027년 공고가 나오면 다시 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "전화",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148973061",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "정책브리핑 중소벤처기업부 보도(2026-10-06 재해특례)·찾기쉬운생활법령(2026 소상공인 정책자금 통합공고) 웹 열람",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-SEMAS",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-SEMAS",
+        "dept": "소상공인통합콜센터",
+        "phone": "1533-0100",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148973061",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-D26-NHIS",
+      "name": "국민건강보험공단 재난 피해 보험료 경감",
+      "level": "민간",
+      "kind": "전국 공공 건강보험자",
+      "summary": "재난 피해 지역가입자 세대의 건강보험료 경감·연체금 면제·체납처분 유예와 재난 피해자 급여 특례를 맡는다. 고객센터 1577-1000.",
+      "site": "https://www.nhis.or.kr/",
+      "phone": "1577-1000",
+      "source": "https://www.dailymedi.com/news/news_view.php?wr_id=939783",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-D26-015",
+          "name": "재난 피해 건강보험료 경감",
+          "category": "보건·의료",
+          "target": "특별재난지역 등 재난으로 피해가 조사된 지역가입자 세대",
+          "description": "재난 피해 지역가입자 세대의 건강보험료를 피해 정도에 따라 30~50% 줄여 주고(3개월, 인적·물적 피해가 함께 있으면 6개월), 연체금 면제와 압류 등 체납처분 유예를 합니다(2026-08 특별재난지역 사례). 행정안전부 피해조사 대상자는 따로 신청하지 않아도 일괄 적용됩니다.",
+          "method": "국민건강보험공단 고객센터 1577-1000에 해당 여부 문의. 노인틀니·장애인보조기기를 재난으로 잃었으면 재급여 특례도 함께 문의(지자체 피해 확인 필요).",
+          "operation": "실무 확인: 해당 재난의 경감 고시 여부, 직장가입자·개별 화재 적용 여부, 피해 확인 방법.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "위기가구",
+              "노인",
+              "장애인"
+            ],
+            "need": [
+              "의료·건강",
+              "소득·생계"
+            ],
+            "form": [
+              "정보 제공"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.dailymedi.com/news/news_view.php?wr_id=939783",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "공개자료 대조(데일리메디 2026-08-25 건보공단 특별재난지역 대책 보도); 공단 공식 안내 원문 미열람",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-D26-NHIS",
+        "owner_type": "organization",
+        "owner_id": "ORG-D26-NHIS",
+        "dept": "국민건강보험공단 고객센터",
+        "phone": "1577-1000",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.nhis.or.kr/",
         "verified_on": "2026-12-24"
       },
       "address": "",
