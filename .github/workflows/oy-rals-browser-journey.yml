@@ -14,6 +14,7 @@ on:
       - 'e2e/youth-cross-lens-flow.cjs'
       - 'e2e/home-usage-footer.cjs'
       - 'e2e/home-open-top.cjs'
+      - 'e2e/a11y-mobile-20261224.cjs'
       - 'docs/assets/open-at-top.js'
       - 'e2e/renewal-pilot-flow.cjs'
       - 'e2e/real-click-flow.cjs'
@@ -41,6 +42,7 @@ on:
       - 'e2e/youth-cross-lens-flow.cjs'
       - 'e2e/home-usage-footer.cjs'
       - 'e2e/home-open-top.cjs'
+      - 'e2e/a11y-mobile-20261224.cjs'
       - 'docs/assets/open-at-top.js'
       - 'e2e/renewal-pilot-flow.cjs'
       - 'e2e/real-click-flow.cjs'
@@ -77,6 +79,8 @@ jobs:
         run: node e2e/home-open-top.cjs
       - name: Home AI recommendation fit, fresh prompt, no keyword in the address and matching counts (wide and phone)
         run: node e2e/home-recommend-fit.cjs
+      - name: Phone fixed buttons, emergency numbers, keyboard focus and 320px reflow (home and OY-RALS)
+        run: node e2e/a11y-mobile-20261224.cjs
       - name: Verify quick navigation across five widths and three engines
         run: node e2e/quick-navigation.cjs
       - name: Verify Lucian search and stage interaction contracts

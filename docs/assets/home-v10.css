@@ -143,3 +143,7 @@ body.oy-lucian-resource .ai-rec-desc summary span{margin-left:4px;color:var(--ai
 body.oy-lucian-resource .ai-rec-desc[open] summary{display:none}
 body.oy-lucian-resource .ai-rec-desc p{margin:0;line-height:1.6}
 @media print{body.oy-lucian-resource .ai-rec{display:none}}
+/* 접근성 보완(2026-12-24 이음 검수 P3): 키보드로 옮긴 초점이 아래 고정 버튼(긴급 전화)·연계 시트 막대에 가리지 않게 아래 여백을 둔다. */
+@media (max-width:760px){html{scroll-padding-bottom:88px}}
+html:has(.print-toolbar.has-pick){scroll-padding-bottom:112px}
+@media (max-width:900px){#resultGrid *,#resultGrid{scroll-margin-top:calc(var(--finder-h,120px) + 8px)}}
