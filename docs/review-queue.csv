@@ -766,3 +766,16 @@ ORG-D26-NHIS,SVC-D26-015,민간,국민건강보험공단 재난 피해 보험료
 259715c9f4,SVC-B26-007,오산시,오산시청,부모급여,기관별 공식 URL 확인 / 실제 운영·접수 검증 필요,https://www.korea.kr/news/policyNewsView.do?newsId=148957936
 259715c9f4,SVC-B26-008,오산시,오산시청,첫만남이용권(출생 축하 바우처),기관별 공식 URL 확인 / 실제 운영·접수 검증 필요,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1310283_1114.html
 259715c9f4,SVC-B26-009,오산시,오산시청,청년월세 지원(2026 접수 종료 · 다음 접수 확인 필요),기관별 공식 URL 확인 / 실제 운영·접수 검증 필요,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html
+ORG-P26-DEMENTIA,SVC-P26-001,민간,중앙치매센터 치매상담콜센터 1899-9988,치매 돌봄·정보 전화상담(1899-9988),실제 운영·접수 검증 필요,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308115_1118.html
+ORG-P26-FSS1332,SVC-P26-002,민간,금융감독원 불법사금융신고센터 1332,불법사금융·불법추심 피해 신고·상담(1332),실제 운영·접수 검증 필요,https://www.korea.kr/news/customizedNewsView.do?newsId=148913287
+ORG-P26-MOEL1350,SVC-P26-003,민간,고용노동부 고객상담센터 1350,"고용·노동 통합상담(실업급여·임금체불·육아휴직, 1350)",실제 운영·접수 검증 필요,https://www.korea.kr/news/visualNewsView.do?newsId=148975283
+ORG-P26-KCA1372,SVC-P26-004,민간,1372 소비자상담센터(한국소비자원),소비자 피해 상담·피해구제 연계(1372),실제 운영·접수 검증 필요,https://www.easylaw.go.kr/CSA/template/hwp/csm/1007/4-2-2-4/parsed/content.view.html
+ORG-P26-COMWEL,SVC-P26-005,민간,근로복지공단,산재보험 급여 신청 안내,실제 운영·접수 검증 필요,https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20230600836
+ORG-P26-COMWEL,SVC-P26-006,민간,근로복지공단,산재근로자 생활안정자금 융자,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.easylaw.go.kr/CSA/template/hwp/csm/575/6-3-5-18/parsed/content.view.html
+ORG-P26-KEAD,SVC-P26-007,민간,한국장애인고용공단,장애인 구직 등록·취업알선(지원고용·인턴),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.easylaw.go.kr/CSA/template/hwp/csm/1001/2-1-4-6/parsed/content.view.html
+ORG-P26-KOSAF,SVC-P26-008,민간,한국장학재단,국가장학금·학자금 상담,실제 운영·접수 검증 필요,https://www.kosaf.go.kr/ko/customer.do?pg=customer01_03
+ORG-P26-ENERGY,SVC-P26-009,민간,저소득층 에너지효율개선사업 콜센터,저소득층 에너지효율개선(단열·창호·보일러 공사),실제 운영·접수 검증 필요,https://www.korea.kr/news/policyNewsView.do?newsId=148973661
+ORG-P26-KFSP,SVC-P26-010,민간,한국생명존중희망재단,자살시도자 치료비 지원(응급실 사후관리),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.easylaw.go.kr/CSA/template/hwp/csm/1697/2-1-2-8/parsed/content.view.html
+ORG-P26-LAWHOME,SVC-P26-011,민간,한국가정법률상담소,가족 문제 법률상담·가사 소송구조,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf
+ORG-P26-LIFELINE,SVC-P26-012,민간,한국생명의전화,24시간 위기 전화상담(생명의전화 1588-9191),실제 운영·접수 검증 필요,https://www.nhis.or.kr/magazin/174/html/sub3.html
+ORG-P26-KEAD,SVC-P26-013,민간,한국장애인고용공단,장애인 취업성공패키지(상담·훈련·취업 후 적응),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800285

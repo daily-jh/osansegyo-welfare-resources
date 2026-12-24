@@ -38995,6 +38995,942 @@ window.WELFARE_DATA = {
       "addressStatus": "미확인",
       "addressCheckedOn": "",
       "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-DEMENTIA",
+      "name": "중앙치매센터 치매상담콜센터 1899-9988",
+      "level": "민간",
+      "kind": "전국 공공 치매상담",
+      "summary": "치매 환자와 가족, 돌봄 중인 사람에게 치매 정보·돌봄 방법·지원 제도를 전화로 안내하는 국가 상담창구. 지역 치매안심센터로 이어 준다.",
+      "site": "https://www.nid.or.kr/",
+      "phone": "1899-9988",
+      "source": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308115_1118.html",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-001",
+          "name": "치매 돌봄·정보 전화상담(1899-9988)",
+          "category": "돌봄",
+          "target": "치매 환자, 치매가 걱정되는 어르신, 치매 가족·돌봄자",
+          "description": "치매 증상, 돌보는 방법, 이용할 수 있는 지원 제도를 전화로 안내합니다. 365일 오전 7시부터 밤 10시까지 받으며, 검진·사례관리는 지역 치매안심센터로 이어 줍니다.",
+          "method": "국번 없이 1899-9988 전화.",
+          "operation": "공식 홍보(복지로 2025-04-17)로 번호·시간 확인. 오산 연계는 오산시 치매안심센터.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "노인",
+              "가족·한부모",
+              "기관·실무자"
+            ],
+            "need": [
+              "돌봄",
+              "의료·건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308115_1118.html",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-DEMENTIA",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-DEMENTIA",
+        "dept": "치매상담콜센터",
+        "phone": "1899-9988",
+        "fax": "",
+        "email": "",
+        "hours": "오전 7시~밤 10시, 365일",
+        "note": "대표전화",
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308115_1118.html",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-FSS1332",
+      "name": "금융감독원 불법사금융신고센터 1332",
+      "level": "민간",
+      "kind": "전국 공공 금융피해 신고창구",
+      "summary": "불법사금융·불법채권추심·보이스피싱 등 금융 피해를 신고·상담받는 금융감독원 창구. 불법추심 피해자는 대한법률구조공단 채무자대리인 무료 지원으로 이어 준다.",
+      "site": "https://www.fss.or.kr/",
+      "phone": "1332",
+      "source": "https://www.korea.kr/news/customizedNewsView.do?newsId=148913287",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-002",
+          "name": "불법사금융·불법추심 피해 신고·상담(1332)",
+          "category": "법률·금융",
+          "target": "불법 고금리·불법 채권추심·미등록 대부 피해를 입었거나 걱정되는 사람",
+          "description": "불법사금융 피해를 신고·상담하고, 불법추심 피해자에게는 대한법률구조공단의 채무자대리인(무료)을, 소득 요건에 맞으면 소송 변호사 지원을 이어 줍니다. 피해 금액 돌려받기를 보장하지 않습니다.",
+          "method": "국번 없이 1332 전화 또는 금융감독원 누리집(fss.or.kr) 민원·신고. 채무자대리인은 대한법률구조공단 132.",
+          "operation": "정책브리핑(2023-04-05) 기준. 현재 운영 방식은 연계 전 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "청년",
+              "중장년",
+              "1인가구",
+              "위기가구"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "전화",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.korea.kr/news/customizedNewsView.do?newsId=148913287",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-FSS1332",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-FSS1332",
+        "dept": "불법사금융신고센터",
+        "phone": "1332",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.korea.kr/news/customizedNewsView.do?newsId=148913287",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-MOEL1350",
+      "name": "고용노동부 고객상담센터 1350",
+      "level": "민간",
+      "kind": "전국 공공 노동상담",
+      "summary": "실업급여·국민취업지원제도·임금체불·육아휴직 등 고용·노동 제도를 전화와 온라인으로 안내하는 고용노동부 통합 상담창구.",
+      "site": "https://1350.moel.go.kr/",
+      "phone": "1350",
+      "source": "https://www.korea.kr/news/visualNewsView.do?newsId=148975283",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-003",
+          "name": "고용·노동 통합상담(실업급여·임금체불·육아휴직, 1350)",
+          "category": "고용·자립",
+          "target": "일하는 사람, 일을 잃은 사람, 사업주",
+          "description": "실업급여, 국민취업지원제도, 임금체불, 육아휴직 같은 고용·노동 제도를 상담합니다. 임금체불 진정 등 실제 처리는 관할 고용노동지청(오산은 평택지청)에서 합니다.",
+          "method": "국번 없이 1350 전화(평일 9~18시) 또는 1350.moel.go.kr 온라인 상담.",
+          "operation": "정책브리핑(2026-11-09) 기준.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "청년",
+              "중장년",
+              "가족·한부모",
+              "1인가구"
+            ],
+            "need": [
+              "고용·자립",
+              "법률·금융"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "전화",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.korea.kr/news/visualNewsView.do?newsId=148975283",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-MOEL1350",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-MOEL1350",
+        "dept": "고객상담센터",
+        "phone": "1350",
+        "fax": "",
+        "email": "",
+        "hours": "평일 9시~18시",
+        "note": "대표전화",
+        "source_url": "https://www.korea.kr/news/visualNewsView.do?newsId=148975283",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-KCA1372",
+      "name": "1372 소비자상담센터(한국소비자원)",
+      "level": "민간",
+      "kind": "전국 공공 소비자상담",
+      "summary": "물건·서비스 구입 피해, 계약 해지·환불 다툼을 상담하고 한국소비자원 피해구제로 이어 주는 전국 소비자상담 창구.",
+      "site": "https://www.ccn.go.kr/",
+      "phone": "1372",
+      "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1007/4-2-2-4/parsed/content.view.html",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-004",
+          "name": "소비자 피해 상담·피해구제 연계(1372)",
+          "category": "법률·금융",
+          "target": "물건·서비스 구입, 계약 해지·환불로 피해를 입은 소비자(외국인 포함)",
+          "description": "구입 피해와 계약 다툼을 상담하고, 필요하면 한국소비자원 피해구제(합의 권고)로 이어 줍니다. 결과를 보장하지 않습니다. 외국인 상담은 043-880-5400.",
+          "method": "국번 없이 1372 전화 또는 소비자24·ccn.go.kr 온라인 상담.",
+          "operation": "찾기쉬운생활법령 안내 기준.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "청년",
+              "중장년",
+              "노인",
+              "다문화",
+              "1인가구"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "전화",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1007/4-2-2-4/parsed/content.view.html",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-KCA1372",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-KCA1372",
+        "dept": "1372 소비자상담센터",
+        "phone": "1372",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1007/4-2-2-4/parsed/content.view.html",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-COMWEL",
+      "name": "근로복지공단",
+      "level": "민간",
+      "kind": "전국 공공 산재·근로자복지기관",
+      "summary": "산재보험 급여(요양·휴업 등) 신청과 산재근로자·저소득 근로자 생활안정자금 융자 등을 맡는 공공기관. 오산은 관할 지사를 확인해야 한다.",
+      "site": "https://www.comwel.or.kr/",
+      "phone": "1588-0075",
+      "source": "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20230600836",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-005",
+          "name": "산재보험 급여 신청 안내",
+          "category": "고용·자립",
+          "target": "일하다 다치거나 병을 얻은 근로자와 가족",
+          "description": "업무상 사고·질병의 치료비(요양급여)와 일하지 못한 기간의 휴업급여 등 산재보험 급여 신청을 안내합니다. 승인 여부는 공단 심사로 정해집니다.",
+          "method": "근로복지공단 고용·산재보험 토탈서비스 온라인 또는 관할 지사 방문, 콜센터 1588-0075.",
+          "operation": "고용노동부 카드뉴스(2023-06-16) 기준.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "중장년",
+              "청년",
+              "위기가구"
+            ],
+            "need": [
+              "고용·자립",
+              "의료·건강",
+              "소득·생계"
+            ],
+            "form": [
+              "현금",
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "온라인",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20230600836",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-P26-006",
+          "name": "산재근로자 생활안정자금 융자",
+          "category": "법률·금융",
+          "target": "산재보험 급여를 받는 산재근로자 등 융자 요건을 갖춘 사람",
+          "description": "의료비·혼례비·장례비(최대 1천만원), 차량구입·주거이전비(최대 1,500만원) 등을 연 1.25%, 5년 상환 조건으로 빌려줍니다(찾기쉬운생활법령 기준). 융자 승인을 보장하지 않습니다.",
+          "method": "근로복지공단 관할 지사 또는 공단 누리집 신청. 문의 콜센터 1588-0075.",
+          "operation": "금리·한도는 해마다 바뀔 수 있음. 연계 전 공단 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "중장년",
+              "위기가구"
+            ],
+            "need": [
+              "소득·생계",
+              "법률·금융"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "온라인",
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/575/6-3-5-18/parsed/content.view.html",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-COMWEL",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-COMWEL",
+        "dept": "콜센터",
+        "phone": "1588-0075",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20230600836",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-KEAD",
+      "name": "한국장애인고용공단",
+      "level": "민간",
+      "kind": "전국 공공 장애인 고용기관",
+      "summary": "장애인 구직 등록·취업알선, 지원고용·인턴 등 장애인 취업 지원 사업을 맡는 공공기관. 장애인 고용포털(worktogether.or.kr)에서 일자리를 찾을 수 있다.",
+      "site": "https://www.kead.or.kr/",
+      "phone": "1588-1519",
+      "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1001/2-1-4-6/parsed/content.view.html",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-007",
+          "name": "장애인 구직 등록·취업알선(지원고용·인턴)",
+          "category": "고용·자립",
+          "target": "일자리를 찾는 장애인(지원고용·인턴은 중증장애인 중심)",
+          "description": "구직 등록 뒤 맞는 일자리를 연결하고, 중증장애인에게는 현장 훈련을 함께하는 지원고용과 최대 6개월 인턴을 운영합니다. 취업을 보장하지 않습니다.",
+          "method": "한국장애인고용공단 지사 또는 협력기관에 구직신청서 제출, 장애인 고용포털(worktogether.or.kr) 온라인.",
+          "operation": "찾기쉬운생활법령 안내 기준. 전화번호는 공단 누리집에서 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "장애인",
+              "청년",
+              "중장년"
+            ],
+            "need": [
+              "고용·자립"
+            ],
+            "form": [
+              "서비스 제공",
+              "상담"
+            ],
+            "intake": [
+              "온라인",
+              "직접 방문",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1001/2-1-4-6/parsed/content.view.html",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-P26-013",
+          "name": "장애인 취업성공패키지(상담·훈련·취업 후 적응)",
+          "category": "고용·자립",
+          "target": "만 18~69세 장애인",
+          "description": "1단계 초기상담·직업평가와 취업활동계획(참여수당 15만원), 2단계 취업 프로그램·내일배움카드 훈련(구직촉진수당 월 60만원 등), 3단계 취업 뒤 적응·장기근속 관리(취업성공수당 최대 150만원)로 이어지는 장애인 맞춤 취업 지원입니다. 수당은 요건에 따라 달라지고 취업을 보장하지 않습니다.",
+          "method": "참여문의 1588-1519. 장애인 고용포털(worktogether.or.kr) 또는 한국장애인고용공단 지사.",
+          "operation": "고용노동부 카드뉴스(2026-08-07) 기준. 운영 지사·수당 요건은 연계 전 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "장애인",
+              "청년",
+              "중장년"
+            ],
+            "need": [
+              "고용·자립",
+              "소득·생계"
+            ],
+            "form": [
+              "상담",
+              "현금",
+              "서비스 제공"
+            ],
+            "intake": [
+              "전화",
+              "온라인",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800285",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-KEAD",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-KEAD",
+        "dept": "장애인 취업성공패키지 참여문의(공단 대표번호 여부 확인 필요)",
+        "phone": "1588-1519",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800285",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-KOSAF",
+      "name": "한국장학재단",
+      "level": "민간",
+      "kind": "전국 공공 장학·학자금기관",
+      "summary": "소득연계 국가장학금과 학자금 대출을 맡는 공공기관. 대학생·대학원생과 가족이 학비 부담을 상담할 수 있다.",
+      "site": "https://www.kosaf.go.kr/",
+      "phone": "1599-2000",
+      "source": "https://www.kosaf.go.kr/ko/customer.do?pg=customer01_03",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-008",
+          "name": "국가장학금·학자금 상담",
+          "category": "교육",
+          "target": "대학생·대학원생과 그 가족",
+          "description": "소득에 따라 등록금을 지원하는 국가장학금과 학자금 대출을 안내합니다. 신청 기간이 학기마다 정해져 있어 기간을 놓치지 않게 확인해야 합니다.",
+          "method": "한국장학재단 누리집·앱 신청, 전화 1599-2000(평일 9~18시).",
+          "operation": "신청 기간은 학기별 공고 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "청년",
+              "가족·한부모",
+              "위기가구"
+            ],
+            "need": [
+              "교육",
+              "소득·생계"
+            ],
+            "form": [
+              "현금",
+              "상담"
+            ],
+            "intake": [
+              "온라인",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.kosaf.go.kr/ko/customer.do?pg=customer01_03",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-KOSAF",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-KOSAF",
+        "dept": "대표전화",
+        "phone": "1599-2000",
+        "fax": "",
+        "email": "",
+        "hours": "평일 9시~18시",
+        "note": "대표전화",
+        "source_url": "https://www.kosaf.go.kr/ko/customer.do?pg=customer01_03",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-ENERGY",
+      "name": "저소득층 에너지효율개선사업 콜센터",
+      "level": "민간",
+      "kind": "전국 공공 에너지복지사업",
+      "summary": "수급·차상위 등 저소득 가구 집의 단열·창호·바닥·보일러를 고쳐 주는 국비 에너지효율개선사업의 대상 문의 창구. 신청은 동 행정복지센터에서 한다.",
+      "site": "",
+      "phone": "1670-7653",
+      "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148973661",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-009",
+          "name": "저소득층 에너지효율개선(단열·창호·보일러 공사)",
+          "category": "주거",
+          "target": "기초생활수급·차상위 가구, 지자체가 추천한 에너지복지 사각지대 저소득 가구(LH 등 공공임대·최근 2년 내 지원 가구는 제한)",
+          "description": "외벽 단열, 낡은 창호 교체, 바닥 공사, 낡은 보일러 교체를 국비로 해 줍니다(2026년 가구당 평균 243만원, 최대 330만원, 본인 부담 없음). 현금이 아니라 공사로 지원하며, 세입자는 집주인 동의가 필요할 수 있습니다. 예산이 소진되면 마감됩니다.",
+          "method": "주소지 동 행정복지센터 신청. 대상 문의 1670-7653.",
+          "operation": "2026년 접수는 예산 소진 때까지. 2027년 접수는 새 공고 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "노인",
+              "장애인",
+              "위기가구",
+              "1인가구"
+            ],
+            "need": [
+              "주거"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "동 행정복지센터 경유",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.korea.kr/news/policyNewsView.do?newsId=148973661",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-ENERGY",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-ENERGY",
+        "dept": "에너지효율개선사업 콜센터",
+        "phone": "1670-7653",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.korea.kr/news/policyNewsView.do?newsId=148973661",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-KFSP",
+      "name": "한국생명존중희망재단",
+      "level": "민간",
+      "kind": "전국 공공 자살예방기관",
+      "summary": "보건복지부 산하 자살예방 전담기관. 응급실 생명사랑위기대응센터를 통한 자살시도자 사후관리·치료비 지원 사업을 총괄한다.",
+      "site": "https://www.kfsp.or.kr/",
+      "phone": "109",
+      "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1697/2-1-2-8/parsed/content.view.html",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-010",
+          "name": "자살시도자 치료비 지원(응급실 사후관리)",
+          "category": "정신건강",
+          "target": "자살 시도로 응급실에 온 사람(생명사랑위기대응센터 참여 병원, 15~34세 청년은 다른 응급의료기관 내원자도)",
+          "description": "응급실·입원·외래 치료비와 약제비를 1인당 연 최대 100만원 지원합니다. 응급실 생명사랑위기대응센터 사후관리와 함께 이뤄지며 예산이 소진되면 끝납니다.",
+          "method": "응급실 생명사랑위기대응센터 또는 주소지 보건소(자살예방센터) 문의. 퇴원·외래 종료 1개월 안 신청 권고.",
+          "operation": "찾기쉬운생활법령 안내 기준. 오산은 오산시 정신건강복지센터·자살예방 창구와 함께 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "청년",
+              "청소년",
+              "중장년",
+              "노인",
+              "위기가구"
+            ],
+            "need": [
+              "정신건강",
+              "의료·건강"
+            ],
+            "form": [
+              "현금",
+              "서비스 제공"
+            ],
+            "intake": [
+              "협력기관 추천",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.easylaw.go.kr/CSA/template/hwp/csm/1697/2-1-2-8/parsed/content.view.html",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-KFSP",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-KFSP",
+        "dept": "위기 시 자살예방상담전화 109(재단 직통번호 미확인, 치료비는 보건소·응급실 문의)",
+        "phone": "109",
+        "fax": "",
+        "email": "",
+        "hours": "24시간",
+        "note": "대표전화",
+        "source_url": "https://www.kfsp.or.kr/",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-LAWHOME",
+      "name": "한국가정법률상담소",
+      "level": "민간",
+      "kind": "민간 가정법률 상담기관",
+      "summary": "이혼·가정폭력·상속·양육비 등 가족 문제를 법률상담하고, 저소득·취약계층에게 가사 소송구조를 하는 민간 비영리 법률상담기관.",
+      "site": "https://www.lawhome.or.kr/",
+      "phone": "1644-7077",
+      "source": "https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf",
+      "scope": "전국 민간",
+      "tier": "national-private",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-011",
+          "name": "가족 문제 법률상담·가사 소송구조",
+          "category": "법률·금융",
+          "target": "이혼·가정폭력·상속·양육비 등 가족 문제로 법률 도움이 필요한 사람(소송구조는 저소득·취약계층)",
+          "description": "이혼, 가정폭력, 상속·유언, 양육비 같은 가족 문제를 법률상담하고, 저소득·취약계층에게는 가사 사건 소송구조를 합니다. 월요일 저녁 야간상담·화상상담도 있습니다. 소송 결과를 보장하지 않습니다.",
+          "method": "대표전화 1644-7077로 상담 예약·문의. 소송구조 대상은 상담 때 확인.",
+          "operation": "한국가정법률상담소 소식지(2025-03) 기준. 무료 여부·대상은 연계 전 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "다문화",
+              "위기가구"
+            ],
+            "need": [
+              "법률·금융",
+              "가족지원",
+              "안전·권리보호"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-LAWHOME",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-LAWHOME",
+        "dept": "대표전화",
+        "phone": "1644-7077",
+        "fax": "",
+        "email": "",
+        "hours": "야간상담 월요일 18~20시(접수 19시까지)",
+        "note": "대표전화",
+        "source_url": "https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-LIFELINE",
+      "name": "한국생명의전화",
+      "level": "민간",
+      "kind": "민간 위기상담기관",
+      "summary": "자살 위기·우울·외로움 등 마음이 힘든 사람의 이야기를 듣는 민간 전화상담기관. 상담실에서 24시간 전화를 받는다.",
+      "site": "https://www.lifeline.or.kr/",
+      "phone": "1588-9191",
+      "source": "https://www.nhis.or.kr/magazin/174/html/sub3.html",
+      "scope": "전국 민간",
+      "tier": "national-private",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-012",
+          "name": "24시간 위기 전화상담(생명의전화 1588-9191)",
+          "category": "정신건강",
+          "target": "자살 생각, 우울, 외로움 등으로 마음이 힘든 사람",
+          "description": "상담원이 24시간 전화로 이야기를 듣습니다. 지금 위험하면 112·119, 자살예방상담 109로 먼저 연락합니다.",
+          "method": "1588-9191 전화.",
+          "operation": "번호는 건강보험공단 소식지, 24시간 운영은 경향신문(2024-08-06) 보도 기준.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "청소년",
+              "청년",
+              "중장년",
+              "노인",
+              "1인가구"
+            ],
+            "need": [
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.nhis.or.kr/magazin/174/html/sub3.html",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-LIFELINE",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-LIFELINE",
+        "dept": "생명의전화 상담",
+        "phone": "1588-9191",
+        "fax": "",
+        "email": "",
+        "hours": "24시간",
+        "note": "대표전화",
+        "source_url": "https://www.nhis.or.kr/magazin/174/html/sub3.html",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
     }
   ]
 };
