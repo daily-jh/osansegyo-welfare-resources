@@ -258,3 +258,10 @@ CON-NC27-SWSODAM,organization,ORG-NC27-SWSODAM,,031-296-0930,,,,대표전화,htt
 CON-NC27-SWKLAC,organization,ORG-NC27-SWKLAC,,031-213-0773,,,,대표전화,https://www.klac.or.kr/visit/subOfficeList.do,2026-12-17
 CON-NC27-SWRHB,organization,ORG-NC27-SWRHB,,031-8019-7577,,,,대표전화,https://www.klac.or.kr/visit/subOfficeList.do,2026-12-17
 CON-NC27-OSKLAC,organization,ORG-NC27-OSKLAC,,031-8077-4790,,,,대표전화,https://www.klac.or.kr/visit/subOfficeList.do,2026-12-17
+CON-ORG-D26-SAFE24,organization,ORG-D26-SAFE24,국민안전24(대표 문의번호 미확인),,,,,대표전화,https://www.safekorea.go.kr/,
+CON-ORG-D26-OSANFIRE,organization,ORG-D26-OSANFIRE,오산소방서 대표(화재·구조·구급 신고는 119),031-8059-7119,031-280-8787,,,대표전화,https://119.gg.go.kr/osan/,2026-12-24
+CON-ORG-D26-HOPEBR,organization,ORG-D26-HOPEBR,구호사업파트(신청은 행정복지센터·소방서 경유),,,hope119@hopebridge.or.kr,,대표전화,https://www.dongnae.go.kr/dong/board/view.dongnae?boardId=BBS_0000172&dataSid=889852&menuCd=DOM_000001111003001000&startPage=18,2026-12-24
+CON-ORG-D26-GOEHSTEAM,organization,ORG-D26-GOEHSTEAM,학생맞춤온콜 자문·사례접수(오산),031-371-0760,,,,대표전화,https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196,2026-12-24
+CON-SVC-D26-004,service,SVC-D26-004,대한적십자사 경기지사 대표(구호 담당 연결 요청),031-230-1600,,krc206@redcross.or.kr,,공개 사업 접수창구,https://festival.redcross.or.kr/gyeonggi/cm/conts/contsView.do?contsId=1206&mi=1675,2026-12-24
+CON-SVC-NC25-032,service,SVC-NC25-032,재난심리회복지원 전국 대표번호,1670-9512,,,,공개 사업 접수창구,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306906_1118.html,2026-12-24
+CON-SVC-00050-HOTLINE,service,SVC-00050,경기도 긴급복지 핫라인,010-4419-7722,,,,공개 사업 접수창구,https://www.gg.go.kr/welfarehotline/main.do,2026-12-24

@@ -12,10 +12,13 @@ let vocab=null;const words=()=>vocab||(vocab=H.vocabulary({data:D,care:C,answers
 const regionOf=o=>(o.scope&&o.scope!=='민간'?o.scope:o.tier==='national-public'?'전국 공공':o.level==='민간'?'전국 민간':o.level||'')+(o.tierCity&&o.scope==='인근 시'?' · '+String(o.tierCity).replace(/시$/,''):'');
 const qButton=w=>'<button type="button" class="hub-word" data-hub-query="'+esc(w)+'">'+esc(w)+'</button>';
 
-function answerHTML(a){
+function answerHTML(a,q){
+ const extra=H.answerExtras?H.answerExtras(a,q):[],seen=new Set(a.phones.map(p=>p[0]));
+ const phones=a.phones.concat(extra.flatMap(m=>m.phones||[]).filter(p=>!seen.has(p[0])&&seen.add(p[0])));
  return '<article class="hub-answer'+(a.urgent?' urgent':'')+'" aria-label="'+esc(a.title)+' 안내"><h3>'+esc(a.title)+'</h3><p>'+esc(a.what)+'</p>'+
   (a.who?'<p><b>대상</b> '+esc(a.who)+'</p>':'')+(a.where?'<p><b>어디서</b> '+esc(a.where)+'</p>':'')+
-  '<div class="hub-calls">'+a.phones.map(([n,l])=>'<a href="tel:'+esc(telOf(n))+'"><b>'+esc(n)+'</b><small>'+esc(l)+'</small></a>').join('')+'</div>'+
+  extra.map(m=>'<p><b>함께 확인</b> '+esc(m.text)+'</p>').join('')+
+  '<div class="hub-calls">'+phones.map(([n,l])=>'<a href="tel:'+esc(telOf(n))+'"><b>'+esc(n)+'</b><small>'+esc(l)+'</small></a>').join('')+'</div>'+
   '<div class="hub-links">'+(a.links||[]).map(([l,h])=>'<a href="'+esc(h)+'">'+esc(l)+' →</a>').join('')+'</div>'+
   '<small class="hub-note">자격을 판정하지 않습니다. 이 사이트에 실린 안내를 한 장으로 모은 것이니 기준은 창구에 확인해 주세요.</small></article>';
 }
@@ -27,9 +30,10 @@ function render(keyword,count){
  const q=String(keyword||'').trim();
  if(!q){panel.hidden=true;panel.innerHTML='';return}
  const parts=[];
- const answer=H.answerFor(A,q);if(answer)parts.push(answerHTML(answer));
+ const answer=H.answerFor(A,q);if(answer)parts.push(answerHTML(answer,q));
+ const ask=H.clarify&&!answer?H.clarify(q):null;if(ask)parts.push('<div class="hub-fix"><strong>'+esc(ask.ask)+'</strong>'+ask.options.map(qButton).join('')+'</div>');
  if(H.isChosung(q)){const hit=H.chosungMatches(words(),q);parts.push('<div class="hub-fix"><strong>초성 「'+esc(q)+'」으로 찾은 말</strong>'+(hit.length?hit.map(qButton).join(''):'<span>맞는 말이 없습니다. 두 글자 이상 적어 주세요.</span>')+'</div>')}
- else if(!count){const w=H.didYouMean(words(),q);if(w)parts.push('<div class="hub-fix"><strong>이 말을 찾으셨나요?</strong>'+qButton(w)+'</div>')}
+ else if(!count&&!ask){const w=H.didYouMean(words(),q);if(w)parts.push('<div class="hub-fix"><strong>이 말을 찾으셨나요?</strong>'+qButton(w)+'</div>')}
  const groups=H.search(index,q,S.queryMatch);
  if(groups.length)parts.push('<div class="hub-groups"><h3>사이트 안의 다른 안내</h3>'+groups.map(g=>'<section class="hub-group"><h4>'+esc(g.label)+' <small>'+g.total+'건</small></h4><ul>'+g.items.map(itemHTML).join('')+'</ul></section>').join('')+'</div>');
  if(!parts.length){panel.hidden=true;panel.innerHTML='';return}
