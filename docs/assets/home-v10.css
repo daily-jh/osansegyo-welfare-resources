@@ -134,4 +134,12 @@ body.oy-lucian-resource .ai-rec-buttons button{min-height:40px;padding:0 16px;bo
 body.oy-lucian-resource .ai-rec-buttons button:not(:disabled):hover{border-color:var(--ai);color:var(--ai)}
 body.oy-lucian-resource .ai-rec-buttons button:disabled{opacity:.45;cursor:not-allowed}
 body.oy-lucian-resource .hero-v9 .hero-actions .hero-ai-link{border-color:#d9cdf6;color:#6941c6;background:#f7f3fe}
+body.oy-lucian-resource .ai-rec-fit{margin:0 0 6px;padding:6px 10px;border-radius:10px;background:#fff6e5;color:#7a4b00;font-size:13px;line-height:1.5}
+body.oy-lucian-resource .ai-rec-fit b{margin-right:4px;color:#8a4b00}
+body.oy-lucian-resource .ai-rec-desc{margin:0 0 8px}
+body.oy-lucian-resource .ai-rec-desc summary{cursor:pointer;list-style:none;color:var(--h10-ink);line-height:1.6}
+body.oy-lucian-resource .ai-rec-desc summary::-webkit-details-marker{display:none}
+body.oy-lucian-resource .ai-rec-desc summary span{margin-left:4px;color:var(--ai);font-size:13px;font-weight:700;white-space:nowrap}
+body.oy-lucian-resource .ai-rec-desc[open] summary{display:none}
+body.oy-lucian-resource .ai-rec-desc p{margin:0;line-height:1.6}
 @media print{body.oy-lucian-resource .ai-rec{display:none}}

@@ -40,6 +40,7 @@ jobs:
           node tests/home-v10.cjs
           node tests/site-v10.cjs
           node tests/ai-recommend.cjs
+          node tests/home-counts-20261224.cjs
           node tests/region-tiers.cjs
           node tests/near-city-routing.cjs
           node tests/resource-correction.cjs
