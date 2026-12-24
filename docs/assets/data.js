@@ -9575,8 +9575,8 @@ window.WELFARE_DATA = {
           "name": "주거환경개선·집수리",
           "category": "주거",
           "target": "노후·열악한 주택 취약가구",
-          "description": "주택개보수·안전주거 환경개선 지원",
-          "method": "지역협력기관·재단 공모",
+          "description": "주택개보수·안전주거 환경개선 지원. 지원 가정은 해비타트 평가 기준으로 선정하며 선정을 보장하지 않음",
+          "method": "한국해비타트 누리집 「집고치기」 온라인 신청, 문의 1544-3396",
           "operation": "사업별 확인",
           "editedOn": "2026-10-20",
           "tags": {
@@ -39924,6 +39924,162 @@ window.WELFARE_DATA = {
         "hours": "24시간",
         "note": "대표전화",
         "source_url": "https://www.nhis.or.kr/magazin/174/html/sub3.html",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-1308",
+      "name": "위기임산부 상담 1308",
+      "level": "민간",
+      "kind": "전국 공공 위기임산부 상담",
+      "summary": "임신·출산·양육이 어려운 임산부를 24시간 비밀상담하고, 긴급하면 찾아가 임시 거처와 지역 기관으로 이어 주는 국가 상담창구(중앙상담지원기관 운영).",
+      "site": "https://www.ncrc.or.kr/ncrc1308",
+      "phone": "1308",
+      "source": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306940_1118.html",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-014",
+          "name": "위기임산부 24시간 비밀상담·긴급 지원 연결(1308)",
+          "category": "가족·아동",
+          "target": "경제·심리·사회적 이유로 임신·출산·양육이 어려운 임산부(청소년 임산부 포함)",
+          "description": "전문 상담원이 24시간 비밀을 지키며 상담합니다. 갑작스러운 출산, 폭력, 머물 곳이 없는 긴급한 경우에는 찾아가 임시 거처와 지역 기관으로 이어 주고, 임신·출산·양육 지원 제도를 안내합니다. 시설 입소나 지원금 지급을 약속하지 않습니다.",
+          "method": "국번 없이 1308 전화, 온라인·모바일 상담(ncrc.or.kr/ncrc1308).",
+          "operation": "보건복지부 안내(복지로 2024-07-23) 기준. 지역 연계 기관은 상담 때 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "영유아",
+              "청소년",
+              "청년",
+              "가족·한부모",
+              "위기가구"
+            ],
+            "need": [
+              "가족지원",
+              "안전·권리보호",
+              "주거"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "전화",
+              "온라인"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306940_1118.html",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-06-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-1308",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-1308",
+        "dept": "위기임산부 비밀상담",
+        "phone": "1308",
+        "fax": "",
+        "email": "",
+        "hours": "24시간",
+        "note": "대표전화",
+        "source_url": "https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306940_1118.html",
+        "verified_on": "2026-12-24"
+      },
+      "address": "",
+      "addressSource": "",
+      "addressStatus": "미확인",
+      "addressCheckedOn": "",
+      "addressNote": ""
+    },
+    {
+      "id": "ORG-P26-FAMILY",
+      "name": "가족상담전화 1577-4206(한국건강가정진흥원)",
+      "level": "민간",
+      "kind": "전국 공공 가족상담",
+      "summary": "미혼모부·한부모 가족의 출산·양육·출생신고·지원 제도와 가족 문제를 24시간 상담하고, 깊은 상담은 지역 가족센터로 이어 주는 성평등가족부 상담전화.",
+      "site": "",
+      "phone": "1577-4206",
+      "source": "https://www.mogef.go.kr/cs/opf/cs_opf_f020.do",
+      "scope": "전국 공공",
+      "tier": "national-public",
+      "tierCity": "",
+      "reviewed": "2026-12-24",
+      "status": "운영중",
+      "jurisdiction": "전국",
+      "services": [
+        {
+          "id": "SVC-P26-015",
+          "name": "미혼모부·한부모 가족상담(1577-4206)",
+          "category": "가족·아동",
+          "target": "미혼모부·한부모 가족, 가족 문제로 상담이 필요한 사람",
+          "description": "출산·양육, 출생신고, 양육비 신청 같은 지원 제도와 심리·정서 상담을 365일 24시간 전화로 합니다. 1번은 미혼모부·한부모 상담, 2번은 한부모 지원 서비스·시설 안내 등 가족서비스 상담이며, 깊은 상담은 지역 가족센터로 이어 줍니다.",
+          "method": "1577-4206 전화(1번 미혼모부·한부모, 2번 가족서비스).",
+          "operation": "성평등가족부 누리집 기준. 같은 누리집 메뉴에 1644-6621 표기가 있어 번호는 연계 전 확인.",
+          "editedOn": "2026-12-24",
+          "tags": {
+            "target": [
+              "가족·한부모",
+              "청년",
+              "위기가구"
+            ],
+            "need": [
+              "가족지원",
+              "정신건강"
+            ],
+            "form": [
+              "상담",
+              "정보 제공"
+            ],
+            "intake": [
+              "전화"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.mogef.go.kr/cs/opf/cs_opf_f020.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-24",
+            "method": "출처 웹 열람(2026-12-24)",
+            "by": "자료 관리자",
+            "next": "2027-03-24"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-P26-FAMILY",
+        "owner_type": "organization",
+        "owner_id": "ORG-P26-FAMILY",
+        "dept": "가족상담전화(1번 미혼모부·한부모, 2번 가족서비스)",
+        "phone": "1577-4206",
+        "fax": "",
+        "email": "",
+        "hours": "365일 24시간",
+        "note": "대표전화",
+        "source_url": "https://www.mogef.go.kr/cs/opf/cs_opf_f020.do",
         "verified_on": "2026-12-24"
       },
       "address": "",
