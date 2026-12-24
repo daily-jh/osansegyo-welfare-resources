@@ -80,8 +80,6 @@ jobs:
       - name: Home AI recommendation fit, fresh prompt, no keyword in the address and matching counts (wide and phone)
         run: node e2e/home-recommend-fit.cjs
       - name: Phone fixed buttons, emergency numbers, keyboard focus and 320px reflow (home and OY-RALS)
-        env:
-          A11Y_AUDIT: '1'
         run: node e2e/a11y-mobile-20261224.cjs
       - name: Verify quick navigation across five widths and three engines
         run: node e2e/quick-navigation.cjs

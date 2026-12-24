@@ -301,6 +301,13 @@
   function openSharedSheet(){try{const v=new URL(location.href).searchParams.get('sheet');if(!v)return;const ids=[...new Set(v.split(',').map(x=>x.trim()).filter(x=>/^[A-Za-z0-9_-]{1,40}$/.test(x)))].filter(id=>all.some(o=>o.id===id)).slice(0,5);if(!ids.length)return;ids.forEach(id=>selected.add(id));render();$('#printCount').textContent=selected.size;$('#printSheet').disabled=false;$('#printSheet').click()}catch{}}
   // 접근성(2026-12-24 P3): 휴대폰에서 위에 붙는 검색 막대(.finder-bar) 높이를 재서, Tab으로 옮긴 결과 카드의 초점이 그 막대에 가리지 않게 한다(home-v10.css).
   {const fb=document.querySelector('.finder-bar');if(fb){const setH=()=>document.documentElement.style.setProperty('--finder-h',Math.ceil(fb.getBoundingClientRect().height)+'px');setH();if('ResizeObserver' in window)new ResizeObserver(setH).observe(fb)}}
+  // 접근성(2026-12-24 P3): Tab으로 옮긴 초점이 아래 고정 버튼(긴급 전화·연계 시트 막대)이나 위에 붙는 막대 밑에 걸치면, 걸친 만큼만 화면을 움직인다.
+  document.addEventListener('focusin',e=>{const t=e.target;if(!(t instanceof Element)||t.closest('.sos-fab,.print-toolbar,.site-header,.finder-bar,dialog'))return;requestAnimationFrame(()=>{const r=t.getBoundingClientRect();if(!r.height)return;
+    const hit=el=>{if(!el||getComputedStyle(el).visibility==='hidden'||!el.offsetParent&&getComputedStyle(el).position!=='fixed')return null;const b=el.getBoundingClientRect();return b.height&&r.left<b.right&&b.left<r.right&&r.top<b.bottom&&b.top<r.bottom?b:null};
+    const below=[document.getElementById('sosOpen'),document.querySelector('.print-toolbar.has-pick')].map(hit).filter(Boolean);
+    if(below.length){window.scrollBy({top:r.bottom-Math.min(...below.map(b=>b.top))+12,behavior:'auto'});return}
+    const above=[...document.querySelectorAll('.site-header,.finder-bar')].filter(el=>/sticky|fixed/.test(getComputedStyle(el).position)).map(hit).filter(Boolean);
+    if(above.length)window.scrollBy({top:-(Math.max(...above.map(b=>b.bottom))-r.top+12),behavior:'auto'})})});
   readURL();
   window.ProgramFeed?.load(data).then(()=>{render();dashboard()});
   render();dashboard();openSharedSheet();if(location.hash.startsWith('#org='))openDeepLink();window.addEventListener('hashchange',openDeepLink);
