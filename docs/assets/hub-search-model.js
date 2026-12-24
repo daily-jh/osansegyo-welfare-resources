@@ -53,16 +53,23 @@ function search(items,keyword,match,limit=3){
  return groups;
 }
 // 답 카드: 검색어 안에 열쇠말이 있으면(띄어쓰기 무시) 그 카드를 고른다. 위급 카드를 먼저 본다.
+// not: 이 말이 검색어에 있으면 그 카드는 고르지 않는다(예: '화재감지기'에 화재 피해 카드를 띄우지 않음).
 function answerFor(answers,keyword){
  const q=norm(keyword);if(q.length<2)return null;
  const list=[...(answers||[])].sort((a,b)=>(b.urgent?1:0)-(a.urgent?1:0));
- return list.find(a=>a.keys.some(k=>{const n=norm(k);return n.length>=2&&(q.includes(n)||n.startsWith(q)&&q.length>=3)}))||null;
+ return list.find(a=>!(a.not||[]).some(k=>q.includes(norm(k)))&&a.keys.some(k=>{const n=norm(k);return n.length>=2&&(q.includes(n)||n.startsWith(q)&&q.length>=3)}))||null;
 }
+// 답 카드에 덧붙일 안내(검색어에 학생·혼자·야간 같은 말이 함께 있을 때만).
+function answerExtras(answer,keyword){const q=norm(keyword);return ((answer&&answer.more)||[]).filter(m=>m.when.some(w=>q.includes(norm(w))))}
+// 뜻이 둘로 갈리는 짧은 말은 먼저 묻는다(예: '전손' → 주택인지 차량인지).
+const CLARIFY=[{word:'전손',ask:'어떤 피해인가요?',options:['주택 전손','차량 전손'],unless:['주택','집','화재','차량','자동차','차']}];
+function clarify(keyword){const q=norm(keyword);const c=CLARIFY.find(x=>q===norm(x.word)||q.includes(norm(x.word))&&!x.unless.some(u=>q.includes(norm(u))));return c?{ask:c.ask,options:c.options}:null}
 // 초성·오타 후보에 쓸 말: 분류, 답 카드 열쇠말, 기관·통합돌봄 서비스 이름 등.
 function vocabulary({data,care,answers,situations}={}){
  const set=new Set(),add=w=>{const t=String(w||'').replace(/\([^)]*\)/g,'').trim();if(t.length>=2&&t.length<=20)set.add(t)};
  const tx=data&&data.taxonomy||{};for(const k of ['need','target','form'])(tx[k]||[]).forEach(add);
- (answers||[]).forEach(a=>{add(a.title);a.keys.forEach(add)});
+ // noTypo: 오타 후보로 쓰지 않을 짧은 말(예: '불면'을 '불길'로 고쳐 주지 않게).
+ (answers||[]).forEach(a=>{add(a.title);a.keys.filter(k=>!(a.noTypo||[]).includes(k)).forEach(add)});
  (care&&care.services||[]).forEach(s=>add(s.name));
  (situations||[]).forEach(s=>add(s.need));
  for(const o of data&&data.organizations||[]){if(['중단','폐지'].includes(o.status))continue;add(o.name);for(const s of o.services||[])add(s.name)}
@@ -111,6 +118,6 @@ function related(data,orgId,limit=4){
   if(out.length>=limit)break;out.push({o:x.o,s:x.s,shared:x.shared,why:'겹치는 분류: '+x.shared.slice(0,3).join('·')})}
  return out;
 }
-const api={norm,chosung,isChosung,distance,buildIndex,search,answerFor,vocabulary,chosungMatches,didYouMean,related,KIND_LABEL,PAGES};
+const api={norm,chosung,isChosung,distance,buildIndex,search,answerFor,answerExtras,clarify,vocabulary,chosungMatches,didYouMean,related,KIND_LABEL,PAGES};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.HubSearch=api;
 })(typeof window!=='undefined'?window:globalThis);
