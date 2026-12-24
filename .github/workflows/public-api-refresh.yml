@@ -28,6 +28,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 concurrency:
   group: public-api-refresh
   cancel-in-progress: false
@@ -38,6 +39,8 @@ jobs:
     timeout-minutes: 25
     env:
       PUBLIC_API_BUDGET_SEC: '900'
+      # 접속 시간 초과·연결 끊김·5xx로 실패한 수집은 60초 쉬고 남은 시간 안에서 한 번 더 시도한다(2026-12-21 실패 대응).
+      PUBLIC_API_RETRY_WAIT: '60'
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
       GG_OPENAPI_KEY: ${{ secrets.GG_OPENAPI_KEY }}
     steps:
@@ -99,3 +102,31 @@ jobs:
           if bad:
               print('필수(오산) 수집 실패:', ', '.join(bad)); sys.exit(1)
           PY
+      # 실패 알림(2026-12-24): 12/14(시간 초과 취소)·12/21(필수 오산 수집 실패) 두 번 모두 알림이 없어 놓쳤다.
+      # 정기 실행이 실패·취소되면 이슈 하나를 열거나 댓글을 달고, 다음 정기 실행이 성공하면 닫는다. 비밀값은 요약에 들어가지 않는다(redact).
+      - name: Open or update the failure issue
+        if: (failure() || cancelled()) && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create public-api-refresh --color d93f0b --description '공공데이터 주간 갱신 실패 알림' --force >/dev/null 2>&1 || true
+          {
+            echo "공공데이터 기관 목록 주간 갱신이 $(TZ=Asia/Seoul date +%Y-%m-%d) 실행에서 실패했거나 중간에 멈췄습니다."
+            echo
+            echo "- 실행 기록: $RUN_URL"
+            echo "- 사이트에는 지난번 성공한 목록이 그대로 보입니다. 필요하면 Actions에서 다시 실행(workflow_dispatch)해 주세요."
+            echo
+            [ -f public-api-summary.md ] && cat public-api-summary.md || echo "(요약 없음: 수집 단계 전에 멈춤)"
+          } > failure-issue.md
+          num=$(gh issue list --label public-api-refresh --state open --json number -q '.[0].number')
+          if [ -n "$num" ]; then gh issue comment "$num" --body-file failure-issue.md
+          else gh issue create --title "공공데이터 주간 갱신 실패 (자동 알림)" --label public-api-refresh --body-file failure-issue.md; fi
+      - name: Close the failure issue after a good scheduled run
+        if: success() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for num in $(gh issue list --label public-api-refresh --state open --json number -q '.[].number'); do
+            gh issue close "$num" --comment "$(TZ=Asia/Seoul date +%Y-%m-%d) 정기 갱신이 성공해 닫습니다."
+          done
