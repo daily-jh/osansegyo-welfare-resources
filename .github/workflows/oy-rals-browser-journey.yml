@@ -18,6 +18,9 @@ on:
       - 'e2e/renewal-pilot-flow.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
+      - 'docs/assets/ai-recommend.js'
+      - 'docs/assets/ai-recommend-model.js'
+      - 'e2e/home-recommend-fit.cjs'
       - 'docs/index.html'
       - 'server/youth-risk-usage/**'
       - '.github/workflows/oy-rals-browser-journey.yml'
@@ -41,6 +44,9 @@ on:
       - 'e2e/renewal-pilot-flow.cjs'
       - 'docs/assets/site-usage.*'
       - 'docs/assets/app.js'
+      - 'docs/assets/ai-recommend.js'
+      - 'docs/assets/ai-recommend-model.js'
+      - 'e2e/home-recommend-fit.cjs'
       - 'docs/index.html'
       - 'server/youth-risk-usage/**'
       - '.github/workflows/oy-rals-browser-journey.yml'
@@ -67,6 +73,8 @@ jobs:
           curl -fsS http://127.0.0.1:8765/youth-risk/ >/dev/null
       - name: Homepage opens at the top on first open, reload and re-entry in three engines
         run: node e2e/home-open-top.cjs
+      - name: Home AI recommendation fit, fresh prompt, no keyword in the address and matching counts (wide and phone)
+        run: node e2e/home-recommend-fit.cjs
       - name: Verify quick navigation across five widths and three engines
         run: node e2e/quick-navigation.cjs
       - name: Verify Lucian search and stage interaction contracts

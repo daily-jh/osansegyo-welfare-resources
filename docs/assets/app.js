@@ -28,7 +28,8 @@
   const inArea=(o,st)=>!st.dong||roleOf(o,st.dong)!=='other'||nameHit(o,st.keyword);
   const matched=(o,st=state)=>live(o)&&inArea(o,st)&&(st.level==='전체'||(o.scope||o.level)===st.level)&&(!st.allDay||allDay(o))&&(!st.kind||o.kind===st.kind)&&(!st.onlyFavorites||favorites.has(o.id))&&o.services.some(x=>model.matchesService(o,x,st));
   // 조건 하나를 바꿨을 때 몇 곳이 남는지(필터 옆 숫자·0곳 조건 막기, 2026-11-12)
-  const countWith=patch=>{const st={...state,...patch};return all.reduce((n,o)=>n+(matched(o,st)?1:0),0)};
+  const countFor=(base,patch)=>{const st={...base,...patch};return all.reduce((n,o)=>n+(matched(o,st)?1:0),0)};
+  const countWith=patch=>countFor(state,patch);
   function rank(o){const q=model.norm(state.keyword);if(!q)return 0;const name=model.norm(o.name);return name===q?8:name.includes(q)?5:services(o).filter(s=>model.queryMatch(s.name,state.keyword)).length*3}
   // 지역 범주 5단계: 오산시 → 인근 시 → 경기도 → 전국 공공 → 전국 민간(기본 정렬·검색 모두 오산 우선, 같은 범주 안에서는 관련도·원래 순서)
   const TIER_ORDER=['osan','near','gyeonggi','national-public','national-private'],baseTier=o=>{const k=TIER_ORDER.indexOf(o.tier);return k<0?({오산시:0,경기도:2}[o.level]??3):k};
@@ -136,7 +137,7 @@
   });
   function showDialog(dlg){if(typeof dlg.showModal==='function'){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');document.documentElement.classList.add('dlg-lock')}
   function closeDialog(dlg){if(dlg.open){if(typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')}}
-  function render(){const list=visible();$('#statOrgs').textContent=all.filter(o=>live(o)&&o.services.length).length;$('#statServices').textContent=all.reduce((n,o)=>n+o.services.length,0);const tabLevels=[...document.querySelectorAll('#regionTabs [data-level]')].map(b=>b.dataset.level).filter(l=>l!=='전체'&&all.some(o=>!['중단','폐지'].includes(o.status)&&(o.scope||o.level)===l));if($('#statLevels')){$('#statLevels').textContent=String(tabLevels.length).padStart(2,'0');$('#statLevelNames').textContent=tabLevels.map(l=>l.replace(' ','\u00a0')).join(' · ')}$('#resultCount').textContent=list.length;$('#serviceResultCount').textContent=`· ${filtered()?'조건 일치':'등록'} 서비스 ${list.reduce((n,o)=>n+services(o).length,0)}개`;
+  function render(){const list=visible();$('#statOrgs').textContent=all.filter(o=>live(o)&&o.services.length).length;$('#statServices').textContent=all.filter(live).reduce((n,o)=>n+o.services.length,0);const tabLevels=[...document.querySelectorAll('#regionTabs [data-level]')].map(b=>b.dataset.level).filter(l=>l!=='전체'&&all.some(o=>!['중단','폐지'].includes(o.status)&&(o.scope||o.level)===l));if($('#statLevels')){$('#statLevels').textContent=String(tabLevels.length).padStart(2,'0');$('#statLevelNames').textContent=tabLevels.map(l=>l.replace(' ','\u00a0')).join(' · ')}$('#resultCount').textContent=list.length;$('#serviceResultCount').textContent=`· ${filtered()?'조건 일치':'등록'} 서비스 ${list.reduce((n,o)=>n+services(o).length,0)}개`;
     $('#resultGrid').innerHTML=list.slice(0,state.limit).map(card).join('');dongView(list);$('#emptyState').hidden=!!list.length;if(!list.length)emptySuggest();$('#loadMore').hidden=list.length<=state.limit;
     $('#favoritesOnly').checked=state.onlyFavorites;$('#allDayOnly').checked=state.allDay;$('#sortSelect').value=state.sort;
     for(const [key,id] of Object.entries(filters))$('#'+id).value=state[key];
@@ -156,7 +157,8 @@
     const active=activeList();$('#activeChips').innerHTML=active.length?active.map(a=>`<button type="button" class="active-chip" data-clear="${a.key}" aria-label="${esc(a.label)} 조건 지우기">${esc(a.label)} <span aria-hidden="true">×</span></button>`).join('')+'<button type="button" class="active-chip clear-all" data-clear="*">모두 지우기</button>':'';
     const fc=$('#filterCount');if(fc){fc.hidden=!active.length;fc.textContent=active.length}
     if($('#sheetCount'))$('#sheetCount').textContent=n;
-    const nb=$('#needBento');if(nb&&!nb.dataset.ready){nb.dataset.ready='1';nb.innerHTML=['소득·생계','의료·건강','정신건강','교육','주거','돌봄'].filter(t=>data.taxonomy.need.includes(t)).map(t=>`<button type="button" data-bento-need="${esc(t)}"><b>${esc(t)}</b><small>${all.filter(o=>live(o)&&o.services.some(s=>(s.tags?.need||[]).includes(t))).length}곳</small></button>`).join('')}
+    // 첫 화면 욕구 카드 수(2026-12-24 WR-02): 모집사업(programs.json)을 합친 뒤에도 같은 자료로 다시 센다. 조건 필터와 같은 계산(countFor, 기본 조건)이라 두 숫자가 늘 같다.
+    const nb=$('#needBento');if(nb){const counts=['소득·생계','의료·건강','정신건강','교육','주거','돌봄'].filter(t=>data.taxonomy.need.includes(t)).map(t=>[t,countFor(defaults,{need:t})]),sig=counts.map(c=>c.join(':')).join('|');if(nb.dataset.sig!==sig){nb.dataset.sig=sig;nb.innerHTML=counts.map(([t,k])=>`<button type="button" data-bento-need="${esc(t)}"><b>${esc(t)}</b><small>${k}곳</small></button>`).join('')}}
     const bar=$('#printBar');if(bar)bar.classList.toggle('has-pick',selected.size>0);
   }
   const LABEL={dong:'사는 곳',level:'범주',need:'욕구',audience:'대상',kind:'기관유형',form:'지원형태',intake:'접수경로',operation:'운영형태',local:'오산 접수',application:'모집 상태'};
@@ -164,8 +166,11 @@
     for(const k of Object.keys(LABEL))if(state[k]&&state[k]!==defaults[k])out.push({key:k,label:`${LABEL[k]}: ${state[k]}`});
     if(state.allDay)out.push({key:'allDay',label:'24시간 창구만'});if(state.onlyFavorites)out.push({key:'onlyFavorites',label:'즐겨찾기만'});return out}
   // 검색 조건을 주소에 남겨, 새로고침·뒤로가기·링크 공유 때 같은 결과가 보이게 한다(#org= 바로가기와는 따로).
+  // 개인정보 예방(2026-12-24 WR-04): 직접 적은 검색어(q)는 주소에 남기지 않는다. 다른 화면에서 ?q= 로 넘어온 검색어는 읽은 뒤 주소에서 지운다.
+  // 사는 동은 목록에서 고른 행정동 이름만 받아(RES.valid) 화면 사이에 잇는다.
   const URLKEYS={dong:'dong',keyword:'q',level:'level',need:'need',audience:'aud',kind:'kind',form:'form',intake:'intake',operation:'op',local:'local',application:'app',allDay:'24h',sort:'sort'};
-  function syncURL(){try{const u=new URL(location.href);for(const [k,q] of Object.entries(URLKEYS)){const v=state[k];if(v&&v!==defaults[k])u.searchParams.set(q,v===true?'1':v);else u.searchParams.delete(q)}if(u.href!==location.href)history.replaceState(null,'',u)}catch{}}
+  const NO_URL=new Set(['keyword']);
+  function syncURL(){try{const u=new URL(location.href);for(const [k,q] of Object.entries(URLKEYS)){const v=NO_URL.has(k)?'':state[k];if(v&&v!==defaults[k])u.searchParams.set(q,v===true?'1':v);else u.searchParams.delete(q)}if(u.href!==location.href)history.replaceState(null,'',u)}catch{}}
   function readURL(){try{const u=new URL(location.href);for(const [k,q] of Object.entries(URLKEYS)){const v=u.searchParams.get(q);if(v==null)continue;if(k==='allDay')state.allDay=v==='1';else if(k==='dong')state.dong=RES?RES.valid(v):'';else state[k]=String(v).slice(0,60)}
     if(state.level!=='전체'&&![...document.querySelectorAll('#regionTabs [data-level]')].some(b=>b.dataset.level===state.level))state.level='전체';$('#keyword').value=state.keyword}catch{}}
   const refresh=()=>{state.limit=8;render()};
