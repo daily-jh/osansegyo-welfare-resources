@@ -251,7 +251,19 @@ function answered(){
  for(let i=0;i<25;i++){const c=d.querySelector('input[name="q'+i+'"]:checked');if(c)done++;else if(first==null)first=i}
  return {done,first};
 }
+/* 2026-12-25 지훈 결정: 응답 임시 보관은 탭을 닫으면 지워지는 방식(session-draft-v1.js · 이 탭 sessionStorage, 이름·서술 제외).
+   복구 안내가 평가지 안쪽 맨 위(첫 화면 소개 아래 수천 px)에만 있어 보이지 않았다 → 1단계 맨 위에 같은 안내를 올리고 안쪽 안내는 숨긴다. */
+function draftSync(){
+ let bar=null;try{bar=frame.contentDocument&&frame.contentDocument.querySelector('[data-oy-draft]')}catch(_){}
+ const host=$('rnDraft');if(!bar){if(host)host.remove();return}
+ bar.style.display='none';if(host)return;
+ const n=((bar.querySelector('b')||{}).textContent||'').trim();
+ const el=document.createElement('div');el.id='rnDraft';el.className='rn-draft';el.setAttribute('role','status');
+ el.innerHTML='<p><b>'+esc(n||'이전에 작성하던 응답이 있습니다.')+'</b> 새로고침 전에 고른 응답이 이 탭에만 잠시 남아 있습니다. 서버로 보내지 않고, 탭을 닫으면 지워집니다. 이름과 서술기록은 남기지 않으니 서술은 다시 적어 주세요.</p><div class="rn-draft-act"><button type="button" class="rn-btn rn-primary" data-draft="restore">이어서 작성하기</button><button type="button" class="rn-btn rn-ghost" data-draft="discard">지우고 새로 시작</button></div>';
+ const s1=document.querySelector('.rn-screen[data-screen="1"]');if(s1)s1.prepend(el);
+}
 function progress(){
+ draftSync();
  const el=$('rnProgress');if(!el)return;const a=answered();if(!a||screen!==1){el.hidden=true;return}
  el.hidden=false;el.querySelector('b').textContent='응답 '+a.done+'/25';
  el.querySelector('i').style.width=Math.round(a.done/25*100)+'%';
@@ -1072,6 +1084,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
+ const dr=e.target.closest('[data-draft]');if(dr){let d=null;try{d=frame.contentDocument}catch(_){}const b=d&&d.querySelector(dr.dataset.draft==='restore'?'[data-oy-draft-restore]':'[data-oy-draft-discard]');if(b)b.click();const host=$('rnDraft');if(host)host.remove();setTimeout(()=>{progress();if(dr.dataset.draft==='restore')toFirstOpen()},350);return}
  const la=e.target.closest('a[href^="scale-library.html"]');if(la&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openLib();return}
  if(e.target.closest('#rnLegacy')){openLegacy();return}
  if(e.target.closest('#rnQuickBtn')){openQuick();return}
