@@ -405,6 +405,53 @@ function readWork(raw){
    - 1번(보호자에 의한 위해)·2번(방임)이 1점 이상이거나 미상, 긴급 체크, 서술의 보호자 위해·방임 단서가 있으면 안내문을 만들지 않고
      신고·보호 절차를 먼저 안내한다(보호자에게 먼저 알리면 학생이 더 위험해질 수 있음). 문구는 지훈 검토 전 초안이다. */
 const PARENT_WORDS={1:'친구 관계와 학교에서의 안전',2:'마음 건강과 상담',3:'학습과 등교',4:'건강한 생활 습관',5:'배움에 필요한 편의와 지원',6:'가정의 돌봄 부담을 덜 수 있는 지원',7:'생활에 필요한 지원(식사·물품·주거 등)',8:'믿고 이야기할 어른과 즐거운 활동',9:'안전한 인터넷·휴대폰 사용'};
+/* 2026-12-25 7번: 보호자 안내문 다국어(한국어와 함께 인쇄). 번역은 Claude 초안이라 보내기 전 가족센터 통번역사·다누리콜센터(1577-1366) 확인이 필요하다.
+   문장 틀만 옮기고, 실무자가 적은 기관·담당자·받는 곳 이름은 그대로 둔다. 판정·점수·단계는 어느 언어에도 넣지 않는다. */
+const PARENT_LANGS=[['ko','한국어'],['en','English (영어)'],['zh','中文 (중국어 간체)'],['vi','Tiếng Việt (베트남어)'],['ru','Русский (러시아어)'],['ja','日本語 (일본어)']];
+const PARENT_I18N={
+ ko:{title:'보호자님께 드리는 안내',hello:o=>'안녕하십니까. '+o+'입니다. 저희는 자녀가 학교와 생활에서 편안하게 지낼 수 있도록 여러 선생님과 함께 살피고 있습니다.',helpIntro:'최근 자녀에게 다음과 같은 도움이 있으면 좋겠다고 생각했습니다.',helpNone:'자녀가 지금처럼 잘 지낼 수 있도록 함께 지켜보고 싶습니다.',
+  notJudge:'이 안내는 자녀를 평가하거나 잘못을 따지려는 것이 아닙니다. 보호자님과 자녀의 생각을 먼저 듣고, 필요한 도움을 함께 정하려고 합니다.',shareTo:t=>'필요하면 '+t+'의 도움도 함께 안내해 드리겠습니다. 다른 기관과 정보를 나누는 일은 보호자님(만 14세 이상은 자녀 본인도)이 동의하실 때만 합니다.',shareNone:'다른 기관의 도움이 필요하면 미리 안내드리고, 보호자님(만 14세 이상은 자녀 본인도)이 동의하실 때만 정보를 나눕니다.',
+  noHarm:'동의하지 않으셔도 자녀가 학교에서 받는 수업이나 지원에 어떤 불이익도 없습니다.',contact:'궁금하신 점은 아래로 편하게 연락해 주십시오. 상담 날짜는 보호자님 편한 때로 맞추겠습니다.',consent:'────────────── 정보 공유 동의 (선택) ──────────────',student:'학생 이름: ____________    학년·반: ____________',
+  info:'나누는 정보: 학교생활과 지원에 필요한 내용(이름·연락처는 꼭 필요할 때만)',recv:'받는 곳: ',purpose:'나누는 목적: 자녀에게 맞는 지원을 함께 계획하기 위해',keep:'보관 기간: 지원이 끝나면 기관 규정에 따라 지웁니다.',agree:'□ 동의합니다   □ 동의하지 않습니다',sign:'보호자 ____________ (서명)   학생(만 14세 이상) ____________ (서명)   날짜 ________',
+  org:'○○학교(기관)',who:'담당자 ________',tel:'연락처 ________',words:null},
+ en:{title:'Information for Parents and Guardians',hello:o=>'Hello. This is '+o+'. We are working together with several teachers to help your child feel comfortable at school and in daily life.',helpIntro:'Recently, we thought the following kinds of support could be helpful for your child.',helpNone:'We would like to keep supporting your child together with you so that they continue to do well.',
+  notJudge:'This letter is not meant to evaluate your child or to find fault. We would like to hear your thoughts and your child\'s first, and then decide together what support is needed.',shareTo:t=>'If needed, we will also tell you about support from '+t+'. We will share information with another organization only if you agree (for children aged 14 or older, only if your child also agrees).',shareNone:'If support from another organization is needed, we will tell you first, and we will share information only if you agree (for children aged 14 or older, only if your child also agrees).',
+  noHarm:'If you do not agree, your child will not be disadvantaged in any way in their classes or in the support they receive at school.',contact:'If you have any questions, please feel free to contact us below. We will arrange a meeting at a time that is convenient for you.',consent:'────────── Consent to share information (optional) ──────────',student:'Student name: ____________    Grade/Class: ____________',
+  info:'Information shared: what is needed for school life and support (name and contact details only when necessary)',recv:'Shared with: ',purpose:'Purpose: to plan support that fits your child, together',keep:'Retention: deleted according to the organization\'s rules when support ends',agree:'□ I agree   □ I do not agree',sign:'Parent/Guardian ____________ (signature)   Student (14 or older) ____________ (signature)   Date ________',
+  org:'○○ School (organization)',who:'Contact person ________',tel:'Phone ________',
+  words:{1:'Friendships and safety at school',2:'Emotional health and counseling',3:'Learning and school attendance',4:'Healthy daily habits',5:'Support and accommodations for learning',6:'Support to ease the family\'s caregiving burden',7:'Support for daily needs (meals, supplies, housing, etc.)',8:'A trusted adult to talk to and enjoyable activities',9:'Safe use of the internet and mobile phones'}},
+ zh:{title:'致家长的说明',hello:o=>'您好。这里是'+o+'。为了让孩子在学校和生活中过得安心舒适，我们正在与多位老师一起关心孩子的情况。',helpIntro:'最近，我们认为以下方面的帮助可能对孩子有益。',helpNone:'我们希望和您一起关注孩子，让孩子继续像现在这样好好成长。',
+  notJudge:'这份说明并不是为了评价孩子或追究过错。我们希望先听取您和孩子的想法，再一起决定需要哪些帮助。',shareTo:t=>'如有需要，我们也会向您介绍'+t+'可以提供的帮助。只有在您同意的情况下（孩子年满14岁的，还需孩子本人同意），我们才会与其他机构分享信息。',shareNone:'如果需要其他机构的帮助，我们会事先告知您，并且只有在您同意的情况下（孩子年满14岁的，还需孩子本人同意）才会分享信息。',
+  noHarm:'即使您不同意，孩子在学校的课程和所获得的支持也不会受到任何不利影响。',contact:'如有任何疑问，欢迎随时通过以下方式联系我们。面谈时间将按照您方便的时间安排。',consent:'────────── 信息共享同意书（自愿） ──────────',student:'学生姓名：____________    年级·班级：____________',
+  info:'共享信息：学校生活及支持所需的内容（姓名、联系方式仅在必要时共享）',recv:'接收机构：',purpose:'共享目的：为孩子共同制定合适的支持计划',keep:'保存期限：支持结束后，按机构规定删除',agree:'□ 同意   □ 不同意',sign:'家长 ____________（签名）   学生（年满14岁）____________（签名）   日期 ________',
+  org:'○○学校（机构）',who:'负责人 ________',tel:'联系电话 ________',
+  words:{1:'朋友关系与校园安全',2:'心理健康与咨询',3:'学习与上学',4:'健康的生活习惯',5:'学习所需的便利与支持',6:'减轻家庭照顾负担的支持',7:'生活所需的支持（饮食、物品、住房等）',8:'可以信任、倾诉的大人和愉快的活动',9:'安全使用网络和手机'}},
+ vi:{title:'Thư gửi quý phụ huynh',hello:o=>'Xin chào quý phụ huynh. Đây là '+o+'. Chúng tôi đang cùng nhiều thầy cô quan tâm để con có thể sống thoải mái ở trường và trong cuộc sống hằng ngày.',helpIntro:'Gần đây, chúng tôi nghĩ rằng con có thể cần những sự hỗ trợ sau đây.',helpNone:'Chúng tôi mong được cùng quý phụ huynh quan tâm để con tiếp tục phát triển tốt như hiện nay.',
+  notJudge:'Thư này không nhằm đánh giá con hay tìm lỗi. Chúng tôi muốn lắng nghe ý kiến của quý phụ huynh và của con trước, rồi cùng nhau quyết định sự hỗ trợ cần thiết.',shareTo:t=>'Nếu cần, chúng tôi cũng sẽ giới thiệu sự hỗ trợ từ '+t+'. Chúng tôi chỉ chia sẻ thông tin với cơ quan khác khi quý phụ huynh đồng ý (nếu con từ 14 tuổi trở lên thì con cũng phải đồng ý).',shareNone:'Nếu cần sự hỗ trợ từ cơ quan khác, chúng tôi sẽ thông báo trước và chỉ chia sẻ thông tin khi quý phụ huynh đồng ý (nếu con từ 14 tuổi trở lên thì con cũng phải đồng ý).',
+  noHarm:'Dù quý phụ huynh không đồng ý, con cũng sẽ không chịu bất kỳ thiệt thòi nào trong việc học hay sự hỗ trợ ở trường.',contact:'Nếu có thắc mắc, xin vui lòng liên hệ theo thông tin dưới đây. Chúng tôi sẽ sắp xếp buổi gặp vào thời gian thuận tiện cho quý phụ huynh.',consent:'────────── Đồng ý chia sẻ thông tin (tự nguyện) ──────────',student:'Họ tên học sinh: ____________    Khối·Lớp: ____________',
+  info:'Thông tin được chia sẻ: nội dung cần thiết cho việc học và hỗ trợ (họ tên, liên lạc chỉ khi thật cần thiết)',recv:'Nơi nhận: ',purpose:'Mục đích: cùng lập kế hoạch hỗ trợ phù hợp với con',keep:'Thời gian lưu giữ: xóa theo quy định của cơ quan khi kết thúc hỗ trợ',agree:'□ Đồng ý   □ Không đồng ý',sign:'Phụ huynh ____________ (ký tên)   Học sinh (từ 14 tuổi) ____________ (ký tên)   Ngày ________',
+  org:'Trường (cơ quan) ○○',who:'Người phụ trách ________',tel:'Số điện thoại ________',
+  words:{1:'Quan hệ bạn bè và sự an toàn ở trường',2:'Sức khỏe tinh thần và tư vấn',3:'Học tập và việc đi học',4:'Thói quen sinh hoạt lành mạnh',5:'Hỗ trợ và điều kiện cần thiết cho việc học',6:'Hỗ trợ giảm gánh nặng chăm sóc trong gia đình',7:'Hỗ trợ nhu cầu sinh hoạt (bữa ăn, đồ dùng, nhà ở…)',8:'Người lớn đáng tin cậy để trò chuyện và các hoạt động vui vẻ',9:'Sử dụng Internet và điện thoại an toàn'}},
+ ru:{title:'Информация для родителей (законных представителей)',hello:o=>'Здравствуйте. Вам пишет '+o+'. Вместе с несколькими учителями мы заботимся о том, чтобы вашему ребёнку было комфортно в школе и в повседневной жизни.',helpIntro:'В последнее время мы подумали, что ребёнку может быть полезна следующая поддержка.',helpNone:'Мы хотели бы вместе с вами поддерживать ребёнка, чтобы у него и дальше всё было хорошо.',
+  notJudge:'Это письмо не предназначено для оценки ребёнка или поиска виноватых. Мы хотим сначала выслушать вас и ребёнка, а затем вместе решить, какая помощь нужна.',shareTo:t=>'При необходимости мы также расскажем вам о помощи, которую может оказать '+t+'. Мы передаём сведения другой организации только с вашего согласия (если ребёнку 14 лет или больше — также с согласия самого ребёнка).',shareNone:'Если понадобится помощь другой организации, мы заранее сообщим вам и передадим сведения только с вашего согласия (если ребёнку 14 лет или больше — также с согласия самого ребёнка).',
+  noHarm:'Если вы не дадите согласия, это никак не отразится на занятиях ребёнка и на поддержке, которую он получает в школе.',contact:'Если у вас есть вопросы, пожалуйста, свяжитесь с нами по контактам ниже. Встречу мы назначим в удобное для вас время.',consent:'────────── Согласие на передачу сведений (по желанию) ──────────',student:'Имя ученика: ____________    Класс: ____________',
+  info:'Передаваемые сведения: то, что нужно для школьной жизни и поддержки (имя и контакты — только при необходимости)',recv:'Получатель: ',purpose:'Цель: вместе спланировать подходящую для ребёнка поддержку',keep:'Срок хранения: после окончания поддержки сведения удаляются по правилам организации',agree:'□ Согласен(на)   □ Не согласен(на)',sign:'Родитель ____________ (подпись)   Ученик (14 лет и старше) ____________ (подпись)   Дата ________',
+  org:'Школа (организация) ○○',who:'Ответственное лицо ________',tel:'Телефон ________',
+  words:{1:'Отношения с друзьями и безопасность в школе',2:'Психологическое здоровье и консультации',3:'Учёба и посещение школы',4:'Здоровые привычки',5:'Условия и поддержка для учёбы',6:'Помощь, облегчающая нагрузку по уходу в семье',7:'Помощь в повседневных нуждах (питание, вещи, жильё и т. п.)',8:'Взрослый, которому можно доверять, и интересные занятия',9:'Безопасное использование интернета и телефона'}},
+ ja:{title:'保護者の皆さまへのご案内',hello:o=>'こんにちは。'+o+'です。私たちは、お子さまが学校や生活の中で安心して過ごせるよう、複数の先生と一緒に見守っています。',helpIntro:'最近、お子さまに次のようなサポートがあるとよいと考えました。',helpNone:'お子さまがこれからも元気に過ごせるよう、一緒に見守っていきたいと考えています。',
+  notJudge:'このご案内は、お子さまを評価したり、責めたりするためのものではありません。まず保護者の皆さまとお子さまのお考えを伺い、必要なサポートを一緒に決めたいと考えています。',shareTo:t=>'必要に応じて、'+t+'によるサポートについてもご案内します。他の機関と情報を共有するのは、保護者の皆さま（14歳以上の場合はお子さま本人も）が同意された場合のみです。',shareNone:'他の機関のサポートが必要な場合は事前にお知らせし、保護者の皆さま（14歳以上の場合はお子さま本人も）が同意された場合のみ情報を共有します。',
+  noHarm:'同意されなくても、お子さまが学校で受ける授業やサポートに不利益が生じることは一切ありません。',contact:'ご不明な点がございましたら、下記までお気軽にご連絡ください。面談の日時は、保護者の皆さまのご都合に合わせます。',consent:'────────── 情報共有の同意（任意） ──────────',student:'児童生徒氏名：____________    学年・組：____________',
+  info:'共有する情報：学校生活とサポートに必要な内容（氏名・連絡先は必要な場合のみ）',recv:'共有先：',purpose:'共有の目的：お子さまに合ったサポートを一緒に計画するため',keep:'保管期間：サポート終了後、機関の規定に従って削除します',agree:'□ 同意します   □ 同意しません',sign:'保護者 ____________（署名）   生徒（14歳以上）____________（署名）   日付 ________',
+  org:'○○学校（機関）',who:'担当者 ________',tel:'連絡先 ________',
+  words:{1:'友人関係と学校での安全',2:'心の健康と相談',3:'学習と登校',4:'健康的な生活習慣',5:'学びに必要な配慮とサポート',6:'家庭のケアの負担を軽くするサポート',7:'生活に必要なサポート（食事・物品・住まいなど）',8:'信頼して話せる大人と楽しい活動',9:'インターネット・スマートフォンの安全な使い方'}}
+};
+function letterText(lang,c){
+ const T=PARENT_I18N[lang]||PARENT_I18N.ko,W=T.words||PARENT_WORDS,b=x=>String(x||'').trim();
+ const help=[...new Set(c.sel.filter(i=>W[i]).map(i=>W[i]))];
+ const org=b(c.org)||T.org,who=b(c.who)||T.who,tel=b(c.tel)||T.tel,to=b(c.to);
+ return [T.title,'',T.hello(org),'',help.length?T.helpIntro:T.helpNone,...help.map(h=>'- '+h),'',T.notJudge,'',to?T.shareTo(to):T.shareNone,T.noHarm,'',T.contact,'- '+who+' · '+tel,'',
+  T.consent,T.student,T.info,T.recv+(to||'____________'),T.purpose,T.keep,T.agree,T.sign].join('\n');
+}
 function parentLetter(p,R,state){
  const st=state||{},a=(p&&p.answers)||[],ex=(p.explicit||[]),why=[],warn=[];
  const v=n=>a[n-1];
@@ -420,20 +467,10 @@ function parentLetter(p,R,state){
  if(why.length)return {blocked:true,why,warn:[],text:''};
  const sel=Array.isArray(st.domains)?st.domains:planDomains(p).defaults||[];
  const help=[...new Set(sel.filter(i=>PARENT_WORDS[i]).map(i=>PARENT_WORDS[i]))];
- const pr=st.parent||{},b=x=>String(x||'').trim();
- const org=b(pr.org)||'○○학교(기관)',who=b(pr.who)||'담당자 ________',tel=b(pr.tel)||'연락처 ________',to=b(st.referTo)||b((st.decision||{}).lead);
- const text=['보호자님께 드리는 안내','',
-  '안녕하십니까. '+org+'입니다. 저희는 자녀가 학교와 생활에서 편안하게 지낼 수 있도록 여러 선생님과 함께 살피고 있습니다.',
-  '',help.length?'최근 자녀에게 다음과 같은 도움이 있으면 좋겠다고 생각했습니다.':'자녀가 지금처럼 잘 지낼 수 있도록 함께 지켜보고 싶습니다.',
-  ...help.map(h=>'- '+h),'',
-  '이 안내는 자녀를 평가하거나 잘못을 따지려는 것이 아닙니다. 보호자님과 자녀의 생각을 먼저 듣고, 필요한 도움을 함께 정하려고 합니다.',
-  '',to?'필요하면 '+to+'의 도움도 함께 안내해 드리겠습니다. 다른 기관과 정보를 나누는 일은 보호자님(만 14세 이상은 자녀 본인도)이 동의하실 때만 합니다.':'다른 기관의 도움이 필요하면 미리 안내드리고, 보호자님(만 14세 이상은 자녀 본인도)이 동의하실 때만 정보를 나눕니다.',
-  '동의하지 않으셔도 자녀가 학교에서 받는 수업이나 지원에 어떤 불이익도 없습니다.',
-  '','궁금하신 점은 아래로 편하게 연락해 주십시오. 상담 날짜는 보호자님 편한 때로 맞추겠습니다.','- '+who+' · '+tel,'',
-  '────────────── 정보 공유 동의 (선택) ──────────────','학생 이름: ____________    학년·반: ____________',
-  '나누는 정보: 학교생활과 지원에 필요한 내용(이름·연락처는 꼭 필요할 때만)','받는 곳: '+(to||'____________'),'나누는 목적: 자녀에게 맞는 지원을 함께 계획하기 위해','보관 기간: 지원이 끝나면 기관 규정에 따라 지웁니다.',
-  '□ 동의합니다   □ 동의하지 않습니다','보호자 ____________ (서명)   학생(만 14세 이상) ____________ (서명)   날짜 ________'].join('\n');
- return {blocked:false,why:[],warn,help,text};
+ const pr=st.parent||{},b=x=>String(x||'').trim(),to=b(st.referTo)||b((st.decision||{}).lead);
+ const c={sel,org:pr.org,who:pr.who,tel:pr.tel,to},lang=PARENT_I18N[pr.lang]?pr.lang:'ko';
+ const ko=letterText('ko',c),text=lang==='ko'?ko:letterText(lang,c)+(pr.both===false?'':'\n\n────────────── 한국어 (Korean) ──────────────\n\n'+ko);
+ return {blocked:false,why:[],warn,help,text,lang,review:lang!=='ko'};
 }
 function exportState(p,state){
  const st=state||{};
@@ -441,6 +478,6 @@ function exportState(p,state){
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{},linkage:st.linkage||{}}};
 }
-const api=Object.freeze({VERSION,readWork,parentLetter,PARENT_WORDS,minutes,minutesText,MIN_NARR,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,readWork,parentLetter,PARENT_WORDS,PARENT_LANGS,PARENT_I18N,letterText,minutes,minutesText,MIN_NARR,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);

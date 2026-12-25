@@ -980,8 +980,9 @@ function parentHtml(){
  const pr=work.parent||{};
  return intro+(L.warn.length?'<section class="rn-card rn-parent-warn" role="note"><h3>보내기 전에 확인</h3><ul>'+L.warn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')
   +'<section class="rn-card"><h3>보내는 곳</h3><div class="rn-two"><label class="rn-field">학교·기관 이름<input data-w="parent.org" value="'+esc(pr.org||'')+'" placeholder="예: ○○중학교"></label><label class="rn-field">담당자 (직위)<input data-w="parent.who" value="'+esc(pr.who||'')+'" placeholder="예: 담임교사 ○○○"></label></div><label class="rn-field">학교·기관 연락처<input data-w="parent.tel" value="'+esc(pr.tel||'')+'" placeholder="예: 031-000-0000 (학교 대표번호)"></label><p class="rn-muted">받는 곳은 1단계 기관 의뢰서의 「받는 곳」, 없으면 4단계 「먼저 맡을 곳」을 씁니다. 학생 이름은 인쇄한 종이에 손으로 적습니다.</p></section>'
+  +'<section class="rn-card rn-parent-lang"><h3>보호자가 읽는 말</h3><div class="rn-two"><label class="rn-field">언어<select data-w="parent.lang">'+M.PARENT_LANGS.map(([k,n])=>'<option value="'+k+'"'+((pr.lang||'ko')===k?' selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>'+(L.lang!=='ko'?'<label class="rn-check"><input type="checkbox" data-w="parent.both"'+(pr.both===false?'':' checked')+'> 한국어 안내문도 아래에 함께 싣기</label>':'')+'</div>'+(L.review?'<p class="rn-parent-review" role="note"><b>번역은 초안입니다.</b> 보내기 전에 가족센터 통번역사나 다누리콜센터(1577-1366)에 문장을 확인받으세요. 기관·담당자·받는 곳 이름은 적은 그대로 들어갑니다.</p>':'')+'</section>'
   +'<div class="rn-formbar"><button type="button" class="rn-btn rn-primary" data-print="rnParent">인쇄·PDF 저장</button><button type="button" class="rn-btn" data-copy="rnParentTxt">글로 복사</button></div>'
-  +'<section class="rn-card rn-form rn-parent" id="rnParent"><pre class="rn-parent-text" id="rnParentTxt">'+esc(L.text)+'</pre></section>';
+  +'<section class="rn-card rn-form rn-parent" id="rnParent"><pre class="rn-parent-text" id="rnParentTxt" lang="'+esc(L.lang||'ko')+'">'+esc(L.text)+'</pre></section>';
 }
 function formsHtml(){
  const F=window.OYRenewalForms;if(!F)return '<p class="rn-muted">서식을 불러오지 못했습니다. 새로고침해 주세요.</p>';
@@ -1087,7 +1088,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.m!=null){meet[t.dataset.m]=t.value.slice(0,2000);const pre=$('rnMeetTxt');if(pre){const ms=safe(()=>M.minutes(p,model.R,st()),false);if(ms)pre.textContent=M.minutesText(ms,meet)}return}
  if(t.dataset.ecometa){ecoMeta[t.dataset.ecometa]=t.value;ecoDraw();return}
  if(t.dataset.eco){const [i,k]=t.dataset.eco.split('.'),n=ecoSeed()[+i];if(n){if(k==='ok')n.status=t.checked?'실무자 확인':'관계 언급·미확인';else if(k==='cohabit')n.cohabit=t.checked;else if(k==='dead')n.event=t.checked?'사망':'';else n[k]=t.value;ecoDraw()}return}
- if(t.dataset.w){setPath(t.dataset.w,t.type==='checkbox'?t.checked:t.value);save();if(screen===4&&t.dataset.w==='chronic'){render(4);return}if(screen===6&&['finalTier','aiNarr'].includes(t.dataset.w))render(6);else if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}return}
+ if(t.dataset.w){setPath(t.dataset.w,t.type==='checkbox'?t.checked:t.value);save();if(screen===4&&t.dataset.w==='chronic'){render(4);return}if(screen===6&&['finalTier','aiNarr','parent.lang','parent.both'].includes(t.dataset.w))render(6);else if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}return}
  if(t.id==='rnExisting'){work.existing=t.value.trim();save();render(2)}
 });
 document.addEventListener('input',e=>{const t=e.target;

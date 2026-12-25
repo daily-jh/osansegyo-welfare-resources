@@ -1001,3 +1001,5 @@ html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-botto
 .rn-parent-text{white-space:pre-wrap;font:inherit;line-height:1.8;margin:0}
 .rn-parent-block{border-left:5px solid var(--rn-red);background:var(--rn-red-soft)}
 .rn-parent-warn{border-left:5px solid var(--rn-amber)}
+/* 2026-12-25 보호자 안내문 다국어 */
+.rn-parent-review{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--rn-amber-soft);line-height:1.6}

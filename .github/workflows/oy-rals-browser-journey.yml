@@ -107,6 +107,8 @@ jobs:
         run: node e2e/youth-draft-restore-20261225.cjs
       - name: Parent letter, blocked when abuse or neglect signs are present (wide and phone)
         run: node e2e/youth-parent-letter-20261225.cjs
+      - name: Parent letter in other languages with Korean alongside and a translation review note (wide and phone)
+        run: node e2e/youth-parent-i18n-20261225.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
         run: node e2e/home-usage-footer.cjs
       - name: Verify case assessment, plan, map, PDF print on desktop and mobile
