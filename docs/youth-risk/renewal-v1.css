@@ -985,3 +985,11 @@ html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-botto
 .rn-q3-todo{margin:0 0 8px;padding-left:1.4em;display:grid;gap:6px;line-height:1.55}
 .rn-q3-todo .rn-q3-safety{color:var(--rn-red);font-weight:600}
 @media (max-width:640px){.rn-q3{grid-template-columns:1fr}}
+/* 2026-12-25 기관 사례회의 회의록 */
+.rn-meet-block{border-left:4px solid var(--rn-amber)}
+.rn-meet-sum{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0}
+.rn-meet-sum dt{color:var(--rn-sub);font-weight:600}.rn-meet-sum dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.rn-meet-sum .rn-badge{white-space:normal}
+.rn-meet-ag{margin:0;padding-left:1.4em;display:grid;gap:14px}.rn-meet-ag>li>p{margin:0 0 6px;font-weight:600;line-height:1.55}
+.rn-meet-roles input{width:100%;min-width:0}
+@media (max-width:720px){.rn-meet-sum{grid-template-columns:1fr}.rn-meet-sum dt{margin-top:6px}}

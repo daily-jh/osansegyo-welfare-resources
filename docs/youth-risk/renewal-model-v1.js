@@ -16,7 +16,7 @@ const IK=()=>dep('oy-item-knowledge-v1.js','OYItemKnowledge');
 const K=()=>dep('oy-constants-v1.js','OYConstants');
 const OS=()=>dep('oy-strengths-v1.js','OYStrengths');
 const FIVE=()=>dep('integrated-index-v1.js','OYFiveLevelIndex');
-const VERSION='0.7.0-20261225';
+const VERSION='0.8.0-20261225';
 const NAMES=['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응'];
 const STATUS=['추천','문의','접수','이용'];
 const isNum=v=>typeof v==='number'&&isFinite(v);
@@ -58,6 +58,39 @@ function quick3(p,R){
  return {safety:sf.state,safetyText:sf.state==='now'?'오늘 안전 확인':sf.state==='check'?'안전 문항 미상 · 확인 필요':'안전 신호 없음',
   tier:sp.title,level:sp.level,todo:todo.slice(0,3),handTo:R.lead||'',contact:row?{name:row.b,note:row.t||'',group:c0.h||''}:null,
   unknown:(groups(p).unknown||[]).length};
+}
+/* 2026-12-25 기관 사례회의 회의록(지훈 결정: 서술기록이 있어야 열림 · 화면에서 쓰고 인쇄만, 저장·사례 파일·ZIP에 넣지 않음).
+   시스템은 안건과 제안만 채우고, 선정·합의는 회의 참석자가 고른다. 서술 원문과 학생 이름은 넣지 않는다. */
+const MIN_NARR=20;
+const MEET_KIND=['내부 사례회의','통합 사례회의'];
+const MEET_PICK=['통합사례관리 선정','일반 사례관리','기존 지원 유지(선정하지 않음)','보류 · 확인 뒤 재논의'];
+const MEET_RESULT=['원안 합의','일부 수정','재논의'];
+function minutes(p,R,state){
+ const narr=String(p&&p.caseContext||'').trim();
+ if(narr.length<MIN_NARR)return {blocked:true,len:narr.length,min:MIN_NARR,why:narr?'서술기록이 '+narr.length+'자입니다. 회의에서 함께 읽을 수 있게 '+MIN_NARR+'자 이상 적어 주세요.':'서술기록이 없습니다. 회의록은 서술기록을 적은 뒤에 쓸 수 있습니다.'};
+ const st=state||{},sp=support(R),sf=safety(p,R),c=core3(p,R),sel=R.selection||{};
+ const agenda=(R.agenda||[]).filter(a=>a&&a.t).map(a=>({k:a.k||'',t:String(a.t)}));
+ agenda.push({k:'plan',t:'지원계획과 기관별 역할·기한을 정하고, 다음 점검일을 잡습니다.'});
+ const roles=[];if(R.lead)roles.push({who:R.lead,what:'사례 총괄 · 다음 회의 준비'});
+ const f=(()=>{try{return firstLink(p,st)}catch(_){return null}})();
+ if(f&&f.name&&f.name!==R.lead)roles.push({who:f.name,what:f.kind==='existing'?'지금 지원 이어 가기 · 변화 공유':'첫 연결 문의'});
+ if(sf.state==='now')roles.unshift({who:'소속기관 보호 담당',what:'안전 응답 오늘 확인 · 보호 절차(회의를 기다리지 않음)'});
+ return {blocked:false,code:st.caseCode||'',tier:sp.title,level:sp.level,safety:sf.state,
+  safetyText:sf.state==='now'?'안전 응답 있음 · 회의 전 오늘 보호 절차로 확인':sf.state==='check'?'안전 문항 미상 '+sf.open.map(n=>n+'번').join('·')+' · 직접 확인 필요':'안전 응답 없음',
+  narr:c[1].t,profile:c[0].t,selection:{label:sel.label||'',why:sel.why||'',status:sel.status||''},
+  agenda,roles:roles.slice(0,4),kinds:MEET_KIND.slice(),picks:MEET_PICK.slice(),results:MEET_RESULT.slice()};
+}
+/* 회의록 글(복사용). m은 화면 입력값(메모리에만 있음). */
+function minutesText(s,m){
+ if(!s||s.blocked)return '';m=m||{};const v=k=>String(m[k]||'').trim()||'(적어 주세요)',L=[];
+ L.push('기관 사례회의 회의록','','1. 회의 정보','- 사례 코드: '+(s.code||v('code')),'- 일시: '+v('date'),'- 장소: '+v('place'),'- 회의 구분: '+v('kind'),'- 참석: '+v('who'),'- 작성: '+v('writer'),'');
+ L.push('2. 시스템 정리 (판단은 회의에서)','- 지원 우선순위: '+s.tier,'- 개입 수준: '+s.level,'- 안전: '+s.safetyText,'- 척도: '+s.profile,'- 서술과 척도: '+s.narr,'- 통합사례관리 제안: '+s.selection.label+(s.selection.why?' ('+s.selection.why+')':''),'');
+ L.push('3. 안건과 논의');s.agenda.forEach((a,i)=>{L.push((i+1)+') '+a.t,'   논의: '+v('a'+i),'   결과: '+v('r'+i))});L.push('');
+ L.push('4. 결정','- 사례 선정: '+v('pick'),'- 결정 이유: '+v('pickWhy'),'');
+ L.push('5. 역할 분담');[0,1,2,3].forEach(k=>{const w=String(m['rw'+k]||'').trim(),t=String(m['rt'+k]||'').trim(),d=String(m['rd'+k]||'').trim();if(w||t||d)L.push('- '+(w||'(기관)')+' · '+(t||'(할 일)')+' · '+(d||'(기한)'))});
+ if(![0,1,2,3].some(k=>String(m['rw'+k]||m['rt'+k]||'').trim()))L.push('- (적어 주세요)');L.push('');
+ L.push('6. 다음 회의','- 일시: '+v('next'),'- 그때까지 확인할 것: '+v('nextWhat'),'','이 회의록은 화면에서 쓰고 인쇄만 합니다. 저장되지 않으며 학생 이름과 서술 원문은 적지 않습니다.');
+ return L.join('\n');
 }
 function groups(p){
  const S=SAFE(),a=p.answers||[],out={now:[],act:[],watch:[],unknown:[],explicit:(p.explicit||[]).slice()};
@@ -373,6 +406,6 @@ function exportState(p,state){
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{},linkage:st.linkage||{}}};
 }
-const api=Object.freeze({VERSION,readWork,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,readWork,minutes,minutesText,MIN_NARR,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);
