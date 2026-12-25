@@ -964,3 +964,24 @@ html[data-rn-contrast="1"] .rn-body{--rn-ring:#0033cc55;--rn-ring-strong:#0033cc
 /* 2026-12-24 실제 클릭·키보드 검수: 평가 틀(높이 자동, 바깥 페이지가 스크롤)에서 초점·이동이 고정 머리와 하단 바 밑에 숨지 않게
    바깥 페이지 스크롤에 머리·하단 바 높이만큼 여백을 둔다. */
 html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* 2026-12-25 미상 먼저 확인할 순서 */
+.rn-unkplan .rn-uk-list{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:10px}
+.rn-unkplan .rn-uk-list li{border:1px solid var(--rn-line);border-radius:var(--rn-r2);padding:10px 12px}
+.rn-uk-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rn-uk-h b{font-weight:700}
+.rn-uk-q,.rn-uk-d{margin:6px 0 0;line-height:1.55}
+.rn-uk-q small,.rn-uk-d small{display:inline-block;min-width:4.6em;margin-right:6px;color:var(--rn-sub);font-weight:600}
+.rn-uk-list .rn-link{margin-top:6px}
+.rn-bd-gray{background:var(--rn-soft);color:var(--rn-sub)}
+.rn-ics{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0}
+
+/* 2026-12-25 담임교사용 3분 보기 */
+.rn-quick3{border-left:5px solid var(--rn-blue)}.rn-q3-red{border-left-color:var(--rn-red)}.rn-q3-amber{border-left-color:var(--rn-amber)}.rn-q3-green{border-left-color:var(--rn-green)}
+.rn-q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.rn-q3>div{background:var(--rn-soft);border-radius:var(--rn-r2);padding:10px 12px}
+.rn-q3 dt{font-size:.85em;color:var(--rn-sub);font-weight:600}.rn-q3 dd{margin:4px 0 0;line-height:1.5}
+.rn-quick3 h4{margin:4px 0 6px}
+.rn-q3-todo{margin:0 0 8px;padding-left:1.4em;display:grid;gap:6px;line-height:1.55}
+.rn-q3-todo .rn-q3-safety{color:var(--rn-red);font-weight:600}
+@media (max-width:640px){.rn-q3{grid-template-columns:1fr}}

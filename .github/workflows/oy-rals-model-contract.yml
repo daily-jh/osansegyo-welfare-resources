@@ -126,6 +126,9 @@ jobs:
           node tests/oy-geno-eco-20261223.cjs
           node tests/oy-strengths-complement-20261224.cjs
           node tests/oy-floor-range-20261221.cjs
+          node tests/oy-unknown-ceiling-20261225.cjs
+          node tests/oy-quick3-20261225.cjs
+          node tests/oy-case-resume-20261225.cjs
           node tests/oy-constants-drift.cjs
           node tests/oy-css-bundle.cjs
           node tests/oy-final-report.cjs
