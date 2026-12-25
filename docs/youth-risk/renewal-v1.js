@@ -80,7 +80,7 @@ function go(n){
  if(libOpen){libOpen=false;document.body.classList.remove('rn-lib-open');const lb=$('rnLib');if(lb)lb.hidden=true}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
- const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);$('rnGlobalResources').hidden=n===1;topBar();
+ const lb=$('rnLegacyBar');if(lb){lb.hidden=!(p&&n>1);lb.classList.toggle('rn-later',n>2)}$('rnGlobalResources').hidden=n===1;topBar();
  const h=n===1?$('rnAssessmentStart'):document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -205,7 +205,7 @@ function mountMap(){
  const key=rev+':'+(work.domains||[]).join(',');
  if(mapFrame&&mapKey===key){if(!host.contains(mapFrame))host.append(mapFrame);return}
  dropMap();mapKey=key;mapFrame=document.createElement('iframe');mapFrame.className='rn-frame rn-mapframe';mapFrame.title='지역자원연계 · 지원 연결지도';mapFrame.setAttribute('scrolling','no');
- mapFrame.src='support.html?v=20261221-renewal';host.append(mapFrame);
+ mapFrame.src='support.html?v=20261225-more1';host.append(mapFrame);
  mapFrame.addEventListener('load',()=>{const d=mapFrame&&mapFrame.contentDocument;if(!d||!d.body)return;skin(d);try{frameZoom()}catch(_){}relabel(d.body);new MutationObserver(()=>relabel(d.body)).observe(d.body,{childList:true,subtree:true,characterData:false})});
 }
 
@@ -347,7 +347,7 @@ function topBar(){
  const s=model.safety,sp=model.support,tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
  const head=s.state==='now'?'오늘 안전 확인':s.state==='check'?'안전 문항 확인 필요':'이번 응답 안전 신호 없음';
  const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':sp.tier&&sp.ceil&&i>sp.tier&&i<=sp.ceil.hi?'maybe':'')+'"></i>').join('');
- v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+(sp.ceil?', 미상 확인 시 최대 '+sp.ceil.hi:'')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
+ v.innerHTML='<section class="rn-verdict rn-v-'+tone+(screen>2?' rn-vmini':'')+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+(sp.ceil?', 미상 확인 시 최대 '+sp.ceil.hi:'')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
   +(screen===2&&resumeMsg?'<p class="rn-flowline rn-resume" role="status">'+esc(resumeMsg)+'</p>':screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
@@ -446,6 +446,9 @@ window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!legacyWin||e.source!==legacyWin||!e.data||e.data.type!=='oy-legacy-request-v1'||!p)return;
  legacyWin.postMessage({type:'oy-legacy-data-v1',answers:p.answers.slice(),explicit:(p.explicit||[]).slice(),followups:{...(p.followups||{})},student:{...(p.student||{})},caseContext:String(p.caseContext||'')},location.origin);
 });
+/* 휴대폰에서 4칸 이상 표는 칸이 좁아 한 줄에 두세 글자씩 길게 늘어졌다(지원계획 표 4,288px).
+   화면에서만 줄마다 카드처럼 쌓아 '칸 이름: 내용'으로 읽게 한다. 인쇄·넓은 화면은 표 그대로(2026-12-25 고도화 3차). */
+function stackTables(root){if(!root)return;root.querySelectorAll('table.rn-hmt').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<4)return;t.classList.add('rn-stack');t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((c,i)=>{if(hs[i])c.setAttribute('data-l',hs[i])}))})}
 /* ---------- 화면별 그리기 ---------- */
 function render(n){
  model=M.build(p,st());safetyBar();topBar();
@@ -456,6 +459,9 @@ function render(n){
  if(n===5){if(mapFrame&&mapFrame.parentNode)mapFrame.remove();$('rnS5').innerHTML=s5();if(ui.s5==='map')mountMap()}
  if(n===6)$('rnS6').innerHTML=s6();
  relabel($('rnS'+n));
+ stackTables($('rnS'+n));
+ /* 휴대폰에서 탭 줄은 한 줄 가로 넘김이라, 고른 탭이 보이게 가운데로 옮긴다(2026-12-25 고도화). */
+ requestAnimationFrame(()=>document.querySelectorAll('.rn-tabbar').forEach(bar=>{const b=bar.querySelector('[aria-selected="true"]');if(b&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:Math.max(0,b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2),behavior:'instant'})}));
  if(n===3)after3();if(n>=2&&n<=5)enrich($('rnS'+n));if(n===4&&ui.s4==='eco')ecoDraw();if(n===6&&ui.s6==='final')renderFinal();if(n===6&&ui.s6==='ai')aiShow();
 }
 const list=(a,empty)=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="rn-muted">'+esc(empty)+'</p>';
@@ -475,6 +481,7 @@ function quickCard(){
  const brief=briefMode(),tone=q.safety==='now'?'red':q.safety==='check'?'amber':'green';
  return '<section class="rn-card rn-quick3 rn-q3-'+tone+'" aria-labelledby="rnQ3Title"><div class="rn-cardhead"><h3 id="rnQ3Title">담임교사용 3분 보기</h3><button type="button" class="rn-btn rn-ghost" data-brief aria-expanded="'+(!brief)+'" aria-controls="rnS2Full">'+(brief?'결과 전체 보기':'3분 보기만')+'</button></div>'
   +'<dl class="rn-q3"><div><dt>안전</dt><dd><b>'+esc(q.safetyText)+'</b></dd></div><div><dt>지원 우선순위</dt><dd>'+esc(q.tier)+'</dd></div><div><dt>넘길 곳</dt><dd>'+esc(q.handTo||'교육복지사·학교 담당과 상의')+(q.contact?'<br><small>'+esc(q.contact.name)+(q.contact.note?' · '+esc(q.contact.note):'')+'</small>':'')+'</dd></div></dl>'
+  +(q.parent?'<p class="rn-q3-parent rn-q3p-'+q.parent.mode+'"><b>보호자 연락</b> '+esc(q.parent.t)+(q.parent.mode==='letter'?' <button type="button" class="rn-link" data-parent-go>보호자 안내문 만들기 →</button>':'')+'</p>':'')
   +'<h4>이번 주 할 일</h4><ol class="rn-q3-todo">'+q.todo.map(x=>'<li class="rn-q3-'+x.k+'">'+esc(x.t)+'</li>').join('')+'</ol>'
   +'<p class="rn-muted">이미 나온 판정에서 담임이 바로 할 일만 골랐습니다. 혼자 판단하지 말고 넘길 곳과 함께 정하세요.'+(q.unknown?' 미상 '+q.unknown+'개는 아래 「미상 먼저 확인할 순서」에 있습니다.':'')+'</p></section>';
 }
@@ -662,8 +669,24 @@ function reportToc(box){
  hs.forEach((h,k)=>{const t=label(h);if(seen.has(t))return;seen.add(t);h.id=h.id||'rnRep'+k;const pg=pages.findIndex(x=>x.contains(h));const g=pg>=0?(pg+1)+'쪽':'차례';if(!groups.has(g))groups.set(g,[]);groups.get(g).push('<a href="#'+h.id+'">'+esc(t)+'</a>')});
  const nav=document.createElement('nav');nav.className='rn-chapters rn-toc2';nav.setAttribute('aria-label','최종보고서 차례');
  nav.innerHTML=[...groups].map(([g,a])=>'<div class="rn-tocrow"><b>'+g+'</b>'+a.join('')+'</div>').join('');
- const slot=document.querySelector('.rn-screen[data-screen="6"] .rn-chapslot');(slot||box).append(nav);
+ const slot=document.querySelector('.rn-screen[data-screen="6"] .rn-chapslot');(slot||box).append(nav);tocSpy(nav);
 }
+/* 휴대폰에서 보고서 차례가 여덟 줄로 쌓여 본문을 가렸다(지훈 2026-12-25 사진). 차례는 한 줄 가로 넘김으로 두고,
+   지금 읽는 곳의 단추를 표시해 한 줄 안에서 보이게 옮긴다. */
+let tocOff=null;
+/* 위에 붙는 줄(머리+탭·차례)이 다 붙었을 때의 아래 끝: 아직 안 붙은 맨 위에서도 같은 값을 쓴다. */
+const stuckBottom=nav=>{const sticky=nav.closest('.rn-sticky');return (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||0)+(sticky?sticky.offsetHeight:0)};
+function tocSpy(nav){if(tocOff)tocOff();const links=[...nav.querySelectorAll('a[href^="#"]')];if(!links.length)return;let raf=0,cur=null,pin=null,pinT=0;
+ const tick=()=>{raf=0;if(!nav.isConnected){off();return}const lim=stuckBottom(nav)+40;let on=links[0];
+  for(const a of links){const h=document.getElementById(a.getAttribute('href').slice(1));if(h&&h.getBoundingClientRect().top<=lim)on=a}
+  if(pin&&performance.now()-pinT<600)on=pin;else pin=null;/* 넓은 화면은 두 단이라 같은 높이 제목이 있어, 누른 차례를 잠깐 우선한다. */
+  if(on===cur)return;if(cur)cur.removeAttribute('aria-current');cur=on;on.setAttribute('aria-current','true');
+  if(nav.scrollWidth>nav.clientWidth+2){const r=on.getBoundingClientRect(),b=nav.getBoundingClientRect();if(r.left<b.left||r.right>b.right)nav.scrollTo({left:nav.scrollLeft+(r.left-b.left)-(b.width-r.width)/2,behavior:'instant'})}};
+ const on=()=>{if(!raf)raf=requestAnimationFrame(tick)},off=()=>{removeEventListener('scroll',on);tocOff=null};
+ /* 보고서 쪽은 축소(scale)돼 있어 기본 앵커 이동이 제목을 위에 붙은 줄 아래로 정확히 못 맞췄다 → 직접 맞춘다. */
+ nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=document.getElementById(a.getAttribute('href').slice(1));if(!h)return;e.preventDefault();
+  const top=stuckBottom(nav)+16;pin=a;pinT=performance.now();scrollTo({top:Math.max(0,scrollY+h.getBoundingClientRect().top-top),behavior:'instant'});on()});
+ addEventListener('scroll',on,{passive:true});tocOff=off;on()}
 /* 참고 창: 다른 화면의 도식을 이 자리에서 띄워 본다. */
 /* 가계도·생태도: 응답·서술에서 읽은 초안에 실무자가 사람·기관을 바로 더하고 고친다(2026-12-21 지훈 5차).
    관계 정보라 저장하지 않는다. 새로고침하면 처음 초안으로 돌아간다. */
@@ -831,13 +854,16 @@ function s4(){
   const chips=(key,arr)=>'<div class="rn-chips">'+arr.map(x=>'<button type="button" data-chip="'+key+'" data-v="'+esc(x)+'" aria-pressed="'+(d[key]===x)+'">'+esc(x)+'</button>').join('')+'</div>';
   const row=(k,v)=>v?'<div class="rn-prow"><b>'+k+'</b><span>'+esc(v)+'</span></div>':'';
   const pe=i=>(work.planEdits||{})[i]||{};
-  const planCards=plans.filter(x=>sel.includes(x.domain.i)).map(x=>'<div class="rn-plan"><h4>'+esc(x.domain.name)+' <small>최고 '+esc(x.domain.peak)+'점'+(x.domain.safety?' · 안전':'')+'</small></h4>'+row('지금 상태',x.baseline)+row('목표',x.goal)+row('할 일',x.task)+row('확인 방법',x.measure)
-   +'<div class="rn-pedit"><label>맡을 사람<input data-pe="'+x.domain.i+'.who" value="'+esc(pe(x.domain.i).who||'')+'" placeholder="예: 담임·교육복지사"></label><label>기한<input data-pe="'+x.domain.i+'.due" value="'+esc(pe(x.domain.i).due||'')+'" placeholder="예: 1월 말"></label><label>점검 주기<input data-pe="'+x.domain.i+'.check" value="'+esc(pe(x.domain.i).check||'')+'" placeholder="예: 2주마다"></label></div></div>').join('');
+  /* 2026-12-25 고도화 2차: 영역별 계획이 휴대폰에서 5,000px 넘게 펼쳐지던 것을 영역마다 접는다.
+     첫 영역·안전 영역·이미 적은 영역만 펼치고, 접혀도 영역 이름·목표·맡을 사람이 한 줄에 보인다. */
+  const planCards=plans.filter(x=>sel.includes(x.domain.i)).map((x,k)=>{const e=pe(x.domain.i),filled=!!(e.who||e.due||e.check),open=k===0||x.domain.safety||filled;
+   return '<details class="rn-plan" data-plan="'+x.domain.i+'"'+(open?' open':'')+'><summary><span class="rn-plan-h"><b>'+esc(x.domain.name)+'</b> <small>최고 '+esc(x.domain.peak)+'점'+(x.domain.safety?' · 안전':'')+'</small></span><span class="rn-plan-goal">'+esc(x.goal||'')+'</span><span class="rn-badge '+(filled?'rn-bd-blue':'rn-bd-gray')+'">'+(filled?esc(e.who||'맡을 사람 미정')+(e.due?' · '+esc(e.due):''):'맡을 사람·기한 미정')+'</span></summary>'+row('지금 상태',x.baseline)+row('목표',x.goal)+row('할 일',x.task)+row('확인 방법',x.measure)
+   +'<div class="rn-pedit"><label>맡을 사람<input data-pe="'+x.domain.i+'.who" value="'+esc(e.who||'')+'" placeholder="예: 담임·교육복지사"></label><label>기한<input data-pe="'+x.domain.i+'.due" value="'+esc(e.due||'')+'" placeholder="예: 1월 말"></label><label>점검 주기<input data-pe="'+x.domain.i+'.check" value="'+esc(e.check||'')+'" placeholder="예: 2주마다"></label></div></details>'}).join('');
   body='<p class="rn-lead">결과를 보고 눌러서 정합니다. 자세한 사례개념화·목표·서비스계획은 옆 탭의 기관 사례관리 계획과 학교 지원 계획에 있습니다.</p>'
   +'<div class="rn-three rn-map"><section class="rn-card"><h3>걱정되는 것</h3>'+list(m.worry,'두드러진 걱정이 없습니다.')+'</section><section class="rn-card"><h3>잘하고 있는 것</h3>'+list(m.good,'면담에서 함께 찾아보세요.')+'</section><section class="rn-card"><h3>필요한 것</h3>'+list(m.need,'회의에서 정해 주세요.')+'</section></div>'
   +(m.unknown.length?'<section class="rn-card"><h3>아직 모르는 것</h3>'+list(m.unknown,'')+'</section>':'')
   +'<section class="rn-card"><h3>먼저 다룰 영역</h3><p class="rn-muted">시스템이 먼저 고른 영역에 표시해 두었습니다. 누르면 바뀌고, 5단계 지역자원 연계의 기관 후보도 따라 바뀝니다. 5단계에서 바꿔도 여기에 같이 반영됩니다.</p>'+domPicker()+'</section>'
-  +'<section class="rn-card"><h3>얼마나 오래된 어려움인가요?</h3><label class="rn-check"><input type="checkbox" data-w="chronic"'+(work.chronic?' checked':'')+'> 6개월 이상 이어진 어려움이에요 (실무자 확인)</label>'+(work.chronic?'<label class="rn-field">언제부터, 무엇이<input data-w="chronicNote" value="'+esc(work.chronicNote)+'" placeholder="예: 작년 2학기부터 결석과 돌봄 공백이 이어짐"></label>':'')+'<p class="rn-muted">단계는 바뀌지 않습니다. 회의 안건, 의뢰서, AI 요청문에 장기 계획이 필요하다고 들어갑니다.</p></section>'+(planCards?'<section class="rn-card"><h3>영역별 지원계획 (초안)</h3><p class="rn-muted">고른 영역마다 시스템이 만든 목표와 할 일입니다. 회의에서 확인해 고쳐 쓰세요.</p><div class="rn-plans">'+planCards+'</div></section>':'')
+  +'<section class="rn-card"><h3>얼마나 오래된 어려움인가요?</h3><label class="rn-check"><input type="checkbox" data-w="chronic"'+(work.chronic?' checked':'')+'> 6개월 이상 이어진 어려움이에요 (실무자 확인)</label>'+(work.chronic?'<label class="rn-field">언제부터, 무엇이<input data-w="chronicNote" value="'+esc(work.chronicNote)+'" placeholder="예: 작년 2학기부터 결석과 돌봄 공백이 이어짐"></label>':'')+'<p class="rn-muted">단계는 바뀌지 않습니다. 회의 안건, 의뢰서, AI 요청문에 장기 계획이 필요하다고 들어갑니다.</p></section>'+(planCards?'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 지원계획 (초안)</h3><button type="button" class="rn-btn rn-ghost" data-plan-all>모두 펼치기</button></div><p class="rn-muted">고른 영역마다 시스템이 만든 목표와 할 일입니다. 영역을 누르면 펼쳐지고, 회의에서 확인해 고쳐 쓰세요.</p><div class="rn-plans">'+planCards+'</div></section>':'')
   +'<section class="rn-card"><h3>먼저 맡을 곳</h3>'+chips('lead',LEADS)+'<h3>다음 확인</h3>'+chips('when',WHENS)+icsRow(d)+'</section>'
   +'<details class="rn-card"><summary>메모 남기기 (선택)</summary><label class="rn-field">정한 내용<textarea data-w="decision.text" rows="2" placeholder="학생 이름 없이 적어 주세요">'+esc(d.text||'')+'</textarea></label></details>';
  }
@@ -1084,7 +1110,7 @@ document.addEventListener('change',e=>{
  const t=e.target;if(!p||!t.closest('.rn-screen'))return;
  if(t.dataset.dom!=null){const i=+t.dataset.dom,set=new Set(work.domains||[]);t.checked?set.add(i):set.delete(i);work.domains=[...set];save();dropMap();if(screen===5||screen===4){const keep=!!t.closest('details.rn-dompick[open]');render(screen);if(keep){const d=document.querySelector('.rn-dompick');if(d)d.open=true}}return}
  if(t.dataset.link){const L={...(work.links[t.dataset.link]||{})};L[t.dataset.lk]=t.dataset.lk==='status'?(+t.value<0?undefined:+t.value):t.value;work.links={...work.links,[t.dataset.link]:L};save();return}
- if(t.dataset.pe){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
+ if(t.dataset.pe){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();const bd=document.querySelector('details.rn-plan[data-plan="'+i+'"] summary .rn-badge'),e=work.planEdits[i]||{},f=!!(e.who||e.due||e.check);if(bd){bd.className='rn-badge '+(f?'rn-bd-blue':'rn-bd-gray');bd.textContent=f?(e.who||'맡을 사람 미정')+(e.due?' · '+e.due:''):'맡을 사람·기한 미정'}return}
  if(t.dataset.m!=null){meet[t.dataset.m]=t.value.slice(0,2000);const pre=$('rnMeetTxt');if(pre){const ms=safe(()=>M.minutes(p,model.R,st()),false);if(ms)pre.textContent=M.minutesText(ms,meet)}return}
  if(t.dataset.ecometa){ecoMeta[t.dataset.ecometa]=t.value;ecoDraw();return}
  if(t.dataset.eco){const [i,k]=t.dataset.eco.split('.'),n=ecoSeed()[+i];if(n){if(k==='ok')n.status=t.checked?'실무자 확인':'관계 언급·미확인';else if(k==='cohabit')n.cohabit=t.checked;else if(k==='dead')n.event=t.checked?'사망':'';else n[k]=t.value;ecoDraw()}return}
@@ -1098,6 +1124,8 @@ document.addEventListener('input',e=>{const t=e.target;
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnParentTxt')){try{$('rnParentTxt').textContent=M.parentLetter(p,model.R,st()).text}catch(_){}}if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-parent-go]')&&p){ui.s6='parent';go(6);return}
+ const pa=e.target.closest('[data-plan-all]');if(pa){const ds=[...document.querySelectorAll('#rnS4 details.rn-plan')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);pa.textContent=open?'모두 접기':'모두 펼치기';return}
  const dr=e.target.closest('[data-draft]');if(dr){let d=null;try{d=frame.contentDocument}catch(_){}const b=d&&d.querySelector(dr.dataset.draft==='restore'?'[data-oy-draft-restore]':'[data-oy-draft-discard]');if(b)b.click();const host=$('rnDraft');if(host)host.remove();setTimeout(()=>{progress();if(dr.dataset.draft==='restore')toFirstOpen()},350);return}
  const la=e.target.closest('a[href^="scale-library.html"]');if(la&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openLib();return}
  if(e.target.closest('#rnLegacy')){openLegacy();return}
@@ -1162,3 +1190,5 @@ if(window.ResizeObserver){
 }
 if(/[#&]scales\b/.test(location.hash||''))openLib();
 })();
+/* 2026-12-25 고도화 2차: 접힌 영역별 지원계획도 인쇄에는 모두 나오게 한다. */
+(function(){let shut=[];addEventListener('beforeprint',()=>{shut=[...document.querySelectorAll('details.rn-plan:not([open])')];shut.forEach(d=>d.open=true)});addEventListener('afterprint',()=>{shut.forEach(d=>d.open=false);shut=[]})})();
