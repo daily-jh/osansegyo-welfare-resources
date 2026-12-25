@@ -985,3 +985,6 @@ html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-botto
 .rn-q3-todo{margin:0 0 8px;padding-left:1.4em;display:grid;gap:6px;line-height:1.55}
 .rn-q3-todo .rn-q3-safety{color:var(--rn-red);font-weight:600}
 @media (max-width:640px){.rn-q3{grid-template-columns:1fr}}
+/* 2026-12-25 응답 임시 보관 복구 안내(1단계 맨 위) */
+.rn-draft{margin:0 0 16px;padding:14px 16px;border:1px solid var(--rn-blue);border-left-width:4px;border-radius:14px;background:var(--rn-blue-soft);display:grid;gap:10px}
+.rn-draft p{margin:0;line-height:1.6}.rn-draft-act{display:flex;flex-wrap:wrap;gap:8px}
