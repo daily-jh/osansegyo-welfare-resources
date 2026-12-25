@@ -456,6 +456,8 @@ function render(n){
  if(n===5){if(mapFrame&&mapFrame.parentNode)mapFrame.remove();$('rnS5').innerHTML=s5();if(ui.s5==='map')mountMap()}
  if(n===6)$('rnS6').innerHTML=s6();
  relabel($('rnS'+n));
+ /* 휴대폰에서 탭 줄은 한 줄 가로 넘김이라, 고른 탭이 보이게 가운데로 옮긴다(2026-12-25 고도화). */
+ requestAnimationFrame(()=>document.querySelectorAll('.rn-tabbar').forEach(bar=>{const b=bar.querySelector('[aria-selected="true"]');if(b&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:Math.max(0,b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2),behavior:'instant'})}));
  if(n===3)after3();if(n>=2&&n<=5)enrich($('rnS'+n));if(n===4&&ui.s4==='eco')ecoDraw();if(n===6&&ui.s6==='final')renderFinal();if(n===6&&ui.s6==='ai')aiShow();
 }
 const list=(a,empty)=>a.length?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="rn-muted">'+esc(empty)+'</p>';
@@ -475,6 +477,7 @@ function quickCard(){
  const brief=briefMode(),tone=q.safety==='now'?'red':q.safety==='check'?'amber':'green';
  return '<section class="rn-card rn-quick3 rn-q3-'+tone+'" aria-labelledby="rnQ3Title"><div class="rn-cardhead"><h3 id="rnQ3Title">담임교사용 3분 보기</h3><button type="button" class="rn-btn rn-ghost" data-brief aria-expanded="'+(!brief)+'" aria-controls="rnS2Full">'+(brief?'결과 전체 보기':'3분 보기만')+'</button></div>'
   +'<dl class="rn-q3"><div><dt>안전</dt><dd><b>'+esc(q.safetyText)+'</b></dd></div><div><dt>지원 우선순위</dt><dd>'+esc(q.tier)+'</dd></div><div><dt>넘길 곳</dt><dd>'+esc(q.handTo||'교육복지사·학교 담당과 상의')+(q.contact?'<br><small>'+esc(q.contact.name)+(q.contact.note?' · '+esc(q.contact.note):'')+'</small>':'')+'</dd></div></dl>'
+  +(q.parent?'<p class="rn-q3-parent rn-q3p-'+q.parent.mode+'"><b>보호자 연락</b> '+esc(q.parent.t)+(q.parent.mode==='letter'?' <button type="button" class="rn-link" data-parent-go>보호자 안내문 만들기 →</button>':'')+'</p>':'')
   +'<h4>이번 주 할 일</h4><ol class="rn-q3-todo">'+q.todo.map(x=>'<li class="rn-q3-'+x.k+'">'+esc(x.t)+'</li>').join('')+'</ol>'
   +'<p class="rn-muted">이미 나온 판정에서 담임이 바로 할 일만 골랐습니다. 혼자 판단하지 말고 넘길 곳과 함께 정하세요.'+(q.unknown?' 미상 '+q.unknown+'개는 아래 「미상 먼저 확인할 순서」에 있습니다.':'')+'</p></section>';
 }
@@ -1100,6 +1103,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
  if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnParentTxt')){try{$('rnParentTxt').textContent=M.parentLetter(p,model.R,st()).text}catch(_){}}if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-parent-go]')&&p){ui.s6='parent';go(6);return}
  const pa=e.target.closest('[data-plan-all]');if(pa){const ds=[...document.querySelectorAll('#rnS4 details.rn-plan')],open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);pa.textContent=open?'모두 접기':'모두 펼치기';return}
  const dr=e.target.closest('[data-draft]');if(dr){let d=null;try{d=frame.contentDocument}catch(_){}const b=d&&d.querySelector(dr.dataset.draft==='restore'?'[data-oy-draft-restore]':'[data-oy-draft-discard]');if(b)b.click();const host=$('rnDraft');if(host)host.remove();setTimeout(()=>{progress();if(dr.dataset.draft==='restore')toFirstOpen()},350);return}
  const la=e.target.closest('a[href^="scale-library.html"]');if(la&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openLib();return}
