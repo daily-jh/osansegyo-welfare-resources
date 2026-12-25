@@ -950,3 +950,26 @@ service,SVC-P26-012,2026-12-24,출처 웹 열람(2026-12-24),자료 관리자,�
 service,SVC-P26-013,2026-12-24,출처 웹 열람(2026-12-24),자료 관리자,사업별 확인 필요,https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800285,2027-06-24
 service,SVC-P26-014,2026-12-24,출처 웹 열람(2026-12-24),자료 관리자,사업별 확인 필요,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306940_1118.html,2027-06-24
 service,SVC-P26-015,2026-12-24,출처 웹 열람(2026-12-24),자료 관리자,사업별 확인 필요,https://www.mogef.go.kr/cs/opf/cs_opf_f020.do,2027-03-24
+organization,ORG-API26-LCC-DASOM,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-001,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-LCC-DAEWON,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-002,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-LCC-DREAM,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-003,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-LCC-MAEHOL,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-004,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-LCC-YANGMUN,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-005,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-LCC-OSAN,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-006,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-LCC-CHEONGHO,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-007,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-LCC-PUREUN,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+service,SVC-API26-008,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013118/standard.do,2027-03-25
+organization,ORG-API26-YHSOUTH,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013107/standard.do,2027-03-25
+service,SVC-API26-009,2026-12-25,공공데이터 표준데이터 API 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15013107/standard.do,2027-03-25
+organization,ORG-API26-ONDAM,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15138301/fileData.do,2027-03-25
+service,SVC-API26-010,2026-12-25,공공데이터 제공기관 목록 API 대조(주소); 사업 기준은 정책브리핑 확인,자료 관리자,사업별 확인 필요,https://m.korea.kr/news/reporterView.do?newsId=148964208,2027-03-25
+service,SVC-API26-011,2026-12-25,공공데이터 제공기관 목록 API 대조(주소); 사업 기준은 정책브리핑 확인,자료 관리자,사업별 확인 필요,https://m.korea.kr/news/reporterView.do?newsId=148964208,2027-03-25
+organization,ORG-API26-PBPT,2026-12-25,공공데이터 API 수집 결과(2026-12-25 실행) 대조(주소·전화),자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15060340/fileData.do,2027-03-25
+service,SVC-API26-012,2026-12-25,공공데이터 위치데이터 API 대조(주소); 전화 미확인,자료 관리자,사업별 확인 필요,https://www.data.go.kr/data/15060340/fileData.do,2027-03-25

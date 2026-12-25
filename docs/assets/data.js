@@ -1,6 +1,6 @@
 /* © 2026 오산세교종합사회복지관 김지훈 팀장. All rights reserved. */
 window.WELFARE_DATA = {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "schemaVersion": 2,
   "tiers": [
     {
@@ -19478,7 +19478,7 @@ window.WELFARE_DATA = {
       "scope": "오산시",
       "tier": "osan",
       "tierCity": "",
-      "reviewed": "2026-10-23",
+      "reviewed": "2026-12-25",
       "status": "운영중",
       "jurisdiction": "오산시",
       "services": [
@@ -19519,6 +19519,46 @@ window.WELFARE_DATA = {
             "method": "공식 기관 및 의료기관 공개정보 검토 (개별 접수 가능 여부 제외)",
             "by": "자료 관리자",
             "next": ""
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-API26-011",
+          "name": "전국민 마음투자 지원사업 심리상담(바우처 제공기관)",
+          "category": "정신건강",
+          "target": "의뢰서·소견서를 받은 정서적 어려움이 있는 국민",
+          "description": "우울·불안 등 정서적 어려움이 있는 사람에게 1:1 대면 심리상담 바우처 8회(회당 50분 이상). 기준 중위소득 70% 이하 본인부담 없음, 소득에 따라 10~30% 부담.",
+          "method": "정신건강복지센터·대학 학생상담센터·정신건강의학과 의원의 의뢰서나 소견서를 받아 복지로(온라인)에서 신청 → 시·군·구 자격 조사 후 바우처 발급 → 제공기관 예약.",
+          "operation": "보건복지부 제공기관 목록(공공데이터, 2026-12-25 수집)과 정책브리핑(2026-05-14) 사업 안내 확인. 의원의 현재 예약 가능 여부는 미확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "청소년",
+              "청년",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "온라인",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://m.korea.kr/news/reporterView.do?newsId=148964208",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 제공기관 목록 API 대조(주소); 사업 기준은 정책브리핑 확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
           },
           "contacts": [],
           "rounds": []
@@ -40087,6 +40127,831 @@ window.WELFARE_DATA = {
       "addressStatus": "미확인",
       "addressCheckedOn": "",
       "addressNote": ""
+    },
+    {
+      "id": "ORG-API26-LCC-DASOM",
+      "name": "다솜지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 개인). 표준데이터 기준 정원 29명·현원 27명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "031-374-8582",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-001",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(031-374-8582). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-DASOM",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-DASOM",
+        "dept": "",
+        "phone": "031-374-8582",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 성호대로50번길 38",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-LCC-DAEWON",
+      "name": "대원지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 사회적협동조합). 표준데이터 기준 정원 29명·현원 29명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "031-373-8059",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-002",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(031-373-8059). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-DAEWON",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-DAEWON",
+        "dept": "",
+        "phone": "031-373-8059",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 경기대로 78-12",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-LCC-DREAM",
+      "name": "드림지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 법인). 표준데이터 기준 정원 29명·현원 29명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "070-4065-1913",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-003",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(070-4065-1913). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-DREAM",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-DREAM",
+        "dept": "",
+        "phone": "070-4065-1913",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 궐리사로59번길 6-3",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-LCC-MAEHOL",
+      "name": "매홀지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 사회적협동조합). 표준데이터 기준 정원 29명·현원 29명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "031-376-8488",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-004",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(031-376-8488). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-MAEHOL",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-MAEHOL",
+        "dept": "",
+        "phone": "031-376-8488",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 박동길 28",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-LCC-YANGMUN",
+      "name": "양문지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 사회적협동조합). 표준데이터 기준 정원 29명·현원 29명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "031-375-1259",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-005",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(031-375-1259). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-YANGMUN",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-YANGMUN",
+        "dept": "",
+        "phone": "031-375-1259",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 눕새로 22",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-LCC-OSAN",
+      "name": "오산지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 법인). 표준데이터 기준 정원 29명·현원 29명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "070-4147-6044",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-006",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(070-4147-6044). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-OSAN",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-OSAN",
+        "dept": "",
+        "phone": "070-4147-6044",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 세남로14번길 25",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-LCC-CHEONGHO",
+      "name": "청호지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 개인). 표준데이터 기준 정원 45명·현원 36명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "031-663-0693",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-007",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(031-663-0693). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-CHEONGHO",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-CHEONGHO",
+        "dept": "",
+        "phone": "031-663-0693",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 청호로 63",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-LCC-PUREUN",
+      "name": "푸른학교지역아동센터",
+      "level": "오산시",
+      "kind": "아동돌봄",
+      "summary": "방과 후 아동의 보호·급식·학습·정서 프로그램을 하는 지역아동센터(운영 주체: 법인). 표준데이터 기준 정원 25명·현원 25명이라 빈자리는 전화로 확인.",
+      "site": "",
+      "phone": "031-376-2589",
+      "source": "https://www.data.go.kr/data/15013118/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 아동",
+      "services": [
+        {
+          "id": "SVC-API26-008",
+          "name": "방과 후 아동 보호·급식·학습 지원",
+          "category": "가족·아동",
+          "target": "돌봄이 필요한 18세 미만 아동(입소 기준·정원은 센터 확인)",
+          "description": "방과 후 보호, 급식, 학습 지도, 정서·문화 프로그램.",
+          "method": "센터에 전화 상담 후 입소 신청(031-376-2589). 정원이 차면 대기.",
+          "operation": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집)에서 주소·전화·정원 확인(2026-12-25). 실제 빈자리·대기는 센터 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "아동"
+            ],
+            "need": [
+              "돌봄",
+              "교육"
+            ],
+            "form": [
+              "서비스 제공",
+              "시설 이용"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013118/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화·정원); 현재 빈자리 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-LCC-PUREUN",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-LCC-PUREUN",
+        "dept": "",
+        "phone": "031-376-2589",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013118/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 박동길 8",
+      "addressSource": "https://www.data.go.kr/data/15013118/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국지역아동센터표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-YHSOUTH",
+      "name": "오산남부청소년문화의집",
+      "level": "오산시",
+      "kind": "청소년 시설",
+      "summary": "청소년 활동·동아리·여가 공간(청소년동아리실). 운영: 사단법인 오산예일(표준데이터 기준).",
+      "site": "",
+      "phone": "031-376-6283",
+      "source": "https://www.data.go.kr/data/15013107/standard.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "오산시 청소년",
+      "services": [
+        {
+          "id": "SVC-API26-009",
+          "name": "청소년 활동·공간 이용",
+          "category": "교육·청소년",
+          "target": "오산시 청소년",
+          "description": "동아리·여가·체험 활동과 공간 이용. 프로그램·운영시간은 기관 확인.",
+          "method": "시설 전화 문의(031-376-6283) 후 방문.",
+          "operation": "전국청소년수련시설표준데이터에서 주소·전화 확인(2026-12-25). 프로그램·운영시간은 기관 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "청소년"
+            ],
+            "need": [
+              "교육",
+              "지역참여·자원봉사"
+            ],
+            "form": [
+              "시설 이용",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "가능",
+          "source": "https://www.data.go.kr/data/15013107/standard.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 표준데이터 API 대조(주소·전화)",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-YHSOUTH",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-YHSOUTH",
+        "dept": "",
+        "phone": "031-376-6283",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15013107/standard.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 오산로132번길 28-5",
+      "addressSource": "https://www.data.go.kr/data/15013107/standard.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "전국청소년수련시설표준데이터(공공데이터포털 API, 2026-12-25 수집) 수록 주소."
+    },
+    {
+      "id": "ORG-API26-ONDAM",
+      "name": "온담심리상담센터",
+      "level": "오산시",
+      "kind": "심리상담기관",
+      "summary": "전국민 마음투자 지원사업(심리상담 바우처) 제공기관 목록에 오산시 주소로 올라 있는 심리상담센터. 전화번호는 목록에 없어 바우처 누리집 기관 검색으로 확인.",
+      "site": "",
+      "phone": "",
+      "source": "https://www.data.go.kr/data/15138301/fileData.do",
+      "scope": "오산시",
+      "tier": "osan",
+      "tierCity": "",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "",
+      "services": [
+        {
+          "id": "SVC-API26-010",
+          "name": "전국민 마음투자 지원사업 심리상담(바우처 제공기관)",
+          "category": "정신건강",
+          "target": "의뢰서·소견서를 받은 정서적 어려움이 있는 국민",
+          "description": "우울·불안 등 정서적 어려움이 있는 사람에게 1:1 대면 심리상담 바우처 8회(회당 50분 이상). 기준 중위소득 70% 이하 본인부담 없음, 소득에 따라 10~30% 부담.",
+          "method": "정신건강복지센터·대학 학생상담센터·정신건강의학과 의원의 의뢰서나 소견서를 받아 복지로(온라인)에서 신청 → 시·군·구 자격 조사 후 바우처 발급 → 제공기관 예약.",
+          "operation": "보건복지부 제공기관 목록(공공데이터, 2026-12-25 수집)과 정책브리핑(2026-05-14) 사업 안내 확인. 기관의 현재 예약 가능 여부는 미확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "청소년",
+              "청년",
+              "중장년",
+              "노인"
+            ],
+            "need": [
+              "정신건강"
+            ],
+            "form": [
+              "상담"
+            ],
+            "intake": [
+              "온라인",
+              "협력기관 추천"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "가능",
+          "source": "https://m.korea.kr/news/reporterView.do?newsId=148964208",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 제공기관 목록 API 대조(주소); 사업 기준은 정책브리핑 확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-ONDAM",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-ONDAM",
+        "dept": "전화번호 미수록: 사회서비스 전자바우처 누리집 기관 검색에서 확인",
+        "phone": "",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15138301/fileData.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 오산시 수목원로 590, 1006호 (세교동)",
+      "addressSource": "https://www.data.go.kr/data/15138301/fileData.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "보건복지부 전국민마음투자 바우처 제공기관 목록(공공데이터포털 API, 2026-12-25 수집) 수록 주소. 화성시 '오산동' 주소가 아님을 확인."
+    },
+    {
+      "id": "ORG-API26-PBPT",
+      "name": "수원보호관찰소 평택지소",
+      "level": "경기도",
+      "kind": "보호관찰기관",
+      "summary": "보호관찰·사회봉사·수강명령을 맡는 법무부 기관의 평택 지소. 소년 보호관찰 대상 청소년의 관할 기관은 법원 결정서로 확인.",
+      "site": "",
+      "phone": "",
+      "source": "https://www.data.go.kr/data/15060340/fileData.do",
+      "scope": "인근 시",
+      "tier": "near",
+      "tierCity": "평택시",
+      "reviewed": "2026-12-25",
+      "status": "미확인",
+      "jurisdiction": "관할 구역은 기관 확인",
+      "services": [
+        {
+          "id": "SVC-API26-012",
+          "name": "보호관찰·사회봉사·수강명령 집행",
+          "category": "법률·금융",
+          "target": "보호관찰·사회봉사·수강명령 대상자와 보호자",
+          "description": "법원 결정에 따른 보호관찰 지도·감독과 사회봉사·수강명령 집행.",
+          "method": "대상자는 결정서에 적힌 관할 보호관찰소로 신고. 일반 문의는 법무부 누리집 기관 안내 확인.",
+          "operation": "법무부 전국보호관찰소위치데이터에서 주소 확인(2026-12-25, 원자료 2020년). 전화·현재 위치는 미확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "청소년",
+              "위기가구"
+            ],
+            "need": [
+              "법률·금융",
+              "안전·권리보호"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문"
+            ]
+          },
+          "operationType": "상시",
+          "localAvailable": "확인 필요",
+          "source": "https://www.data.go.kr/data/15060340/fileData.do",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터 위치데이터 API 대조(주소); 전화 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        }
+      ],
+      "contact": {
+        "contact_id": "CON-ORG-API26-PBPT",
+        "owner_type": "organization",
+        "owner_id": "ORG-API26-PBPT",
+        "dept": "전화번호 미수록: 법무부 누리집 기관 안내에서 확인",
+        "phone": "",
+        "fax": "",
+        "email": "",
+        "hours": "",
+        "note": "대표전화",
+        "source_url": "https://www.data.go.kr/data/15060340/fileData.do",
+        "verified_on": "2026-12-25"
+      },
+      "address": "경기도 평택시 평남로 1012 재우빌딩 2~4층",
+      "addressSource": "https://www.data.go.kr/data/15060340/fileData.do",
+      "addressStatus": "공식",
+      "addressCheckedOn": "2026-12-25",
+      "addressNote": "법무부 전국보호관찰소위치데이터(공공데이터포털 API, 2026-12-25 수집, 원자료 2020년) 수록 주소. 이전 여부 확인 필요."
     }
   ]
 };
