@@ -13,6 +13,11 @@ async function run(b,W){
  await page.goto(base,{waitUntil:'networkidle'});await page.waitForFunction(()=>document.getElementById('rnFrame').contentDocument?.readyState==='complete');
  const fr=page.frameLocator('#rnFrame');for(let i=0;i<25;i++)await fr.locator('#qi'+i+' input[type="radio"][value="'+A[i]+'"]').evaluate(e=>e.click());
  await page.locator('#rnNext').click();await page.locator('.rn-screen[data-screen="2"]').waitFor({state:'visible',timeout:25000});
+ // 휴대폰에서 4단계 탭마다 화면 전체가 옆으로 밀리지 않는다(가계도 그림·12칸 계획표는 칸 안에서만 가로 넘김).
+ await page.locator('#rnNav [data-go="4"]').click();
+ for(const tv of ['sum','eco','agency','school','hm']){await page.locator('[data-tab="s4"][data-tv="'+tv+'"]').evaluate(e=>e.click());await page.waitForTimeout(400);
+  const sw=await page.evaluate(()=>document.documentElement.scrollWidth);assert.ok(sw<=W+1,W+' 4단계 '+tv+' 화면 넓어짐 '+sw)}
+ if(mob){const t12=await page.locator('[data-tab="s4"][data-tv="agency"]').evaluate(e=>e.click()).then(()=>page.locator('table.oyp-plan12').first().evaluate(t=>({w:t.offsetWidth,box:t.parentElement.clientWidth})));assert.ok(t12.w>=1000&&t12.box<W,W+' 12칸 계획표는 칸 안 가로 넘김 '+JSON.stringify(t12))}
  // ② 학맞통 표
  await page.locator('#rnNav [data-go="4"]').click();await page.locator('[data-tab="s4"][data-tv="hm"]').evaluate(e=>e.click());
  const t=page.locator('#rnS4 table.rn-stack').first();await t.waitFor({state:'attached'});

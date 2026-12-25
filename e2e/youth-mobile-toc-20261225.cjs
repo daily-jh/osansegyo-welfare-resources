@@ -13,6 +13,12 @@ async function run(b,W){
  await page.goto(base,{waitUntil:'networkidle'});await page.waitForFunction(()=>document.getElementById('rnFrame').contentDocument?.readyState==='complete');
  const fr=page.frameLocator('#rnFrame');for(let i=0;i<25;i++)await fr.locator('#qi'+i+' input[type="radio"][value="'+A[i]+'"]').evaluate(e=>e.click());
  await page.locator('#rnNext').click();await page.locator('.rn-screen[data-screen="2"]').waitFor({state:'visible',timeout:25000});
+ // 3단계부터 휴대폰은 판정 띠를 한 줄 요약으로(2단계는 크게). 판정 문구는 같아야 한다.
+ const vd=()=>page.locator('#rnVerdict .rn-verdict').evaluate(v=>({mini:v.classList.contains('rn-vmini'),h:v.offsetHeight,head:v.querySelector('.rn-vhead').textContent,btn:[...v.querySelectorAll('.rn-vbtn')].filter(b=>b.offsetHeight>0).length,legacy:(()=>{const l=document.getElementById('rnLegacyBar');return l&&l.offsetHeight>0})()}));
+ const v2=await vd();assert.equal(v2.mini,false,W+' 2단계 판정 띠는 크게');
+ await page.locator('#rnNav [data-go="4"]').click();const v4=await vd();assert.equal(v4.mini,true);assert.equal(v4.head,v2.head,W+' 판정 문구 같음');assert.equal(v4.btn,2,W+' 근거·묻기 단추');
+ if(mob){assert.ok(v4.h<150,W+' 판정 띠 요약 '+v4.h+' (2단계 '+v2.h+')');assert.equal(v4.legacy,false,W+' 이전 버전 단추는 위 안내 띠 링크로')}else{assert.equal(v4.legacy,true)}
+ const top4=await page.evaluate(()=>{scrollTo(0,0);return Math.round(document.querySelector('.rn-screen[data-screen="4"] h2').getBoundingClientRect().top)});if(mob)assert.ok(top4<480,W+' 4단계 제목이 첫 화면 위쪽 '+top4);
  // 다른 단계: 위에 붙는 줄 높이
  const tall=[];
  for(const n of [3,4,5,6]){await page.locator('#rnNav [data-go="'+n+'"]').click();const tvs=await page.locator('.rn-screen[data-screen="'+n+'"] .rn-tabbar [data-tv]').evaluateAll(x=>x.map(e=>e.dataset.tv));
