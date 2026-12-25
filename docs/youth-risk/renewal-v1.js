@@ -332,8 +332,8 @@ function topBar(){
  if(!p||screen<2||!model){v.innerHTML='';return}
  const s=model.safety,sp=model.support,tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
  const head=s.state==='now'?'오늘 안전 확인':s.state==='check'?'안전 문항 확인 필요':'이번 응답 안전 신호 없음';
- const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':'')+'"></i>').join('');
- v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
+ const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':sp.tier&&sp.ceil&&i>sp.tier&&i<=sp.ceil.hi?'maybe':'')+'"></i>').join('');
+ v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+(sp.ceil?', 미상 확인 시 최대 '+sp.ceil.hi:'')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
   +(screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
@@ -480,12 +480,30 @@ function s2(){
   +groupCol('now','즉시 확인','안전 문항 1점 이상·긴급 체크',g.now,g.explicit.map(x=>'긴급 체크: '+x))
   +groupCol('act','조치 필요','그 밖의 3~4점',g.act)+groupCol('watch','지켜보기','그 밖의 1~2점',g.watch)
   +'</div>'+(g.unknown.length?'<p class="rn-unk"><b>미상 '+g.unknown.length+'개</b> '+esc(g.unknown.map(n=>n+'번').join(' · '))+' · 0점으로 채우지 않았습니다.</p>':'')+'</section>'
+  +unknownCard()
   +'<section class="rn-card"><div class="rn-cardhead"><h3>분석 핵심 세 줄</h3><button type="button" class="rn-link" data-jump="3">심층분석 전체 보기 →</button></div>'+core+'</section>'
   +strengthCard()
   +'<div class="rn-two">'
   +'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 응답</h3><span>'+popBtn('barsinfo','막대 읽는 법')+' <button type="button" class="rn-popbtn" data-figbars>그림 저장 (PNG)</button></span></div>'+barsHtml()+'</section>'
   +'<div><section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요?<input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section></div>'
   +'</div>';
+}
+/* ---------- 미상 먼저 확인할 순서(2026-12-25) ----------
+   미상 문항을 안전 문항 → 단계에 미치는 영향이 큰 순으로 세우고, 문항별 면담 질문·관찰 단서를 붙인다.
+   '이 문항만 확인되면' 단계는 다른 미상을 0점으로 둔 비교용 가정이며 판정에 쓰지 않는다. 미상은 0점이 아니다. */
+function unknownCard(){
+ if(!M.unknownPlan)return '';let rows=[];try{rows=M.unknownPlan(p)}catch(_){rows=[]}
+ if(!rows.length)return '';
+ const sp=model.support,top=rows.slice(0,8);
+ const head=sp.tier==null?(sp.range?'미상을 확인하면 '+(sp.range.lo===sp.range.hi?sp.range.lo+'단계로':sp.range.lo+'~'+sp.range.hi+'단계 사이에서')+' 정해집니다.':'미상을 확인해야 단계를 정합니다.'):sp.ceil?'지금은 '+sp.tier+'단계이지만 미상을 확인하면 최대 '+sp.ceil.hi+'단계까지 오를 수 있습니다.':'미상을 확인해도 지금 단계('+sp.tier+'단계)는 낮아지지 않습니다.';
+ const li=r=>{const move=r.safety?'안전 문항 · 직접 확인 전에는 안전하다고 보지 않음':r.gap>0?'이 문항만 높게 확인되면 '+r.lo+'단계 → 최대 '+r.hi+'단계':'이 문항만으로는 단계 변화 없음';
+  return '<li data-unk="'+r.n+'"><div class="rn-uk-h"><b>'+esc(r.n+'번 '+r.topic)+'</b><span class="rn-badge rn-bd-'+(r.safety?'red':r.gap>0?'amber':'gray')+'">'+esc(move)+'</span></div>'
+   +(r.q?'<p class="rn-uk-q"><small>물어볼 말</small>'+esc(r.q)+'</p>':'')
+   +(r.d?'<p class="rn-uk-d"><small>살펴볼 것</small>'+esc(r.d)+'</p>':'')
+   +'<button type="button" class="rn-link" data-unk-go="'+r.n+'">확인했으면 '+r.n+'번 응답 고치기 →</button></li>'};
+ return '<section class="rn-card rn-unkplan" aria-labelledby="rnUnkTitle"><div class="rn-cardhead"><h3 id="rnUnkTitle">미상 먼저 확인할 순서</h3><span class="rn-muted">미상 '+rows.length+'개'+(rows.length>top.length?' 중 먼저 볼 '+top.length+'개':'')+'</span></div>'
+  +'<p>'+esc(head)+'</p><ol class="rn-uk-list">'+top.map(li).join('')+'</ol>'
+  +'<p class="rn-muted">순서는 안전 문항, 그다음 단계에 미치는 영향이 큰 문항입니다. 영향은 다른 미상을 0점으로 둔 비교용 가정이며 판정에 쓰지 않습니다. 확인한 뒤 1단계에서 응답을 고치면 판정을 다시 받습니다.</p></section>';
 }
 /* ---------- 재평가 비교 카드(2026-12-22) ---------- */
 const cmpVal=v=>typeof v==='number'?pips(v):'<span class="rn-gu">미상</span>';
@@ -775,6 +793,12 @@ function domPicker(){
  const plans=model.plan.plans,sel=work.domains||[];
  return '<div class="rn-checks">'+(plans.length?plans.map(x=>'<label><input type="checkbox" data-dom="'+x.domain.i+'"'+(sel.includes(x.domain.i)?' checked':'')+'> '+esc(x.domain.name)+' <small>최고 '+esc(x.domain.peak)+'점'+(x.domain.safety?' · 안전':'')+'</small></label>').join(''):'<p class="rn-muted">다룰 영역이 없습니다.</p>')+'</div>';
 }
+/* 다음 확인 날짜를 달력 파일(.ics)로(2026-12-25). 고른 때가 있을 때만 단추가 보인다. 이름·서술은 넣지 않는다. */
+function icsRow(d){
+ if(!d.when||!M.dueDate)return '<p class="rn-muted">다음 확인 때를 고르면 휴대폰·PC 달력에 넣을 수 있는 파일(.ics)을 내려받을 수 있습니다.</p>';
+ const due=M.dueDate(d.when),txt=due?due.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'}):'';
+ return '<p class="rn-ics"><button type="button" class="rn-btn rn-ghost" data-ics>달력에 넣기 (.ics)</button> <span class="rn-muted">'+esc(txt)+' 하루 일정 · 하루 전 알림 · 사례 코드·지원 우선순위·확인할 것만 들어가고 학생 이름·서술은 넣지 않습니다.</span></p><p class="rn-muted" id="rnIcsMsg" role="status"></p>';
+}
 function s4(){
  const items=[['sum','종합 정리'],['eco','가계도·생태도'],['agency','기관 사례관리 계획'],['school','학교 지원 계획'],['hm','학맞통 양식']];fix('s4',items);
  let body='';
@@ -790,7 +814,7 @@ function s4(){
   +(m.unknown.length?'<section class="rn-card"><h3>아직 모르는 것</h3>'+list(m.unknown,'')+'</section>':'')
   +'<section class="rn-card"><h3>먼저 다룰 영역</h3><p class="rn-muted">시스템이 먼저 고른 영역에 표시해 두었습니다. 누르면 바뀌고, 5단계 지역자원 연계의 기관 후보도 따라 바뀝니다. 5단계에서 바꿔도 여기에 같이 반영됩니다.</p>'+domPicker()+'</section>'
   +'<section class="rn-card"><h3>얼마나 오래된 어려움인가요?</h3><label class="rn-check"><input type="checkbox" data-w="chronic"'+(work.chronic?' checked':'')+'> 6개월 이상 이어진 어려움이에요 (실무자 확인)</label>'+(work.chronic?'<label class="rn-field">언제부터, 무엇이<input data-w="chronicNote" value="'+esc(work.chronicNote)+'" placeholder="예: 작년 2학기부터 결석과 돌봄 공백이 이어짐"></label>':'')+'<p class="rn-muted">단계는 바뀌지 않습니다. 회의 안건, 의뢰서, AI 요청문에 장기 계획이 필요하다고 들어갑니다.</p></section>'+(planCards?'<section class="rn-card"><h3>영역별 지원계획 (초안)</h3><p class="rn-muted">고른 영역마다 시스템이 만든 목표와 할 일입니다. 회의에서 확인해 고쳐 쓰세요.</p><div class="rn-plans">'+planCards+'</div></section>':'')
-  +'<section class="rn-card"><h3>먼저 맡을 곳</h3>'+chips('lead',LEADS)+'<h3>다음 확인</h3>'+chips('when',WHENS)+'</section>'
+  +'<section class="rn-card"><h3>먼저 맡을 곳</h3>'+chips('lead',LEADS)+'<h3>다음 확인</h3>'+chips('when',WHENS)+icsRow(d)+'</section>'
   +'<details class="rn-card"><summary>메모 남기기 (선택)</summary><label class="rn-field">정한 내용<textarea data-w="decision.text" rows="2" placeholder="학생 이름 없이 적어 주세요">'+esc(d.text||'')+'</textarea></label></details>';
  }
  if(ui.s4==='eco')body=ecoEditor();
@@ -1033,6 +1057,8 @@ document.addEventListener('click',e=>{
  const rf=e.target.closest('a.oxl-ref');if(rf&&p&&rf.closest('.rn-screen')){e.preventDefault();refPop(rf.dataset.ref||'',rf.getAttribute('href'),rf.title);return}
  const pb=e.target.closest('[data-pop]');if(pb&&p&&POPS[pb.dataset.pop]){const [t,f]=POPS[pb.dataset.pop];pop(t,f());return}
  if(e.target.closest('[data-dlg-close]')){const d=$('rnDlg');if(d){if(d.close)d.close();else d.removeAttribute('open')}return}
+ if(e.target.closest('[data-ics]')&&p){const msg=$('rnIcsMsg');try{const t=M.ics(p,model.R,st());if(!t)throw Error('no');dl(fileName('ics'),new Blob([t],{type:'text/calendar;charset=utf-8'}));if(msg)msg.textContent='달력 파일을 내려받았습니다. 파일을 열면 기기 달력에 추가됩니다.'}catch(_){if(msg)msg.textContent='달력 파일을 만들지 못했습니다. 다음 확인 때를 다시 골라 주세요.'}return}
+ const ug=e.target.closest('[data-unk-go]');if(ug){const n=+ug.dataset.unkGo;go(1);setTimeout(()=>{try{const el=frame.contentDocument.getElementById('qi'+(n-1));if(el){const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||110;window.scrollTo({top:Math.max(0,frame.getBoundingClientRect().top+window.scrollY+el.getBoundingClientRect().top-hh-12),behavior:'smooth'});const r=el.querySelector('input[type=radio]');if(r)r.focus({preventScroll:true})}}catch(_){}},60);return}
  const sg=e.target.closest('[data-str-go]');if(sg){go(1);setTimeout(()=>{try{const el=frame.contentDocument.getElementById('oyStrengths');if(el){const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||110;window.scrollTo({top:Math.max(0,frame.getBoundingClientRect().top+window.scrollY+el.getBoundingClientRect().top-hh-12),behavior:'smooth'})}}catch(_){}},60);return}
  const j=e.target.closest('[data-jump]');if(j){go(+j.dataset.jump);return}
  const ch=e.target.closest('[data-chip]');if(ch&&p){const k=ch.dataset.chip,v=ch.dataset.v;work.decision={...work.decision,[k]:work.decision[k]===v?'':v};save();render(4);return}

@@ -15,7 +15,8 @@ const YM=()=>dep('support-model.js','YouthMap');
 const IK=()=>dep('oy-item-knowledge-v1.js','OYItemKnowledge');
 const K=()=>dep('oy-constants-v1.js','OYConstants');
 const OS=()=>dep('oy-strengths-v1.js','OYStrengths');
-const VERSION='0.6.0-20261222';
+const FIVE=()=>dep('integrated-index-v1.js','OYFiveLevelIndex');
+const VERSION='0.7.0-20261225';
 const NAMES=['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응'];
 const STATUS=['추천','문의','접수','이용'];
 const isNum=v=>typeof v==='number'&&isFinite(v);
@@ -28,6 +29,18 @@ function strengthsOf(p,R){
  const S=OS();if(!S)return null;
  let safe=false;try{safe=!!(R&&R.urgent)||(p.explicit||[]).length>0||SAFE().some(n=>isNum((p.answers||[])[n-1])&&p.answers[n-1]>=1)}catch(_){}
  try{return S.synth(p.strengths,p.answers,R,safe)}catch(_){return null}
+}
+/* 미상 먼저 확인할 순서(2026-12-25 지훈 '청소년위기징후도 검수 및 기능 추가'). 점수·단계는 새로 매기지 않는다.
+   미상마다 '이 문항만 0점 / 4점으로 확인되면' 지원 우선순위가 어떻게 되는지(다른 미상은 0점으로 둔 비교용 가정)를
+   integrated-index로 따로 계산해, 안전 문항 → 단계 차이가 큰 문항 → 번호 순으로 세운다. 면담 질문·관찰 단서는 문항 지식(q·d).
+   화면에서는 '확인 순서 안내'일 뿐이며 미상은 0점이 아니다(가정값은 판정에 쓰지 않음). */
+function unknownPlan(p){
+ const a=(p&&p.answers)||[],unk=a.map((v,i)=>v==='unknown'||v==null?i+1:0).filter(Boolean);if(!unk.length)return [];
+ const S=SAFE(),F=FIVE(),k=IK();
+ const tierWith=(n,v)=>{if(!F)return null;try{return F.analyze({...p,answers:a.map((x,i)=>i===n-1?v:isNum(x)?x:0)},{noRange:true}).tier}catch(_){return null}};
+ return unk.map(n=>{const lo=tierWith(n,0),hi=tierWith(n,4);let it=null;try{it=k&&k.item(n)}catch(_){}
+   return {n,topic:topic(n),safety:S.includes(n),lo,hi,gap:isNum(lo)&&isNum(hi)?hi-lo:0,q:(it&&it.q)||'',d:(it&&it.d)||''}})
+  .sort((x,y)=>(y.safety-x.safety)||(y.gap-x.gap)||(x.n-y.n));
 }
 function groups(p){
  const S=SAFE(),a=p.answers||[],out={now:[],act:[],watch:[],unknown:[],explicit:(p.explicit||[]).slice()};
@@ -46,8 +59,8 @@ function compOf(p){const S=OS();if(!S||!S.complement||!p||!p.strengths)return nu
 function support(R){
  const t=R.tier;
  return {tier:t,provisional:!!R.provisional,status:t==null?'undetermined':R.provisional?'provisional':'set',
-  title:t==null?'단계 미확정'+(R.tierRange?' · 잠정 '+(R.tierRange.lo===R.tierRange.hi?R.tierRange.lo:R.tierRange.lo+'~'+R.tierRange.hi)+'단계':''):t+'단계 '+NAMES[t-1]+(R.provisional?' (잠정)':''),
-  range:R.tierRange||null,
+  title:t==null?'단계 미확정'+(R.tierRange?' · 잠정 '+(R.tierRange.lo===R.tierRange.hi?R.tierRange.lo:R.tierRange.lo+'~'+R.tierRange.hi)+'단계':''):t+'단계 '+NAMES[t-1]+(R.provisional?' (잠정)':'')+(R.tierCeil?' · 미상 확인 시 최대 '+R.tierCeil.hi+'단계':''),
+  range:R.tierRange||null,ceil:R.tierCeil||null,
   why:(R.cells&&R.cells[2]&&R.cells[2].why)||'',level:R.levelOpen?'미확정 · 잠정 '+R.level.name:R.level.name,
   pending:(R.pending||[]).slice(),narrOnly:narrOnly(R),
   check:(()=>{const n=narrOnly(R);return n.length?'서술에는 있는데 점수는 0: '+n.slice(0,3).map(x=>x.n+'번 '+x.topic).join(', ')+(n.length>3?' 외 '+(n.length-3)+'개':'')+' · 점수를 다시 확인해 주세요':''})()};
@@ -293,12 +306,39 @@ function compareText(c,date){
   ...(dom.length?['- 영역 합계 변화: '+dom.join(', ')]:[]),
   '두 번의 선별 응답을 나란히 둔 것이며, 변화의 원인이나 효과를 단정하지 않습니다. 1점 차이는 관찰 시점·응답자 차이일 수 있습니다.'].join('\n');
 }
+/* 다음 확인 달력 파일(.ics, 2026-12-25). 4단계 '다음 확인'에서 고른 때를 기기 달력에 하루 일정으로 넣는다.
+   학생 이름·서술·연락처는 넣지 않고 사례 코드·지원 우선순위·먼저 맡을 곳·확인할 것만 쓴다. 서버로 보내지 않는다. */
+const WHEN_DAYS={'1주 뒤':7,'2주 뒤':14,'1달 뒤':'1m'};
+function dueDate(when,from){
+ const d=from instanceof Date?new Date(from.getTime()):new Date(),w=WHEN_DAYS[when];if(!w)return null;
+ if(w==='1m'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+1);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+w);
+ return d;
+}
+function icsText(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsFold(line){const enc=x=>typeof TextEncoder!=='undefined'?new TextEncoder().encode(x).length:Buffer.byteLength(x);const out=[];let cur='',lim=75;
+ for(const ch of line){if(enc(cur+ch)>lim){out.push(cur);cur=' '+ch;lim=75}else cur+=ch}out.push(cur);return out.join('\r\n')}
+function ics(p,R,state,opt){
+ const st=state||{},dec=st.decision||{},o=opt||{},due=dueDate(dec.when,o.now);if(!due)return null;
+ const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ const end=new Date(due.getTime());end.setDate(end.getDate()+1);
+ const now=o.now instanceof Date?o.now:new Date(),stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
+ const code=String(st.caseCode||'').trim(),sp=support(R),sf=safety(p,R),g=groups(p);
+ let doms=[];try{const pl=planDomains(p),sel=st.domains||pl.defaults||[];doms=(pl.plans||[]).filter(x=>sel.includes(x.domain.i)).map(x=>x.domain.name)}catch(_){doms=[]}
+ const todo=[...(sf.state==='now'?['안전 확인 결과와 보호 조치 이행 점검']:sf.state==='check'?['미상인 안전 문항('+sf.open.join('·')+'번) 직접 확인']:[]),
+  ...(g.unknown.length?['미상 '+g.unknown.map(n=>n+'번').join('·')+' 확인 뒤 응답 고치기']:[]),
+  ...(doms.length?['먼저 다룰 영역 변화 점검: '+doms.join(', ')]:[]),'필요하면 25문항 재평가 후 2단계 재평가 비교'];
+ const desc=['OY-RALS 다음 확인 ('+dec.when+')','사례 코드: '+(code||'(미기재)'),'지원 우선순위(시스템): '+sp.title,'먼저 맡을 곳: '+(dec.lead||'미정'),'확인할 것:',...todo.map(x=>'- '+x),'학생 이름·서술기록은 넣지 않았습니다. 선별 결과이며 진단이 아닙니다.'].join('\n');
+ const uid=(o.uid||(now.getTime().toString(36)+Math.random().toString(36).slice(2,8)))+'@oy-rals';
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OY-RALS//다음 확인//KO','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+uid,'DTSTAMP:'+stamp,
+  'DTSTART;VALUE=DATE:'+ymd(due),'DTEND;VALUE=DATE:'+ymd(end),'SUMMARY:'+icsText('OY-RALS 다음 확인'+(code?' · '+code:'')+(dec.lead?' · '+dec.lead:'')),
+  'DESCRIPTION:'+icsText(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText('OY-RALS 다음 확인'),'TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n';
+}
 function exportState(p,state){
  const st=state||{};
  return {format:'oy-rals-renewal-case',formatVersion:1,savedAt:st.savedAt||'',answers:(p.answers||[]).slice(),explicit:(p.explicit||[]).slice(),
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{},linkage:st.linkage||{}}};
 }
-const api=Object.freeze({VERSION,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,unknownPlan,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);

@@ -8,7 +8,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.OYFi
 const M=node?require('./support-model.js'):window.YouthMap;
 const W=node?require('./weight-model.js'):window.YouthWeightModel;
 const N=node?require('./case-context-core.js'):window.YouthCaseContextCore;
-const VERSION='1.1.0-operational-20261221';
+const VERSION='1.1.1-operational-20261225';
 const NAMES=Object.freeze(['안정관찰','초기주의','집중지원','다기관 집중개입','최우선 안전대응']);
 const ACTIONS=Object.freeze([
  '보편 예방·강점 확인 및 변화 관찰',
@@ -127,6 +127,15 @@ function analyze(p,opt){
   const lo=fill(0),hi=fill(4);
   if(lo!==null&&hi!==null)range=Object.freeze({lo:Math.min(lo,hi),hi:Math.max(lo,hi),items:unk});
  }
+ // 2026-12-25 검수: a safety floor can set the level while other items are still unknown. The level
+ // stays as it is (unknown is not scored), but show how high it can go once they are checked, so a
+ // "2단계" with 방임 still unknown is not read as settled. Display only; tier is unchanged.
+ let ceiling=null;
+ if(tier!==null&&!complete&&!(opt&&opt.noRange)){
+  const unk=answers.map((v,i)=>typeof v==='number'?0:i+1).filter(Boolean);
+  const hi=analyze({...p,answers:answers.map(x=>typeof x==='number'?x:4)},{noRange:true}).tier;
+  if(hi!==null&&hi>tier)ceiling=Object.freeze({hi,items:unk});
+ }
  if(JSON.stringify(answers)!==before)throw Error('CORE_INPUT_MUTATED');
  if(raw!==audit.rawKnownTotal)throw Error('CORE_SCORE_MISMATCH');
  return Object.freeze({
@@ -134,7 +143,7 @@ function analyze(p,opt){
   raw,complete,known,unknown:25-known,official,weightsVersion:audit.version,
   weighted,domainStrengths:strengths.map(v=>v===null?null:ROUND(v*100)),
   cross,crossScore,critical,criticalScore,narrative,narrativeAvailable,
-  coefficients,composite,baseTier:base,tier,range,fourItems,
+  coefficients,composite,baseTier:base,tier,range,ceiling,fourItems,
   label:tier===null?'관측영역 지원단계 미분류':NAMES[tier-1]+(provisional?' (잠정)':''),provisional,action:tier===null?'관측된 영역별 지원 우선 실행':ACTIONS[tier-1],
   observedLevel,patternFloor,patternReason,
   safetyFloor,safetyReason:immediate.length?safetyReason:safetyText?(safetyReason?safetyReason+' · 서술 안전단서 포함':'서술에 현재 보호 관련 단서가 나타나 보호경로 우선 배치'):safetyReason,

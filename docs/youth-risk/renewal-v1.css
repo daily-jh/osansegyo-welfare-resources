@@ -964,3 +964,14 @@ html[data-rn-contrast="1"] .rn-body{--rn-ring:#0033cc55;--rn-ring-strong:#0033cc
 /* 2026-12-24 실제 클릭·키보드 검수: 평가 틀(높이 자동, 바깥 페이지가 스크롤)에서 초점·이동이 고정 머리와 하단 바 밑에 숨지 않게
    바깥 페이지 스크롤에 머리·하단 바 높이만큼 여백을 둔다. */
 html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+
+/* 2026-12-25 미상 먼저 확인할 순서 */
+.rn-unkplan .rn-uk-list{list-style:none;margin:10px 0 6px;padding:0;display:grid;gap:10px}
+.rn-unkplan .rn-uk-list li{border:1px solid var(--rn-line);border-radius:var(--rn-r2);padding:10px 12px}
+.rn-uk-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rn-uk-h b{font-weight:700}
+.rn-uk-q,.rn-uk-d{margin:6px 0 0;line-height:1.55}
+.rn-uk-q small,.rn-uk-d small{display:inline-block;min-width:4.6em;margin-right:6px;color:var(--rn-sub);font-weight:600}
+.rn-uk-list .rn-link{margin-top:6px}
+.rn-bd-gray{background:var(--rn-soft);color:var(--rn-sub)}
+.rn-ics{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0}
