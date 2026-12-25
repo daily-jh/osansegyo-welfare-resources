@@ -101,6 +101,8 @@ jobs:
         run: node e2e/youth-quick3-20261225.cjs
       - name: Resume a case from the exported case file with practice records (wide and phone)
         run: node e2e/youth-case-resume-20261225.cjs
+      - name: Agency case meeting minutes need a narrative and stay on screen and print only (wide and phone)
+        run: node e2e/youth-case-meeting-20261225.cjs
       - name: Restore answers kept only in this tab after a reload (wide and phone)
         run: node e2e/youth-draft-restore-20261225.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
