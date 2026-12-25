@@ -132,6 +132,7 @@ jobs:
           node tests/oy-case-resume-20261225.cjs
           node tests/oy-case-meeting-20261225.cjs
           node tests/oy-parent-letter-20261225.cjs
+          node tests/oy-parent-i18n-20261225.cjs
           node tests/oy-constants-drift.cjs
           node tests/oy-css-bundle.cjs
           node tests/oy-final-report.cjs

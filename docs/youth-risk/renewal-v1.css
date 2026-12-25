@@ -1072,3 +1072,5 @@ details.rn-plan>summary:focus-visible{outline:3px solid var(--rn-accent);outline
  .rn-verdict.rn-vmini .rn-vacts{grid-column:1/-1;display:flex;gap:8px;width:100%;margin:2px 0 0}
  .rn-verdict.rn-vmini .rn-vbtn{flex:1;width:auto;min-height:36px;padding:4px 10px;font-size:.86em}
 }
+/* 2026-12-25 보호자 안내문 다국어 */
+.rn-parent-review{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--rn-amber-soft);line-height:1.6}
