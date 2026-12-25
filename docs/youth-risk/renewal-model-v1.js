@@ -55,9 +55,16 @@ function quick3(p,R){
  for(const x of ranked){if(todo.length>=3)break;const t=tOf(x.n);if(t)todo.push({k:S.includes(x.n)?'safety':'item',n:x.n,t:x.n+'번 '+topic(x.n)+'('+x.v+'점): '+t})}
  if(!todo.length)todo.push({k:'watch',t:'두드러진 어려움이 보고되지 않았습니다. 지금처럼 지켜보고 1달 뒤 다시 살핍니다.'});
  const c0=(sf.contacts||[])[0],row=c0&&c0.rows&&c0.rows[0];
+ /* 2026-12-25 고도화: 담임이 가장 먼저 묻는 "보호자에게 알려도 되나"를 같은 막음 규칙(parentLetter)으로 답한다. */
+ let parent=null;try{const L=parentLetter(p,R,{}),ex=(p.explicit||[]);
+  const hold=[1,2].some(n=>isNum(a[n-1])&&a[n-1]>=1)||ex.some(x=>/아동학대/.test(x))||((R&&R.narrSafety)||[]).some(x=>/보호자|방임|학대/.test(x));
+  parent=hold?{mode:'hold',t:'보호자에게 먼저 알리지 마세요. 보호자 위해·방임 신호가 있어 학교 아동학대 대응 담당과 보호 절차를 먼저 진행합니다(의심만으로도 112 신고).'}
+   :ex.length?{mode:'call',t:'긴급 상황은 안내문이 아니라 학교 절차에 따라 오늘 전화·면담으로 보호자에게 알립니다.'}
+   :L.blocked?{mode:'check',t:'보호자에게 연락하기 전에 1·2번(보호자 위해·방임)을 학생과 먼저 확인하세요.'}
+   :{mode:'letter',t:'보호자에게 보낼 쉬운 말 안내문(정보 공유 동의 포함)을 바로 만들 수 있습니다.'+(L.warn.length?' 보내기 전에 확인할 점이 '+L.warn.length+'가지 있습니다.':'')}}catch(_){parent=null}
  return {safety:sf.state,safetyText:sf.state==='now'?'오늘 안전 확인':sf.state==='check'?'안전 문항 미상 · 확인 필요':'안전 신호 없음',
   tier:sp.title,level:sp.level,todo:todo.slice(0,3),handTo:R.lead||'',contact:row?{name:row.b,note:row.t||'',group:c0.h||''}:null,
-  unknown:(groups(p).unknown||[]).length};
+  unknown:(groups(p).unknown||[]).length,parent};
 }
 /* 2026-12-25 기관 사례회의 회의록(지훈 결정: 서술기록이 있어야 열림 · 화면에서 쓰고 인쇄만, 저장·사례 파일·ZIP에 넣지 않음).
    시스템은 안건과 제안만 채우고, 선정·합의는 회의 참석자가 고른다. 서술 원문과 학생 이름은 넣지 않는다. */
