@@ -1026,3 +1026,14 @@ details.rn-plan>summary .rn-badge{justify-self:start;white-space:normal}
 details.rn-plan[open]>summary{margin-bottom:8px}
 details.rn-plan>summary:focus-visible{outline:3px solid var(--rn-accent);outline-offset:2px;border-radius:6px}
 @media print{details.rn-plan>summary::after{display:none}}
+/* 2026-12-25 고도화 3차: 휴대폰에서 4칸 이상 표는 줄마다 카드로 쌓는다(인쇄는 표 그대로). */
+@media screen and (max-width:640px){
+ .rn-hmt.rn-stack{border:0}
+ .rn-hmt.rn-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .rn-hmt.rn-stack,.rn-hmt.rn-stack tbody,.rn-hmt.rn-stack tr{display:block;width:100%}
+ .rn-hmt.rn-stack tr{border:1px solid var(--rn-line);border-radius:12px;margin:0 0 10px;padding:6px 10px;background:#fff}
+ .rn-hmt.rn-stack td,.rn-hmt.rn-stack tbody th{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;border:0;border-bottom:1px solid var(--rn-line);padding:7px 0;width:auto}
+ .rn-hmt.rn-stack tr>:last-child{border-bottom:0}
+ .rn-hmt.rn-stack [data-l]::before{content:attr(data-l);font-weight:700;color:var(--rn-muted,#5b6878);font-size:.92em}
+ .rn-hmt.rn-stack td:not([data-l]){display:block}
+}

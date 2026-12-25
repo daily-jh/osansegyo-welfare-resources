@@ -205,7 +205,7 @@ function mountMap(){
  const key=rev+':'+(work.domains||[]).join(',');
  if(mapFrame&&mapKey===key){if(!host.contains(mapFrame))host.append(mapFrame);return}
  dropMap();mapKey=key;mapFrame=document.createElement('iframe');mapFrame.className='rn-frame rn-mapframe';mapFrame.title='지역자원연계 · 지원 연결지도';mapFrame.setAttribute('scrolling','no');
- mapFrame.src='support.html?v=20261221-renewal';host.append(mapFrame);
+ mapFrame.src='support.html?v=20261225-more1';host.append(mapFrame);
  mapFrame.addEventListener('load',()=>{const d=mapFrame&&mapFrame.contentDocument;if(!d||!d.body)return;skin(d);try{frameZoom()}catch(_){}relabel(d.body);new MutationObserver(()=>relabel(d.body)).observe(d.body,{childList:true,subtree:true,characterData:false})});
 }
 
@@ -446,6 +446,9 @@ window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!legacyWin||e.source!==legacyWin||!e.data||e.data.type!=='oy-legacy-request-v1'||!p)return;
  legacyWin.postMessage({type:'oy-legacy-data-v1',answers:p.answers.slice(),explicit:(p.explicit||[]).slice(),followups:{...(p.followups||{})},student:{...(p.student||{})},caseContext:String(p.caseContext||'')},location.origin);
 });
+/* 휴대폰에서 4칸 이상 표는 칸이 좁아 한 줄에 두세 글자씩 길게 늘어졌다(지원계획 표 4,288px).
+   화면에서만 줄마다 카드처럼 쌓아 '칸 이름: 내용'으로 읽게 한다. 인쇄·넓은 화면은 표 그대로(2026-12-25 고도화 3차). */
+function stackTables(root){if(!root)return;root.querySelectorAll('table.rn-hmt').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<4)return;t.classList.add('rn-stack');t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((c,i)=>{if(hs[i])c.setAttribute('data-l',hs[i])}))})}
 /* ---------- 화면별 그리기 ---------- */
 function render(n){
  model=M.build(p,st());safetyBar();topBar();
@@ -456,6 +459,7 @@ function render(n){
  if(n===5){if(mapFrame&&mapFrame.parentNode)mapFrame.remove();$('rnS5').innerHTML=s5();if(ui.s5==='map')mountMap()}
  if(n===6)$('rnS6').innerHTML=s6();
  relabel($('rnS'+n));
+ stackTables($('rnS'+n));
  /* 휴대폰에서 탭 줄은 한 줄 가로 넘김이라, 고른 탭이 보이게 가운데로 옮긴다(2026-12-25 고도화). */
  requestAnimationFrame(()=>document.querySelectorAll('.rn-tabbar').forEach(bar=>{const b=bar.querySelector('[aria-selected="true"]');if(b&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:Math.max(0,b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2),behavior:'instant'})}));
  if(n===3)after3();if(n>=2&&n<=5)enrich($('rnS'+n));if(n===4&&ui.s4==='eco')ecoDraw();if(n===6&&ui.s6==='final')renderFinal();if(n===6&&ui.s6==='ai')aiShow();
