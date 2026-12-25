@@ -14622,7 +14622,7 @@ window.WELFARE_DATA = {
       "scope": "전국 공공",
       "tier": "national-public",
       "tierCity": "",
-      "reviewed": "2026-12-24",
+      "reviewed": "2026-12-25",
       "status": "운영중",
       "jurisdiction": "사업별 관할·접수기준 확인",
       "services": [
@@ -17017,6 +17017,384 @@ window.WELFARE_DATA = {
             "method": "복지로 상세 페이지(최종 수정일 2026-04-01) 서비스명·개요 대조; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
             "next": "2027-03-22"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00005442",
+          "name": "긴급돌봄 지원사업",
+          "category": "돌봄·생활",
+          "target": "갑자기 돌봄이 끊긴 사람(질병·부상·주 돌봄자 부재·재난 피해 등)(세부 자격은 복지로 확인)",
+          "description": "질병, 부상, 주 돌봄자의 갑작스러운 부재(사망, 입원 등), 재난피해 등 돌봄 공백을 신속히 보완해 국민의 돌봄불안을 해소합니다.",
+          "method": "담당: 보건복지부. 주로 주소지 동 행정복지센터·시청 담당부서에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2024-05-21). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "노인",
+              "장애인",
+              "위기가구"
+            ],
+            "need": [
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "동 행정복지센터 경유",
+              "전화"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005442&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00005442) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00000103",
+          "name": "노인장기요양보험 복지용구 급여",
+          "category": "돌봄·생활",
+          "target": "노인장기요양 수급자(세부 자격은 복지로 확인)",
+          "description": "장기요양 수급자에게 일상생활 또는 신체활동 지원 및 인지 기능의 유지 향상에 필요한 용구를 제공합니다.",
+          "method": "담당: 보건복지부. 국민건강보험공단(1577-1000) 또는 복지용구 사업소에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2021-09-03). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "의료·건강"
+            ],
+            "form": [
+              "현물"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000103&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00000103) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00006239",
+          "name": "영양플러스 사업",
+          "category": "보건·의료",
+          "target": "영양 위험이 있는 저소득 임산부·영유아(다자녀 등)(세부 자격은 복지로 확인)",
+          "description": "영양 취약계층인 임산부 및 영유아의 영양문제를 해소하고, 올바른 식생활을 유도하여 건강증진 및 삶의 질 제고를 도모합니다.",
+          "method": "담당: 보건복지부. 주소지 보건소에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2026-04-07). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "영유아",
+              "가족·한부모"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "현물",
+              "상담"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006239&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00006239) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00001177",
+          "name": "장기요양 본인부담금 감경",
+          "category": "돌봄·생활",
+          "target": "장기요양급여 이용자 중 소득 기준 해당자·의료급여 수급권자 등(세부 자격은 복지로 확인)",
+          "description": "노인장기요양보험 장기요양급여 이용자 중 건강보험료순위 50%이하자 및 기타의료급여 수급권자 등에게 본인부담금을 감경하여 서비스 이용부담을 완화합니다.",
+          "method": "담당: 보건복지부. 국민건강보험공단(1577-1000)에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2021-09-03). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "소득·생계"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001177&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00001177) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00001170",
+          "name": "장기요양급여 이용지원",
+          "category": "돌봄·생활",
+          "target": "요양등급을 받은 저소득 고령 국가유공자 등(세부 자격은 복지로 확인)",
+          "description": "요양등급 판정을 받은 저소득 고령 국가유공자 등에 대하여 재가요양기관이나 장기요양기관 등의 서비스 이용에 따른 본인부담금의 일부를 지원합니다.",
+          "method": "담당: 국가보훈부. 관할 보훈지청에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2021-09-03). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "소득·생계"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "전화",
+              "직접 방문"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001170&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00001170) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00006260",
+          "name": "장애인 주택개조사업",
+          "category": "주거",
+          "target": "저소득 장애인 가구(세부 자격은 복지로 확인)",
+          "description": "저소득 장애인이 거주하는 주택의 편의시설·안전장치 설치·개선비용을 지원, 일상생활에서의 이동안전 및 활동편의 증진을 목적으로 합니다.",
+          "method": "담당: 국토교통부. 주로 주소지 동 행정복지센터·시청 담당부서에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2026-04-14). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "주거"
+            ],
+            "form": [
+              "현물"
+            ],
+            "intake": [
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006260&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00006260) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00006334",
+          "name": "장애인거주시설 이용",
+          "category": "장애인",
+          "target": "일반 가정에서 생활하기 어려운 장애인(세부 자격은 복지로 확인)",
+          "description": "장애인거주시설 등을 활용하여 일반가정에서 생활하기 어려운 장애인을 대상으로 24시간 거주, 요양, 지원 등의 서비스를 제공합니다.",
+          "method": "담당: 보건복지부. 주로 주소지 동 행정복지센터·시청 장애인 담당부서에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2026-06-22). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "장애인"
+            ],
+            "need": [
+              "돌봄",
+              "주거"
+            ],
+            "form": [
+              "시설 이용"
+            ],
+            "intake": [
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006334&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00006334) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00001119",
+          "name": "차상위본인부담경감대상자지원",
+          "category": "보건·의료",
+          "target": "차상위 본인부담경감 대상자(희귀·중증난치·만성질환자 등, 기준은 복지로 확인)(세부 자격은 복지로 확인)",
+          "description": "차상위계층의 요양급여비 본인부담비용 경감 지원을 통해 의료보장 강화를 도모합니다.",
+          "method": "담당: 보건복지부. 주소지 동 행정복지센터에 신청. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2021-09-03). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "질환",
+              "위기가구"
+            ],
+            "need": [
+              "의료·건강",
+              "소득·생계"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "동 행정복지센터 경유"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001119&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00001119) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00005004",
+          "name": "치매검사비 지원",
+          "category": "보건·의료",
+          "target": "치매 진단검사가 필요한 소득 기준 해당자(세부 자격은 복지로 확인)",
+          "description": "치매조기검진을 통해 치매를 예방하고 진행을 완화하며, 이에 대한 검사비 부담을 경감합니다.",
+          "method": "담당: 보건복지부. 오산시 치매안심센터(보건소)에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2023-01-13). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "의료·건강"
+            ],
+            "form": [
+              "현금",
+              "서비스 제공"
+            ],
+            "intake": [
+              "직접 방문",
+              "전화"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00005004) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-SSIS-WLF00001086",
+          "name": "특별현금급여(가족요양비)",
+          "category": "돌봄·생활",
+          "target": "섬·벽지 거주 등으로 가족에게 방문요양에 해당하는 돌봄을 받는 장기요양 수급자(세부 자격은 복지로 확인)",
+          "description": "가족등으로부터 방문요양에 상당한 장기요양급여를 받은 때 수급자에게 특별현금급여를 지급합니다.",
+          "method": "담당: 보건복지부. 국민건강보험공단(1577-1000)에 문의. 세부 신청 절차는 복지로 상세 안내 확인.",
+          "operation": "공공데이터 중앙부처복지서비스 API 등록정보 확인(2026-12-25, 최종 수정일 2021-09-03). 현재 접수·예산·선정은 담당부서 확인.",
+          "editedOn": "2026-12-25",
+          "tags": {
+            "target": [
+              "노인"
+            ],
+            "need": [
+              "돌봄",
+              "소득·생계"
+            ],
+            "form": [
+              "현금"
+            ],
+            "intake": [
+              "전화"
+            ]
+          },
+          "operationType": "확인 필요",
+          "localAvailable": "확인 필요",
+          "source": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001086&wlfareInfoReldBztpCd=01",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-25",
+            "method": "공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00001086) 대조; 실제 접수·예산·선정 미확인",
+            "by": "자료 관리자",
+            "next": "2027-03-25"
           },
           "contacts": [],
           "rounds": []
