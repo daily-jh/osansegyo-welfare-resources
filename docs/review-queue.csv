@@ -793,3 +793,13 @@ ORG-API26-YHSOUTH,SVC-API26-009,오산시,오산남부청소년문화의집,청�
 ORG-API26-ONDAM,SVC-API26-010,오산시,온담심리상담센터,전국민 마음투자 지원사업 심리상담(바우처 제공기관),대표전화 미기재 / 실제 운영·접수 검증 필요,https://m.korea.kr/news/reporterView.do?newsId=148964208
 osan26care022,SVC-API26-011,오산시,행복주는의원,전국민 마음투자 지원사업 심리상담(바우처 제공기관),실제 운영·접수 검증 필요,https://m.korea.kr/news/reporterView.do?newsId=148964208
 ORG-API26-PBPT,SVC-API26-012,경기도,수원보호관찰소 평택지소,보호관찰·사회봉사·수강명령 집행,대표전화 미기재 / 실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.data.go.kr/data/15060340/fileData.do
+f5cda30b9e,SVC-SSIS-WLF00005442,민간,한국사회보장정보원 복지로,긴급돌봄 지원사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005442&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00000103,민간,한국사회보장정보원 복지로,노인장기요양보험 복지용구 급여,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000103&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00006239,민간,한국사회보장정보원 복지로,영양플러스 사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006239&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00001177,민간,한국사회보장정보원 복지로,장기요양 본인부담금 감경,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001177&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00001170,민간,한국사회보장정보원 복지로,장기요양급여 이용지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001170&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00006260,민간,한국사회보장정보원 복지로,장애인 주택개조사업,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006260&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00006334,민간,한국사회보장정보원 복지로,장애인거주시설 이용,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006334&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00001119,민간,한국사회보장정보원 복지로,차상위본인부담경감대상자지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001119&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00005004,민간,한국사회보장정보원 복지로,치매검사비 지원,실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01
+f5cda30b9e,SVC-SSIS-WLF00001086,민간,한국사회보장정보원 복지로,특별현금급여(가족요양비),실제 운영·접수 검증 필요 / 오산 접수 가능 여부 확인,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001086&wlfareInfoReldBztpCd=01

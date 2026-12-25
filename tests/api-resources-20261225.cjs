@@ -27,3 +27,9 @@ for (const sid of mind) {
 assert.ok(ids('심리상담 바우처').length >= 2);
 assert.equal(org.get('ORG-API26-PBPT').tier, 'near');
 console.log('api-resources-20261225 ok');
+// 2차: 중앙부처 돌봄 영역 사업 10건(복지로 등록정보)
+const SS = ['WLF00005442','WLF00000103','WLF00006239','WLF00001177','WLF00001170','WLF00006260','WLF00006334','WLF00001119','WLF00005004','WLF00001086'].map(x => 'SVC-SSIS-' + x);
+const allSvc = new Map(D.organizations.flatMap(o => o.services.map(s => [s.id, s])));
+for (const id of SS) { const s = allSvc.get(id); assert.ok(s, id); assert.ok(/bokjiro\.go\.kr/.test(s.source), id + ' 출처'); assert.ok(/담당부서 확인/.test(s.operation), id); }
+for (const [q, id] of [['긴급돌봄', SS[0]], ['복지용구', SS[1]], ['영양플러스', SS[2]], ['주택개조', SS[5]], ['치매검사', SS[8]], ['가족요양비', SS[9]]]) assert.ok(ids(q).includes(id), q + ' → ' + id);
+console.log('api-resources-20261225 part2 ok');
