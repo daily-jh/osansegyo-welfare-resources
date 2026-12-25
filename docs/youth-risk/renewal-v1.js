@@ -56,7 +56,7 @@ function cmpNow(){if(!cmpPrev||!p)return null;const k=p.caseContext||'';if(cmpNo
 function cmpTxt(){try{const c=cmpNow();return c?M.compareText(c,cmpPrev.date):''}catch(_){return ''}}
 const st=()=>({...work,rpt:{...rpt},cmp:cmpTxt(),eco:p?(()=>{try{return ecoSeed().map(n=>({label:n.label,kind:n.kind,cohabit:!!n.cohabit,strength:n.strength,status:n.status}))}catch(_){return []}})():[]});
 const blank=()=>({caseCode:'',existing:'',domains:null,decision:{text:'',owner:'',next:'',lead:'',when:''},links:{},finalTier:'',finalWhy:'',referTo:'',referAsk:'',consent:'',safetyDone:'',scales:{now:'',goal:''},role:'teacher',rolePicked:false,aiNarr:false,aiPurpose:'plan',judge:{by:'',reviewer:'',date:'',meeting:''},planEdits:{},hm:{},referMode:'internal',consentOk:false,chronic:false,chronicNote:'',linkage:{status:'',who:'',date:'',note:''}});
-let work=blank();
+let work=blank(),resumeMsg='',resumeHold=false;
 try{const s=JSON.parse(sessionStorage.getItem(KEY)||'null');if(s&&typeof s==='object')work={...blank(),...s,decision:{...blank().decision,...(s.decision||{})},scales:{...blank().scales,...(s.scales||{})},judge:{...blank().judge,...(s.judge||{})},planEdits:{...(s.planEdits||{})},hm:{...(s.hm||{})},linkage:{...blank().linkage,...(s.linkage||{})}}}catch(_){}
 const save=()=>{try{sessionStorage.setItem(KEY,JSON.stringify(work))}catch(_){}};
 const frame=$('rnFrame');
@@ -151,19 +151,20 @@ $('rnSaveAnswers').onclick=()=>{
 $('rnLoadAnswers').onclick=()=>$('rnImportFile').click();
 $('rnImportFile').onchange=async e=>{
  const file=e.target.files[0];e.target.value='';if(!file)return;
- const status=$('rnTransfer');let backup;
+ const status=$('rnTransfer');let backup,keepWork=null;resumeMsg='';
  try{
   if(file.size>16000)throw Error();
   const raw=JSON.parse(await file.text());
   if(raw.format!=='osan-youth-risk-backup-v1'&&!(raw.format==='oy-rals-renewal-case'&&raw.formatVersion===1))throw Error();
   if(!frame.contentDocument.getElementById('qi24')){status.textContent='평가 화면이 열린 뒤 다시 시도해 주세요.';return}
   backup=answerFile(raw);
+  keepWork=M.readWork?M.readWork(raw):null;
  }catch(_){status.textContent='불러올 수 없습니다. 16KB 이하의 OY-RALS 응답 JSON과 안전확인 항목을 확인해 주세요.';return}
- if(!confirm('파일의 25문항·안전확인·강점 평정만 불러옵니다. 현재 응답, 서술, 강점 메모, 실무 기록은 지워집니다. 필요한 기록을 따로 보관하셨나요?'))return;
- work=blank();save();rpt={};cmpPrev=null;aiAnswer='';
+ if(!confirm(keepWork?'사례 파일의 25문항·안전확인과 실무 기록(사례 코드·먼저 다룰 영역·맡을 곳·의뢰서·판정 기록·계획 칸)을 불러와 이어 씁니다. 지금 화면의 응답과 서술, 실무 기록은 파일 내용으로 바뀝니다. 계속할까요?':'파일의 25문항·안전확인·강점 평정만 불러옵니다. 현재 응답, 서술, 강점 메모, 실무 기록은 지워집니다. 필요한 기록을 따로 보관하셨나요?'))return;
+ {const keepRole=work.rolePicked?{role:work.role,rolePicked:true}:{};const b=blank();work=keepWork?{...b,...keepWork,decision:{...b.decision,...keepWork.decision},scales:{...b.scales,...keepWork.scales},judge:{...b.judge,...keepWork.judge},linkage:{...b.linkage,...keepWork.linkage},...keepRole}:{...b,...keepRole}}save();rpt={};cmpPrev=null;aiAnswer='';
  p=model=ecoNodes=null;hadResult=false;dropMap();safetyBar();
  for(const id of ['rnS2','rnS3','rnS4','rnS5','rnS6'])$(id).replaceChildren();
- go(1);$('rnStatus').textContent='응답을 불러오는 중입니다. 추가 안전확인이 필요하면 해당 문항을 확인하세요.';
+ go(1);$('rnStatus').textContent='응답을 불러오는 중입니다. 추가 안전확인이 필요하면 해당 문항을 확인하세요.';resumeHold=!!keepWork;resumeMsg=keepWork?'사례 파일'+(keepWork.savedAt?'('+keepWork.savedAt.slice(0,10)+' 저장)':'')+'의 응답과 실무 기록을 불러와 이어 씁니다. 서술기록은 파일에 없으니 필요하면 1단계에서 다시 적어 주세요.':'';
  send({type:'youth-flow-import-v1',backup});
 };
 /* ---------- 응답 화면(iframe) ---------- */
@@ -184,6 +185,7 @@ window.addEventListener('message',e=>{
  if(t==='youth-flow-complete-v1'&&e.data.payload&&(!window.YouthMap||YouthMap.validate(e.data.payload))){
   const d=e.data.payload;p={...d,caseContext:typeof d.caseContext==='string'?d.caseContext.slice(0,5000):'',strengths:window.OYStrengths?OYStrengths.clean(d.strengths):null};
   try{model=M.build(p,st())}catch(err){console.error(err);$('rnStatus').textContent='결과를 계산하지 못했습니다. 응답을 다시 확인해 주세요.';p=null;return}
+  if(resumeHold)resumeHold=false;else resumeMsg='';
   rev++;dropMap();if(!Array.isArray(work.domains))work.domains=model.plan.defaults.slice();
   hadResult=true;ecoNodes=null;save();$('rnStatus').textContent='결과를 계산했습니다.';safetyBar();go(2);return}
  if(t==='youth-flow-go-v1'){if(p&&e.data.stage===2)go(5);else if(p&&e.data.stage===3)go(4);return}
@@ -334,7 +336,7 @@ function topBar(){
  const head=s.state==='now'?'오늘 안전 확인':s.state==='check'?'안전 문항 확인 필요':'이번 응답 안전 신호 없음';
  const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':sp.tier&&sp.ceil&&i>sp.tier&&i<=sp.ceil.hi?'maybe':'')+'"></i>').join('');
  v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+(sp.ceil?', 미상 확인 시 최대 '+sp.ceil.hi:'')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
-  +(screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
+  +(screen===2&&resumeMsg?'<p class="rn-flowline rn-resume" role="status">'+esc(resumeMsg)+'</p>':screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
 /* ---------- 통합 검색(2026-12-22 지훈: 네이버·구글처럼 좋은 기능) ----------

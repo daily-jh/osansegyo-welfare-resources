@@ -350,12 +350,29 @@ function ics(p,R,state,opt){
   'DTSTART;VALUE=DATE:'+ymd(due),'DTEND;VALUE=DATE:'+ymd(end),'SUMMARY:'+icsText('OY-RALS 다음 확인'+(code?' · '+code:'')+(dec.lead?' · '+dec.lead:'')),
   'DESCRIPTION:'+icsText(desc),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText('OY-RALS 다음 확인'),'TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n';
 }
+/* 사례 파일 이어 쓰기(2026-12-25 지훈 '순차 진행' 2번). exportState로 낸 case.json의 실무 기록 칸만 골라 되살린다.
+   - 형식이 맞지 않거나 모양이 다른 값은 버린다(문자열 2,000자, 객체 3단계까지). 학생 이름·서술 칸은 처음부터 없다.
+   - 응답(25문항·안전확인)은 화면 쪽 불러오기가 따로 검사한다. 여기서 점수·판정은 다루지 않는다. */
+function readWork(raw){
+ if(!raw||raw.format!=='oy-rals-renewal-case'||raw.formatVersion!==1||!raw.work||typeof raw.work!=='object')return null;
+ const w=raw.work,str=v=>typeof v==='string'?v.slice(0,2000):'',plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+ const clean=(v,d)=>{if(typeof v==='string')return v.slice(0,2000);if(typeof v==='boolean')return v;if(isNum(v))return v;
+  if(plain(v)&&d<3){const o={};for(const [k,x] of Object.entries(v).slice(0,80)){if(/^(__proto__|constructor|prototype)$/.test(k))continue;const c=clean(x,d+1);if(c!==undefined)o[String(k).slice(0,80)]=c}return o}return undefined};
+ const obj=(v,keys)=>{const o={};if(plain(v))for(const k of keys)o[k]=str(v[k]);return o};
+ const links={};if(plain(w.links))for(const [name,v] of Object.entries(w.links).slice(0,60)){if(plain(v)&&Number.isInteger(v.status)&&v.status>=0&&v.status<STATUS.length&&!/^(__proto__|constructor|prototype)$/.test(name))links[String(name).slice(0,120)]={...clean(v,1),status:v.status}}
+ return {caseCode:str(w.caseCode).slice(0,60),existing:str(w.existing),
+  domains:Array.isArray(w.domains)?[...new Set(w.domains.filter(i=>Number.isInteger(i)&&i>=0&&i<10))]:null,
+  decision:obj(w.decision,['text','owner','next','lead','when']),links,finalTier:str(w.finalTier),finalWhy:str(w.finalWhy),referTo:str(w.referTo),referAsk:str(w.referAsk),
+  consent:str(w.consent),safetyDone:str(w.safetyDone),scales:obj(w.scales,['now','goal']),judge:obj(w.judge,['by','reviewer','date','meeting']),
+  planEdits:clean(w.planEdits,1)||{},hm:clean(w.hm,1)||{},referMode:w.referMode==='external'?'external':'internal',consentOk:w.consentOk===true,
+  chronic:w.chronic===true,chronicNote:str(w.chronicNote),linkage:obj(w.linkage,['status','who','date','note']),savedAt:str(raw.savedAt).slice(0,40)};
+}
 function exportState(p,state){
  const st=state||{};
  return {format:'oy-rals-renewal-case',formatVersion:1,savedAt:st.savedAt||'',answers:(p.answers||[]).slice(),explicit:(p.explicit||[]).slice(),
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{},linkage:st.linkage||{}}};
 }
-const api=Object.freeze({VERSION,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,readWork,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);
