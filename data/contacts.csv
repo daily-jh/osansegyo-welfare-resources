@@ -277,3 +277,16 @@ CON-SVC-B26-003,service,SVC-B26-003,주거급여콜센터,1600-0777,,,,공개 �
 CON-SVC-B26-004,service,SVC-B26-004,에너지바우처 통합상담센터,1600-3190,,,,공개 사업 접수창구,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309922_1114.html,2026-12-24
 CON-SVC-B26-005,service,SVC-B26-005,문화누리카드 고객센터(ARS 재충전),1544-3412,,,,공개 사업 접수창구,https://www.mcst.go.kr/kor/s_policy/subPolicy/cultureart/cultureart06.jsp,2026-12-24
 CON-SVC-B26-009,service,SVC-B26-009,청년월세 전담 콜센터(국토교통부),1599-0001,,,,공개 사업 접수창구,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/customer/notice/1309500_1141.html,2026-12-24
+CON-ORG-P26-DEMENTIA,organization,ORG-P26-DEMENTIA,치매상담콜센터,1899-9988,,,"오전 7시~밤 10시, 365일",대표전화,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1308115_1118.html,2026-12-24
+CON-ORG-P26-FSS1332,organization,ORG-P26-FSS1332,불법사금융신고센터,1332,,,,대표전화,https://www.korea.kr/news/customizedNewsView.do?newsId=148913287,2026-12-24
+CON-ORG-P26-MOEL1350,organization,ORG-P26-MOEL1350,고객상담센터,1350,,,평일 9시~18시,대표전화,https://www.korea.kr/news/visualNewsView.do?newsId=148975283,2026-12-24
+CON-ORG-P26-KCA1372,organization,ORG-P26-KCA1372,1372 소비자상담센터,1372,,,,대표전화,https://www.easylaw.go.kr/CSA/template/hwp/csm/1007/4-2-2-4/parsed/content.view.html,2026-12-24
+CON-ORG-P26-COMWEL,organization,ORG-P26-COMWEL,콜센터,1588-0075,,,,대표전화,https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20230600836,2026-12-24
+CON-ORG-P26-KOSAF,organization,ORG-P26-KOSAF,대표전화,1599-2000,,,평일 9시~18시,대표전화,https://www.kosaf.go.kr/ko/customer.do?pg=customer01_03,2026-12-24
+CON-ORG-P26-ENERGY,organization,ORG-P26-ENERGY,에너지효율개선사업 콜센터,1670-7653,,,,대표전화,https://www.korea.kr/news/policyNewsView.do?newsId=148973661,2026-12-24
+CON-ORG-P26-LAWHOME,organization,ORG-P26-LAWHOME,대표전화,1644-7077,,,야간상담 월요일 18~20시(접수 19시까지),대표전화,https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf,2026-12-24
+CON-ORG-P26-LIFELINE,organization,ORG-P26-LIFELINE,생명의전화 상담,1588-9191,,,24시간,대표전화,https://www.nhis.or.kr/magazin/174/html/sub3.html,2026-12-24
+CON-ORG-P26-KEAD,organization,ORG-P26-KEAD,장애인 취업성공패키지 참여문의(공단 대표번호 여부 확인 필요),1588-1519,,,,대표전화,https://moel.go.kr/news/cardinfo/view.do?bbs_seq=20260800285,2026-12-24
+CON-ORG-P26-KFSP,organization,ORG-P26-KFSP,"위기 시 자살예방상담전화 109(재단 직통번호 미확인, 치료비는 보건소·응급실 문의)",109,,,24시간,대표전화,https://www.kfsp.or.kr/,2026-12-24
+CON-ORG-P26-1308,organization,ORG-P26-1308,위기임산부 비밀상담,1308,,,24시간,대표전화,https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/promotion/1306940_1118.html,2026-12-24
+CON-ORG-P26-FAMILY,organization,ORG-P26-FAMILY,"가족상담전화(1번 미혼모부·한부모, 2번 가족서비스)",1577-4206,,,365일 24시간,대표전화,https://www.mogef.go.kr/cs/opf/cs_opf_f020.do,2026-12-24

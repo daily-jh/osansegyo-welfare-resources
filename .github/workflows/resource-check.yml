@@ -55,6 +55,7 @@ jobs:
           node tests/hub-search.cjs
           node tests/disaster-search-20261224.cjs
           node tests/disaster-resources-plus-20261224.cjs
+          node tests/national-tier-20261224.cjs
           node --check docs/case-management/cm-app.js
           node tests/case-management.cjs
           for test in tests/youth-*.cjs; do node "$test"; done
