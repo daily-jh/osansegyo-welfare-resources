@@ -23,7 +23,7 @@ let linked=0,total=0;const hit={};
 for(const c of cases){
   const p=payload(c,{student:{gender:'미확인',grade:'중2',dong:'세마동'}}),before=JSON.stringify(OD.resolve(p).cells.map(x=>x.value)),core=C.evaluate(p.answers,sizes,false,p.followups).knownTotal;
   const m=PB.build(p,{data:D});
-  assert.ok(m.ready&&m.total===148,c.id+' 148 SSIS services read');
+  assert.ok(m.ready&&m.total===158,c.id+' 158 SSIS services read');
   assert.equal(JSON.stringify(OD.resolve(p).cells.map(x=>x.value)),before,c.id+' P-1 decision unchanged');
   assert.equal(C.evaluate(p.answers,sizes,false,p.followups).knownTotal,core,c.id+' P-1 CORE unchanged');
   for(const i of m.items){
