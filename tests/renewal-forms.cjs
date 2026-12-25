@@ -22,7 +22,11 @@ for(const c of cases){
  const p=payload(c),m=M.build(p,{});
  const st={caseCode:'T-'+(++n),domains:m.plan.defaults.slice(0,2),decision:{lead:'복지관',when:'2주 뒤'},linkage:{status:'후보 검토 완료',who:'담당',date:'2026-12-23'},judge:{},planEdits:{}};
  const all=F.all(p,m,st);
- assert.deepEqual(all.map(f=>f.key),['assess','plan','meeting','check']);
+ // 2026-12-25: 다섯째 서식 종결·사후 점검표
+ assert.deepEqual(all.map(f=>f.key),['assess','plan','meeting','check','close']);
+ {const ct=F.text(all[4]);assert.match(ct,/목표 달성 점검/);assert.match(ct,/□ 목표 달성/);assert.match(ct,/시스템은 종결을 판정하지 않으며/);
+  if(m.safety.state==='now')assert.match(ct,/종결 전 안전 문항\(1·2·7·25번\) 재확인: 반드시 확인/,'안전 신호 사례는 종결 전 재확인 '+n);
+  assert.match(F.text(F.build('close',p,m,{...st,cmp:'[재평가 비교] 가상\n- 지원 우선순위: 3단계 → 2단계'})),/- \[재평가 비교\] 가상\n- 지원 우선순위: 3단계 → 2단계/)}
  const a=F.text(all[0]);
  assert.ok(a.includes('지원 우선순위: '+m.support.title),'사정지 판정 = 모델 판정 '+n);
  assert.ok(a.includes('사례 코드: T-'+n));

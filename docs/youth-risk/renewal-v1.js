@@ -975,8 +975,8 @@ function s6(){
   +'<section class="rn-card"><div class="rn-cardhead"><h3>2. 요청문 복사</h3><button type="button" class="rn-btn rn-primary" data-copy="rnAi">요청문 복사</button></div><p class="rn-aiopen"><span class="rn-muted">복사하고 바로 열기</span>'+AI_SITES.map(([k,n])=>'<button type="button" class="rn-btn" data-aiopen="'+k+'">'+n+' ↗</button>').join('')+'</p><p class="rn-muted" id="rnAiOpenMsg" role="status"></p><pre class="rn-pre" id="rnAi">'+esc(ai)+'</pre></section>'
   +'<section class="rn-card"><h3>3. AI 답 붙여넣기</h3><p class="rn-muted">ChatGPT·Gemini·Claude 등에서 받은 답을 붙여 넣으면 표와 제목을 정리해 보여 주고, 화면 판정과 다른 단계가 있는지 살펴봅니다. 저장되지 않습니다.</p><textarea id="rnAiIn" rows="6" placeholder="AI 답을 여기에 붙여 넣으세요">'+esc(aiAnswer)+'</textarea><div id="rnAiOut"></div></section>';}
  if(ui.s6==='forms')body=formsHtml();
- if(ui.s6==='file')body='<section class="rn-card"><h3>한 번에 보관 (ZIP)</h3><p class="rn-muted">사례사정지·서비스계획서·사례회의 안건·진행·점검 기록(HTML), 기관 의뢰서, AI 요청문, 25문항 응답(CSV), 다시 불러올 JSON을 한 파일로 내려받습니다. 학생 이름과 서술기록은 넣지 않습니다.</p><button type="button" class="rn-btn rn-primary" id="rnZip">ZIP 내려받기</button></section>'
-  +'<section class="rn-card"><h3>글자만 (TXT)</h3><p class="rn-muted">서식 네 가지와 의뢰서를 글자만 담은 파일 하나로 내려받습니다. 메일이나 기관 문서에 붙여 쓰기 좋습니다.</p><button type="button" class="rn-btn" id="rnTxt">결과 TXT 내려받기</button></section>'
+ if(ui.s6==='file')body='<section class="rn-card"><h3>한 번에 보관 (ZIP)</h3><p class="rn-muted">사례사정지·서비스계획서·사례회의 안건·진행·점검 기록·종결·사후 점검표(HTML), 기관 의뢰서, AI 요청문, 25문항 응답(CSV), 다시 불러올 JSON을 한 파일로 내려받습니다. 학생 이름과 서술기록은 넣지 않습니다.</p><button type="button" class="rn-btn rn-primary" id="rnZip">ZIP 내려받기</button></section>'
+  +'<section class="rn-card"><h3>글자만 (TXT)</h3><p class="rn-muted">서식 다섯 가지와 의뢰서를 글자만 담은 파일 하나로 내려받습니다. 메일이나 기관 문서에 붙여 쓰기 좋습니다.</p><button type="button" class="rn-btn" id="rnTxt">결과 TXT 내려받기</button></section>'
   +'<section class="rn-card"><h3>다시 불러오기용 (JSON)</h3><p class="rn-muted">문항 응답과 실무 기록을 JSON으로 내려받습니다. 서술기록과 학생 이름은 넣지 않습니다.</p><button type="button" class="rn-btn" id="rnJson">JSON 내려받기</button></section><p class="rn-muted" id="rnFileMsg" role="status"></p>';
  return tabbar('s6',items)+body;
 }
