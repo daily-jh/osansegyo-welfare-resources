@@ -80,7 +80,7 @@ function go(n){
  if(libOpen){libOpen=false;document.body.classList.remove('rn-lib-open');const lb=$('rnLib');if(lb)lb.hidden=true}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
  nav();progress();if(n>1)render(n);
- const lb=$('rnLegacyBar');if(lb)lb.hidden=!(p&&n>1);$('rnGlobalResources').hidden=n===1;topBar();
+ const lb=$('rnLegacyBar');if(lb){lb.hidden=!(p&&n>1);lb.classList.toggle('rn-later',n>2)}$('rnGlobalResources').hidden=n===1;topBar();
  const h=n===1?$('rnAssessmentStart'):document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
  window.scrollTo({top:0,behavior:'instant'});
 }
@@ -205,7 +205,7 @@ function mountMap(){
  const key=rev+':'+(work.domains||[]).join(',');
  if(mapFrame&&mapKey===key){if(!host.contains(mapFrame))host.append(mapFrame);return}
  dropMap();mapKey=key;mapFrame=document.createElement('iframe');mapFrame.className='rn-frame rn-mapframe';mapFrame.title='지역자원연계 · 지원 연결지도';mapFrame.setAttribute('scrolling','no');
- mapFrame.src='support.html?v=20261221-renewal';host.append(mapFrame);
+ mapFrame.src='support.html?v=20261225-more1';host.append(mapFrame);
  mapFrame.addEventListener('load',()=>{const d=mapFrame&&mapFrame.contentDocument;if(!d||!d.body)return;skin(d);try{frameZoom()}catch(_){}relabel(d.body);new MutationObserver(()=>relabel(d.body)).observe(d.body,{childList:true,subtree:true,characterData:false})});
 }
 
@@ -347,7 +347,7 @@ function topBar(){
  const s=model.safety,sp=model.support,tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
  const head=s.state==='now'?'오늘 안전 확인':s.state==='check'?'안전 문항 확인 필요':'이번 응답 안전 신호 없음';
  const seg=[1,2,3,4,5].map(i=>'<i class="'+(sp.tier&&i<=sp.tier?'on':sp.range&&i>=sp.range.lo&&i<=sp.range.hi?'maybe':sp.tier&&sp.ceil&&i>sp.tier&&i<=sp.ceil.hi?'maybe':'')+'"></i>').join('');
- v.innerHTML='<section class="rn-verdict rn-v-'+tone+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+(sp.ceil?', 미상 확인 시 최대 '+sp.ceil.hi:'')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
+ v.innerHTML='<section class="rn-verdict rn-v-'+tone+(screen>2?' rn-vmini':'')+'"><div class="rn-vbadge" aria-hidden="true"><b>!</b><span>판정</span></div><div class="rn-vmain"><small>결론</small><p class="rn-vhead">'+esc(head)+' <span aria-hidden="true">›</span> '+esc(sp.level)+'</p><p class="rn-vsub">지원 우선순위 '+esc(sp.title)+'</p>'+(sp.check?'<p class="rn-vnote">'+esc(sp.check)+'</p>':'')+'<div class="rn-vseg" aria-label="지원 우선순위 5단계 중 '+(sp.tier||'미확정')+(sp.ceil?', 미상 확인 시 최대 '+sp.ceil.hi:'')+'">'+seg+'</div></div><div class="rn-vacts"><button type="button" class="rn-vbtn" data-pop="cells">판정 근거 · 6칸 <span aria-hidden="true">›</span></button><button type="button" class="rn-vbtn rn-vask" data-ask aria-haspopup="dialog">궁금한 것 묻기 <span aria-hidden="true">›</span></button></div></section>'
   +(screen===2&&resumeMsg?'<p class="rn-flowline rn-resume" role="status">'+esc(resumeMsg)+'</p>':screen===2?'<p class="rn-flowline">평가 결과를 반영했습니다. 2 핵심 결과 › 3 심층분석 › 4 지원계획 › 5 자원 연계 › 6 보고서 순서로 이어 갑니다.</p>':'');
 }
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&(e.key==='k'||e.key==='K')){e.preventDefault();openQuick()}});
@@ -446,6 +446,9 @@ window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!legacyWin||e.source!==legacyWin||!e.data||e.data.type!=='oy-legacy-request-v1'||!p)return;
  legacyWin.postMessage({type:'oy-legacy-data-v1',answers:p.answers.slice(),explicit:(p.explicit||[]).slice(),followups:{...(p.followups||{})},student:{...(p.student||{})},caseContext:String(p.caseContext||'')},location.origin);
 });
+/* 휴대폰에서 4칸 이상 표는 칸이 좁아 한 줄에 두세 글자씩 길게 늘어졌다(지원계획 표 4,288px).
+   화면에서만 줄마다 카드처럼 쌓아 '칸 이름: 내용'으로 읽게 한다. 인쇄·넓은 화면은 표 그대로(2026-12-25 고도화 3차). */
+function stackTables(root){if(!root)return;root.querySelectorAll('table.rn-hmt').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent.trim());if(hs.length<4)return;t.classList.add('rn-stack');t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((c,i)=>{if(hs[i])c.setAttribute('data-l',hs[i])}))})}
 /* ---------- 화면별 그리기 ---------- */
 function render(n){
  model=M.build(p,st());safetyBar();topBar();
@@ -456,6 +459,7 @@ function render(n){
  if(n===5){if(mapFrame&&mapFrame.parentNode)mapFrame.remove();$('rnS5').innerHTML=s5();if(ui.s5==='map')mountMap()}
  if(n===6)$('rnS6').innerHTML=s6();
  relabel($('rnS'+n));
+ stackTables($('rnS'+n));
  /* 휴대폰에서 탭 줄은 한 줄 가로 넘김이라, 고른 탭이 보이게 가운데로 옮긴다(2026-12-25 고도화). */
  requestAnimationFrame(()=>document.querySelectorAll('.rn-tabbar').forEach(bar=>{const b=bar.querySelector('[aria-selected="true"]');if(b&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:Math.max(0,b.offsetLeft-bar.offsetLeft-(bar.clientWidth-b.offsetWidth)/2),behavior:'instant'})}));
  if(n===3)after3();if(n>=2&&n<=5)enrich($('rnS'+n));if(n===4&&ui.s4==='eco')ecoDraw();if(n===6&&ui.s6==='final')renderFinal();if(n===6&&ui.s6==='ai')aiShow();
@@ -665,8 +669,24 @@ function reportToc(box){
  hs.forEach((h,k)=>{const t=label(h);if(seen.has(t))return;seen.add(t);h.id=h.id||'rnRep'+k;const pg=pages.findIndex(x=>x.contains(h));const g=pg>=0?(pg+1)+'쪽':'차례';if(!groups.has(g))groups.set(g,[]);groups.get(g).push('<a href="#'+h.id+'">'+esc(t)+'</a>')});
  const nav=document.createElement('nav');nav.className='rn-chapters rn-toc2';nav.setAttribute('aria-label','최종보고서 차례');
  nav.innerHTML=[...groups].map(([g,a])=>'<div class="rn-tocrow"><b>'+g+'</b>'+a.join('')+'</div>').join('');
- const slot=document.querySelector('.rn-screen[data-screen="6"] .rn-chapslot');(slot||box).append(nav);
+ const slot=document.querySelector('.rn-screen[data-screen="6"] .rn-chapslot');(slot||box).append(nav);tocSpy(nav);
 }
+/* 휴대폰에서 보고서 차례가 여덟 줄로 쌓여 본문을 가렸다(지훈 2026-12-25 사진). 차례는 한 줄 가로 넘김으로 두고,
+   지금 읽는 곳의 단추를 표시해 한 줄 안에서 보이게 옮긴다. */
+let tocOff=null;
+/* 위에 붙는 줄(머리+탭·차례)이 다 붙었을 때의 아래 끝: 아직 안 붙은 맨 위에서도 같은 값을 쓴다. */
+const stuckBottom=nav=>{const sticky=nav.closest('.rn-sticky');return (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||0)+(sticky?sticky.offsetHeight:0)};
+function tocSpy(nav){if(tocOff)tocOff();const links=[...nav.querySelectorAll('a[href^="#"]')];if(!links.length)return;let raf=0,cur=null,pin=null,pinT=0;
+ const tick=()=>{raf=0;if(!nav.isConnected){off();return}const lim=stuckBottom(nav)+40;let on=links[0];
+  for(const a of links){const h=document.getElementById(a.getAttribute('href').slice(1));if(h&&h.getBoundingClientRect().top<=lim)on=a}
+  if(pin&&performance.now()-pinT<600)on=pin;else pin=null;/* 넓은 화면은 두 단이라 같은 높이 제목이 있어, 누른 차례를 잠깐 우선한다. */
+  if(on===cur)return;if(cur)cur.removeAttribute('aria-current');cur=on;on.setAttribute('aria-current','true');
+  if(nav.scrollWidth>nav.clientWidth+2){const r=on.getBoundingClientRect(),b=nav.getBoundingClientRect();if(r.left<b.left||r.right>b.right)nav.scrollTo({left:nav.scrollLeft+(r.left-b.left)-(b.width-r.width)/2,behavior:'instant'})}};
+ const on=()=>{if(!raf)raf=requestAnimationFrame(tick)},off=()=>{removeEventListener('scroll',on);tocOff=null};
+ /* 보고서 쪽은 축소(scale)돼 있어 기본 앵커 이동이 제목을 위에 붙은 줄 아래로 정확히 못 맞췄다 → 직접 맞춘다. */
+ nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=document.getElementById(a.getAttribute('href').slice(1));if(!h)return;e.preventDefault();
+  const top=stuckBottom(nav)+16;pin=a;pinT=performance.now();scrollTo({top:Math.max(0,scrollY+h.getBoundingClientRect().top-top),behavior:'instant'});on()});
+ addEventListener('scroll',on,{passive:true});tocOff=off;on()}
 /* 참고 창: 다른 화면의 도식을 이 자리에서 띄워 본다. */
 /* 가계도·생태도: 응답·서술에서 읽은 초안에 실무자가 사람·기관을 바로 더하고 고친다(2026-12-21 지훈 5차).
    관계 정보라 저장하지 않는다. 새로고침하면 처음 초안으로 돌아간다. */

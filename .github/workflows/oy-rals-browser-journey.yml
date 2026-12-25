@@ -109,6 +109,10 @@ jobs:
         run: node e2e/youth-upgrade-20261225.cjs
       - name: Support plans by area fold on step 4 and all open for printing (wide and phone)
         run: node e2e/youth-plan-fold-20261225.cjs
+      - name: Phone shows three support-map candidates first and stacks wide school-form tables (wide and phone)
+        run: node e2e/youth-mobile-compact-20261225.cjs
+      - name: Final report contents stay one row on phones and jump below the sticky bar (wide and phone)
+        run: node e2e/youth-mobile-toc-20261225.cjs
       - name: Parent letter, blocked when abuse or neglect signs are present (wide and phone)
         run: node e2e/youth-parent-letter-20261225.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views

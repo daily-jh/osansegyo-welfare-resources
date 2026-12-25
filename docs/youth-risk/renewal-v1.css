@@ -1026,3 +1026,49 @@ details.rn-plan>summary .rn-badge{justify-self:start;white-space:normal}
 details.rn-plan[open]>summary{margin-bottom:8px}
 details.rn-plan>summary:focus-visible{outline:3px solid var(--rn-accent);outline-offset:2px;border-radius:6px}
 @media print{details.rn-plan>summary::after{display:none}}
+/* 2026-12-25 고도화 3차: 휴대폰에서 4칸 이상 표는 줄마다 카드로 쌓는다(인쇄는 표 그대로). */
+@media screen and (max-width:640px){
+ .rn-hmt.rn-stack{border:0}
+ .rn-hmt.rn-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .rn-hmt.rn-stack,.rn-hmt.rn-stack tbody,.rn-hmt.rn-stack tr{display:block;width:100%}
+ .rn-hmt.rn-stack tr{border:1px solid var(--rn-line);border-radius:12px;margin:0 0 10px;padding:6px 10px;background:#fff}
+ .rn-hmt.rn-stack td,.rn-hmt.rn-stack tbody th{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:8px;border:0;border-bottom:1px solid var(--rn-line);padding:7px 0;width:auto}
+ .rn-hmt.rn-stack tr>:last-child{border-bottom:0}
+ .rn-hmt.rn-stack [data-l]::before{content:attr(data-l);font-weight:700;color:var(--rn-muted,#5b6878);font-size:.92em}
+ .rn-hmt.rn-stack td:not([data-l]){display:block}
+}
+/* 2026-12-25 지훈 사진: 휴대폰에서 위에 붙는 차례·바로가기 단추가 여러 줄로 쌓여 본문을 가렸다.
+   휴대폰 화면에서는 한 줄 가로 넘김으로 두고(오른쪽 끝 흐림으로 더 있음을 알림), 지금 읽는 곳을 표시한다. */
+.rn-chapters a[aria-current="true"]{background:var(--rn-ink);color:#fff;border-color:var(--rn-ink);font-weight:700}
+@media screen and (max-width:760px){
+ .rn-sticky .rn-chapters,.rn-chapters.rn-toc2{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+ .rn-sticky .rn-chapters::-webkit-scrollbar,.rn-chapters.rn-toc2::-webkit-scrollbar{display:none}
+ .rn-toc2 .rn-tocrow{display:contents}
+ .rn-toc2 .rn-tocrow>b{flex:none;align-self:center;min-width:0;padding:0 2px 0 6px}
+ .rn-toc2 .rn-tocrow:first-child>b{padding-left:0}
+ .rn-sticky .rn-chapters a,.rn-sticky .rn-chapters button{min-height:32px;white-space:nowrap}
+}
+/* 2026-12-25 휴대폰 검수: 기관 사례관리 계획의 서비스제공계획(12칸) 시트가 화면 밖으로 33px 넘쳐 화면 전체가 옆으로 밀렸고,
+   12칸이 560px에 눌려 한 칸에 한 글자씩 세로로 늘어졌다. 시트 칸을 화면 폭에 묶고, 12칸 표는 읽을 수 있는 폭으로 가로 넘김. */
+.rn-body .oyp-pack,.rn-body .oyp-sheet{grid-template-columns:minmax(0,1fr)}
+@media screen and (max-width:760px){
+ .rn-body .oyp-tw>table.oyp-t.oyp-plan12{min-width:1120px}
+ .rn-body .oyp-tw{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+}
+/* 2026-12-25 휴대폰 검수: 가계도·생태도 탭에서 가계도 그림(최소 640px)이 칸을 밀어 화면 전체가 685px로 넓어졌다 → 그림만 가로 넘김. */
+@media (max-width:1000px){.rn-ecogrid,.rn-eco .rn-ecogrid{grid-template-columns:minmax(0,1fr)}}
+.rn-geno,.rn-ecofig{min-width:0}
+/* 2026-12-25 휴대폰 검수: 3~6단계는 첫 화면의 70%가 머리·도구 줄·판정 띠로 채워져 본문이 580px 아래에서 시작했다.
+   휴대폰에서 3단계부터는 판정 띠를 한 줄 요약(결론·우선순위·근거 단추)으로 줄이고, '이전 버전' 단추는 맨 위 안내 띠의 링크로 대신한다.
+   2단계(핵심 결과)는 그대로 크게 보인다. 판정 내용은 바뀌지 않는다. */
+@media screen and (max-width:720px){
+ .rn-legacybar.rn-later{display:none}
+ .rn-verdict.rn-vmini{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 10px;padding:10px 12px}
+ .rn-verdict.rn-vmini .rn-vbadge{width:34px;height:34px;border-radius:10px}
+ .rn-verdict.rn-vmini .rn-vbadge span,.rn-verdict.rn-vmini .rn-vmain>small,.rn-verdict.rn-vmini .rn-vseg{display:none}
+ .rn-verdict.rn-vmini .rn-vhead{font-size:1em;line-height:1.4;margin:0}
+ .rn-verdict.rn-vmini .rn-vsub{font-size:.85em;line-height:1.45;margin:2px 0 0}
+ .rn-verdict.rn-vmini .rn-vnote{font-size:.82em;margin:2px 0 0}
+ .rn-verdict.rn-vmini .rn-vacts{grid-column:1/-1;display:flex;gap:8px;width:100%;margin:2px 0 0}
+ .rn-verdict.rn-vmini .rn-vbtn{flex:1;width:auto;min-height:36px;padding:4px 10px;font-size:.86em}
+}
