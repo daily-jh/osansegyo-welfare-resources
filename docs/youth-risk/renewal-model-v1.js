@@ -42,6 +42,23 @@ function unknownPlan(p){
    return {n,topic:topic(n),safety:S.includes(n),lo,hi,gap:isNum(lo)&&isNum(hi)?hi-lo:0,q:(it&&it.q)||'',d:(it&&it.d)||''}})
   .sort((x,y)=>(y.safety-x.safety)||(y.gap-x.gap)||(x.n-y.n));
 }
+/* 담임교사용 3분 보기(2026-12-25 지훈 '순차 진행' 1번; 문시중 연수 의견 '결과가 너무 많다'). 새로 계산하지 않고
+   이미 나온 안전·지원 우선순위·주관·연락처와 문항 지식의 교사 할 일(t)만 골라 한 화면에 둔다.
+   할 일 3가지: 안전(있으면) → 안전 문항 → 점수 높은 문항 순. 미상 안전 문항은 '직접 확인'으로 넣는다. */
+function quick3(p,R){
+ const a=(p&&p.answers)||[],S=SAFE(),k=IK(),sf=safety(p,R),sp=support(R),todo=[];
+ const tOf=n=>{try{const it=k&&k.item(n);return (it&&it.t)||''}catch(_){return ''}};
+ if(sf.state==='now'&&(p.explicit||[]).length)todo.push({k:'safety',t:'체크한 긴급 상황은 오늘 바로 학교 보호·신고 절차(담당 교사·관리자)에 알립니다.'});
+ else if(sf.state==='now'&&sf.first)todo.push({k:'safety',t:sf.first});
+ if(sf.state==='check')todo.push({k:'safety',t:'미상인 안전 문항('+sf.open.map(n=>n+'번 '+topic(n)).join(', ')+')을 학생과 짧게 면담해 직접 확인합니다.'});
+ const ranked=a.map((v,i)=>({n:i+1,v})).filter(x=>isNum(x.v)&&x.v>=1).sort((x,y)=>(S.includes(y.n)-S.includes(x.n))||(y.v-x.v)||(x.n-y.n));
+ for(const x of ranked){if(todo.length>=3)break;const t=tOf(x.n);if(t)todo.push({k:S.includes(x.n)?'safety':'item',n:x.n,t:x.n+'번 '+topic(x.n)+'('+x.v+'점): '+t})}
+ if(!todo.length)todo.push({k:'watch',t:'두드러진 어려움이 보고되지 않았습니다. 지금처럼 지켜보고 1달 뒤 다시 살핍니다.'});
+ const c0=(sf.contacts||[])[0],row=c0&&c0.rows&&c0.rows[0];
+ return {safety:sf.state,safetyText:sf.state==='now'?'오늘 안전 확인':sf.state==='check'?'안전 문항 미상 · 확인 필요':'안전 신호 없음',
+  tier:sp.title,level:sp.level,todo:todo.slice(0,3),handTo:R.lead||'',contact:row?{name:row.b,note:row.t||'',group:c0.h||''}:null,
+  unknown:(groups(p).unknown||[]).length};
+}
 function groups(p){
  const S=SAFE(),a=p.answers||[],out={now:[],act:[],watch:[],unknown:[],explicit:(p.explicit||[]).slice()};
  a.forEach((v,i)=>{const n=i+1;if(v==='unknown'||v==null){out.unknown.push(n);return}if(!isNum(v)||v<1)return;
@@ -339,6 +356,6 @@ function exportState(p,state){
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{},linkage:st.linkage||{}}};
 }
-const api=Object.freeze({VERSION,unknownPlan,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);

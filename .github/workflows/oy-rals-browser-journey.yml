@@ -97,6 +97,8 @@ jobs:
         run: node e2e/real-click-flow.cjs
       - name: Unknown items check order, ceiling and next-check calendar (wide and phone)
         run: node e2e/youth-unknown-plan-20261225.cjs
+      - name: Teacher three-minute view on the key results screen (wide and phone)
+        run: node e2e/youth-quick3-20261225.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
         run: node e2e/home-usage-footer.cjs
       - name: Verify case assessment, plan, map, PDF print on desktop and mobile

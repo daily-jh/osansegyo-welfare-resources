@@ -455,6 +455,16 @@ function groupCol(cls,title,sub,nums,extra){
  const count=nums.length+(extra||[]).length;
  return '<section class="rn-gcol rn-g-'+cls+'"><header><h4>'+title+'</h4><span class="rn-gc">'+count+'</span></header><p class="rn-gsub">'+sub+'</p>'+(count?'<ul>'+rows+'</ul>':'<p class="rn-gnone">해당 없음</p>')+'</section>';
 }
+/* 담임교사용 3분 보기(2026-12-25). 역할을 '교사'로 골랐으면 나머지 결과를 접은 채로 연다. 판정·값은 그대로. */
+function quickCard(){
+ if(!M.quick3)return '';let q;try{q=M.quick3(p,model.R)}catch(_){return ''}
+ const brief=briefMode(),tone=q.safety==='now'?'red':q.safety==='check'?'amber':'green';
+ return '<section class="rn-card rn-quick3 rn-q3-'+tone+'" aria-labelledby="rnQ3Title"><div class="rn-cardhead"><h3 id="rnQ3Title">담임교사용 3분 보기</h3><button type="button" class="rn-btn rn-ghost" data-brief aria-expanded="'+(!brief)+'" aria-controls="rnS2Full">'+(brief?'결과 전체 보기':'3분 보기만')+'</button></div>'
+  +'<dl class="rn-q3"><div><dt>안전</dt><dd><b>'+esc(q.safetyText)+'</b></dd></div><div><dt>지원 우선순위</dt><dd>'+esc(q.tier)+'</dd></div><div><dt>넘길 곳</dt><dd>'+esc(q.handTo||'교육복지사·학교 담당과 상의')+(q.contact?'<br><small>'+esc(q.contact.name)+(q.contact.note?' · '+esc(q.contact.note):'')+'</small>':'')+'</dd></div></dl>'
+  +'<h4>이번 주 할 일</h4><ol class="rn-q3-todo">'+q.todo.map(x=>'<li class="rn-q3-'+x.k+'">'+esc(x.t)+'</li>').join('')+'</ol>'
+  +'<p class="rn-muted">이미 나온 판정에서 담임이 바로 할 일만 골랐습니다. 혼자 판단하지 말고 넘길 곳과 함께 정하세요.'+(q.unknown?' 미상 '+q.unknown+'개는 아래 「미상 먼저 확인할 순서」에 있습니다.':'')+'</p></section>';
+}
+function briefMode(){return work.brief==='brief'||(work.brief!=='full'&&!!work.rolePicked&&work.role==='teacher')}
 function s2(){
  const m=model,s=m.safety,sp=m.support,g=m.groups,f=m.firstLink,T=s.tally;
  const tone=s.state==='now'?'red':s.state==='check'?'amber':'green';
@@ -471,7 +481,7 @@ function s2(){
   +'<article class="rn-tile"><h4><span class="rn-num">2</span>척도와 서술 비교</h4>'+(c2.hasN?'<div class="rn-stats">'+stat(c2.counts.agree,'같이 가리킴','blue')+stat(c2.counts.narrative,'서술에만','amber')+stat(c2.counts.scale,'척도에만','gray')+(c2.counts.conflict?stat(c2.counts.conflict,'서로 다름','red'):'')+'</div>':'<p>서술기록이 없어 척도 응답만으로 읽었습니다.</p>')+'</article>'
   +'<article class="rn-tile"><h4><span class="rn-num">3</span>판정과 진행</h4>'+(c3.pathway?'<p class="rn-path">'+esc(c3.pathway).replace(/ → /g,' <i>→</i> ')+'</p>':'')+(c3.lead?'<p class="rn-muted">주관: '+esc(c3.lead)+'</p>':'')+'</article>'
   +'</div>';
- return '<div class="rn-hero">'
+ return quickCard()+'<div id="rnS2Full"'+(briefMode()?' hidden':'')+'><div class="rn-hero">'
   +'<section class="rn-verdict rn-v-'+tone+'"><p class="rn-vq">지금 안전 확인이 필요한가요?</p><p class="rn-va">'+esc(q1[0])+'</p><p class="rn-vs">'+esc(q1[1])+'</p><div class="rn-stats">'+stat(T.signal.length,'안전 신호','red')+stat(T.unknown.length,'미상','amber')+stat(T.zero.length,'0점 확인','green')+'</div></section>'
   +'<section class="rn-verdict rn-v-'+tierTone+'"><p class="rn-vq">어떤 지원이 먼저인가요?</p><p class="rn-va">'+esc(sp.title)+'</p>'+meter+'<p class="rn-vs">'+esc(sp.why)+'</p><p class="rn-muted">개입 수준: '+esc(sp.level)+(sp.pending.length?' · 확인할 것 '+sp.pending.length+'개':'')+'</p></section>'
   +strengthVerdict(stat)
@@ -486,7 +496,7 @@ function s2(){
   +'<div class="rn-two">'
   +'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 응답</h3><span>'+popBtn('barsinfo','막대 읽는 법')+' <button type="button" class="rn-popbtn" data-figbars>그림 저장 (PNG)</button></span></div>'+barsHtml()+'</section>'
   +'<div><section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요?<input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section></div>'
-  +'</div>';
+  +'</div></div>';
 }
 /* ---------- 미상 먼저 확인할 순서(2026-12-25) ----------
    미상 문항을 안전 문항 → 단계에 미치는 영향이 큰 순으로 세우고, 문항별 면담 질문·관찰 단서를 붙인다.
@@ -1058,6 +1068,7 @@ document.addEventListener('click',e=>{
  const pb=e.target.closest('[data-pop]');if(pb&&p&&POPS[pb.dataset.pop]){const [t,f]=POPS[pb.dataset.pop];pop(t,f());return}
  if(e.target.closest('[data-dlg-close]')){const d=$('rnDlg');if(d){if(d.close)d.close();else d.removeAttribute('open')}return}
  if(e.target.closest('[data-ics]')&&p){const msg=$('rnIcsMsg');try{const t=M.ics(p,model.R,st());if(!t)throw Error('no');dl(fileName('ics'),new Blob([t],{type:'text/calendar;charset=utf-8'}));if(msg)msg.textContent='달력 파일을 내려받았습니다. 파일을 열면 기기 달력에 추가됩니다.'}catch(_){if(msg)msg.textContent='달력 파일을 만들지 못했습니다. 다음 확인 때를 다시 골라 주세요.'}return}
+ if(e.target.closest('[data-brief]')&&p){work.brief=briefMode()?'full':'brief';save();render(2);const b=document.querySelector('[data-brief]');if(b)b.focus();return}
  const ug=e.target.closest('[data-unk-go]');if(ug){const n=+ug.dataset.unkGo;go(1);setTimeout(()=>{try{const el=frame.contentDocument.getElementById('qi'+(n-1));if(el){const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||110;window.scrollTo({top:Math.max(0,frame.getBoundingClientRect().top+window.scrollY+el.getBoundingClientRect().top-hh-12),behavior:'smooth'});const r=el.querySelector('input[type=radio]');if(r)r.focus({preventScroll:true})}}catch(_){}},60);return}
  const sg=e.target.closest('[data-str-go]');if(sg){go(1);setTimeout(()=>{try{const el=frame.contentDocument.getElementById('oyStrengths');if(el){const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||110;window.scrollTo({top:Math.max(0,frame.getBoundingClientRect().top+window.scrollY+el.getBoundingClientRect().top-hh-12),behavior:'smooth'})}}catch(_){}},60);return}
  const j=e.target.closest('[data-jump]');if(j){go(+j.dataset.jump);return}

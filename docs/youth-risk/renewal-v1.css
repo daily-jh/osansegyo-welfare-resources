@@ -975,3 +975,13 @@ html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-botto
 .rn-uk-list .rn-link{margin-top:6px}
 .rn-bd-gray{background:var(--rn-soft);color:var(--rn-sub)}
 .rn-ics{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 0 0}
+
+/* 2026-12-25 담임교사용 3분 보기 */
+.rn-quick3{border-left:5px solid var(--rn-blue)}.rn-q3-red{border-left-color:var(--rn-red)}.rn-q3-amber{border-left-color:var(--rn-amber)}.rn-q3-green{border-left-color:var(--rn-green)}
+.rn-q3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.rn-q3>div{background:var(--rn-soft);border-radius:var(--rn-r2);padding:10px 12px}
+.rn-q3 dt{font-size:.85em;color:var(--rn-sub);font-weight:600}.rn-q3 dd{margin:4px 0 0;line-height:1.5}
+.rn-quick3 h4{margin:4px 0 6px}
+.rn-q3-todo{margin:0 0 8px;padding-left:1.4em;display:grid;gap:6px;line-height:1.55}
+.rn-q3-todo .rn-q3-safety{color:var(--rn-red);font-weight:600}
+@media (max-width:640px){.rn-q3{grid-template-columns:1fr}}
