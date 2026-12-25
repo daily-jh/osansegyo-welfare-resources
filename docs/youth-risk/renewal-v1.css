@@ -996,3 +996,8 @@ html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-botto
 /* 2026-12-25 응답 임시 보관 복구 안내(1단계 맨 위) */
 .rn-draft{margin:0 0 16px;padding:14px 16px;border:1px solid var(--rn-blue);border-left-width:4px;border-radius:14px;background:var(--rn-blue-soft);display:grid;gap:10px}
 .rn-draft p{margin:0;line-height:1.6}.rn-draft-act{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 2026-12-25 보호자 안내문 */
+.rn-parent-text{white-space:pre-wrap;font:inherit;line-height:1.8;margin:0}
+.rn-parent-block{border-left:5px solid var(--rn-red);background:var(--rn-red-soft)}
+.rn-parent-warn{border-left:5px solid var(--rn-amber)}

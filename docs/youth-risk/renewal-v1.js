@@ -312,7 +312,7 @@ const QUICK=()=>{const hasN=!!(p&&String(p.caseContext||'').trim());return [
  {s:3,t:'심층분석',d:'척도·서술·통합사정',kids:[['s3','scale','척도분석'],hasN?['s3','narr','서술기록 분석']:null,['s3','int','통합사정'],['s3','cells','판정 근거 6칸']].filter(Boolean)},
  {s:4,t:'종합사정 및 지원계획',d:'종합 정리·생태도·계획·학맞통',kids:[['s4','sum','종합 정리'],['s4','eco','가계도·생태도'],['s4','agency','기관 사례관리 계획'],['s4','school','학교 지원 계획'],['s4','hm','학맞통 양식']]},
  {s:5,t:'지역자원 연계',d:'연락처·기관 지도·학교에 전할 것',kids:[['s5','contacts','오늘 연락처'],['s5','map','지역자원 연계'],['s5','school','학교에 전할 것']]},
- {s:6,t:'보고서 및 의뢰서',d:'의뢰서·사례관리 서식·회의록·최종보고서·AI·ZIP',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','forms','사례관리 서식'],['s6','meet','사례회의 회의록'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','내보내기 (ZIP·TXT·JSON)']]}]};
+ {s:6,t:'보고서 및 의뢰서',d:'의뢰서·사례관리 서식·회의록·최종보고서·AI·ZIP',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','forms','사례관리 서식'],['s6','meet','사례회의 회의록'],['s6','parent','보호자 안내문'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','내보내기 (ZIP·TXT·JSON)']]}]};
 function quickRows(q){
  const rows=[];QUICK().forEach(x=>{rows.push({s:x.s,t:x.t,d:x.d,top:true});(x.kids||[]).forEach(k=>rows.push({s:x.s,t:k[2],d:x.t,key:k[0],tv:k[1]}))});
  const ql=String(q||'').trim().replace(/\s+/g,''),hit=r=>r.t.replace(/\s+/g,'').includes(ql);
@@ -971,6 +971,18 @@ function meetHtml(){
   +'</div><pre id="rnMeetTxt" hidden>'+esc(M.minutesText(s,meet))+'</pre>';
 }
 /* 6단계 사례관리 서식(예전 기관 실무자료를 새 판정 모델에서 바로 만든다). */
+/* 6단계 보호자 안내문(2026-12-25, 문구는 지훈 검토 전 초안). 학대·방임 신호가 있으면 만들지 않고 신고·보호 절차를 먼저 보인다. */
+function parentHtml(){
+ let L;try{L=M.parentLetter(p,model.R,st())}catch(_){L=null}
+ if(!L)return '<p class="rn-muted">안내문을 만들지 못했습니다.</p>';
+ const intro='<section class="rn-card rn-explain"><h3>보호자 안내문</h3><p>보호자에게 지원을 안내하고 정보 공유 동의를 구하는 쉬운 말 한 장입니다. 점수·단계·문항 번호는 넣지 않습니다. 인쇄해 손으로 채우거나 글로 복사해 쓰세요. 저장되지 않습니다.</p></section>';
+ if(L.blocked)return intro+'<section class="rn-card rn-parent-block" role="alert"><h3>이 사례는 보호자 안내문을 쓰지 않습니다</h3><ul>'+L.why.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><p><b>보호자에게 먼저 알리면 학생이 더 위험해질 수 있습니다.</b> 신고의무자는 의심만으로도 아동학대 신고(112)를 하고, 학교·기관의 아동학대 대응 담당과 함께 보호 절차를 먼저 진행합니다. 보호자 연락의 때와 방법은 아동보호전문기관·아동학대전담공무원과 정합니다.</p><p><button type="button" class="rn-btn" data-jump="5">5단계 오늘 연락처 보기 →</button></p></section>';
+ const pr=work.parent||{};
+ return intro+(L.warn.length?'<section class="rn-card rn-parent-warn" role="note"><h3>보내기 전에 확인</h3><ul>'+L.warn.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></section>':'')
+  +'<section class="rn-card"><h3>보내는 곳</h3><div class="rn-two"><label class="rn-field">학교·기관 이름<input data-w="parent.org" value="'+esc(pr.org||'')+'" placeholder="예: ○○중학교"></label><label class="rn-field">담당자 (직위)<input data-w="parent.who" value="'+esc(pr.who||'')+'" placeholder="예: 담임교사 ○○○"></label></div><label class="rn-field">학교·기관 연락처<input data-w="parent.tel" value="'+esc(pr.tel||'')+'" placeholder="예: 031-000-0000 (학교 대표번호)"></label><p class="rn-muted">받는 곳은 1단계 기관 의뢰서의 「받는 곳」, 없으면 4단계 「먼저 맡을 곳」을 씁니다. 학생 이름은 인쇄한 종이에 손으로 적습니다.</p></section>'
+  +'<div class="rn-formbar"><button type="button" class="rn-btn rn-primary" data-print="rnParent">인쇄·PDF 저장</button><button type="button" class="rn-btn" data-copy="rnParentTxt">글로 복사</button></div>'
+  +'<section class="rn-card rn-form rn-parent" id="rnParent"><pre class="rn-parent-text" id="rnParentTxt">'+esc(L.text)+'</pre></section>';
+}
 function formsHtml(){
  const F=window.OYRenewalForms;if(!F)return '<p class="rn-muted">서식을 불러오지 못했습니다. 새로고침해 주세요.</p>';
  const kind=F.KINDS.some(k=>k[0]===ui.s6f)?ui.s6f:'assess',f=safe(()=>F.build(kind,p,model,st()),null);
@@ -988,7 +1000,7 @@ function exportFiles(){
 }
 function fileName(ext){const c=String(work.caseCode||'').trim().replace(/[^\w\-가-힣]+/g,'-').slice(0,40);return 'OY-RALS-'+(c||'case')+'-'+today()+'.'+ext}
 function s6(){
- const items=[['refer','기관 의뢰서'],['role','역할별 한 장'],['forms','사례관리 서식'],['meet','사례회의 회의록'],['final','최종보고서'],['ai','AI 요청문'],['file','내보내기']];fix('s6',items);
+ const items=[['refer','기관 의뢰서'],['role','역할별 한 장'],['forms','사례관리 서식'],['meet','사례회의 회의록'],['parent','보호자 안내문'],['final','최종보고서'],['ai','AI 요청문'],['file','내보내기']];fix('s6',items);
  const sp=model.support,role=ROLE_KEYS.includes(work.role)?work.role:'teacher';
  let body='';
  if(ui.s6==='refer'){
@@ -1010,6 +1022,7 @@ function s6(){
   +'<section class="rn-card"><div class="rn-cardhead"><h3>2. 요청문 복사</h3><button type="button" class="rn-btn rn-primary" data-copy="rnAi">요청문 복사</button></div><p class="rn-aiopen"><span class="rn-muted">복사하고 바로 열기</span>'+AI_SITES.map(([k,n])=>'<button type="button" class="rn-btn" data-aiopen="'+k+'">'+n+' ↗</button>').join('')+'</p><p class="rn-muted" id="rnAiOpenMsg" role="status"></p><pre class="rn-pre" id="rnAi">'+esc(ai)+'</pre></section>'
   +'<section class="rn-card"><h3>3. AI 답 붙여넣기</h3><p class="rn-muted">ChatGPT·Gemini·Claude 등에서 받은 답을 붙여 넣으면 표와 제목을 정리해 보여 주고, 화면 판정과 다른 단계가 있는지 살펴봅니다. 저장되지 않습니다.</p><textarea id="rnAiIn" rows="6" placeholder="AI 답을 여기에 붙여 넣으세요">'+esc(aiAnswer)+'</textarea><div id="rnAiOut"></div></section>';}
  if(ui.s6==='forms')body=formsHtml();
+ if(ui.s6==='parent')body=parentHtml();
  if(ui.s6==='meet')body=meetHtml();
  if(ui.s6==='file')body='<section class="rn-card"><h3>한 번에 보관 (ZIP)</h3><p class="rn-muted">사례사정지·서비스계획서·사례회의 안건·진행·점검 기록·종결·사후 점검표(HTML), 기관 의뢰서, AI 요청문, 25문항 응답(CSV), 다시 불러올 JSON을 한 파일로 내려받습니다. 학생 이름과 서술기록은 넣지 않습니다.</p><button type="button" class="rn-btn rn-primary" id="rnZip">ZIP 내려받기</button></section>'
   +'<section class="rn-card"><h3>글자만 (TXT)</h3><p class="rn-muted">서식 다섯 가지와 의뢰서를 글자만 담은 파일 하나로 내려받습니다. 메일이나 기관 문서에 붙여 쓰기 좋습니다.</p><button type="button" class="rn-btn" id="rnTxt">결과 TXT 내려받기</button></section>'
@@ -1082,7 +1095,7 @@ document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset&&t.dataset.rpt){rpt[t.dataset.rpt]=t.value.slice(0,1500);clearTimeout(aiShow.r);aiShow.r=setTimeout(()=>{const pre=$('rnAi');if(pre&&model){const pur=M.AI_PURPOSE[work.aiPurpose]?work.aiPurpose:'plan';pre.textContent=M.aiPrompt(p,model.R,{includeNarrative:!!work.aiNarr,purpose:pur,state:st()});aiShow()}},300);return}
  if(t.id==='rnAiIn'){aiAnswer=t.value.slice(0,30000);clearTimeout(aiShow.t);aiShow.t=setTimeout(aiShow,200);return}
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
- if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
+ if(p&&t.dataset&&t.dataset.w&&t.tagName!=='SELECT'&&t.type!=='checkbox'){setPath(t.dataset.w,t.value);save();if(screen===6&&$('rnParentTxt')){try{$('rnParentTxt').textContent=M.parentLetter(p,model.R,st()).text}catch(_){}}if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}}});
 document.addEventListener('click',e=>{
  const dr=e.target.closest('[data-draft]');if(dr){let d=null;try{d=frame.contentDocument}catch(_){}const b=d&&d.querySelector(dr.dataset.draft==='restore'?'[data-oy-draft-restore]':'[data-oy-draft-discard]');if(b)b.click();const host=$('rnDraft');if(host)host.remove();setTimeout(()=>{progress();if(dr.dataset.draft==='restore')toFirstOpen()},350);return}
  const la=e.target.closest('a[href^="scale-library.html"]');if(la&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();openLib();return}

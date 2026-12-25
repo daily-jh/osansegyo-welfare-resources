@@ -400,12 +400,47 @@ function readWork(raw){
   planEdits:clean(w.planEdits,1)||{},hm:clean(w.hm,1)||{},referMode:w.referMode==='external'?'external':'internal',consentOk:w.consentOk===true,
   chronic:w.chronic===true,chronicNote:str(w.chronicNote),linkage:obj(w.linkage,['status','who','date','note']),savedAt:str(raw.savedAt).slice(0,40)};
 }
+/* 보호자 안내문(2026-12-25 지훈 '순차 진행' 4번, 10월 후보 N4). 지원 안내와 정보 공유 동의를 쉬운 말 한 장으로.
+   - 점수·단계·문항 번호·'위기' 같은 말은 넣지 않는다. 도울 영역은 보호자가 읽기 쉬운 말로 바꾼다.
+   - 1번(보호자에 의한 위해)·2번(방임)이 1점 이상이거나 미상, 긴급 체크, 서술의 보호자 위해·방임 단서가 있으면 안내문을 만들지 않고
+     신고·보호 절차를 먼저 안내한다(보호자에게 먼저 알리면 학생이 더 위험해질 수 있음). 문구는 지훈 검토 전 초안이다. */
+const PARENT_WORDS={1:'친구 관계와 학교에서의 안전',2:'마음 건강과 상담',3:'학습과 등교',4:'건강한 생활 습관',5:'배움에 필요한 편의와 지원',6:'가정의 돌봄 부담을 덜 수 있는 지원',7:'생활에 필요한 지원(식사·물품·주거 등)',8:'믿고 이야기할 어른과 즐거운 활동',9:'안전한 인터넷·휴대폰 사용'};
+function parentLetter(p,R,state){
+ const st=state||{},a=(p&&p.answers)||[],ex=(p.explicit||[]),why=[],warn=[];
+ const v=n=>a[n-1];
+ if(isNum(v(1))&&v(1)>=1)why.push('1번 보호자에 의한 위해 응답이 있습니다.');
+ if(isNum(v(2))&&v(2)>=1)why.push('2번 방임 응답이 있습니다.');
+ if(v(1)==='unknown'||v(1)==null||v(2)==='unknown'||v(2)==null)why.push('1번·2번(보호자 위해·방임)이 아직 확인되지 않았습니다. 확인한 뒤에 다시 보세요.');
+ if(ex.length)why.push('긴급 안전확인이 체크되어 있습니다: '+ex.join(' / '));
+ const ns=(R&&R.narrSafety)||[];if(ns.some(x=>/보호자|방임|학대/.test(x)))why.push('서술기록에 보호자 위해·방임 단서가 있습니다.');
+ if(isNum(v(17))&&v(17)>=3)warn.push('가족관계·양육 스트레스가 높게 응답되었습니다. 보호자에게 보내기 전에 학생과 먼저 이야기해 보세요.');
+ if(isNum(v(7))&&v(7)>=1)warn.push('자해·죽음 관련 안전 응답이 있습니다. 보호자 연락은 이 안내문보다 먼저 기관 절차에 따라 전화·면담으로 합니다.');
+ if(isNum(v(25))&&v(25)>=1)warn.push('온라인 성적 요구·성착취 응답이 있습니다. 보호자에게 알리는 방법과 때를 학생과 먼저 정하고, 피해 지원 기관 안내를 함께 합니다.');
+ if(isNum(v(18))&&v(18)>=3)warn.push('가족돌봄 책임이 크게 응답되었습니다. 학생을 탓하는 말로 읽히지 않는지 확인하세요.');
+ if(why.length)return {blocked:true,why,warn:[],text:''};
+ const sel=Array.isArray(st.domains)?st.domains:planDomains(p).defaults||[];
+ const help=[...new Set(sel.filter(i=>PARENT_WORDS[i]).map(i=>PARENT_WORDS[i]))];
+ const pr=st.parent||{},b=x=>String(x||'').trim();
+ const org=b(pr.org)||'○○학교(기관)',who=b(pr.who)||'담당자 ________',tel=b(pr.tel)||'연락처 ________',to=b(st.referTo)||b((st.decision||{}).lead);
+ const text=['보호자님께 드리는 안내','',
+  '안녕하십니까. '+org+'입니다. 저희는 자녀가 학교와 생활에서 편안하게 지낼 수 있도록 여러 선생님과 함께 살피고 있습니다.',
+  '',help.length?'최근 자녀에게 다음과 같은 도움이 있으면 좋겠다고 생각했습니다.':'자녀가 지금처럼 잘 지낼 수 있도록 함께 지켜보고 싶습니다.',
+  ...help.map(h=>'- '+h),'',
+  '이 안내는 자녀를 평가하거나 잘못을 따지려는 것이 아닙니다. 보호자님과 자녀의 생각을 먼저 듣고, 필요한 도움을 함께 정하려고 합니다.',
+  '',to?'필요하면 '+to+'의 도움도 함께 안내해 드리겠습니다. 다른 기관과 정보를 나누는 일은 보호자님(만 14세 이상은 자녀 본인도)이 동의하실 때만 합니다.':'다른 기관의 도움이 필요하면 미리 안내드리고, 보호자님(만 14세 이상은 자녀 본인도)이 동의하실 때만 정보를 나눕니다.',
+  '동의하지 않으셔도 자녀가 학교에서 받는 수업이나 지원에 어떤 불이익도 없습니다.',
+  '','궁금하신 점은 아래로 편하게 연락해 주십시오. 상담 날짜는 보호자님 편한 때로 맞추겠습니다.','- '+who+' · '+tel,'',
+  '────────────── 정보 공유 동의 (선택) ──────────────','학생 이름: ____________    학년·반: ____________',
+  '나누는 정보: 학교생활과 지원에 필요한 내용(이름·연락처는 꼭 필요할 때만)','받는 곳: '+(to||'____________'),'나누는 목적: 자녀에게 맞는 지원을 함께 계획하기 위해','보관 기간: 지원이 끝나면 기관 규정에 따라 지웁니다.',
+  '□ 동의합니다   □ 동의하지 않습니다','보호자 ____________ (서명)   학생(만 14세 이상) ____________ (서명)   날짜 ________'].join('\n');
+ return {blocked:false,why:[],warn,help,text};
+}
 function exportState(p,state){
  const st=state||{};
  return {format:'oy-rals-renewal-case',formatVersion:1,savedAt:st.savedAt||'',answers:(p.answers||[]).slice(),explicit:(p.explicit||[]).slice(),
   followups:{...(p.followups||{})},student:{grade:(p.student||{}).grade||'',dong:(p.student||{}).dong||''},
   work:{referMode:st.referMode||'internal',consentOk:!!st.consentOk,chronic:!!st.chronic,chronicNote:st.chronicNote||'',caseCode:st.caseCode||'',existing:st.existing||'',domains:(st.domains||[]).slice(),decision:st.decision||{},links:st.links||{},finalTier:st.finalTier||'',finalWhy:st.finalWhy||'',referTo:st.referTo||'',referAsk:st.referAsk||'',consent:st.consent||'',safetyDone:st.safetyDone||'',scales:st.scales||{},judge:st.judge||{},planEdits:st.planEdits||{},hm:st.hm||{},linkage:st.linkage||{}}};
 }
-const api=Object.freeze({VERSION,readWork,minutes,minutesText,MIN_NARR,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
+const api=Object.freeze({VERSION,readWork,parentLetter,PARENT_WORDS,minutes,minutesText,MIN_NARR,unknownPlan,quick3,ics,dueDate,NAMES,STATUS,AI_PURPOSE,RPT_FIELDS,strengthsOf,aiCheck,readPrev,compare,compareHead,compareText,planDomains,groups,bars,support,safety,candidates,firstLink,core3,map3,cells,aiPrompt,referral,build,exportState,topic});
 if(node)module.exports=api;else root.OYRenewal=api;
 })(typeof window!=='undefined'?window:globalThis);
