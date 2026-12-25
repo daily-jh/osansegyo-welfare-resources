@@ -161,7 +161,7 @@ $('rnImportFile').onchange=async e=>{
   keepWork=M.readWork?M.readWork(raw):null;
  }catch(_){status.textContent='불러올 수 없습니다. 16KB 이하의 OY-RALS 응답 JSON과 안전확인 항목을 확인해 주세요.';return}
  if(!confirm(keepWork?'사례 파일의 25문항·안전확인과 실무 기록(사례 코드·먼저 다룰 영역·맡을 곳·의뢰서·판정 기록·계획 칸)을 불러와 이어 씁니다. 지금 화면의 응답과 서술, 실무 기록은 파일 내용으로 바뀝니다. 계속할까요?':'파일의 25문항·안전확인·강점 평정만 불러옵니다. 현재 응답, 서술, 강점 메모, 실무 기록은 지워집니다. 필요한 기록을 따로 보관하셨나요?'))return;
- {const keepRole=work.rolePicked?{role:work.role,rolePicked:true}:{};const b=blank();work=keepWork?{...b,...keepWork,decision:{...b.decision,...keepWork.decision},scales:{...b.scales,...keepWork.scales},judge:{...b.judge,...keepWork.judge},linkage:{...b.linkage,...keepWork.linkage},...keepRole}:{...b,...keepRole}}save();rpt={};cmpPrev=null;aiAnswer='';
+ {const keepRole=work.rolePicked?{role:work.role,rolePicked:true}:{};const b=blank();work=keepWork?{...b,...keepWork,decision:{...b.decision,...keepWork.decision},scales:{...b.scales,...keepWork.scales},judge:{...b.judge,...keepWork.judge},linkage:{...b.linkage,...keepWork.linkage},...keepRole}:{...b,...keepRole}}save();rpt={};meet={};cmpPrev=null;aiAnswer='';
  p=model=ecoNodes=null;hadResult=false;dropMap();safetyBar();
  for(const id of ['rnS2','rnS3','rnS4','rnS5','rnS6'])$(id).replaceChildren();
  go(1);$('rnStatus').textContent='응답을 불러오는 중입니다. 추가 안전확인이 필요하면 해당 문항을 확인하세요.';resumeHold=!!keepWork;resumeMsg=keepWork?'사례 파일'+(keepWork.savedAt?'('+keepWork.savedAt.slice(0,10)+' 저장)':'')+'의 응답과 실무 기록을 불러와 이어 씁니다. 서술기록은 파일에 없으니 필요하면 1단계에서 다시 적어 주세요.':'';
@@ -300,7 +300,7 @@ const QUICK=()=>{const hasN=!!(p&&String(p.caseContext||'').trim());return [
  {s:3,t:'심층분석',d:'척도·서술·통합사정',kids:[['s3','scale','척도분석'],hasN?['s3','narr','서술기록 분석']:null,['s3','int','통합사정'],['s3','cells','판정 근거 6칸']].filter(Boolean)},
  {s:4,t:'종합사정 및 지원계획',d:'종합 정리·생태도·계획·학맞통',kids:[['s4','sum','종합 정리'],['s4','eco','가계도·생태도'],['s4','agency','기관 사례관리 계획'],['s4','school','학교 지원 계획'],['s4','hm','학맞통 양식']]},
  {s:5,t:'지역자원 연계',d:'연락처·기관 지도·학교에 전할 것',kids:[['s5','contacts','오늘 연락처'],['s5','map','지역자원 연계'],['s5','school','학교에 전할 것']]},
- {s:6,t:'보고서 및 의뢰서',d:'의뢰서·사례관리 서식·최종보고서·AI·ZIP',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','forms','사례관리 서식'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','내보내기 (ZIP·TXT·JSON)']]}]};
+ {s:6,t:'보고서 및 의뢰서',d:'의뢰서·사례관리 서식·회의록·최종보고서·AI·ZIP',kids:[['s6','refer','기관 의뢰서'],['s6','role','역할별 한 장'],['s6','forms','사례관리 서식'],['s6','meet','사례회의 회의록'],['s6','final','최종보고서'],['s6','ai','AI 요청문'],['s6','file','내보내기 (ZIP·TXT·JSON)']]}]};
 function quickRows(q){
  const rows=[];QUICK().forEach(x=>{rows.push({s:x.s,t:x.t,d:x.d,top:true});(x.kids||[]).forEach(k=>rows.push({s:x.s,t:k[2],d:x.t,key:k[0],tv:k[1]}))});
  const ql=String(q||'').trim().replace(/\s+/g,''),hit=r=>r.t.replace(/\s+/g,'').includes(ql);
@@ -935,6 +935,29 @@ function figButtons(){
  });
 }
 new MutationObserver(()=>{clearTimeout(figButtons.t);figButtons.t=setTimeout(figButtons,200)}).observe(document.body,{childList:true,subtree:true});
+/* 6단계 기관 사례회의 회의록(2026-12-25 지훈: 서술기록이 있어야 쓸 수 있게 · 화면·인쇄만).
+   입력값은 이 화면의 메모리(meet)에만 둔다. 브라우저 저장·사례 파일·ZIP에 넣지 않는다. */
+let meet={};
+function meetHtml(){
+ const s=safe(()=>M.minutes(p,model.R,st()),false);
+ if(!s)return '<p class="rn-muted">회의록을 만들지 못했습니다.</p>';
+ if(s.blocked)return '<section class="rn-card rn-meet-block"><h3>서술기록을 먼저 적어 주세요</h3><p>'+esc(s.why)+'</p><p class="rn-muted">사례회의는 척도 점수만이 아니라 학생·보호자·학교가 말한 상황을 함께 읽고 정합니다. 1단계 입력 화면의 서술기록 칸에 학생 이름 없이 상황을 적으면 회의록이 열립니다.</p><button type="button" class="rn-btn rn-primary" data-jump="1">1단계 서술기록 적으러 가기</button></section>';
+ const v=k=>esc(meet[k]||''),inp=(k,label,ph)=>'<label class="rn-field">'+label+'<input data-m="'+k+'" value="'+v(k)+'" placeholder="'+esc(ph||'')+'"></label>';
+ const ta=(k,label,ph,r)=>'<label class="rn-field">'+label+'<textarea data-m="'+k+'" rows="'+(r||2)+'" placeholder="'+esc(ph||'')+'">'+v(k)+'</textarea></label>';
+ const sel=(k,label,opts)=>'<label class="rn-field">'+label+'<select data-m="'+k+'"><option value="">고르기</option>'+opts.map(o=>'<option'+(meet[k]===o?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select></label>';
+ const roles=[0,1,2,3].map(k=>{const r=s.roles[k]||{};return '<tr><td><input data-m="rw'+k+'" value="'+v('rw'+k)+'" placeholder="'+esc(r.who||'기관')+'" aria-label="역할 '+(k+1)+' 기관"></td><td><input data-m="rt'+k+'" value="'+v('rt'+k)+'" placeholder="'+esc(r.what||'할 일')+'" aria-label="역할 '+(k+1)+' 할 일"></td><td><input data-m="rd'+k+'" value="'+v('rd'+k)+'" placeholder="예: 1월 2주" aria-label="역할 '+(k+1)+' 기한"></td></tr>'}).join('');
+ const tone=s.safety==='now'?'red':s.safety==='check'?'amber':'blue';
+ return '<section class="rn-card rn-explain"><h3>기관 사례회의 회의록</h3><p>판정 결과와 안건은 시스템이 채우고, 논의·결정·역할은 회의에서 적습니다. <b>이 화면에서 쓰고 인쇄만 합니다.</b> 새로고침하거나 탭을 닫으면 적은 내용이 지워지고, 사례 파일과 ZIP에도 들어가지 않습니다. 학생 이름과 서술 원문은 적지 않습니다.</p></section>'
+  +'<div class="rn-formbar"><button type="button" class="rn-btn rn-primary" data-print="rnMeet">인쇄·PDF 저장</button><button type="button" class="rn-btn" data-copy="rnMeetTxt">글로 복사</button></div>'
+  +'<div id="rnMeet" class="rn-meet">'
+  +'<section class="rn-card"><h3>1. 회의 정보</h3><div class="rn-two">'+(s.code?'<p class="rn-field">사례 코드<b>'+esc(s.code)+'</b></p>':inp('code','사례 코드 (학생 이름 대신)','예: 2026-세교-07'))+inp('date','일시','예: 2026-12-29 14:00')+'</div><div class="rn-two">'+inp('place','장소','예: 복지관 2층 회의실')+sel('kind','회의 구분',s.kinds)+'</div>'+inp('who','참석 기관·직위','예: 담임교사, 교육복지사, 복지관 사례관리 담당')+inp('writer','작성','예: 복지관 사례관리 담당')+'</section>'
+  +'<section class="rn-card"><h3>2. 시스템 정리 <span class="rn-muted">판단은 회의에서 합니다</span></h3><dl class="rn-meet-sum"><dt>지원 우선순위</dt><dd>'+esc(s.tier)+'</dd><dt>개입 수준</dt><dd>'+esc(s.level)+'</dd><dt>안전</dt><dd><span class="rn-badge rn-bd-'+tone+'">'+esc(s.safetyText)+'</span></dd><dt>척도</dt><dd>'+esc(s.profile)+'</dd><dt>서술과 척도</dt><dd>'+esc(s.narr)+'</dd><dt>통합사례관리 제안</dt><dd>'+esc(s.selection.label)+(s.selection.why?' <span class="rn-muted">('+esc(s.selection.why)+')</span>':'')+'</dd></dl></section>'
+  +'<section class="rn-card"><h3>3. 안건과 논의</h3><ol class="rn-meet-ag">'+s.agenda.map((a,i)=>'<li data-meet-ag="'+esc(a.k)+'"><p>'+esc(a.t)+'</p>'+ta('a'+i,'논의 내용','사실과 참석자 의견을 나눠 적기')+sel('r'+i,'결과',s.results)+'</li>').join('')+'</ol></section>'
+  +'<section class="rn-card"><h3>4. 결정</h3>'+sel('pick','사례 선정',s.picks)+ta('pickWhy','결정 이유','예: 가족·돌봄과 학교생활 두 개입체계가 함께 필요함')+'<p class="rn-muted">통합사례관리 선정 기준: 최소 2개 이상 기관의 전문적 개입이 필요한 경우입니다. 위기 영역이 있으면 2개 이상 기관 공동 개입 대상이고, 학교와 Wee는 하나의 개입체계로 셉니다.</p></section>'
+  +'<section class="rn-card"><h3>5. 역할 분담</h3><div class="rn-tw"><table class="rn-hmt rn-meet-roles"><thead><tr><th>기관</th><th>할 일</th><th>기한</th></tr></thead><tbody>'+roles+'</tbody></table></div><p class="rn-muted">흐린 글씨는 시스템 제안입니다. 회의에서 정한 대로 적어 주세요.</p></section>'
+  +'<section class="rn-card"><h3>6. 다음 회의</h3><div class="rn-two">'+inp('next','일시','예: 2027-01-26')+inp('nextWhat','그때까지 확인할 것','예: 미상 문항 면담 결과, 첫 상담 접수')+'</div></section>'
+  +'</div><pre id="rnMeetTxt" hidden>'+esc(M.minutesText(s,meet))+'</pre>';
+}
 /* 6단계 사례관리 서식(예전 기관 실무자료를 새 판정 모델에서 바로 만든다). */
 function formsHtml(){
  const F=window.OYRenewalForms;if(!F)return '<p class="rn-muted">서식을 불러오지 못했습니다. 새로고침해 주세요.</p>';
@@ -953,7 +976,7 @@ function exportFiles(){
 }
 function fileName(ext){const c=String(work.caseCode||'').trim().replace(/[^\w\-가-힣]+/g,'-').slice(0,40);return 'OY-RALS-'+(c||'case')+'-'+today()+'.'+ext}
 function s6(){
- const items=[['refer','기관 의뢰서'],['role','역할별 한 장'],['forms','사례관리 서식'],['final','최종보고서'],['ai','AI 요청문'],['file','내보내기']];fix('s6',items);
+ const items=[['refer','기관 의뢰서'],['role','역할별 한 장'],['forms','사례관리 서식'],['meet','사례회의 회의록'],['final','최종보고서'],['ai','AI 요청문'],['file','내보내기']];fix('s6',items);
  const sp=model.support,role=ROLE_KEYS.includes(work.role)?work.role:'teacher';
  let body='';
  if(ui.s6==='refer'){
@@ -975,6 +998,7 @@ function s6(){
   +'<section class="rn-card"><div class="rn-cardhead"><h3>2. 요청문 복사</h3><button type="button" class="rn-btn rn-primary" data-copy="rnAi">요청문 복사</button></div><p class="rn-aiopen"><span class="rn-muted">복사하고 바로 열기</span>'+AI_SITES.map(([k,n])=>'<button type="button" class="rn-btn" data-aiopen="'+k+'">'+n+' ↗</button>').join('')+'</p><p class="rn-muted" id="rnAiOpenMsg" role="status"></p><pre class="rn-pre" id="rnAi">'+esc(ai)+'</pre></section>'
   +'<section class="rn-card"><h3>3. AI 답 붙여넣기</h3><p class="rn-muted">ChatGPT·Gemini·Claude 등에서 받은 답을 붙여 넣으면 표와 제목을 정리해 보여 주고, 화면 판정과 다른 단계가 있는지 살펴봅니다. 저장되지 않습니다.</p><textarea id="rnAiIn" rows="6" placeholder="AI 답을 여기에 붙여 넣으세요">'+esc(aiAnswer)+'</textarea><div id="rnAiOut"></div></section>';}
  if(ui.s6==='forms')body=formsHtml();
+ if(ui.s6==='meet')body=meetHtml();
  if(ui.s6==='file')body='<section class="rn-card"><h3>한 번에 보관 (ZIP)</h3><p class="rn-muted">사례사정지·서비스계획서·사례회의 안건·진행·점검 기록(HTML), 기관 의뢰서, AI 요청문, 25문항 응답(CSV), 다시 불러올 JSON을 한 파일로 내려받습니다. 학생 이름과 서술기록은 넣지 않습니다.</p><button type="button" class="rn-btn rn-primary" id="rnZip">ZIP 내려받기</button></section>'
   +'<section class="rn-card"><h3>글자만 (TXT)</h3><p class="rn-muted">서식 네 가지와 의뢰서를 글자만 담은 파일 하나로 내려받습니다. 메일이나 기관 문서에 붙여 쓰기 좋습니다.</p><button type="button" class="rn-btn" id="rnTxt">결과 TXT 내려받기</button></section>'
   +'<section class="rn-card"><h3>다시 불러오기용 (JSON)</h3><p class="rn-muted">문항 응답과 실무 기록을 JSON으로 내려받습니다. 서술기록과 학생 이름은 넣지 않습니다.</p><button type="button" class="rn-btn" id="rnJson">JSON 내려받기</button></section><p class="rn-muted" id="rnFileMsg" role="status"></p>';
@@ -1004,7 +1028,9 @@ function printFinal(){
 /* 한 구역만 인쇄(학맞통 양식 등) */
 function printPart(id){
  const el=$(id);if(!el)return;const box=document.createElement('section');box.id='rn-print-root';box.innerHTML=el.innerHTML;
- box.querySelectorAll('input,textarea').forEach(x=>{const v=x.type==='checkbox'?(x.checked?'☑':'☐'):x.value;const sp=document.createElement('span');sp.className='rn-pv';sp.textContent=v||' ';x.replaceWith(sp)});
+ /* 입력한 값은 복사본의 속성에 없으므로 원본 칸에서 읽는다(2026-12-25: 회의록·학맞통 양식에 친 글이 인쇄에 빠지던 문제). */
+ const src=[...el.querySelectorAll('input,textarea,select')];
+ box.querySelectorAll('input,textarea,select').forEach((x,i)=>{const o=src[i]||x;const v=o.type==='checkbox'?(o.checked?'☑':'☐'):o.tagName==='SELECT'?(o.value?o.options[o.selectedIndex].text:''):o.value;const sp=document.createElement('span');sp.className='rn-pv';sp.textContent=v||' ';x.replaceWith(sp)});
  box.querySelectorAll('[data-print]').forEach(x=>x.remove());document.body.append(box);document.body.classList.add('rn-printing');
  const done=()=>{box.remove();document.body.classList.remove('rn-printing');removeEventListener('afterprint',done)};addEventListener('afterprint',done);try{window.print()}catch(_){done()}
 }
@@ -1033,12 +1059,14 @@ document.addEventListener('change',e=>{
  if(t.dataset.dom!=null){const i=+t.dataset.dom,set=new Set(work.domains||[]);t.checked?set.add(i):set.delete(i);work.domains=[...set];save();dropMap();if(screen===5||screen===4){const keep=!!t.closest('details.rn-dompick[open]');render(screen);if(keep){const d=document.querySelector('.rn-dompick');if(d)d.open=true}}return}
  if(t.dataset.link){const L={...(work.links[t.dataset.link]||{})};L[t.dataset.lk]=t.dataset.lk==='status'?(+t.value<0?undefined:+t.value):t.value;work.links={...work.links,[t.dataset.link]:L};save();return}
  if(t.dataset.pe){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
+ if(t.dataset.m!=null){meet[t.dataset.m]=t.value.slice(0,2000);const pre=$('rnMeetTxt');if(pre){const ms=safe(()=>M.minutes(p,model.R,st()),false);if(ms)pre.textContent=M.minutesText(ms,meet)}return}
  if(t.dataset.ecometa){ecoMeta[t.dataset.ecometa]=t.value;ecoDraw();return}
  if(t.dataset.eco){const [i,k]=t.dataset.eco.split('.'),n=ecoSeed()[+i];if(n){if(k==='ok')n.status=t.checked?'실무자 확인':'관계 언급·미확인';else if(k==='cohabit')n.cohabit=t.checked;else if(k==='dead')n.event=t.checked?'사망':'';else n[k]=t.value;ecoDraw()}return}
  if(t.dataset.w){setPath(t.dataset.w,t.type==='checkbox'?t.checked:t.value);save();if(screen===4&&t.dataset.w==='chronic'){render(4);return}if(screen===6&&['finalTier','aiNarr'].includes(t.dataset.w))render(6);else if(screen===6&&$('rnRef')){const r=M.referral(p,model.R,st());$('rnRef').textContent=r;$('rnRefView').innerHTML=refRows(r)}return}
  if(t.id==='rnExisting'){work.existing=t.value.trim();save();render(2)}
 });
 document.addEventListener('input',e=>{const t=e.target;
+ if(p&&t.dataset&&t.dataset.m!=null){meet[t.dataset.m]=t.value.slice(0,2000);const pre=$('rnMeetTxt');if(pre){const ms=safe(()=>M.minutes(p,model.R,st()),false);if(ms)pre.textContent=M.minutesText(ms,meet)}return}
  if(t.dataset&&t.dataset.rpt){rpt[t.dataset.rpt]=t.value.slice(0,1500);clearTimeout(aiShow.r);aiShow.r=setTimeout(()=>{const pre=$('rnAi');if(pre&&model){const pur=M.AI_PURPOSE[work.aiPurpose]?work.aiPurpose:'plan';pre.textContent=M.aiPrompt(p,model.R,{includeNarrative:!!work.aiNarr,purpose:pur,state:st()});aiShow()}},300);return}
  if(t.id==='rnAiIn'){aiAnswer=t.value.slice(0,30000);clearTimeout(aiShow.t);aiShow.t=setTimeout(aiShow,200);return}
  if(p&&t.dataset&&t.dataset.pe&&t.tagName==='INPUT'){const [i,k]=t.dataset.pe.split('.');work.planEdits={...work.planEdits,[i]:{...(work.planEdits[i]||{}),[k]:t.value}};save();return}
@@ -1098,7 +1126,7 @@ const applyView=()=>{let v={};try{v=JSON.parse(localStorage.getItem('oy-renewal-
 function frameZoom(){const z={l:'1.12',xl:'1.25'}[document.documentElement.dataset.rnSize]||'';for(const f of [frame,mapFrame]){try{const d=f&&f.contentDocument;if(d&&d.documentElement){if(z)d.documentElement.style.setProperty('zoom',z);else d.documentElement.style.removeProperty('zoom')}}catch(_){}}}
 $('rnView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;let v={};try{v=JSON.parse(localStorage.getItem('oy-renewal-view')||'{}')}catch(_){}
  if(b.dataset.size)v.size=b.dataset.size;if(b.dataset.contrast!=null)v.contrast=!v.contrast;try{localStorage.setItem('oy-renewal-view',JSON.stringify(v))}catch(_){}applyView()});
-$('rnReset').onclick=()=>{if(!confirm('이 탭에 적은 실무 기록(지원계획 칸, 의뢰서, 판정 기록, 학맞통 양식)을 모두 지웁니다. 지운 내용은 되돌릴 수 없습니다. 지울까요?'))return;work=blank();if(model)work.domains=model.plan.defaults.slice();save();if(screen>1)render(screen)};
+$('rnReset').onclick=()=>{if(!confirm('이 탭에 적은 실무 기록(지원계획 칸, 의뢰서, 판정 기록, 학맞통 양식)을 모두 지웁니다. 지운 내용은 되돌릴 수 없습니다. 지울까요?'))return;work=blank();meet={};if(model)work.domains=model.plan.defaults.slice();save();if(screen>1)render(screen)};
 $('rnToOpen').onclick=toFirstOpen;
 applyView();nav();
 if(window.ResizeObserver){
