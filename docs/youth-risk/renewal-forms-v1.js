@@ -4,12 +4,13 @@
    학생 이름과 서술기록은 넣지 않는다. 사례 코드만 쓴다. */
 (function(root){'use strict';
 const node=typeof module!=='undefined'&&module.exports;
-const VERSION='1.0.0-20261223';
+const VERSION='1.1.0-20261225';
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const t=x=>String(x==null?'':x).trim();
 const LINK_REVIEW=['검토 전','후보 검토 완료','긴급 보호 우선 · 연계 보류'];
 const STATUS=['추천','문의','접수','이용'];
-const KINDS=[['assess','사례사정지'],['plan','서비스계획서'],['meeting','사례회의 안건'],['check','진행·점검 기록']];
+const KINDS=[['assess','사례사정지'],['plan','서비스계획서'],['meeting','사례회의 안건'],['check','진행·점검 기록'],['close','종결·사후 점검표']];
+const CLOSE_REASONS=['목표 달성','다른 기관으로 이관(주 담당 변경)','학생·보호자 거부 또는 연락 끊김','이사·전학','기타'];
 const BLANK='(적어 주세요)';
 
 function base(p,m,s){
@@ -71,7 +72,25 @@ function check(p,m,s){
   {h:'4. 다음 점검',rows:[['다음 확인일',BLANK],['재사정 필요',BLANK]]}
  ],foot:'추천·문의 상태는 실제 접수나 이용을 뜻하지 않습니다. 접수·이용은 받는 기관에 확인한 뒤 바꿉니다.'};
 }
-const MAKERS={assess,plan,meeting,check};
+/* 종결·사후 점검표(2026-12-25 지훈 '순차 진행' 3번, 10월 후보 N21). 목표 달성 점검과 종결 사유, 1·3개월 사후 점검.
+   재평가 비교를 했으면 그 글을 그대로 붙인다(원인·효과는 단정하지 않음). 안전 신호가 있었던 사례는 종결 전에 안전 문항을 다시 확인하게 한다.
+   종결 여부는 사례회의에서 정한다. 시스템은 종결을 판정하지 않는다. */
+function close(p,m,s){
+ const b=base(p,m,s),{st,j,lv}=b,sf=m.safety||{},d=st.decision||{};
+ const goals=b.plans.map(x=>[x.domain.name+(x.domain.safety?' (안전)':''),t(x.goal),'□ 달성 □ 일부 □ 미달성','']);
+ const cmp=t(st.cmp),safeHad=sf.state==='now'||(sf.items||[]).length>0||(sf.explicit||[]).length>0;
+ return {key:'close',title:'종결·사후 점검표',sections:[
+  {h:'1. 사례 개요',rows:[['사례 코드',b.code],['처음 판정',b.tier],['개입 수준',t(lv.name)],['먼저 맡은 곳',t(d.lead)||BLANK],['종결 검토일',BLANK]]},
+  {h:'2. 목표 달성 점검',table:{head:['영역','목표','달성 정도','근거(관찰·면담·재평가)'],rows:goals.length?goals:[['(4단계에서 영역을 고르세요)','','□ 달성 □ 일부 □ 미달성','']]}},
+  {h:'3. 재평가 비교',list:cmp?cmp.split('\n').filter(Boolean).map(x=>x.replace(/^- /,'')):[],empty:'아직 재평가 비교를 하지 않았습니다. 종결 전에 25문항을 다시 평가하고 2단계 「재평가 비교」에서 지난 응답 파일을 불러오면 여기에 들어갑니다.'},
+  {h:'4. 안전 재확인',rows:[['처음 평가의 안전 신호',safeHad?'있었음 · '+((sf.items||[]).map(n=>n+'번').join('·')||'긴급 체크'):'없었음'],['종결 전 안전 문항(1·2·7·25번) 재확인',safeHad?'반드시 확인 · '+BLANK:BLANK],['보호·신고 절차 마무리',safeHad?BLANK:'해당 없음']]},
+  {h:'5. 종결 사유',list:CLOSE_REASONS.map(r=>'□ '+r),empty:''},
+  {h:'6. 종결 뒤 이어 갈 곳',rows:[['학교 안 지켜볼 사람',BLANK],['이용을 이어 가는 기관',linkRows(st).filter(r=>r[1]==='이용').map(r=>r[0]).join(', ')||BLANK],['다시 연락할 곳 안내',BLANK]]},
+  {h:'7. 사후 점검',table:{head:['시점','점검일','확인 내용','다시 개입 필요'],rows:[['1개월 뒤','','','□ 예 □ 아니오'],['3개월 뒤','','','□ 예 □ 아니오']]}},
+  {h:'8. 확인',rows:[['담당자',t(j.by)||BLANK],['검토자',t(j.reviewer)||BLANK],['사례회의 결정',BLANK]]}
+ ],foot:'종결은 사례회의에서 정합니다. 시스템은 종결을 판정하지 않으며, 재평가 점수 변화만으로 종결하지 않습니다.'};
+}
+const MAKERS={assess,plan,meeting,check,close};
 function build(kind,p,m,s){const f=MAKERS[kind]||assess;return f(p,m,s)}
 function all(p,m,s){return KINDS.map(([k])=>build(k,p,m,s))}
 
@@ -107,10 +126,10 @@ function responses(p){
 function files(p,m,s,extra){
  const ex=extra||{},list=all(p,m,s),day=t(ex.day);
  const out=[{name:'README.txt',content:['OY-RALS 사례 자료'+(day?' ('+day+')':''),'','사례 코드: '+base(p,m,s).code,'지원 우선순위: '+base(p,m,s).tier,'',
-  '01-case-assessment.html  사례사정지','02-service-plan.html     서비스계획서','03-case-meeting.html     사례회의 안건','04-progress-check.html   진행·점검 기록',
+  '01-case-assessment.html  사례사정지','02-service-plan.html     서비스계획서','03-case-meeting.html     사례회의 안건','04-progress-check.html   진행·점검 기록','08-case-closing.html     종결·사후 점검표',
   ...(ex.referral?['05-referral.txt          기관 의뢰서']:[]),...(ex.ai?['06-ai-request.txt        AI 요청문']:[]),'07-responses.csv         25문항 응답',...(ex.json?['case.json                다시 불러올 수 있는 응답·실무 기록']:[]),'',
   '학생 이름과 서술기록은 들어 있지 않습니다. 기관의 개인정보 보관 규정에 맞춰 보관하고, 쓰지 않을 때는 지워 주세요.','HTML 파일은 브라우저로 열어 인쇄·PDF 저장할 수 있습니다.'].join('\r\n')}];
- const names=['01-case-assessment.html','02-service-plan.html','03-case-meeting.html','04-progress-check.html'];
+ const names=['01-case-assessment.html','02-service-plan.html','03-case-meeting.html','04-progress-check.html','08-case-closing.html'];
  list.forEach((f,i)=>out.push({name:names[i],content:page(f.title,html(f))}));
  if(ex.referral)out.push({name:'05-referral.txt',content:String(ex.referral)});
  if(ex.ai)out.push({name:'06-ai-request.txt',content:String(ex.ai)});
@@ -118,7 +137,7 @@ function files(p,m,s,extra){
  if(ex.json)out.push({name:'case.json',content:String(ex.json)});
  return out;
 }
-/* 결과 TXT: 서식 네 가지와 의뢰서를 한 파일로. 메일·문서에 붙여 쓰기 쉽게 글자만 담는다. */
+/* 결과 TXT: 서식 다섯 가지(2026-12-25 종결 점검표 더함)와 의뢰서를 한 파일로. 메일·문서에 붙여 쓰기 쉽게 글자만 담는다. */
 function summaryText(p,m,s,extra){
  const ex=extra||{};
  return ['OY-RALS 결과 요약'+(t(ex.day)?' ('+t(ex.day)+')':''),'학생 이름과 서술기록은 들어 있지 않습니다.','',...all(p,m,s).map(text).join('\n\n\n').split('\n'),...(ex.referral?['','','■ 기관 의뢰서',String(ex.referral)]:[])].join('\r\n');
