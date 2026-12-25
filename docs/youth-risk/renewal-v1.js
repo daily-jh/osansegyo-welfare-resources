@@ -669,8 +669,24 @@ function reportToc(box){
  hs.forEach((h,k)=>{const t=label(h);if(seen.has(t))return;seen.add(t);h.id=h.id||'rnRep'+k;const pg=pages.findIndex(x=>x.contains(h));const g=pg>=0?(pg+1)+'쪽':'차례';if(!groups.has(g))groups.set(g,[]);groups.get(g).push('<a href="#'+h.id+'">'+esc(t)+'</a>')});
  const nav=document.createElement('nav');nav.className='rn-chapters rn-toc2';nav.setAttribute('aria-label','최종보고서 차례');
  nav.innerHTML=[...groups].map(([g,a])=>'<div class="rn-tocrow"><b>'+g+'</b>'+a.join('')+'</div>').join('');
- const slot=document.querySelector('.rn-screen[data-screen="6"] .rn-chapslot');(slot||box).append(nav);
+ const slot=document.querySelector('.rn-screen[data-screen="6"] .rn-chapslot');(slot||box).append(nav);tocSpy(nav);
 }
+/* 휴대폰에서 보고서 차례가 여덟 줄로 쌓여 본문을 가렸다(지훈 2026-12-25 사진). 차례는 한 줄 가로 넘김으로 두고,
+   지금 읽는 곳의 단추를 표시해 한 줄 안에서 보이게 옮긴다. */
+let tocOff=null;
+/* 위에 붙는 줄(머리+탭·차례)이 다 붙었을 때의 아래 끝: 아직 안 붙은 맨 위에서도 같은 값을 쓴다. */
+const stuckBottom=nav=>{const sticky=nav.closest('.rn-sticky');return (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-head-h'))||0)+(sticky?sticky.offsetHeight:0)};
+function tocSpy(nav){if(tocOff)tocOff();const links=[...nav.querySelectorAll('a[href^="#"]')];if(!links.length)return;let raf=0,cur=null,pin=null,pinT=0;
+ const tick=()=>{raf=0;if(!nav.isConnected){off();return}const lim=stuckBottom(nav)+40;let on=links[0];
+  for(const a of links){const h=document.getElementById(a.getAttribute('href').slice(1));if(h&&h.getBoundingClientRect().top<=lim)on=a}
+  if(pin&&performance.now()-pinT<600)on=pin;else pin=null;/* 넓은 화면은 두 단이라 같은 높이 제목이 있어, 누른 차례를 잠깐 우선한다. */
+  if(on===cur)return;if(cur)cur.removeAttribute('aria-current');cur=on;on.setAttribute('aria-current','true');
+  if(nav.scrollWidth>nav.clientWidth+2){const r=on.getBoundingClientRect(),b=nav.getBoundingClientRect();if(r.left<b.left||r.right>b.right)nav.scrollTo({left:nav.scrollLeft+(r.left-b.left)-(b.width-r.width)/2,behavior:'instant'})}};
+ const on=()=>{if(!raf)raf=requestAnimationFrame(tick)},off=()=>{removeEventListener('scroll',on);tocOff=null};
+ /* 보고서 쪽은 축소(scale)돼 있어 기본 앵커 이동이 제목을 위에 붙은 줄 아래로 정확히 못 맞췄다 → 직접 맞춘다. */
+ nav.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=document.getElementById(a.getAttribute('href').slice(1));if(!h)return;e.preventDefault();
+  const top=stuckBottom(nav)+16;pin=a;pinT=performance.now();scrollTo({top:Math.max(0,scrollY+h.getBoundingClientRect().top-top),behavior:'instant'});on()});
+ addEventListener('scroll',on,{passive:true});tocOff=off;on()}
 /* 참고 창: 다른 화면의 도식을 이 자리에서 띄워 본다. */
 /* 가계도·생태도: 응답·서술에서 읽은 초안에 실무자가 사람·기관을 바로 더하고 고친다(2026-12-21 지훈 5차).
    관계 정보라 저장하지 않는다. 새로고침하면 처음 초안으로 돌아간다. */

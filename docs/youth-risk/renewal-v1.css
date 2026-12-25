@@ -1037,3 +1037,14 @@ details.rn-plan>summary:focus-visible{outline:3px solid var(--rn-accent);outline
  .rn-hmt.rn-stack [data-l]::before{content:attr(data-l);font-weight:700;color:var(--rn-muted,#5b6878);font-size:.92em}
  .rn-hmt.rn-stack td:not([data-l]){display:block}
 }
+/* 2026-12-25 지훈 사진: 휴대폰에서 위에 붙는 차례·바로가기 단추가 여러 줄로 쌓여 본문을 가렸다.
+   휴대폰 화면에서는 한 줄 가로 넘김으로 두고(오른쪽 끝 흐림으로 더 있음을 알림), 지금 읽는 곳을 표시한다. */
+.rn-chapters a[aria-current="true"]{background:var(--rn-ink);color:#fff;border-color:var(--rn-ink);font-weight:700}
+@media screen and (max-width:760px){
+ .rn-sticky .rn-chapters,.rn-chapters.rn-toc2{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);mask-image:linear-gradient(90deg,#000 86%,transparent)}
+ .rn-sticky .rn-chapters::-webkit-scrollbar,.rn-chapters.rn-toc2::-webkit-scrollbar{display:none}
+ .rn-toc2 .rn-tocrow{display:contents}
+ .rn-toc2 .rn-tocrow>b{flex:none;align-self:center;min-width:0;padding:0 2px 0 6px}
+ .rn-toc2 .rn-tocrow:first-child>b{padding-left:0}
+ .rn-sticky .rn-chapters a,.rn-sticky .rn-chapters button{min-height:32px;white-space:nowrap}
+}
