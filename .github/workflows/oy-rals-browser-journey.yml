@@ -107,6 +107,8 @@ jobs:
         run: node e2e/youth-draft-restore-20261225.cjs
       - name: Phone tab bar stays one scrollable row and teacher view answers whether to contact the guardian (wide and phone)
         run: node e2e/youth-upgrade-20261225.cjs
+      - name: Support plans by area fold on step 4 and all open for printing (wide and phone)
+        run: node e2e/youth-plan-fold-20261225.cjs
       - name: Parent letter, blocked when abuse or neglect signs are present (wide and phone)
         run: node e2e/youth-parent-letter-20261225.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
