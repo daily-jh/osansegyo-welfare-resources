@@ -1001,3 +1001,16 @@ html{scroll-padding-top:calc(var(--rn-head-h,100px) + 12px);scroll-padding-botto
 .rn-parent-text{white-space:pre-wrap;font:inherit;line-height:1.8;margin:0}
 .rn-parent-block{border-left:5px solid var(--rn-red);background:var(--rn-red-soft)}
 .rn-parent-warn{border-left:5px solid var(--rn-amber)}
+/* 2026-12-25 고도화: 휴대폰 탭 줄을 한 줄 가로 넘김으로(6단계 탭 8개가 세 줄·고정 영역 130px을 차지하던 문제) */
+@media (max-width:720px){
+ .rn-tabbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+ .rn-tabbar::-webkit-scrollbar{display:none}
+ .rn-tabbar button{flex:none;white-space:nowrap}
+}
+/* 담임 3분 보기: 보호자 연락 한 줄 */
+.rn-q3-parent{margin:10px 0 0;padding:10px 12px;border-radius:10px;line-height:1.6;background:var(--rn-soft)}
+.rn-q3-parent b{margin-right:6px}
+.rn-q3p-hold{background:var(--rn-red-soft);color:var(--rn-red)}.rn-q3p-hold b{color:var(--rn-red)}
+.rn-q3p-call,.rn-q3p-check{background:var(--rn-amber-soft)}
+.rn-q3-parent .rn-link{margin-left:4px}

@@ -128,6 +128,7 @@ jobs:
           node tests/oy-floor-range-20261221.cjs
           node tests/oy-unknown-ceiling-20261225.cjs
           node tests/oy-quick3-20261225.cjs
+          node tests/oy-quick3-parent-20261225.cjs
           node tests/oy-case-resume-20261225.cjs
           node tests/oy-case-meeting-20261225.cjs
           node tests/oy-parent-letter-20261225.cjs
