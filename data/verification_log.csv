@@ -983,3 +983,48 @@ service,SVC-SSIS-WLF00006334,2026-12-25,공공데이터포털 한국사회보장
 service,SVC-SSIS-WLF00001119,2026-12-25,공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00001119) 대조; 실제 접수·예산·선정 미확인,자료 관리자,사업별 확인 필요,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001119&wlfareInfoReldBztpCd=01,2027-03-25
 service,SVC-SSIS-WLF00005004,2026-12-25,공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00005004) 대조; 실제 접수·예산·선정 미확인,자료 관리자,사업별 확인 필요,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01,2027-03-25
 service,SVC-SSIS-WLF00001086,2026-12-25,공공데이터포털 한국사회보장정보원 중앙부처복지서비스 API 등록정보(WLF00001086) 대조; 실제 접수·예산·선정 미확인,자료 관리자,사업별 확인 필요,https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001086&wlfareInfoReldBztpCd=01,2027-03-25
+service,SVC-SCR-20261102-004,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.hi1318.or.kr/base/contents/view?contentsNo=15&menuLevel=3&menuNo=22,2027-03-26
+service,SVC-SCR-20261102-005,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.hi1318.or.kr/base/contents/view?contentsNo=17&menuLevel=3&menuNo=27,2027-03-26
+service,SVC-00078,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.goodneighbors.kr/business/korea_welfare/crisis.gn,2027-03-26
+service,SVC-00079,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.goodneighbors.kr/business/korea_welfare/psychoemotional.gn,2027-03-26
+service,SVC-00082,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://helpchild.or.kr/frt/board/business.do,2027-03-26
+service,SVC-00076,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.chorogusan.or.kr/domesticBiz/childSupport/Living.do,2027-03-26
+service,SVC-00077,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.chorogusan.or.kr/domesticBiz/childSupport/Self-reliance.do,2027-03-26
+service,SVC-SCR-20261102-007,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.chorogusan.or.kr/domesticBiz/childSupport/Health&Safety.do,2027-03-26
+service,SVC-SCR-20261102-003,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.medical.or.kr/suwon/contentsInfo.do?menu_no=1162,2027-03-26
+service,SVC-SCR-20261102-002,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.korea.kr/multi/visualNewsView.do?newsId=148942971,2027-03-26
+service,SVC-Y22-003,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?deptNm=%EC%B4%88%EB%93%B1%EA%B5%90%EC%9C%A1%EC%A7%80%EC%9B%90%EA%B3%BC&mi=18196,2027-03-26
+service,SVC-Y22-004,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://goe.go.kr/goe/cm/cntnts/cntntsView.do?cntntsId=1112&mi=10153,2027-03-31
+service,SVC-Y22-005,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2341259,2027-03-31
+service,SVC-Y22-006,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105348&lev=0,2027-03-26
+service,SVC-Y22-009,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.goehs.kr/goehs/na/ntt/selectNttInfo.do?bbsId=9826&mi=17846&nttSn=1212366,2027-03-31
+service,SVC-Y22-010,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://munsi-m.goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196,2027-03-26
+service,SVC-N25-002,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,미확인,https://www.asiae.co.kr/article/2026062523102940607,2027-06-26
+service,SVC-NC26-026,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp,2027-03-26
+service,SVC-SCR-20261102-011,2026-12-26,2026-12-26 공고 기재 접수기간 종료 확인(마감 처리),자료 관리자,사업별 확인 필요,https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s017&number=71799,
+service,SVC-Y22-014,2026-12-26,"2026-12-26 경기민원24 재열람, 2026년 접수 마감 확인",자료 관리자,사업별 확인 필요,https://gg24.gg.go.kr/svcreqst/selectSvcReqst.do?svc_seq=939,2027-03-02
+service,SVC-00053,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gg.go.kr/bbs/boardView.do?bIdx=45504717&bsIdx=711&menuId=2867,2027-01-26
+service,SVC-00054,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gg.go.kr/bbs/boardView.do?bIdx=45504717&bsIdx=711&menuId=2867,2027-01-26
+service,SVC-SCR-20261102-001,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gg.go.kr/bbs/boardView.do?bIdx=45504717&bsIdx=711&menuId=2867,2027-01-26
+service,SVC-00066,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s026&number=5251,2027-01-26
+service,SVC-00067,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://gnews.gg.go.kr/briefing/brief_gongbo_view.do?BS_CODE=s026&number=5251,2027-01-26
+service,SVC-00068,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://edu.ggwf.or.kr/,2027-01-26
+service,SVC-00070,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gjf.or.kr/main/intro.do,2027-01-26
+service,SVC-SCR-20261102-006,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gjf.or.kr/main/main_biz/search/view.do?main_biz_sn=24,2027-01-26
+service,SVC-X26-164,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gg.go.kr/bbs/boardView.do?bIdx=216016332&bsIdx=651&menuId=1891&page=1,2027-01-26
+service,SVC-X26-167,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.kinfa.or.kr/counselingSupport/centerIntroduction.do,2027-01-26
+service,SVC-Y22-008,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://youth.go.kr/youth/youth/contents/emtGhvrHlForm.yt,2027-01-26
+service,SVC-Y22-011,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,2027-01-26
+service,SVC-Y22-012,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302,2027-01-26
+service,SVC-Y22-013,2026-12-26,2026-12-26 재열람 시도: 자동 열람이 막혀 재열람 실패,자료 관리자,사업별 확인 필요,https://www.gg.go.kr/bbs/boardView.do?bIdx=71116882&bcIdx=0&bsIdx=497&menuId=1860,2027-01-26
+service,SVC-00023,2026-12-26,2026-12-26 근거 주소 정리: 옛 청소년사이버상담센터 주소(cyber1388.kr) 접속 불가 → 오산시청소년상담복지센터 누리집,자료 관리자,미확인,https://www.osan1318.or.kr/1318/main.do,
+service,SVC-00024,2026-12-26,2026-12-26 근거 주소 정리: 옛 청소년사이버상담센터 주소(cyber1388.kr) 접속 불가 → 오산시청소년상담복지센터 누리집,자료 관리자,미확인,https://www.osan1318.or.kr/1318/main.do,
+service,SVC-00065,2026-12-26,2026-12-26 근거 주소 정리: gysc.or.kr 접속 불가(도메인 없음) → 경기도청소년상담복지센터 누리집,자료 관리자,미확인,https://www.hi1318.or.kr/,
+service,SVC-P26-011,2026-12-26,2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인,자료 관리자,사업별 확인 필요,https://www.lawhome.or.kr/,2027-06-24
+service,SVC-NC25-034,2026-12-26,2026-12-26 근거 주소 정리: hwaseong.goodneighbors.kr → hwaseong.gcps.or.kr로 옮겨짐(화성시아동보호전문기관 누리집),자료 관리자,미확인,https://hwaseong.gcps.or.kr/,2027-02-24
+service,SVC-MON-20261226-001,2026-12-26,오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인,자료 관리자,사업별 확인 필요,https://www.osanidream.or.kr/play/play_view.asp?sn=231,2027-01-31
+service,SVC-MON-20261226-002,2026-12-26,오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인,자료 관리자,사업별 확인 필요,https://www.osanidream.or.kr/play/play_view.asp?sn=230,2027-01-31
+service,SVC-MON-20261226-003,2026-12-26,오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인,자료 관리자,사업별 확인 필요,https://www.osanidream.or.kr/play/play_view.asp?sn=234,2027-01-31
+service,SVC-MON-20261226-004,2026-12-26,오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인,자료 관리자,사업별 확인 필요,https://www.osanidream.or.kr/play/play_view.asp?sn=233,2027-01-31
+service,SVC-MON-20261226-005,2026-12-26,오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인,자료 관리자,사업별 확인 필요,https://www.osanidream.or.kr/play/play_view.asp?sn=232,2027-01-31
+service,SVC-MON-20261226-006,2026-12-26,오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인,자료 관리자,사업별 확인 필요,https://www.osanidream.or.kr/play/play_view.asp?sn=229,2027-01-31
