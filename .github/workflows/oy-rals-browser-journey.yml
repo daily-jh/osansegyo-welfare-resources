@@ -113,6 +113,8 @@ jobs:
         run: node e2e/youth-mobile-compact-20261225.cjs
       - name: Final report contents stay one row on phones and jump below the sticky bar (wide and phone)
         run: node e2e/youth-mobile-toc-20261225.cjs
+      - name: Score meanings stay visible while answering and the key result is shorter (wide, phone, small phone with large text)
+        run: node e2e/youth-answering-20261226.cjs
       - name: Parent letter, blocked when abuse or neglect signs are present (wide and phone)
         run: node e2e/youth-parent-letter-20261225.cjs
       - name: Homepage footer shows site usage counts (mocked) and captures wide and phone views
