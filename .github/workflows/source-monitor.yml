@@ -37,6 +37,7 @@ jobs:
       - name: Save result on the working branch (not main)
         if: github.ref != 'refs/heads/main'
         run: |
+          mkdir -p review/source-monitor
           mv new.json review/source-monitor/latest.json
           mv summary.md review/source-monitor/summary.md
           git config user.name 'github-actions[bot]'
