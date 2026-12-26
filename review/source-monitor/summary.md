@@ -1,0 +1,528 @@
+# 복지자원 근거 주소 점검 · 2026-12-26 10:58 KST
+
+- 주소 581개 · 195초 · 열리지 않음 112 · 옮겨짐 9 · 내용 없음 192 · 종료·마감 표현 23 · 서비스 이름 없음 178 · 지난 점검 뒤 바뀜 0
+- 열린다고 운영 중이라는 뜻은 아닙니다. 표시된 곳은 공식 자료로 다시 확인합니다.
+
+## 열리지 않음 (112)
+- http://www.cmcvincent.or.kr · URLError: <urlopen error [SSL: WRONG_SIGNATURE_TYPE] wrong signature type (_ssl.c:1011)> · ORG-NC25-ERSTV 가톨릭대학교 성빈센트병원
+- http://www.hmsrehab.or.kr/ · URLError: <urlopen error timed out> · ORG-NC27-SWHMSD 호매실장애인종합복지관
+- https://dt-ardim.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-HSDARD 화성시동탄아르딤복지관, SVC-NC30-041 발달·재활 지원, SVC-NC30-042 직업지원
+- https://edu.ccrs.or.kr/main.do · URLError: <urlopen error timed out> · d39be30c51 신용회복위원회
+- https://edu.ggwf.or.kr/ · URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)> · SVC-00068 복지기관 전문교육
+- https://gcfwc.ggwf.or.kr/ · URLError: <urlopen error timed out> · 0ef71da5fe 경기도서민금융복지지원센터
+- https://gg.pass.or.kr/ · URLError: <urlopen error timed out> · dc62532c91 경기도사회서비스원
+- https://gg1389.or.kr/ · URLError: <urlopen error timed out> · ORG-R25-GGSELDER 경기남부노인보호전문기관
+- https://gg1389.or.kr/about/?act=sub4_1 · URLError: <urlopen error timed out> · ORG-R25-GGSELDER 경기남부노인보호전문기관, SVC-R25-001 노인학대 신고·상담·사례관리
+- https://ggwf.gg.go.kr/wp-content/uploads/sites/30/2024/12/정책연구-2024-08_경기도-장애인권익옹호기관-운영-현황-및-개선방안.pdf · UnicodeEncodeError: 'ascii' codec can't encode characters in position 41-44: ordinal not in range(128) · 95000185ff 경기남부장애인권익옹호기관, SVC-X26-150 장애인 학대·경제적 착취 보호 연계
+- https://hanaul.or.kr/ · URLError: <urlopen error timed out> · 2cf31d5acc 오산시하나울복지센터
+- https://jjhyo.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-HSJJH 화성시정조효노인복지관
+- https://jjhyo.or.kr/sub02/sub02_01.do · URLError: <urlopen error timed out> · SVC-NC31-014 노인 이용상담
+- https://jjhyo.or.kr/sub02/sub02_03.do · URLError: <urlopen error timed out> · SVC-NC31-015 사례관리·지역사회돌봄, SVC-NC31-016 경로식당 무료급식·재가노인 식사배달
+- https://jjhyo.or.kr/sub02/sub02_04.do · URLError: <urlopen error timed out> · SVC-NC31-017 건강생활지원
+- https://jjhyo.or.kr/sub02/sub02_08.do · URLError: <urlopen error timed out> · SVC-NC31-018 노인일자리 및 사회활동지원
+- https://jjhyo.or.kr/sub02/sub02_09.do · URLError: <urlopen error timed out> · SVC-NC31-019 노인맞춤돌봄서비스, SVC-NC31-020 노인맞춤특화서비스(고립·우울)
+- https://jjhyo.or.kr/sub02/sub02_10.do · URLError: <urlopen error timed out> · SVC-NC31-021 응급안전안심서비스
+- https://love.holt.or.kr/support/양육지원/ · UnicodeEncodeError: 'ascii' codec can't encode characters in position 13-16: ordinal not in range(128) · SVC-SCR-20261102-009 미혼한부모 자녀 양육·교육물품 지원, SVC-SCR-20261102-010 위기미혼모자 긴급지원
+- https://love.holt.or.kr/support/자립지원/ · UnicodeEncodeError: 'ascii' codec can't encode characters in position 13-16: ordinal not in range(128) · 417b919cab 홀트아동복지회, SVC-SCR-20261102-008 시설청소년·자립준비청년 자립지원
+- https://m.myhome.go.kr/hws/portal/main/selectSimpleSrchDataView.do · URLError: <urlopen error timed out> · aa30852634 한국토지주택공사(LH) 마이홈, SVC-X26-168 공공임대·주거복지 정보 상담
+- https://osan.familynet.or.kr/center/index.do · HTTP 400 · 6b509a4355 오산시가족센터
+- https://osan.familynet.or.kr/center/lay1/program/S295T315C321/center_info/view.do · HTTP 400 · 6b509a4355 오산시가족센터
+- https://osan.welinfo.kr/?board=programList · HTTP 403 · b66a287ba5 오산아이드림센터
+- https://osanlibrary.go.kr/hatsalmaru/main.do · URLError: <urlopen error timed out> · 90d0406e33 햇살마루도서관
+- https://osannoin.or.kr/ · URLError: <urlopen error timed out> · b1583330f2 오산노인종합복지관
+- https://osanwelfare.co.kr/ · URLError: <urlopen error timed out> · 36cf6918f3 오산종합사회복지관
+- https://osanwelfare.co.kr/business/?act=sub1 · URLError: <urlopen error timed out> · SVC-00005 통합사례관리
+- https://osanwelfare.co.kr/business/?act=sub2 · URLError: <urlopen error timed out> · SVC-00006 가족·아동청소년 프로그램, SVC-00007 지역사회보호·주민조직화
+- https://osanwelfare.co.kr/special/?act=sub1 · URLError: <urlopen error timed out> · SVC-OS32-007 중앙동 우리동네복지관 「오색동네」
+- https://osanwelfare.co.kr/special/?act=sub3 · URLError: <urlopen error timed out> · SVC-OS32-008 독거노인·장애인 응급안전안심서비스
+- https://ptfc.familynet.or.kr/ · HTTP 400 · ORG-NC26-PTFC 평택시가족센터
+- https://ptfc.familynet.or.kr/center/index.do · HTTP 400 · ORG-NC26-PTFC 평택시가족센터, SVC-NC26-003 가족 상담·교육·돌봄 지원
+- https://ptjahwal.or.kr/ · HTTP 403 · ORG-NC26-PTJH 평택지역자활센터, SVC-NC26-005 자활근로·자립 지원
+- https://ptjahwal.or.kr/menu02/case01/ · HTTP 403 · SVC-NC29-002 게이트웨이과정
+- https://ptjahwal.or.kr/menu02/case02/ · HTTP 403 · SVC-NC29-003 자산형성지원(희망저축계좌·청년내일저축계좌)
+- https://ptjahwal.or.kr/menu02/case04/ · HTTP 403 · SVC-NC29-004 청년자립도전사업단
+- https://ptjahwal.or.kr/menu03/ · HTTP 403 · SVC-NC29-001 자활근로사업
+- https://ptjahwal.or.kr/menu07/company/ · HTTP 403 · SVC-NC29-005 자활기업 지원
+- https://sahj.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-PTHJ 합정종합사회복지관
+- https://sahj.or.kr/bbs/page.php?pid=business_01 · URLError: <urlopen error timed out> · SVC-NC30-001 사례관리
+- https://sahj.or.kr/bbs/page.php?pid=business_02 · URLError: <urlopen error timed out> · SVC-NC30-002 가까이 더 가까이 긴급 지원, SVC-NC30-003 마음노크 프로젝트, SVC-NC30-004 AA 알코올 회복 자조모임
+- https://sahj.or.kr/bbs/page.php?pid=business_03 · URLError: <urlopen error timed out> · SVC-NC30-005 어르신 식사 지원(경로식당·밑반찬), SVC-NC30-006 결식아동 급식 지원, SVC-NC30-007 성인문해·디지털 문해 교실
+- https://sahj.or.kr/bbs/page.php?pid=disability_01 · URLError: <urlopen error timed out> · SVC-NC30-009 장애인활동지원
+- https://swomok.or.kr/ · URLError: <urlopen error timed out> · ORG-NC27-SWOMOK 수원시오목천동장애인주간이용시설
+- https://www.ardim.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-HSARD 화성시아르딤복지관, SVC-NC30-038 장애인 상담·사례관리·권익옹호, SVC-NC30-039 보장구 대여
+- https://www.bokji.net/ssn/bin/13.bokji · URLError: <urlopen error timed out> · 44fd2c2d39 오산시사회복지협의회, 652b6177a3 한국사회복지협의회, SVC-X26-141 좋은이웃들·복지사각지대 자원연계 상담
+- https://www.chorogusan.or.kr/domesticBiz/childSupport/Education.do · URLError: <urlopen error timed out> · SVC-00074 아이리더 인재양성, SVC-00075 학습·교육지원
+- https://www.chorogusan.or.kr/domesticBiz/childSupport/Living.do · URLError: <urlopen error timed out> · SVC-00076 아동 주거·돌봄 지원
+- https://www.comwel.or.kr/ · HTTP 400 · ORG-P26-COMWEL 근로복지공단
+- https://www.cpo.go.kr/jsp/comm/OfficeContact.jsp · URLError: <urlopen error timed out> · ORG-NC25-SWPROB 수원보호관찰소
+- https://www.cyber1388.kr/ · URLError: <urlopen error [Errno -2] Name or service not known> · SVC-00023 청소년 심리상담, SVC-00024 청소년안전망·청소년동반자 연계
+- https://www.data.go.kr/data/15013118/standard.do · HTTP 500 · ORG-API26-LCC-DASOM 다솜지역아동센터, ORG-API26-LCC-DAEWON 대원지역아동센터, ORG-API26-LCC-DREAM 드림지역아동센터
+- https://www.dt4w.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-HSDTCD 화성시동탄치동천종합사회복지관, SVC-NC30-032 사례관리와 경제·생활 지원, SVC-NC30-033 고립가구 지원 「함께하는 일상」·서로이웃
+- https://www.dtsenior.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-HSDSEN 화성시동탄노인복지관
+- https://www.dtsenior.or.kr/bsns/clmser.do · URLError: <urlopen error timed out> · SVC-NC31-007 노인맞춤돌봄서비스
+- https://www.dtsenior.or.kr/bsns/cnslt.do · URLError: <urlopen error timed out> · SVC-NC31-001 노인상담·전문상담, SVC-NC31-002 사전연명의료의향서 상담·등록
+- https://www.dtsenior.or.kr/bsns/emgncy.do · URLError: <urlopen error timed out> · SVC-NC31-008 응급안전안심서비스
+- https://www.dtsenior.or.kr/bsns/health.do · URLError: <urlopen error timed out> · SVC-NC31-005 통증치료·건강관리
+- https://www.dtsenior.or.kr/bsns/job.do · URLError: <urlopen error timed out> · SVC-NC31-006 노인일자리 및 사회활동지원
+- https://www.dtsenior.or.kr/bsns/manage.do · URLError: <urlopen error timed out> · SVC-NC31-003 노인 사례관리, SVC-NC31-004 경로식당 무료급식·재가노인 식사배달
+- https://www.familynet.or.kr/ · HTTP 400 · SVC-00020 가족상담·관계증진, SVC-00021 한부모·다문화가족 지원, SVC-00022 아이돌봄서비스 연계
+- https://www.gg.go.kr/ · TimeoutError: The read operation timed out · 4f434688e9 경기도청, SVC-00050 경기도형 긴급복지(무한돌봄), SVC-00051 누구나돌봄
+- https://www.gg.go.kr/bbs/boardView.do?bIdx=216016332&bsIdx=651&menuId=1891&page=1 · TimeoutError: The read operation timed out · SVC-X26-164 취약계층 의료지원 상담
+- https://www.gg.go.kr/bbs/boardView.do?bIdx=218024475&bsIdx=496&menuId=3261&page=1 · TimeoutError: The read operation timed out · 44fd2c2d39 오산시사회복지협의회
+- https://www.gg.go.kr/bbs/boardView.do?bIdx=45504717&bsIdx=711&menuId=2867 · TimeoutError: The read operation timed out · SVC-00053 채무조정·개인회생·파산 상담, SVC-00054 금융복지·복지자원 연계, SVC-SCR-20261102-001 불법추심 대응·채무자대리인 연계
+- https://www.gg.go.kr/bbs/boardView.do?bIdx=71116882&bcIdx=0&bsIdx=497&menuId=1860 · TimeoutError: The read operation timed out · SVC-Y22-013 경기도 청소년쉼터·보호시설 현황 안내
+- https://www.gg.go.kr/contents/contents.do?ciIdx=1470&menuId=3300 · TimeoutError: The read operation timed out · eac1ed57a3 여성긴급전화1366 경기센터, SVC-X26-153 폭력 피해 긴급상담·피난처 연계
+- https://www.gg.go.kr/contents/contents.do?ciIdx=1471&menuId=3301 · TimeoutError: The read operation timed out · 8da0749d8f 경기남부해바라기센터, 677cdd6ef9 경기해바라기센터(아동), SVC-X26-154 폭력 피해 의료·상담·수사 지원
+- https://www.gg.go.kr/contents/contents.do?ciIdx=1472&menuId=3302 · TimeoutError: The read operation timed out · 59d5d046a2 경기도 젠더폭력 통합대응단(마주봄센터), SVC-X26-151 디지털성범죄 피해 상담·삭제지원 연계, SVC-X26-152 스토킹·교제폭력·성착취 피해 전문 연결
+- https://www.gg.go.kr/contents/contents.do?ciIdx=1526&menuId=3451 · TimeoutError: The read operation timed out · 22ca867996 경기도 긴급복지 위기상담 콜센터, SVC-X26-145 복지위기 상담·지역 지원창구 연결
+- https://www.gg.go.kr/contents/contents.do?ciIdx=987139&menuId=266113 · TimeoutError: The read operation timed out · 4cd8235704 오산시육아종합지원센터
+- https://www.gysc.or.kr/ · URLError: <urlopen error [Errno -2] Name or service not known> · SVC-00065 청소년 상담기관 실무연계
+- https://www.holt.or.kr/ · HTTP 403 · 417b919cab 홀트아동복지회
+- https://www.hopebridge.or.kr/ · URLError: <urlopen error timed out> · ORG-D26-HOPEBR 희망브리지 전국재해구호협회
+- https://www.hssb.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-HSWCSW 화성시서부종합사회복지관, SVC-NC30-022 사례관리와 맞춤형 긴급지원, SVC-NC30-023 고립위험 1인가구 지원 「일상ON」
+- https://www.hssenior.or.kr/ · HTTP 403 · ORG-NC26-HSSSEN 화성시남부노인복지관
+- https://www.hssenior.or.kr/biz1 · HTTP 403 · SVC-NC31-009 노인 상담·정보제공
+- https://www.hssenior.or.kr/biz10 · HTTP 403 · SVC-NC31-011 노인일자리 및 사회활동지원
+- https://www.hssenior.or.kr/biz11 · HTTP 403 · SVC-NC31-012 노인맞춤돌봄서비스
+- https://www.hssenior.or.kr/biz5 · HTTP 403 · SVC-NC31-010 사례관리·지역사회돌봄
+- https://www.hssenior.or.kr/center2_1 · HTTP 403 · SVC-NC31-013 노인 주간보호센터
+- https://www.kdream.or.kr/ · URLError: <urlopen error [Errno 111] Connection refused> · SVC-00025 검정고시·학업복귀 지원, SVC-00026 진로·취업·자립지원
+- https://www.kinfa.or.kr/counselingSupport/centerIntroduction.do · URLError: <urlopen error timed out> · SVC-X26-167 채무조정·상환곤란 상담
+- https://www.klac.or.kr/legalstruct/summary.do · URLError: <urlopen error [Errno -5] No address associated with hostname> · SVC-NC26-019 법률상담, SVC-NC27-070 법률상담, SVC-NC27-071 소송대리
+- https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf · HTTP 404 · ORG-P26-LAWHOME 한국가정법률상담소, SVC-P26-011 가족 문제 법률상담·가사 소송구조
+- https://www.lifeline.or.kr/ · URLError: <urlopen error [SSL: DH_KEY_TOO_SMALL] dh key too small (_ssl.c:1011)> · ORG-P26-LIFELINE 한국생명의전화
+- https://www.metroseoul.co.kr/article/20261019500514 · URLError: <urlopen error timed out> · SVC-N24-006 학교전담경찰관·여성청소년 보호 연계
+- https://www.moel.go.kr/local/pyeongtaek/ · HTTP 404 · ORG-R25-MOELPT 고용노동부 평택지청
+- https://www.osan1318.or.kr/1318/main.do · HTTP 403 · 6dff4fa866 오산시청소년상담복지센터, d0f9a938bd 오산시학교밖청소년지원센터 꿈드림
+- https://www.osgwc.or.kr/ · URLError: <urlopen error timed out> · b45bc16582 오산세교종합사회복지관
+- https://www.osgwc.or.kr/business/?act=sub1_1 · URLError: <urlopen error timed out> · SVC-00001 사례관리 및 서비스 연계
+- https://www.osgwc.or.kr/business/?act=sub1_2 · URLError: <urlopen error timed out> · SVC-OS32-001 복지 사각지대 위기가정 발굴·지원 「이웃의 재발견」
+- https://www.osgwc.or.kr/business/?act=sub2_1 · URLError: <urlopen error timed out> · SVC-00002 가족기능 강화, SVC-OS32-002 1인 청년 여성 안심 지원 「우리 동네 보안관」, SVC-OS32-003 위기청소년 지원 「하이파이브」
+- https://www.osgwc.or.kr/business/?act=sub2_2 · URLError: <urlopen error timed out> · SVC-00003 지역사회 돌봄 및 주민지원, SVC-OS32-004 안경 지원 「세교 시력지킴이」
+- https://www.osgwc.or.kr/business/?act=sub2_3 · URLError: <urlopen error timed out> · SVC-OS32-005 다문화가정 지원 「다정다감」「다함께 찬찬찬」
+- https://www.osgwc.or.kr/business/?act=sub2_4 · URLError: <urlopen error timed out> · SVC-OS32-006 성인문해·평생학습마을
+- https://www.osgwc.or.kr/business/?act=sub3_2 · URLError: <urlopen error timed out> · SVC-00004 주민조직화·자원개발
+- https://www.semas.or.kr/ · URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:1011)> · ORG-D26-SEMAS 소상공인시장진흥공단 소상공인 정책자금
+- https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp · HTTP 404 · ORG-NC26-SWMUL 수원시다문화가족지원센터, SVC-NC26-026 다문화가족 지원
+- https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-01.jsp · URLError: <urlopen error [Errno 111] Connection refused> · ORG-NC27-SWSNC 수원시니어클럽, SVC-NC27-007 노인일자리 사업 수행, SVC-NC27-014 노인일자리 사업 수행
+- https://www.suwonrehab.or.kr/ · HTTP 500 · ORG-NC27-SWDISC 수원시장애인종합복지관
+- https://www.wooman.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-SWUM 우만종합사회복지관, SVC-NC30-017 사례관리, SVC-NC30-018 LH 마음건강 사례관리 「나다움」
+- https://www.work.go.kr/ · URLError: <urlopen error timed out> · SVC-00043 구직 상담·취업알선, SVC-00044 국민취업지원제도 안내
+- https://www.work.go.kr/osan/ctrIntro/ctrWork/ctrWorkDetail.do?detCode=4&menuCd=40222 · URLError: <urlopen error timed out> · ORG-Z26-SAEIL 오산여성새로일하기센터, SVC-Z26-018 경력단절 여성 직업교육·취업연계
+- https://www.work.go.kr/osan/main.do · URLError: <urlopen error timed out> · 20f5466832 오산고용복지플러스센터
+- https://www.ytsw.or.kr/ · URLError: <urlopen error timed out> · ORG-NC26-SWYT 영통종합사회복지관
+- https://www.ytsw.or.kr/business/?act=sub1_1 · URLError: <urlopen error timed out> · SVC-NC30-010 사례관리, SVC-NC30-011 경계선 지능 아동 지원 「온다리 프로젝트」
+- https://www.ytsw.or.kr/business/?act=sub1_2 · URLError: <urlopen error timed out> · SVC-NC30-012 어르신 식사·돌봄 지원, SVC-NC30-013 저소득 가정 물품·장학 지원
+- https://www.ytsw.or.kr/center/?act=sub1 · URLError: <urlopen error timed out> · SVC-NC30-014 아동발달지원센터
+- https://www.ytsw.or.kr/center/?act=sub2 · URLError: <urlopen error timed out> · SVC-NC30-015 영통노인주간보호센터
+- https://www.ytsw.or.kr/center/?act=sub4 · URLError: <urlopen error timed out> · SVC-NC30-016 영통장애인주간이용센터
+
+## 옮겨짐 (9)
+- http://www.gdream.or.kr · https://gdream.or.kr/ · ORG-NC25-GGDREAM 경기도학교밖청소년지원센터
+- https://hwaseong.goodneighbors.kr/ · https://hwaseong.gcps.or.kr/ · SVC-NC25-034 피해아동 보호·가족 사례관리
+- https://labor.gg.go.kr/ · https://labor.gg.go.kr/main.do · ORG-Z26-LABOR 경기도노동권익센터
+- https://m.dailypharm.com/user/news/9797 · https://www.dailypharm.com/user/news/9797 · SVC-Z26-006 함께한걸음센터 회복지원 연계
+- https://shwhospital.com/ · https://www.shwhospital.com/ · osan26care017 송호욱병원
+- https://www.asiae.co.kr/article/2026062523102940607 · https://view.asiae.co.kr/article/2026062523102940607 · SVC-N25-002 폭력 피해 아동·청소년 긴급 지원(경찰청·대한적십자사·LG)
+- https://www.goodmhospital.co.kr/app/hospital/tel.php · https://www.goodmhospital.co.kr/ · ORG-NC25-ERGOODM 굿모닝병원
+- https://www.gwanggyowc.or.kr/ · https://gwanggyowc.or.kr/ · ORG-NC26-SWGG 광교종합사회복지관
+- https://www.gwanggyowc.or.kr/biz/func.php · https://gwanggyowc.or.kr/biz/func.php · SVC-NC28-001 사례관리, SVC-NC28-002 지역사회보호사업, SVC-NC28-003 어르신 평생교육사업
+
+## 내용 없음·자동 열람 막힘 (192)
+- http://www.allspine.com · 59자  · ORG-NC25-ERWILLS 윌스기념병원
+- http://www.bagaehospital.com · 4자 박애병원 · ORG-NC25-ERPAKAE 박애병원
+- http://www.ept.or.kr/ · 11자 에바다장애인종합복지관 · ORG-NC26-PTEBD 에바다장애인종합복지관
+- http://www.ggsunflower.or.kr/html/ · 16자  · 8da0749d8f 경기남부해바라기센터
+- http://www.oshankook.net/ · 59자  · osan26care011 오산한국병원
+- http://www.osjw.or.kr/g5/index.php · 59자  · cc9ee0124b 오산지역자활센터
+- http://www.ptseniorclub.or.kr/ · 14자 평택시니어클럽(시니어클럽) · ORG-NC26-PTSNC 평택시니어클럽
+- https://bbjb.or.kr/ · 0자  · ORG-NC26-PTNDIS 평택북부장애인복지관
+- https://jaripon.ncrc.or.kr · 0자  · ORG-R25-JARIPON 자립준비청년 상담센터(자립정보ON)
+- https://swfamily.scourt.go.kr/ · 5자 index · ORG-N25-SWFCOURT 수원가정법원 소년부
+- https://www.1388.go.kr/ · 7자 청소년1388 · ORG-Z26-1388 청소년상담 1388
+- https://www.atrac.or.kr/main/main.html · 0자  · 02dc6168b5 경기도재활공학서비스연구지원센터, SVC-X26-148 보조기기 상담·적합성 검토, SVC-X26-149 장애아동·여성장애인 등 보조기기 지원 공고
+- https://www.bokjiro.go.kr/ssis-tbu/ · 0자  · f5cda30b9e 한국사회보장정보원 복지로, SVC-X26-169 복지서비스 검색·신청창구 확인
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000064&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000064 발달장애인 부모상담지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000076&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000076 스포츠강좌이용권
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000078&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000078 청소년특별지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000086&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000086 (북한이탈주민) 탈북청소년 교육지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000100&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000100 자산형성지원사업(희망저축계좌Ⅰ, Ⅱ)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000103&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000103 노인장기요양보험 복지용구 급여
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000686&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000686 가정위탁 양육지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000687&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000687 가정위탁 학습활동 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000688&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000688 결식아동 급식지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000690&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000690 노숙인 보호 및 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000715&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000715 노숙인 임시주거 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000717&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000717 일본군'위안부' 피해자 생활안정지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000718&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000718 장애인활동지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000720&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000720 저소득층 청각장애인 재활지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000751&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000751 청소년복지시설 운영 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000835&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00000835 중, 고등학교 신입생 교복구입비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000892&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000892 긴급복지 장제비지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000896&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000896 중독관리통합지원센터 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000917&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000917 긴급복지 주거지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000948&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00000948 학교 밖 청소년 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001023&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001023 장애인활동지원 시추가지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001024&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001024 저소득 한부모가정 초·중·고등학생  체험학습비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001044&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001044 저소득 한부모가족 안경 구입비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001060&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001060 대학생 근로장학금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001070&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001070 척수장애인재활훈련지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001072&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001072 가정폭력·성폭력 등 폭력 피해자 무료법률지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001076&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001076 서민금융 활성화 지원(햇살론youth 보증사업)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001077&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001077 가정폭력상담소 운영지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001084&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001084 여성긴급전화 1366센터 운영 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001086&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001086 특별현금급여(가족요양비)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001089&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001089 교육급여(맞춤형 급여)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001101&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001101 폭력피해자 주거지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001105&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001105 가정폭력피해자 치료회복 프로그램 및 의료비지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001109&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001109 청소년한부모 아동양육 및 자립지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001112&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001112 긴급복지 교육지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001114&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001114 이주배경 청소년 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001119&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001119 차상위본인부담경감대상자지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001132&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001132 생계급여(맞춤형 급여)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001139&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001139 성매매 피해아동청소년 통합지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001141&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001141 지역사회 청소년통합지원체계(청소년안전망)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001146&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001146 시설 퇴소청소년 자립지원수당 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001160&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001160 노숙자 등 알코올중독자 사례관리 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001162&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001162 긴급복지 연료비 및 전기요금
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001166&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001166 성폭력피해자 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001170&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001170 장기요양급여 이용지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001172&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001172 취업취약계층 고용지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001175&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001175 자립준비청년 자립수당 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001177&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001177 장기요양 본인부담금 감경
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001178&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001178 청소년 발달장애인 방과후활동서비스
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001180&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00001180 학대피해아동 쉼터 설치 및 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001235&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001235 미등록 대안교육기관 이용 청소년 급식비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001237&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001237 저소득 주민을 위한 경기도 부동산 중개보수 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001361&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001361 경기도 산후조리비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001739&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001739 1인 소상공인 고용보험료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001909&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00001909 공공치료기관 이용 아동 재활치료비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002992&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00002992 저소득 한부모가족 대학등록금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002993&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00002993 저소득층 성인여성 위생용품 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002994&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00002994 중증장애인 택시요금 할인카드 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003169&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003169 정신건강복지센터 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003178&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003178 긴급복지 해산비지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003179&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003179 긴급복지 의료지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003180 긴급복지 생계지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003185&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003185 청소년치료재활센터 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003200&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003200 청소년동반자프로그램 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003204&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003204 청소년상담1388 온라인상담
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003229&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003229 긴급복지 사회복지시설이용지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003236&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003236 청소년상담1388 전화상담
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003246&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003246 청소년산모 임신·출산 의료비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003247&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003247 재난적의료비 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003254&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003254 청소년방과후아카데미운영지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003268&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003268 가정위탁아동 상해보험료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003270&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003270 입양·가정위탁아동 심리치료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003275&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00003275 범죄피해자에 대한 경제적 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003288&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003288 경기도 한부모가족복지시설 퇴소자 자립지원금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003392&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003392 장애인가구 냉난방비
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003470&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003470 조손가정 손자녀 대학신입생 입학금(등록금) 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003472&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003472 청각장애인 인공달팽이관 수술지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003473&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003473 청년 노동자 지원사업(중소기업 청년 노동자 지원사업)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003474&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003474 카네이션 하우스 운영지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003476&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003476 한방난임 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003574&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003574 대학생 학자금 대출이자 지원(경기도)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003575&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003575 경기도 의약품 안전사용 환경조성 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003657&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003657 보완적 출산장려지원 (출산축하용품)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003676&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003676 경기도 초등학생 치과주치의사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003678&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003678 기초생활수급 노인 월동난방비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003679&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003679 보훈수당 및 보훈대상 사망위로금 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003680&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003680 어린이집 입학준비금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003696&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003696 노숙인 일시보호소 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003697&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003697 노숙인 자활시설 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003699&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003699 독립유공자 의료비 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003763&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003763 청각장애아동재활치료비
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003781&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003781 보훈대상자 위문금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003786&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003786 재해 이재민 구호물품 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003787&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003787 재해 이재민·행려자 보호(행려자 응급구료비, 행려자 귀항여비, 무연고사망자 장례비 지원)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003788&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003788 저소득 한부모가정 아동발달 지원계좌 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003789&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003789 저소득 한부모가정 지원 (연료비)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003846&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003846 누리과정 차액보육료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003847&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003847 국가유공자 생활보조보훈수당 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003881&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003881 홍익일자리사업추진
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003927&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00003927 청년 노동자 지원사업(청년 복지포인트)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004001&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004001 저소득 재가노인 식사배달
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004069&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004069 저소득 노인가구 건강보험료
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004070&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004070 도비 장애수당
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004076&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004076 경기여성 취업지원금 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004161&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004161 정신질환자 치료지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004207&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004207 경기도 청년노동자 통장(舊경기도 일하는 청년 통장)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004253&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004253 보완적 출산장려지원 (첫째아이 이상 출산지원금 지급)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004473&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004473 경기도 어린이·청소년 교통비 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004511&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004511 경기도 참전명예수당
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004650&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00004650 청소년성문화센터설치운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004669&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00004669 재외국민긴급지원비
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004700&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004700 청년 면접합격 응원세트
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004759&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004759 오산시 미취업청년과 중소기업상생사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004768&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004768 경기도 소상공인 사업정리 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004801&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004801 경기도 학자금 장기연체자 신용회복 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004990&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004990 경기도 농어민 기회소득
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004995&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00004995 경기도 장애인 누림통장
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00005004 치매검사비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005016&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005016 다문화가족 도비지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005023&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00005023 청소년부모 아동양육비 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005029&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005029 경기남부청소년자립지원관
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005030&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005030 경기북부청소년자립지원관
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005031&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00005031 발달장애인 긴급돌봄사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005170&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005170 경기청년 갭이어 프로그램 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005270&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005270 경기도 소규모 노후주택 집수리 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005405&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005405 청소년 자립두배통장
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005411&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00005411 일상돌봄 서비스 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005442&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00005442 긴급돌봄 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005445&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00005445 자립준비청년(보호종료아동) 자립정착금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005567&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00005567 정신건강 심리상담 바우처사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005590&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005590 청소년 학습코칭 및 온라인서비스 제공
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005606&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005606 한부모가족 아동양육비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005917&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005917 오산시 화장장려금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005924&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005924 어르신 안전 하우징
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005926&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005926 햇살하우징 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005934&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005934 오산시 초등학교 입학축하금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005974&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00005974 경기청년 역량강화 기회지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006073&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006073 경기도 청소년복지시설 퇴소청소년 자립정착금 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006099&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006099 경기임산부 친환경농산물 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006107&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006107 경기도 분만취약지 임산부 교통비 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006126&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006126 경기청년 매치업 플러스(북부특화형)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006191&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006191 오산시 청년 및 신혼부부 주택임차 보증금 대출이자 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006211&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006211 경기도이주여성상담센터
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006237&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006237 안부살핌 우편서비스 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006239&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006239 영양플러스 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006246&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006246 우수고등학교 해외유학 장학금(드림장학금)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006260&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006260 장애인 주택개조사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006284&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006284 한부모가족 공동 생활가정형(매입임대) 주거지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006301&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006301 위기청년(가족돌봄, 고립은둔) 전담 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006302&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006302 성착취 피해 아동·청소년 퇴소자립지원수당
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006307&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006307 자립지원 전담기관 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006311&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006311 법문화교육(교육센터)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006312&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006312 성매매 방지 및 피해자 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006316&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006316 전문기술인재장학금
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006331&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006331 자살예방센터 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006334&wlfareInfoReldBztpCd=01 · 3자 복지로 · SVC-SSIS-WLF00006334 장애인거주시설 이용
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006696&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006696 저소득장애인 의료비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006773&wlfareInfoReldBztpCd=02 · 3자 복지로 · SVC-SSIS-WLF00006773 미등록 이주배경아동 보육지원금(어린이집 직접지원)
+- https://www.broso.or.kr/ · 0자  · SVC-00062 개인별지원계획, SVC-00063 권리구제 및 돌봄 연계
+- https://www.ccn.go.kr/ · 26자 소비자상담네트워크 · ORG-P26-KCA1372 1372 소비자상담센터(한국소비자원)
+- https://www.chorogusan.or.kr/ · 0자  · 2c45d092e2 초록우산
+- https://www.ggaapd.or.kr/ · 59자  · 95000185ff 경기남부장애인권익옹호기관
+- https://www.gjf.or.kr/ · 8자 경기도일자리재단 · SVC-00071 취업취약계층 일자리 정보
+- https://www.gjf.or.kr/main/intro.do · 8자 경기도일자리재단 · SVC-00070 직업교육·취업지원
+- https://www.goe.go.kr/ · 0자  · ORG-Y22-EDU 경기도교육청, SVC-00072 Wee클래스·Wee센터 상담, SVC-00073 위기학생 지역전문기관 연계
+- https://www.kfhi.or.kr/ · 36자 희망친구 기아대책 · 9264a0fc94 희망친구 기아대책, SVC-00108 국내 위기아동·가정 지원, SVC-00109 아동성장·교육지원
+- https://www.kosaf.go.kr/ · 6자 한국장학재단 · ORG-P26-KOSAF 한국장학재단
+- https://www.longtermcare.or.kr/ · 15자 국민건강보험공단 장기요양보험 · ORG-CARE26-NHIS 국민건강보험공단 노인장기요양보험, SVC-CARE26-001 장기요양 인정(등급) 신청
+- https://www.mois.go.kr/ · 66자 행정안전부 대표 홈페이지 · ORG-D26-MOIS 행정안전부 재난복구·재난보험
+- https://www.nhis.or.kr/ · 10자 국민건강보험 · ORG-D26-NHIS 국민건강보험공단 재난 피해 보험료 경감
+- https://www.nyhc.or.kr/ · 0자  · ORG-Y22-DIDIM 국립중앙청소년디딤센터
+- https://www.ossw.or.kr/?r=home&c=2/16 · 59자  · SVC-00008 사례관리
+- https://www.ossw.or.kr/?r=home&c=2/19 · 59자  · SVC-00009 아동·가족서비스, SVC-00010 지역사회보호·나눔, SVC-OS32-011 경계선 지능인 자립지원 「꽃피다」
+- https://www.ossw.or.kr/home/ · 59자  · 2097512abd 오산남부종합사회복지관
+- https://www.safekorea.go.kr/ · 0자  · ORG-D26-SAFE24 행정안전부 국민안전24
+- https://www.sdream.or.kr/ · 7자 삼성꿈장학재단 · SVC-00094 멘토링 꿈장학, SVC-00095 SOS장학, SVC-00096 배움터 교육지원
+- https://www.smarttoday.co.kr/ko-kr/articles/102308 · 0자  · SVC-D26-011 경기도 취약계층 주택화재 안심보험(자동 가입 · 갱신 확인 필요)
+- https://www.swdeoksanmc.com/ · 13자 수원덕산병원 · ORG-NC25-ERDUKSAN 수원덕산병원
+- https://youth.go.kr/youth/youth/contents/emtGhvrHlForm.yt · 0자  · ORG-Y22-DIDIM 국립중앙청소년디딤센터, SVC-Y22-008 대안교육·진로·자립 회복 과정
+
+## 종료·마감 표현 (23)
+- https://beautifulfund.org/ · 접수 마감 · bb4130b1c3 아름다운재단, SVC-00092 자립준비청년 지원, SVC-00093 교육·생활지원 공모
+- https://gg24.gg.go.kr/svcreqst/selectSvcReqst.do?svc_seq=939 · 마감되었습니다 · SVC-Y22-014 2026 대안교육기관 등 학생 교복지원
+- https://hospitalfact.kr/clinics/%ED%8F%89%EC%95%88%ED%95%9C%EC%82%AC%EB%9E%91%EB%B3%91%EC%9B%90-9dd7483c-dae8-4e28-bbf8-377a2858f27b/ · 접수 마감/폐업 · osan26care019 평안한사랑병원, SVC-OSAN26-019 진료·검사·치료 연계
+- https://nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1353907 · 폐업 · ORG-D26-NTS 국세청 재해 피해 세정지원, SVC-D26-013 재해 피해 세정지원(납부기한 연장·재해손실세액공제)
+- https://www.goodneighbors.kr/ · 서비스 종료 · 2060149408 굿네이버스, SVC-00080 기업협력 위기가정 지원사업
+- https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare4/Welfare4_4.jsp · 폐업 · ORG-NC25-HSYCC 화성시청소년상담복지센터
+- https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare4/Welfare4_5.jsp · 폐업 · ORG-NC25-HSDREAM 화성시학교밖청소년지원센터
+- https://www.hscity.go.kr/www/partInfo/femaleFamily/Welfare8/Welfare8_4.jsp · 폐업 · ORG-NC26-HSWCSW 화성시서부종합사회복지관, ORG-NC26-HSNRW 화성시나래울종합사회복지관, ORG-NC26-HSSCSW 화성시남부종합사회복지관
+- https://www.nts.go.kr/ · 폐업 · ORG-D26-NTS 국세청 재해 피해 세정지원
+- https://www.osan.go.kr/depart/contents.do?mId=0403020500 · 폐업 · f6f1f88fda 오산시 지역아동센터
+- https://www.osan.go.kr/depart/contents.do?mId=0405020000 · 폐업 · d0f9a938bd 오산시학교밖청소년지원센터 꿈드림
+- https://www.osan.go.kr/depart/contents.do?mId=0502070000 · 폐업 · 72c103f3f5 오산시보건소
+- https://www.osan.go.kr/depart/welfareFacilities/list.do?mId=0401020000 · 폐업 · ORG-NC26-OSIL 오산중증장애인자립생활센터, ORG-NC26-OSSIGN 오산시수어통역센터, ORG-NC26-OSBLIND 오산시 시각장애인 등 생활지원센터
+- https://www.osan.go.kr/main.do · 폐업 · 438b636f15 오산시 동 행정복지센터, 216d1bb00c 오산시 중앙동 행정복지센터, ba39f0ee2e 오산시 대원1동 행정복지센터
+- https://www.pyeongtaek.go.kr/depart/contents.do?mid=0401030000 · 폐업 · ORG-NC26-PTHJ 합정종합사회복지관, ORG-NC26-PTBR 부락종합사회복지관, SVC-NC26-001 지역 종합사회복지 서비스·사례관리
+- https://www.pyeongtaek.go.kr/depart/contents.do?mid=0403060000 · 폐업 · ORG-NC26-PTSSEN 평택남부노인복지관, ORG-NC26-PTNSEN 평택북부노인복지관, ORG-NC26-PTWSEN 평택서부노인복지관
+- https://www.pyeongtaek.go.kr/depart/contents.do?mid=0405020000 · 폐업 · ORG-NC26-PTSV 평택성폭력상담소, ORG-NC26-PTDV 평택가정상담센터, SVC-NC26-016 성폭력 피해 상담·지원
+- https://www.pyeongtaek.go.kr/depart/contents.do?mid=0410050000 · 폐업 · ORG-NC26-PTEBD 에바다장애인종합복지관, ORG-NC26-PTNDIS 평택북부장애인복지관, ORG-NC26-PTDFAM 평택시장애인가족지원센터
+- https://www.pyeongtaek.go.kr/pyeongtaek/contents.do?mid=0302020000 · 폐업 · ORG-NC26-PTLAW 평택시 마을변호사 무료법률상담, SVC-NC26-018 마을변호사 무료법률상담
+- https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp · 폐업 · ORG-NC27-SWDVFC 수원가정상담소 부설 가정폭력상담소, ORG-NC27-SWWHL 수원여성의전화 부설 성·가정폭력 통합상담소, ORG-NC27-SWYSV 수원청소년성인권센터 부설 상담소
+- https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare09/welfare09-07.jsp · 폐업 · ORG-NC27-SWDISC 수원시장애인종합복지관, ORG-NC27-SWHMSD 호매실장애인종합복지관, ORG-NC27-SWBLIND 수원시 시각장애인 등 생활지원센터
+- https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-05/welfare14-05-17.jsp · 폐업 · ORG-NC26-SWYM 연무사회복지관, ORG-NC26-SWUM 우만종합사회복지관, ORG-NC26-SWYT 영통종합사회복지관
+- https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare14/welfare14-06/welfare14-06-06.jsp · 폐업 · ORG-NC27-SWSKCS SK청솔노인복지관, ORG-NC27-SWBBSEN 밤밭노인복지관, ORG-NC27-SWSHSEN 서호노인복지관
+
+## 서비스 이름이 쪽에 없음 (178)
+- http://www.ept.or.kr/main/sub.html?pageCode=13 · SVC-NC29-009 SVC-NC29-010 SVC-NC29-011 · SVC-NC29-009 발달 사정(심리·언어·감각운동), SVC-NC29-010 재활치료(감각운동·언어·심리), SVC-NC29-011 장애아동 가족 심리지원
+- http://www.ept.or.kr/main/sub.html?pageCode=18 · SVC-NC29-012 SVC-NC29-013 SVC-NC29-014 SVC-NC29-015 · SVC-NC29-012 직업상담·직업평가, SVC-NC29-013 직업적응훈련, SVC-NC29-014 마실카페 바리스타 훈련
+- http://www.ept.or.kr/main/sub.html?pageCode=95 · SVC-NC29-006 SVC-NC29-008 · SVC-NC29-006 접수상담·서비스안내상담, SVC-NC29-007 장애인 사례관리, SVC-NC29-008 부모역량 강화 「행복한 부모, 행복한 자녀」
+- https://chest.or.kr/ · SVC-00101 SVC-00102 SVC-00103 · b9afe80849 사회복지공동모금회(사랑의열매), SVC-00101 긴급지원 및 개인지원 연계, SVC-00102 복지기관 배분사업 공모
+- https://ggwf.gg.go.kr/ · SVC-00069 · df2f6968e5 경기복지재단, SVC-00069 복지정책·연구정보
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000064&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000064 · SVC-SSIS-WLF00000064 발달장애인 부모상담지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000076&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000076 · SVC-SSIS-WLF00000076 스포츠강좌이용권
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000078&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000078 · SVC-SSIS-WLF00000078 청소년특별지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000086&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000086 · SVC-SSIS-WLF00000086 (북한이탈주민) 탈북청소년 교육지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000100&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000100 · SVC-SSIS-WLF00000100 자산형성지원사업(희망저축계좌Ⅰ, Ⅱ)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000103&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000103 · SVC-SSIS-WLF00000103 노인장기요양보험 복지용구 급여
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000686&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000686 · SVC-SSIS-WLF00000686 가정위탁 양육지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000687&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000687 · SVC-SSIS-WLF00000687 가정위탁 학습활동 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000688&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000688 · SVC-SSIS-WLF00000688 결식아동 급식지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000690&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000690 · SVC-SSIS-WLF00000690 노숙인 보호 및 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000715&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000715 · SVC-SSIS-WLF00000715 노숙인 임시주거 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000717&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000717 · SVC-SSIS-WLF00000717 일본군'위안부' 피해자 생활안정지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000718&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000718 · SVC-SSIS-WLF00000718 장애인활동지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000720&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000720 · SVC-SSIS-WLF00000720 저소득층 청각장애인 재활지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000751&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000751 · SVC-SSIS-WLF00000751 청소년복지시설 운영 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000835&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00000835 · SVC-SSIS-WLF00000835 중, 고등학교 신입생 교복구입비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000892&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000892 · SVC-SSIS-WLF00000892 긴급복지 장제비지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000896&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000896 · SVC-SSIS-WLF00000896 중독관리통합지원센터 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000917&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000917 · SVC-SSIS-WLF00000917 긴급복지 주거지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00000948&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00000948 · SVC-SSIS-WLF00000948 학교 밖 청소년 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001023&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001023 · SVC-SSIS-WLF00001023 장애인활동지원 시추가지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001024&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001024 · SVC-SSIS-WLF00001024 저소득 한부모가정 초·중·고등학생  체험학습비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001044&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001044 · SVC-SSIS-WLF00001044 저소득 한부모가족 안경 구입비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001060&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001060 · SVC-SSIS-WLF00001060 대학생 근로장학금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001070&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001070 · SVC-SSIS-WLF00001070 척수장애인재활훈련지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001072&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001072 · SVC-SSIS-WLF00001072 가정폭력·성폭력 등 폭력 피해자 무료법률지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001076&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001076 · SVC-SSIS-WLF00001076 서민금융 활성화 지원(햇살론youth 보증사업)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001077&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001077 · SVC-SSIS-WLF00001077 가정폭력상담소 운영지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001084&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001084 · SVC-SSIS-WLF00001084 여성긴급전화 1366센터 운영 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001086&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001086 · SVC-SSIS-WLF00001086 특별현금급여(가족요양비)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001089&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001089 · SVC-SSIS-WLF00001089 교육급여(맞춤형 급여)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001101&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001101 · SVC-SSIS-WLF00001101 폭력피해자 주거지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001105&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001105 · SVC-SSIS-WLF00001105 가정폭력피해자 치료회복 프로그램 및 의료비지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001109&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001109 · SVC-SSIS-WLF00001109 청소년한부모 아동양육 및 자립지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001112&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001112 · SVC-SSIS-WLF00001112 긴급복지 교육지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001114&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001114 · SVC-SSIS-WLF00001114 이주배경 청소년 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001119&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001119 · SVC-SSIS-WLF00001119 차상위본인부담경감대상자지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001132&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001132 · SVC-SSIS-WLF00001132 생계급여(맞춤형 급여)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001139&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001139 · SVC-SSIS-WLF00001139 성매매 피해아동청소년 통합지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001141&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001141 · SVC-SSIS-WLF00001141 지역사회 청소년통합지원체계(청소년안전망)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001146&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001146 · SVC-SSIS-WLF00001146 시설 퇴소청소년 자립지원수당 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001160&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001160 · SVC-SSIS-WLF00001160 노숙자 등 알코올중독자 사례관리 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001162&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001162 · SVC-SSIS-WLF00001162 긴급복지 연료비 및 전기요금
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001166&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001166 · SVC-SSIS-WLF00001166 성폭력피해자 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001170&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001170 · SVC-SSIS-WLF00001170 장기요양급여 이용지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001172&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001172 · SVC-SSIS-WLF00001172 취업취약계층 고용지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001175&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001175 · SVC-SSIS-WLF00001175 자립준비청년 자립수당 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001177&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001177 · SVC-SSIS-WLF00001177 장기요양 본인부담금 감경
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001178&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001178 · SVC-SSIS-WLF00001178 청소년 발달장애인 방과후활동서비스
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001180&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00001180 · SVC-SSIS-WLF00001180 학대피해아동 쉼터 설치 및 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001235&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001235 · SVC-SSIS-WLF00001235 미등록 대안교육기관 이용 청소년 급식비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001237&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001237 · SVC-SSIS-WLF00001237 저소득 주민을 위한 경기도 부동산 중개보수 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001361&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001361 · SVC-SSIS-WLF00001361 경기도 산후조리비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001739&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001739 · SVC-SSIS-WLF00001739 1인 소상공인 고용보험료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001909&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00001909 · SVC-SSIS-WLF00001909 공공치료기관 이용 아동 재활치료비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002992&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00002992 · SVC-SSIS-WLF00002992 저소득 한부모가족 대학등록금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002993&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00002993 · SVC-SSIS-WLF00002993 저소득층 성인여성 위생용품 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00002994&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00002994 · SVC-SSIS-WLF00002994 중증장애인 택시요금 할인카드 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003169&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003169 · SVC-SSIS-WLF00003169 정신건강복지센터 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003178&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003178 · SVC-SSIS-WLF00003178 긴급복지 해산비지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003179&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003179 · SVC-SSIS-WLF00003179 긴급복지 의료지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003180&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003180 · SVC-SSIS-WLF00003180 긴급복지 생계지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003185&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003185 · SVC-SSIS-WLF00003185 청소년치료재활센터 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003200&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003200 · SVC-SSIS-WLF00003200 청소년동반자프로그램 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003204&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003204 · SVC-SSIS-WLF00003204 청소년상담1388 온라인상담
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003229&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003229 · SVC-SSIS-WLF00003229 긴급복지 사회복지시설이용지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003236&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003236 · SVC-SSIS-WLF00003236 청소년상담1388 전화상담
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003246&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003246 · SVC-SSIS-WLF00003246 청소년산모 임신·출산 의료비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003247&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003247 · SVC-SSIS-WLF00003247 재난적의료비 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003254&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003254 · SVC-SSIS-WLF00003254 청소년방과후아카데미운영지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003268&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003268 · SVC-SSIS-WLF00003268 가정위탁아동 상해보험료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003270&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003270 · SVC-SSIS-WLF00003270 입양·가정위탁아동 심리치료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003275&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00003275 · SVC-SSIS-WLF00003275 범죄피해자에 대한 경제적 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003288&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003288 · SVC-SSIS-WLF00003288 경기도 한부모가족복지시설 퇴소자 자립지원금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003392&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003392 · SVC-SSIS-WLF00003392 장애인가구 냉난방비
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003470&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003470 · SVC-SSIS-WLF00003470 조손가정 손자녀 대학신입생 입학금(등록금) 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003472&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003472 · SVC-SSIS-WLF00003472 청각장애인 인공달팽이관 수술지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003473&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003473 · SVC-SSIS-WLF00003473 청년 노동자 지원사업(중소기업 청년 노동자 지원사업)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003474&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003474 · SVC-SSIS-WLF00003474 카네이션 하우스 운영지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003476&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003476 · SVC-SSIS-WLF00003476 한방난임 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003574&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003574 · SVC-SSIS-WLF00003574 대학생 학자금 대출이자 지원(경기도)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003575&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003575 · SVC-SSIS-WLF00003575 경기도 의약품 안전사용 환경조성 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003657&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003657 · SVC-SSIS-WLF00003657 보완적 출산장려지원 (출산축하용품)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003676&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003676 · SVC-SSIS-WLF00003676 경기도 초등학생 치과주치의사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003678&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003678 · SVC-SSIS-WLF00003678 기초생활수급 노인 월동난방비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003679&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003679 · SVC-SSIS-WLF00003679 보훈수당 및 보훈대상 사망위로금 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003680&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003680 · SVC-SSIS-WLF00003680 어린이집 입학준비금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003696&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003696 · SVC-SSIS-WLF00003696 노숙인 일시보호소 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003697&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003697 · SVC-SSIS-WLF00003697 노숙인 자활시설 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003699&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003699 · SVC-SSIS-WLF00003699 독립유공자 의료비 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003763&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003763 · SVC-SSIS-WLF00003763 청각장애아동재활치료비
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003781&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003781 · SVC-SSIS-WLF00003781 보훈대상자 위문금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003786&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003786 · SVC-SSIS-WLF00003786 재해 이재민 구호물품 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003787&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003787 · SVC-SSIS-WLF00003787 재해 이재민·행려자 보호(행려자 응급구료비, 행려자 귀항여비, 무연고사망자 장례비 지원)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003788&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003788 · SVC-SSIS-WLF00003788 저소득 한부모가정 아동발달 지원계좌 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003789&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003789 · SVC-SSIS-WLF00003789 저소득 한부모가정 지원 (연료비)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003846&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003846 · SVC-SSIS-WLF00003846 누리과정 차액보육료 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003847&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003847 · SVC-SSIS-WLF00003847 국가유공자 생활보조보훈수당 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003881&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003881 · SVC-SSIS-WLF00003881 홍익일자리사업추진
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003927&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00003927 · SVC-SSIS-WLF00003927 청년 노동자 지원사업(청년 복지포인트)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004001&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004001 · SVC-SSIS-WLF00004001 저소득 재가노인 식사배달
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004069&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004069 · SVC-SSIS-WLF00004069 저소득 노인가구 건강보험료
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004070&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004070 · SVC-SSIS-WLF00004070 도비 장애수당
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004076&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004076 · SVC-SSIS-WLF00004076 경기여성 취업지원금 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004161&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004161 · SVC-SSIS-WLF00004161 정신질환자 치료지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004207&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004207 · SVC-SSIS-WLF00004207 경기도 청년노동자 통장(舊경기도 일하는 청년 통장)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004253&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004253 · SVC-SSIS-WLF00004253 보완적 출산장려지원 (첫째아이 이상 출산지원금 지급)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004473&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004473 · SVC-SSIS-WLF00004473 경기도 어린이·청소년 교통비 지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004511&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004511 · SVC-SSIS-WLF00004511 경기도 참전명예수당
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004650&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00004650 · SVC-SSIS-WLF00004650 청소년성문화센터설치운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004669&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00004669 · SVC-SSIS-WLF00004669 재외국민긴급지원비
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004700&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004700 · SVC-SSIS-WLF00004700 청년 면접합격 응원세트
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004759&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004759 · SVC-SSIS-WLF00004759 오산시 미취업청년과 중소기업상생사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004768&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004768 · SVC-SSIS-WLF00004768 경기도 소상공인 사업정리 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004801&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004801 · SVC-SSIS-WLF00004801 경기도 학자금 장기연체자 신용회복 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004990&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004990 · SVC-SSIS-WLF00004990 경기도 농어민 기회소득
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00004995&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00004995 · SVC-SSIS-WLF00004995 경기도 장애인 누림통장
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005004&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00005004 · SVC-SSIS-WLF00005004 치매검사비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005016&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005016 · SVC-SSIS-WLF00005016 다문화가족 도비지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005023&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00005023 · SVC-SSIS-WLF00005023 청소년부모 아동양육비 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005029&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005029 · SVC-SSIS-WLF00005029 경기남부청소년자립지원관
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005030&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005030 · SVC-SSIS-WLF00005030 경기북부청소년자립지원관
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005031&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00005031 · SVC-SSIS-WLF00005031 발달장애인 긴급돌봄사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005170&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005170 · SVC-SSIS-WLF00005170 경기청년 갭이어 프로그램 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005270&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005270 · SVC-SSIS-WLF00005270 경기도 소규모 노후주택 집수리 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005405&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005405 · SVC-SSIS-WLF00005405 청소년 자립두배통장
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005411&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00005411 · SVC-SSIS-WLF00005411 일상돌봄 서비스 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005442&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00005442 · SVC-SSIS-WLF00005442 긴급돌봄 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005445&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00005445 · SVC-SSIS-WLF00005445 자립준비청년(보호종료아동) 자립정착금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005567&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00005567 · SVC-SSIS-WLF00005567 정신건강 심리상담 바우처사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005590&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005590 · SVC-SSIS-WLF00005590 청소년 학습코칭 및 온라인서비스 제공
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005606&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005606 · SVC-SSIS-WLF00005606 한부모가족 아동양육비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005917&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005917 · SVC-SSIS-WLF00005917 오산시 화장장려금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005924&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005924 · SVC-SSIS-WLF00005924 어르신 안전 하우징
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005926&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005926 · SVC-SSIS-WLF00005926 햇살하우징 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005934&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005934 · SVC-SSIS-WLF00005934 오산시 초등학교 입학축하금 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00005974&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00005974 · SVC-SSIS-WLF00005974 경기청년 역량강화 기회지원 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006073&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006073 · SVC-SSIS-WLF00006073 경기도 청소년복지시설 퇴소청소년 자립정착금 지급
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006099&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006099 · SVC-SSIS-WLF00006099 경기임산부 친환경농산물 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006107&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006107 · SVC-SSIS-WLF00006107 경기도 분만취약지 임산부 교통비 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006126&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006126 · SVC-SSIS-WLF00006126 경기청년 매치업 플러스(북부특화형)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006191&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006191 · SVC-SSIS-WLF00006191 오산시 청년 및 신혼부부 주택임차 보증금 대출이자 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006211&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006211 · SVC-SSIS-WLF00006211 경기도이주여성상담센터
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006237&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006237 · SVC-SSIS-WLF00006237 안부살핌 우편서비스 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006239&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006239 · SVC-SSIS-WLF00006239 영양플러스 사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006246&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006246 · SVC-SSIS-WLF00006246 우수고등학교 해외유학 장학금(드림장학금)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006260&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006260 · SVC-SSIS-WLF00006260 장애인 주택개조사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006284&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006284 · SVC-SSIS-WLF00006284 한부모가족 공동 생활가정형(매입임대) 주거지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006301&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006301 · SVC-SSIS-WLF00006301 위기청년(가족돌봄, 고립은둔) 전담 지원사업
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006302&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006302 · SVC-SSIS-WLF00006302 성착취 피해 아동·청소년 퇴소자립지원수당
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006307&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006307 · SVC-SSIS-WLF00006307 자립지원 전담기관 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006311&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006311 · SVC-SSIS-WLF00006311 법문화교육(교육센터)
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006312&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006312 · SVC-SSIS-WLF00006312 성매매 방지 및 피해자 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006316&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006316 · SVC-SSIS-WLF00006316 전문기술인재장학금
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006331&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006331 · SVC-SSIS-WLF00006331 자살예방센터 운영
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006334&wlfareInfoReldBztpCd=01 · SVC-SSIS-WLF00006334 · SVC-SSIS-WLF00006334 장애인거주시설 이용
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006696&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006696 · SVC-SSIS-WLF00006696 저소득장애인 의료비 지원
+- https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00006773&wlfareInfoReldBztpCd=02 · SVC-SSIS-WLF00006773 · SVC-SSIS-WLF00006773 미등록 이주배경아동 보육지원금(어린이집 직접지원)
+- https://www.gjf.or.kr/main/intro.do · SVC-00070 · SVC-00070 직업교육·취업지원
+- https://www.habitat.or.kr/ · SVC-00100 · 22c1c42731 한국해비타트, SVC-00099 주거환경개선·집수리, SVC-00100 지역주거봉사·후원연계
+- https://www.kfhi.or.kr/ · SVC-00108 SVC-00109 · 9264a0fc94 희망친구 기아대책, SVC-00108 국내 위기아동·가정 지원, SVC-00109 아동성장·교육지원
+- https://www.medical.or.kr/ · SVC-00057 SVC-00058 · SVC-00057 취약계층 의료비 지원사업, SVC-00058 공공의료·의료사회사업 연계
+- https://www.nhis.or.kr/magazin/174/html/sub3.html · SVC-P26-012 · ORG-P26-LIFELINE 한국생명의전화, SVC-P26-012 24시간 위기 전화상담(생명의전화 1588-9191)
+- https://www.osan.go.kr/ · SVC-00015 SVC-00017 SVC-00018 SVC-00019 SVC-00027 SVC-00029 SVC-00030 SVC-00031 SVC-00032 SVC-00036 SVC-00037 SVC-00038 SVC-00039 SVC-00040 SVC-00047 SVC-00048 SVC-D26-001 · 259715c9f4 오산시청, SVC-00015 복지위기가구 관련부서 연계, SVC-00017 누구나돌봄 지역 접수·연계
+- https://www.osan.go.kr/main.do · SVC-00012 SVC-00013 SVC-X26-113 SVC-X26-114 SVC-X26-117 SVC-X26-118 SVC-X26-121 SVC-X26-122 SVC-X26-125 SVC-X26-126 SVC-X26-129 SVC-X26-130 SVC-X26-133 SVC-X26-134 SVC-X26-137 SVC-X26-138 · 438b636f15 오산시 동 행정복지센터, 216d1bb00c 오산시 중앙동 행정복지센터, ba39f0ee2e 오산시 대원1동 행정복지센터
+- https://www.osanidream.or.kr/play/play_list.asp · SVC-MON-20261124-003 SVC-MON-20261124-005 · SVC-MON-20261124-001 12월 놀이체육(2026), SVC-MON-20261124-002 12월 방송댄스(2026), SVC-MON-20261124-003 12월 놀이축제(2026)
+- https://www.osrc.or.kr/business01 · SVC-00035 · SVC-00035 장애인가족 지원, SVC-OS32-013 장애아동·청소년 발달지원·치료
+- https://www.ossw.or.kr/?r=home&c=2/16 · SVC-00008 · SVC-00008 사례관리
+- https://www.ossw.or.kr/?r=home&c=2/19 · SVC-00009 SVC-00010 SVC-OS32-011 SVC-OS32-012 · SVC-00009 아동·가족서비스, SVC-00010 지역사회보호·나눔, SVC-OS32-011 경계선 지능인 자립지원 「꽃피다」
+- https://www.redcross.or.kr/ · SVC-00105 · 020d4417f2 대한적십자사, SVC-00104 위기가정 긴급지원, SVC-00105 희망풍차 결연·생활지원
+- https://www.sc.or.kr/ · SVC-00084 · d4b65309ba 세이브더칠드런, SVC-00084 아동위기가정 지원, SVC-00085 아동보호·심리정서 사업
+- https://www.sdream.or.kr/ · SVC-00095 SVC-00096 · SVC-00094 멘토링 꿈장학, SVC-00095 SOS장학, SVC-00096 배움터 교육지원
+- https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare07/welfare07-06/welfare02_06_01.jsp · SVC-NC27-049 SVC-NC27-051 SVC-NC27-053 SVC-NC27-055 SVC-NC27-057 SVC-NC27-059 · ORG-NC27-SWDVFC 수원가정상담소 부설 가정폭력상담소, ORG-NC27-SWWHL 수원여성의전화 부설 성·가정폭력 통합상담소, ORG-NC27-SWYSV 수원청소년성인권센터 부설 상담소
