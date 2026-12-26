@@ -13,11 +13,11 @@ import argparse, concurrent.futures as cf, csv, hashlib, html, json, re, ssl, sy
 import urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = 'Mozilla/5.0 (compatible; welfare-resource-link-check/1.0)'
-END_WORDS = ['사업이 종료', '사업 종료', '운영 종료', '운영을 종료', '서비스 종료', '서비스를 종료', '폐지되었', '폐업',
+END_WORDS = ['사업이 종료', '사업 종료', '운영 종료', '운영을 종료', '서비스 종료', '서비스를 종료', '폐지되었',
              '접수 마감', '모집 마감', '마감되었습니다', '운영 중단', '운영을 중단', '잠정 중단']
 GONE_WORDS = ['페이지를 찾을 수 없', '존재하지 않는 페이지', '삭제된 게시물', '삭제되었거나', '잘못된 접근',
               '요청하신 페이지', '게시물이 존재하지', '해당 게시물이 없', 'page not found', '404 not found']
@@ -79,7 +79,8 @@ def fetch(url, timeout):
     for attempt, verify in ((1, True), (2, False)):  # 공공기관 인증서 사슬 누락이 잦아 두 번째는 검증 없이 본다(읽기만)
         if not verify:
             ctx = ssl._create_unverified_context()
-        req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9'})
+        safe_url = quote(url, safe=":/?#[]@!$&'()*+,;=%~")  # 한글 경로
+        req = urllib.request.Request(safe_url, headers={'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9'})
         try:
             with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
                 raw = r.read(1_500_000)
@@ -163,7 +164,8 @@ def summary(rows, secs, day):
     lines = [f'# 복지자원 근거 주소 점검 · {day}', '',
              f'- 주소 {n}개 · {secs}초 · 열리지 않음 {len(bad)} · 옮겨짐 {len(moved)} · 내용 없음 {len(empty)} · '
              f'종료·마감 표현 {len(ends)} · 서비스 이름 없음 {len(miss)} · 지난 점검 뒤 바뀜 {len(chg)}',
-             '- 열린다고 운영 중이라는 뜻은 아닙니다. 표시된 곳은 공식 자료로 다시 확인합니다.', '']
+             '- 열린다고 운영 중이라는 뜻은 아닙니다. 표시된 곳은 공식 자료로 다시 확인합니다.',
+             '- GitHub 서버(국외)에서 열기 때문에 국내 접속만 허용하는 누리집은 시간 초과·403으로 보일 수 있습니다. 시간 초과·403만으로 없어졌다고 보지 않습니다.', '']
 
     def sec(title, rs, extra):
         lines.append(f'## {title} ({len(rs)})')
