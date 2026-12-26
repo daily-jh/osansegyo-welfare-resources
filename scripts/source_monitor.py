@@ -149,6 +149,23 @@ def run(by_url, workers, timeout, previous):
                         'error': res.get('error', ''), 'length': len(res['text']), 'hash': digest,
                         'changed_since_previous': changed, 'flags': flags, 'end_words': ends,
                         'name_missing': missing, 'items': by_url[u]})
+    # 국외 서버에서는 같은 누리집에 몰려 시간 초과가 나는 일이 잦다: 연결 실패만 동시 접속을 줄여 한 번 더 연다.
+    retry = [r for r in out if r['status'] == 0]
+    if retry:
+        with cf.ThreadPoolExecutor(max(2, workers // 3)) as ex:
+            futs = {ex.submit(fetch, r['url'], timeout): r for r in retry}
+            for f in cf.as_completed(futs):
+                r, res = futs[f], f.result()
+                if res['status'] == 0:
+                    r['retried'] = True
+                    continue
+                flags, ends, missing = judge(r['url'], res, r['items'])
+                digest = hashlib.sha256(res['text'].encode()).hexdigest()[:16] if res['text'] else ''
+                p = prev.get(r['url'])
+                r.update({'status': res['status'], 'final_url': res['final_url'], 'title': res['title'],
+                          'error': res.get('error', ''), 'length': len(res['text']), 'hash': digest,
+                          'changed_since_previous': bool(p and p.get('hash') and digest and p['hash'] != digest),
+                          'flags': flags, 'end_words': ends, 'name_missing': missing, 'retried': True})
     out.sort(key=lambda r: r['url'])
     return out, round(time.time() - t0)
 

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,7 +26,7 @@ jobs:
       - name: Check every source URL
         run: |
           python scripts/source_monitor.py --out new.json --summary summary.md \
-            --previous review/source-monitor/latest.json --workers 16 --timeout 25
+            --previous review/source-monitor/latest.json --workers 12 --timeout 20
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
