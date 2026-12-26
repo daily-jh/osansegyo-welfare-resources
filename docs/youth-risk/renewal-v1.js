@@ -79,7 +79,7 @@ function go(n){
  if(n>1&&!p){n=1}
  if(libOpen){libOpen=false;document.body.classList.remove('rn-lib-open');const lb=$('rnLib');if(lb)lb.hidden=true}
  screen=n;document.body.classList.toggle('rn-wide',n===3||n===4);document.querySelectorAll('.rn-screen').forEach(s=>s.hidden=+s.dataset.screen!==n);
- nav();progress();if(n>1)render(n);
+ nav();progress();legend();if(n>1)render(n);
  const lb=$('rnLegacyBar');if(lb){lb.hidden=!(p&&n>1);lb.classList.toggle('rn-later',n>2)}$('rnGlobalResources').hidden=n===1;topBar();
  const h=n===1?$('rnAssessmentStart'):document.querySelector('.rn-screen[data-screen="'+n+'"] h2');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}
  window.scrollTo({top:0,behavior:'instant'});
@@ -108,7 +108,7 @@ $('rnPrev').onclick=()=>{if(libOpen){closeLib();return}go(Math.max(1,screen-1))}
  /* 2026-12-23 검수: 이전 첫 화면의 '긴급 전화' 창 복원(번호는 oy-entry-popups-v1.js CALLS와 같음). 평가 전에도 바로 건다. */
  const CALLS=[['112','경찰','범죄·학대·실종 긴급',1],['119','소방','응급·화재',1],['109','자살 위기','24시간 상담'],['1388','청소년','24시간 상담'],['117','학교폭력','신고·상담'],['1366','여성폭력','가정·성폭력·스토킹'],['129','복지 위기','긴급복지 상담']];
  const callBtn=$('rnHomeCalls');if(callBtn)callBtn.onclick=()=>pop('지금 바로 전화','<p>생명·신체가 위험하면 <b>112·119가 먼저</b>입니다. 평가를 마칠 때까지 기다리지 않습니다.</p><ul class="rn-calls">'+CALLS.map(([n,l,d,red])=>'<li><a class="rn-btn'+(red?' rn-call-red':'')+'" href="tel:'+n+'" aria-label="'+esc(l)+' '+n+' 전화 걸기"><b>'+n+'</b> '+esc(l)+'</a> <span class="rn-muted">'+esc(d)+'</span></li>').join('')+'</ul>');
- /* 2026-12-23 검수: 이전 화면의 '저장 안 한 응답' 경고 복원. 응답은 새로고침하면 사라지므로 결과가 있을 때만 묻는다. */
+ /* 2026-12-23 검수: 이전 화면의 '저장 안 한 응답' 경고 복원. 결과가 있을 때만 묻는다(응답은 이 탭에 임시로 남지만 이름·서술·계획 칸은 그렇지 않다). */
  window.addEventListener('beforeunload',e=>{if(p){e.preventDefault();e.returnValue=''}});
  /* 2026-12-23 리뉴얼: 연구보고서는 추가자료 안 목록으로, 오프라인 열기는 예전 화면처럼 https에서만 등록한다(학생 응답은 보관하지 않음). */
  const repBtn=$('rnHomeReports');if(repBtn)repBtn.onclick=ev=>{ev.preventDefault();openLib();setTimeout(()=>{const r=$('rnReports');if(r)r.scrollIntoView({block:'start'})},60)};
@@ -269,15 +269,23 @@ function progress(){
  el.querySelector('i').style.width=Math.round(a.done/25*100)+'%';
  const btn=el.querySelector('button');btn.hidden=a.first==null;btn.textContent=a.first==null?'':'안 고른 문항으로 ('+(25-a.done)+'개)';
 }
+/* 문항을 답하는 동안 0~4점의 뜻이 멀리 위에만 있어 되돌아가 봐야 했다 → 25문항 구간에서만 머리 아래에 한 줄로 붙인다(2026-12-26). */
+function legend(){
+ const el=$('rnLegend');if(!el)return;let on=false;
+ if(screen===1){try{const q=frame.contentDocument.getElementById('questions'),head=document.querySelector('.rn-head');if(q&&head){const r=q.getBoundingClientRect(),f=frame.getBoundingClientRect().top,b=head.getBoundingClientRect().bottom;on=f+r.top<b+20&&f+r.bottom>b+140}}catch(_){}}
+ if(el.hidden===on)el.hidden=!on;
+}
+addEventListener('scroll',()=>requestAnimationFrame(legend),{passive:true});addEventListener('resize',legend);
 function toFirstOpen(){
  const a=answered(),d=frame.contentDocument;if(!a||a.first==null||!d)return;const q=d.getElementById('qi'+a.first)||d.querySelector('input[name="q'+a.first+'"]');if(!q)return;
- const head=document.querySelector('.rn-head'),top=frame.getBoundingClientRect().top+window.scrollY+q.getBoundingClientRect().top-(head?head.offsetHeight:0)-16;
+ const lg=$('rnLegend');let legH=0;if(lg){const h=lg.hidden;lg.hidden=false;legH=lg.offsetHeight;lg.hidden=h}
+ const head=document.querySelector('.rn-head'),top=frame.getBoundingClientRect().top+window.scrollY+q.getBoundingClientRect().top-(head?head.offsetHeight:0)-legH-16;/* 점수 뜻 한 줄 높이만큼 더 띄운다 */
  window.scrollTo({top,behavior:'smooth'});
 }
 /* 불러온 화면(iframe)도 같은 글꼴로, 겹치는 완료 단추·이용현황은 숨긴다(완료는 아래 '응답 마치고 결과 보기'가 대신 누른다). */
 function skin(d){
  if(!d||!d.head||d.getElementById('rnSkin'))return;const x=d.createElement('style');x.id='rnSkin';
- x.textContent='html,body,body *:not(svg):not(svg *){font-family:SUIT,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif!important}.usage-stats,body>.footer,footer.footer,#complete{display:none!important}'
+ x.textContent='html .score-choice span{white-space:nowrap}html,body,body *:not(svg):not(svg *){font-family:SUIT,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif!important}.usage-stats,body>.footer,footer.footer,#complete{display:none!important}'
   /* 2026-12-23 포커스 표시: 불러온 화면 안의 각진 파란 네모(예전 공통 규칙)를 새 화면과 같은 은은한 테두리로 */
   +'html input:not([type=radio]):not([type=checkbox]):focus-visible,html select:focus-visible,html textarea:focus-visible,html input:not([type=radio]):not([type=checkbox]):focus,html select:focus,html textarea:focus{outline:0!important;outline-offset:0!important;border-color:#3b63d5!important;box-shadow:0 0 0 4px rgba(59,99,213,.2)!important}'
   +'html :is(button,a,summary,[role=button],label):focus-visible,html input:is([type=radio],[type=checkbox]):focus-visible{outline:2px solid #7d98e6!important;outline-offset:2px!important;box-shadow:0 0 0 6px rgba(59,99,213,.16)!important}'
@@ -339,7 +347,7 @@ function openQuick(){
  if(d.showModal&&!d.open)d.showModal();else d.setAttribute('open','');setTimeout(()=>$('rnQIn').focus(),0);
 }
 function closeQuick(){const d=$('rnQuick');if(d){if(d.close&&d.open)d.close();else d.removeAttribute('open')}}
-function guidePop(){pop('화면 안내','<ol class="rn-guide">'+QUICK().map(x=>'<li><b>'+x.s+'. '+esc(x.t)+'</b> '+esc(x.d)+(x.kids?'<br><small>'+x.kids.map(k=>esc(k[2])).join(' · ')+'</small>':'')+'</li>').join('')+'</ol><p class="rn-muted">아무 화면에서나 Ctrl K(맥은 ⌘ K)로 빠른 탐색을 열 수 있어요. 본문의 문항 번호, 근거, 법 조항은 누르면 팝업으로 설명이 떠요. 같은 응답을 이전 버전 화면에서 자세히 보려면 결과 위쪽의 "이전 버전으로 자세히 보기"를 누르세요.</p>')}
+function guidePop(){pop('화면 안내','<ol class="rn-guide">'+QUICK().map(x=>'<li><b>'+esc(x.t)+'</b> '+esc(x.d)+(x.kids?'<br><small>'+x.kids.map(k=>esc(k[2])).join(' · ')+'</small>':'')+'</li>').join('')+'</ol><p class="rn-muted">아무 화면에서나 Ctrl K(맥은 ⌘ K)로 빠른 탐색을 열 수 있어요. 본문의 문항 번호, 근거, 법 조항은 누르면 팝업으로 설명이 떠요. 같은 응답을 이전 버전 화면에서 자세히 보려면 결과 위쪽의 "이전 버전으로 자세히 보기"를 누르세요.</p>')}
 function topBar(){
  const sn=$('rnStepNow');if(sn)sn.textContent='현재 단계 '+screen+'/6 · '+SCREENS[screen-1];
  const v=$('rnVerdict');if(!v)return;
@@ -473,8 +481,10 @@ function groupCol(cls,title,sub,nums,extra){
  const rows=(extra||[]).map(x=>'<li class="rn-gx"><span class="rn-gn">!</span><span class="rn-gt">'+esc(x)+'</span></li>').join('')
   +nums.map(n=>{const v=p.answers[n-1];return '<li><span class="rn-gn">'+n+'</span><span class="rn-gt">'+esc(M.topic(n))+'</span>'+(typeof v==='number'?pips(v):'<span class="rn-gu">미상</span>')+'</li>'}).join('');
  const count=nums.length+(extra||[]).length;
- return '<section class="rn-gcol rn-g-'+cls+'"><header><h4>'+title+'</h4><span class="rn-gc">'+count+'</span></header><p class="rn-gsub">'+sub+'</p>'+(count?'<ul>'+rows+'</ul>':'<p class="rn-gnone">해당 없음</p>')+'</section>';
+ return '<section class="rn-gcol rn-g-'+cls+'"><header><h4>'+title+'</h4><span class="rn-gc">'+count+'</span></header><p class="rn-gsub">'+sub+'</p>'+(count?'<ul>'+rows+'</ul>'+(cls==='watch'&&count>6?'<button type="button" class="rn-link rn-gmore" data-gmore aria-expanded="false">나머지 '+(count-5)+'개 보기</button>':''):'<p class="rn-gnone">해당 없음</p>')+'</section>';
 }
+/* 휴대폰에서 '지켜보기'(1~2점)는 5개만 먼저 보이고 단추로 편다. 안전·조치 필요 묶음은 접지 않는다. */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gmore]');if(!b)return;const on=b.parentElement.classList.toggle('rn-gall');b.setAttribute('aria-expanded',String(on));b.textContent=on?'5개만 보기':'나머지 '+(b.parentElement.querySelectorAll('li').length-5)+'개 보기'});
 /* 담임교사용 3분 보기(2026-12-25). 역할을 '교사'로 골랐으면 나머지 결과를 접은 채로 연다. 판정·값은 그대로. */
 function quickCard(){
  if(!M.quick3)return '';let q;try{q=M.quick3(p,model.R)}catch(_){return ''}
@@ -506,7 +516,7 @@ function s2(){
   +'<section class="rn-verdict rn-v-'+tone+'"><p class="rn-vq">지금 안전 확인이 필요한가요?</p><p class="rn-va">'+esc(q1[0])+'</p><p class="rn-vs">'+esc(q1[1])+'</p><div class="rn-stats">'+stat(T.signal.length,'안전 신호','red')+stat(T.unknown.length,'미상','amber')+stat(T.zero.length,'0점 확인','green')+'</div></section>'
   +'<section class="rn-verdict rn-v-'+tierTone+'"><p class="rn-vq">어떤 지원이 먼저인가요?</p><p class="rn-va">'+esc(sp.title)+'</p>'+meter+'<p class="rn-vs">'+esc(sp.why)+'</p><p class="rn-muted">개입 수준: '+esc(sp.level)+(sp.pending.length?' · 확인할 것 '+sp.pending.length+'개':'')+'</p></section>'
   +strengthVerdict(stat)
-  +'</div>'+cmpCard()
+  +'</div>'+(cmpPrev?cmpCard():'')
   +'<section class="rn-card"><div class="rn-cardhead"><h3>문항 세 묶음</h3><span class="rn-muted">보기 편하게 나눈 것이고 판정에는 쓰지 않습니다.</span></div><div class="rn-groups">'
   +groupCol('now','즉시 확인','안전 문항 1점 이상·긴급 체크',g.now,g.explicit.map(x=>'긴급 체크: '+x))
   +groupCol('act','조치 필요','그 밖의 3~4점',g.act)+groupCol('watch','지켜보기','그 밖의 1~2점',g.watch)
@@ -517,7 +527,7 @@ function s2(){
   +'<div class="rn-two">'
   +'<section class="rn-card"><div class="rn-cardhead"><h3>영역별 응답</h3><span>'+popBtn('barsinfo','막대 읽는 법')+' <button type="button" class="rn-popbtn" data-figbars>그림 저장 (PNG)</button></span></div>'+barsHtml()+'</section>'
   +'<div><section class="rn-card rn-first"><h3>연결 첫걸음</h3><label class="rn-field">이미 다니는 기관이 있나요?<input id="rnExisting" value="'+esc(work.existing)+'" placeholder="예: ○○청소년상담복지센터"></label>'+fl+'</section></div>'
-  +'</div></div>';
+  +'</div>'+(cmpPrev?'':cmpCard())+'</div>';
 }
 /* ---------- 미상 먼저 확인할 순서(2026-12-25) ----------
    미상 문항을 안전 문항 → 단계에 미치는 영향이 큰 순으로 세우고, 문항별 면담 질문·관찰 단서를 붙인다.
@@ -593,6 +603,8 @@ function strengthCard(){
  const so=model.strengths;if(!so)return '';
  const other=(model.map3.good||[]).filter(x=>!/^실무자 확인: /.test(x));
  const head='<div class="rn-cardhead"><h3>강점 종합 판단</h3>'+popBtn('strinfo','판단 근거')+'</div>';
+ /* 강점을 고르지 않았으면 위 '무엇으로 도울 수 있나요?' 칸이 같은 말을 하므로 되풀이하지 않는다(서술에서 보인 강점이 있을 때만). */
+ if(so.level.k==='none'&&!other.length)return '';
  if(so.level.k==='none')return '<section class="rn-card rn-strsum" id="rnStrSum">'+head+'<p>강점·보호요인 선택 문항을 고르지 않았습니다. 1 평가 화면 25문항 아래에서 고르면 지원 방향·계획·보고서에 함께 들어갑니다.</p>'
   +(other.length?'<h4>서술·척도에서 보인 강점</h4>'+list(other,''):'')+'<p class="rn-muted">'+esc(so.guard)+'</p></section>';
  const side=(name,o)=>{const n=o.clear+o.some;return '<div class="rn-strside"><span>'+esc(name)+'</span><span class="rn-strpips" aria-hidden="true">'+[0,1,2,3,4].map(i=>'<i class="'+(i<o.clear?'c':i<n?'s':'')+'"></i>').join('')+'</span><b>'+n+'/5</b></div>'};
