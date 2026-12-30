@@ -1,6 +1,6 @@
 /* © 2026 오산세교종합사회복지관 김지훈 팀장. All rights reserved. */
 window.WELFARE_DATA = {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "schemaVersion": 2,
   "tiers": [
     {
@@ -2823,7 +2823,7 @@ window.WELFARE_DATA = {
           },
           "operationType": "확인 필요",
           "localAvailable": "확인 필요",
-          "source": "https://www.cyber1388.kr/",
+          "source": "https://www.osan1318.or.kr/1318/main.do",
           "verification": {
             "status": "미확인",
             "date": "",
@@ -2856,7 +2856,7 @@ window.WELFARE_DATA = {
           },
           "operationType": "확인 필요",
           "localAvailable": "확인 필요",
-          "source": "https://www.cyber1388.kr/",
+          "source": "https://www.osan1318.or.kr/1318/main.do",
           "verification": {
             "status": "미확인",
             "date": "",
@@ -4513,7 +4513,7 @@ window.WELFARE_DATA = {
       "scope": "경기도",
       "tier": "gyeonggi",
       "tierCity": "",
-      "reviewed": "2026-12-24",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -4636,7 +4636,7 @@ window.WELFARE_DATA = {
           "target": "가정 밖·일시보호 필요 청소년",
           "description": "경기도 내 청소년쉼터 운영 현황 및 입소 경로 안내. 시설별 대상·보호가능 여부 확인.",
           "method": "청소년상담 1388 및 관할 청소년안전망을 통해 문의",
-          "operation": "2026-11-24 재점검: 경기도 원문 서버 오류로 재열람 실패. 연계 전 담당기관에 직접 확인.",
+          "operation": "2026-11-24 재점검: 경기도 원문 서버 오류로 재열람 실패. 연계 전 담당기관에 직접 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [
@@ -4665,7 +4665,7 @@ window.WELFARE_DATA = {
             "date": "2026-10-24",
             "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -4677,8 +4677,8 @@ window.WELFARE_DATA = {
           "target": "도내 거주 및 대안교육기관 등 지정 요건에 해당하는 입학생",
           "description": "2026 학생 교복·단체복 실비 최대 40만원. 신청기한 2026.12.11 및 거주·중복지원 기준 확인.",
           "method": "경기민원24 사업 공고에서 신청·증빙 확인",
-          "operation": "2026-11-24 재점검: 경기민원24 원문 자동 열람 차단으로 재열람 실패. 연계 전 담당기관에 직접 확인.",
-          "editedOn": "2026-11-24",
+          "operation": "2026-11-24 재점검: 경기민원24 원문 자동 열람 차단으로 재열람 실패. 연계 전 담당기관에 직접 확인. · 2026-12-26 경기민원24 재열람: 「접수가 마감되었습니다」 표시(2026-12-11 마감). 2027년 공고 확인 필요.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "청소년"
@@ -4700,10 +4700,10 @@ window.WELFARE_DATA = {
           "source": "https://gg24.gg.go.kr/svcreqst/selectSvcReqst.do?svc_seq=939",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-10-24",
+            "date": "2026-12-26",
             "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-03-02"
           },
           "contacts": [],
           "rounds": [
@@ -7033,7 +7033,7 @@ window.WELFARE_DATA = {
           "target": "금융상담이 필요한 경기도민",
           "description": "신용회복·개인회생·파산 절차를 상담하고 필요한 채무조정 지원을 연계. 구체적인 지원요건은 상담에서 확인.",
           "method": "1899-6014 또는 센터 홈페이지에서 상담 사전예약",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-20",
           "tags": {
             "target": [
@@ -7058,7 +7058,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -7070,7 +7070,7 @@ window.WELFARE_DATA = {
           "target": "금융취약계층",
           "description": "가계 재무상담과 이용할 수 있는 복지정책 정보를 안내하고 관련 자원을 연계.",
           "method": "1899-6014 상담 예약 후 상황별 연계 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-20",
           "tags": {
             "target": [
@@ -7093,7 +7093,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -7105,7 +7105,7 @@ window.WELFARE_DATA = {
           "target": "불법추심 등 금융피해 상담이 필요한 경기도민",
           "description": "대부업체의 불법추심에 관한 상담과 채무자대리인 지원 연계를 안내. 대리인 선임과 소송지원 요건은 별도 확인.",
           "method": "1899-6014로 피해상담 및 법률지원 연계 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-11-02",
           "tags": {
             "target": [],
@@ -7127,7 +7127,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -7600,7 +7600,7 @@ window.WELFARE_DATA = {
       "scope": "경기도",
       "tier": "gyeonggi",
       "tierCity": "",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-26",
       "status": "운영중",
       "jurisdiction": "",
       "services": [
@@ -7662,7 +7662,7 @@ window.WELFARE_DATA = {
           },
           "operationType": "확인 필요",
           "localAvailable": "확인 필요",
-          "source": "https://www.gysc.or.kr/",
+          "source": "https://www.hi1318.or.kr/",
           "verification": {
             "status": "미확인",
             "date": "",
@@ -7680,8 +7680,8 @@ window.WELFARE_DATA = {
           "target": "경기도에 거주하는 9~24세 위기청소년",
           "description": "상담전문가가 청소년을 찾아가 정서적 지지와 심리상담을 제공하며 지역자원 및 기관 연계와 주변 환경 개입을 지원.",
           "method": "센터 031-248-1318에 담당창구와 오산 지역 연계 절차 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-11-02",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 경기도청소년상담복지센터 「찾아가는 상담」 안내 유지(9~24세, 031-248-1318).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "청소년",
@@ -7701,10 +7701,10 @@ window.WELFARE_DATA = {
           "source": "https://www.hi1318.or.kr/base/contents/view?contentsNo=15&menuLevel=3&menuNo=22",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -7716,8 +7716,8 @@ window.WELFARE_DATA = {
           "target": "디지털·미디어 이용습관으로 어려움을 겪는 만 9~18세 청소년",
           "description": "상담·심리검사와 치료기관 연계, 보호자교육을 지원. 치료지원 금액·대상 및 예산은 담당기관 확인. 종료된 2026년 여름 치유캠프를 현재 모집으로 표시하지 않음.",
           "method": "센터 031-248-1318에 상담·치료지원과 지역 연계 절차 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-11-02",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 「디지털미디어 피해 청소년 회복지원」 안내 유지(만 9~18세, 상담·치료기관 연계 최대 40만원, 사회적돌봄대상 60만원).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -7737,10 +7737,10 @@ window.WELFARE_DATA = {
           "source": "https://www.hi1318.or.kr/base/contents/view?contentsNo=17&menuLevel=3&menuNo=27",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -7788,7 +7788,7 @@ window.WELFARE_DATA = {
           "target": "돌봄 이용자·제공기관",
           "description": "통합돌봄 서부지원센터의 긴급·방문돌봄 및 일상생활 지원 연계 역할 확인. 근거는 부천 지역 협력사업으로 오산 직접 제공 범위는 확인되지 않음.",
           "method": "서부지원센터 032-351-8579에 제공 권역 문의. 오산은 관할 행정복지센터에서 지역 돌봄창구 확인",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-20",
           "tags": {
             "target": [
@@ -7808,7 +7808,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -7820,7 +7820,7 @@ window.WELFARE_DATA = {
           "target": "사회서비스 제공기관·종사자",
           "description": "통합돌봄 제공기관 종사자 역량강화 교육과 기관 간 보건·의료·복지·주거 협력체계 운영 사례 확인. 현재 교육 접수와 오산 기관 참여는 별도 문의.",
           "method": "기관 사업 공고",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-20",
           "tags": {
             "target": [
@@ -7841,7 +7841,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -7889,7 +7889,7 @@ window.WELFARE_DATA = {
           "target": "사회복지기관·종사자",
           "description": "사회복지 종사자를 위한 집합·온라인 교육, 월별 일정 및 연간 교육 편성표를 학습포털에서 제공. 과정별 대상·비용·접수기간 확인.",
           "method": "경기복지재단 사회복지 학습포털의 과정별 안내 확인",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-20",
           "tags": {
             "target": [
@@ -7912,7 +7912,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -7956,7 +7956,7 @@ window.WELFARE_DATA = {
           "target": "신청일 기준 경기도 1년 이상 계속 거주한 19세 이상 저신용 도민 중 불법사금융 피해 확인 요건 충족자",
           "description": "심사를 거쳐 최대 200만원, 연 1%, 최장 10년 상환. 신용 하위 10%(KCB 675 또는 NICE 724 이하), 수급·차상위·한부모는 하위 20%(KCB 700 또는 NICE 749 이하). 피해지원 상담확인서 또는 피해사실 확인서 필요. 재외국민·외국인·해외체류자, 2020~2022년 대출 미완제자 등 제외요건은 원문 확인. 접수 11.2.~11.30., 자금 소진 시 조기마감.",
           "method": "사회연대은행 1800-6751 사전상담 후 온라인 또는 방문 신청. 방문 접수 평일 09:00~17:00. 단순 피해신고만으로 신청 불가.",
-          "operation": "공식 공고상 2026.11.02.~11.30. 접수. 자금 소진 조기마감 및 심사 여부는 1800-6751 확인.",
+          "operation": "공식 공고상 2026.11.02.~11.30. 접수. 자금 소진 조기마감 및 심사 여부는 1800-6751 확인. · 공고 기재 접수기간(2026-11-30까지) 종료로 마감 처리(2026-12-26).",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [],
@@ -7981,7 +7981,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "경기도 2026-10-26 공식 보도자료 원문에서 자격·금리·기간·접수경로 확인; 잔여자금·실제 접수 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-01"
+            "next": ""
           },
           "contacts": [
             {
@@ -8054,7 +8054,7 @@ window.WELFARE_DATA = {
           "target": "취업희망 도민",
           "description": "경기도기술학교·경기북부 직업교육과 여성새일센터 등 직업훈련·취업지원 사업정보 제공. 과정별 대상과 모집공고를 확인.",
           "method": "재단 주요사업 안내에서 해당 과정의 잡아바·접수창구 확인",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-20",
           "tags": {
             "target": [],
@@ -8073,7 +8073,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -8119,7 +8119,7 @@ window.WELFARE_DATA = {
           "target": "경기도 내 예비창업자 또는 도내 주사무소를 둔 창업 3년 미만 여성기업",
           "description": "창업공간·특화교육·상담·사업화 및 판로 지원. 입주·지원 선정 및 잔여공간은 개별 공고 확인.",
           "method": "경기여성 창업플랫폼 꿈마루 안내 확인; 031-270-9773 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-11-02",
           "tags": {
             "target": [],
@@ -8143,7 +8143,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -8180,7 +8180,7 @@ window.WELFARE_DATA = {
       "scope": "경기도",
       "tier": "gyeonggi",
       "tierCity": "",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -8259,8 +8259,8 @@ window.WELFARE_DATA = {
           "target": "학교폭력 피해학생 및 보호자",
           "description": "교육지원청 Wee센터의 학교폭력 피해학생 상담·전담기관 연계 관련 업무. 선정된 2026 기관은 별도 확인.",
           "method": "학교·Wee센터에 실제 지정기관·연계 가능 여부 확인",
-          "operation": "2026-11-24 재점검: 등록된 원문이 2025.11. 전담지원기관 지정 공고(접수 종료). 연계 전 담당기관에 직접 확인.",
-          "editedOn": "2026-11-24",
+          "operation": "2026-11-24 재점검: 등록된 원문이 2025.11. 전담지원기관 지정 공고(접수 종료). 연계 전 담당기관에 직접 확인. · 2026-12-26 재열람: 근거 공고는 2026학년도 학교폭력 피해학생 전담지원기관 지정(2025-11 공고). 2027학년도 지정기관은 화성오산 Wee센터(031-379-1105) 확인.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "청소년",
@@ -8284,10 +8284,10 @@ window.WELFARE_DATA = {
           "source": "https://www.goehs.kr/goehs/na/ntt/selectNttInfo.do?bbsId=9826&mi=17846&nttSn=1212366",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-10-24",
-            "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-03-31"
           },
           "contacts": [],
           "rounds": []
@@ -8299,8 +8299,8 @@ window.WELFARE_DATA = {
           "target": "정서행동 지원이 필요한 경기도 학생",
           "description": "화성오산 Wee센터 학생마음바우처 및 중등 정서행동특성검사 심층평가 업무 안내.",
           "method": "학교·Wee센터에 의료·심리치료비 지원기준과 심사 확인",
-          "operation": "2026-11-24 재점검: 공식 페이지가 업무분장표뿐이라 학생마음바우처·심층평가 안내 근거로 부족. 연계 전 담당기관에 직접 확인.",
-          "editedOn": "2026-11-24",
+          "operation": "2026-11-24 재점검: 공식 페이지가 업무분장표뿐이라 학생마음바우처·심층평가 안내 근거로 부족. 연계 전 담당기관에 직접 확인. · 2026-12-26 재열람: 화성오산교육지원청 Wee센터 업무분장에 학생마음바우처(031-371-0663)·2차 사정심층평가(031-371-0658) 담당 유지.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -8325,10 +8325,10 @@ window.WELFARE_DATA = {
           "source": "https://munsi-m.goehs.kr/goehs/jo/jobshare/selectJobShareView.do?mi=18196",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-10-24",
-            "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -8365,7 +8365,7 @@ window.WELFARE_DATA = {
       "scope": "전국 민간",
       "tier": "national-private",
       "tierCity": "",
-      "reviewed": "2026-11-02",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -8444,8 +8444,8 @@ window.WELFARE_DATA = {
           "target": "주거·돌봄 위기 아동가구",
           "description": "아동가정의 전·월세 보증금과 주거환경 개선을 지원. 기존 포괄 서비스 중 주거 하위사업만 대조했으며 돌봄 전체를 검증한 것은 아님.",
           "method": "지역 사업기관에 주거지원 의뢰·심사 절차 확인",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-10-20",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 초록우산 국내 아동지원 사업 안내 유지(2025년 실적 기준 게시, 문의 1588-1940).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -8463,10 +8463,10 @@ window.WELFARE_DATA = {
           "source": "https://www.chorogusan.or.kr/domesticBiz/childSupport/Living.do",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -8478,8 +8478,8 @@ window.WELFARE_DATA = {
           "target": "자립준비청년",
           "description": "자립준비청년 대상 긴급생계비·대학등록금·자립교육 프로그램을 지원. 개별 모집과 지원조건은 사업기관 확인.",
           "method": "초록우산 지역 사업기관에 자립준비청년 지원사업 의뢰 절차 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-10-20",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 초록우산 국내 아동지원 사업 안내 유지(2025년 실적 기준 게시, 문의 1588-1940).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "청년"
@@ -8497,10 +8497,10 @@ window.WELFARE_DATA = {
           "source": "https://www.chorogusan.or.kr/domesticBiz/childSupport/Self-reliance.do",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -8512,8 +8512,8 @@ window.WELFARE_DATA = {
           "target": "건강·심리 지원이 필요한 아동",
           "description": "의료비와 심리검사·심리치료 지원사업 운영. 지원 한도·소득·질환·추천 요건은 개별 사업 확인.",
           "method": "초록우산 지역 사업기관에 의료지원 담당창구와 추천 절차 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-11-02",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 초록우산 국내 아동지원 사업 안내 유지(2025년 실적 기준 게시, 문의 1588-1940).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -8533,10 +8533,10 @@ window.WELFARE_DATA = {
           "source": "https://www.chorogusan.or.kr/domesticBiz/childSupport/Health&Safety.do",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -8573,7 +8573,7 @@ window.WELFARE_DATA = {
       "scope": "전국 민간",
       "tier": "national-private",
       "tierCity": "",
-      "reviewed": "2026-10-20",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -8584,8 +8584,8 @@ window.WELFARE_DATA = {
           "target": "경제적 위기 아동가구",
           "description": "위기가정 아동의 생계·의료·주거 등 맞춤 지원과 긴급사례지원 사업 운영. 대상자별 지원과 추천 절차는 지역 사업기관 확인.",
           "method": "굿네이버스 지역 사업기관에 위기가정사례 지원 의뢰·심사 절차 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-10-20",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 굿네이버스 국내 위기가정 지원 안내 유지(문의 1544-7944).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -8604,10 +8604,10 @@ window.WELFARE_DATA = {
           "source": "https://www.goodneighbors.kr/business/korea_welfare/crisis.gn",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -8619,8 +8619,8 @@ window.WELFARE_DATA = {
           "target": "취약 아동·가족",
           "description": "아주좋은이웃심리치유센터의 아동·가족 심리상담·치료와 마음건강증진교육 등 운영. 오산 이용권역·비용·대기는 별도 확인.",
           "method": "지역 사업기관에서 담당 심리치유센터와 이용조건 확인",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-10-20",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 굿네이버스 아동 심리정서 지원(아주좋은이웃심리치유센터) 안내 유지.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -8638,10 +8638,10 @@ window.WELFARE_DATA = {
           "source": "https://www.goodneighbors.kr/business/korea_welfare/psychoemotional.gn",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -8710,7 +8710,7 @@ window.WELFARE_DATA = {
       "scope": "전국 민간",
       "tier": "national-private",
       "tierCity": "",
-      "reviewed": "2026-10-20",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -8755,8 +8755,8 @@ window.WELFARE_DATA = {
           "target": "24세 이하 아동·청소년 동거, 중위소득 100% 이하 및 갑작스러운 위기 등 사업요건 충족 가정",
           "description": "갑작스러운 위기 발생 3개월 이내, 24세 이하 아동·청소년이 함께 사는 중위소득 100% 이하 가정 등을 심사하여 지원. 개인이 직접 신청할 수 없으며 기관이 신청.",
           "method": "사회복지기관·학교·공공기관 등에서 위기아동지원사업 홈페이지로 신청. 개인신청 불가",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-10-20",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 월드비전 위기아동 지원 안내 유지(만 23세 이하 아동 가정·중위소득 100% 이하·3개월 이내 위기, 기관을 통해서만 신청, 연중 수시 접수).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -8777,10 +8777,10 @@ window.WELFARE_DATA = {
           "source": "https://helpchild.or.kr/frt/board/business.do",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -10300,7 +10300,7 @@ window.WELFARE_DATA = {
       "scope": "오산시",
       "tier": "osan",
       "tierCity": "",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "",
       "services": [
@@ -10470,7 +10470,7 @@ window.WELFARE_DATA = {
               "전화"
             ]
           },
-          "operationType": "시즌",
+          "operationType": "공모형",
           "localAvailable": "가능",
           "source": "https://www.osanidream.or.kr/play/play_list.asp",
           "verification": {
@@ -10481,7 +10481,18 @@ window.WELFARE_DATA = {
             "next": "2026-12-31"
           },
           "contacts": [],
-          "rounds": []
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261124-001",
+              "service_id": "SVC-MON-20261124-001",
+              "name": "12월 놀이체육 운영기간",
+              "opens_on": "2026-12-05",
+              "closes_on": "2026-12-27",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_list.asp",
+              "verified_on": "2026-11-24"
+            }
+          ]
         },
         {
           "id": "SVC-MON-20261124-002",
@@ -10509,7 +10520,7 @@ window.WELFARE_DATA = {
               "전화"
             ]
           },
-          "operationType": "시즌",
+          "operationType": "공모형",
           "localAvailable": "가능",
           "source": "https://www.osanidream.or.kr/play/play_list.asp",
           "verification": {
@@ -10520,7 +10531,18 @@ window.WELFARE_DATA = {
             "next": "2026-12-31"
           },
           "contacts": [],
-          "rounds": []
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261124-002",
+              "service_id": "SVC-MON-20261124-002",
+              "name": "12월 방송댄스 운영기간",
+              "opens_on": "2026-12-02",
+              "closes_on": "2026-12-30",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_list.asp",
+              "verified_on": "2026-11-24"
+            }
+          ]
         },
         {
           "id": "SVC-MON-20261124-003",
@@ -10548,7 +10570,7 @@ window.WELFARE_DATA = {
               "전화"
             ]
           },
-          "operationType": "시즌",
+          "operationType": "공모형",
           "localAvailable": "가능",
           "source": "https://www.osanidream.or.kr/play/play_list.asp",
           "verification": {
@@ -10559,7 +10581,18 @@ window.WELFARE_DATA = {
             "next": "2026-12-31"
           },
           "contacts": [],
-          "rounds": []
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261124-003",
+              "service_id": "SVC-MON-20261124-003",
+              "name": "12월 놀이축제",
+              "opens_on": "2026-12-25",
+              "closes_on": "2026-12-25",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_list.asp",
+              "verified_on": "2026-11-24"
+            }
+          ]
         },
         {
           "id": "SVC-MON-20261124-004",
@@ -10674,6 +10707,284 @@ window.WELFARE_DATA = {
             "method": "오산아이드림센터 공식 프로그램 목록에서 프로그램명·일정 확인; 개별 공고 세부 미확인",
             "by": "자료 관리자",
             "next": "2026-12-31"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-MON-20261226-001",
+          "name": "1월 놀이체육(2027)",
+          "category": "교육·청소년",
+          "target": "자유놀이·롤링레스토랑 예약자(대상 연령은 안내문 확인)",
+          "description": "2027.1.2.(토)~1.24.(일) 3층 롤링쉐이크 놀이체육. 자유놀이·롤링레스토랑 예약자 무료. 1.30.~31.은 공연 주간으로 자전거만 운영.",
+          "method": "오산아이드림센터 누리집 예약 또는 031-374-5540 문의(신청 방법은 개별 공고 안내문 확인)",
+          "operation": "2026-12-26 오산아이드림센터 공식 개별 프로그램 공고 확인(예약 가능·잔여석은 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=231",
+          "editedOn": "2026-12-26",
+          "tags": {
+            "target": [
+              "영유아",
+              "아동"
+            ],
+            "need": [
+              "교육",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=231",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-26",
+            "method": "오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
+          },
+          "contacts": [],
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261226-001",
+              "service_id": "SVC-MON-20261226-001",
+              "name": "1월 놀이체육 운영기간",
+              "opens_on": "2027-01-02",
+              "closes_on": "2027-01-24",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_view.asp?sn=231",
+              "verified_on": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "SVC-MON-20261226-002",
+          "name": "1월 방송댄스(2027)",
+          "category": "교육·청소년",
+          "target": "5~7세 유아 및 어린이",
+          "description": "2027.1.14.(목)~1.28.(목) 2층 다목적실 방송댄스. 참가비 21,000원.",
+          "method": "오산아이드림센터 누리집 예약 또는 031-374-5540 문의(신청 방법은 개별 공고 안내문 확인)",
+          "operation": "2026-12-26 오산아이드림센터 공식 개별 프로그램 공고 확인(예약 가능·잔여석은 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=230",
+          "editedOn": "2026-12-26",
+          "tags": {
+            "target": [
+              "영유아",
+              "아동"
+            ],
+            "need": [
+              "교육",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=230",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-26",
+            "method": "오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
+          },
+          "contacts": [],
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261226-002",
+              "service_id": "SVC-MON-20261226-002",
+              "name": "1월 방송댄스 운영기간",
+              "opens_on": "2027-01-14",
+              "closes_on": "2027-01-28",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_view.asp?sn=230",
+              "verified_on": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "SVC-MON-20261226-003",
+          "name": "1월 롤링아트(2027)",
+          "category": "교육·청소년",
+          "target": "18개월~9세 이하(초등학교 2학년) 아동",
+          "description": "2027.1.5.(화)~1.31.(일) 1층 롤링아트. 자유놀이 이용요금 적용.",
+          "method": "오산아이드림센터 누리집 예약 또는 031-374-5540 문의(신청 방법은 개별 공고 안내문 확인)",
+          "operation": "2026-12-26 오산아이드림센터 공식 개별 프로그램 공고 확인(예약 가능·잔여석은 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=234",
+          "editedOn": "2026-12-26",
+          "tags": {
+            "target": [
+              "영유아",
+              "아동"
+            ],
+            "need": [
+              "교육",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=234",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-26",
+            "method": "오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
+          },
+          "contacts": [],
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261226-003",
+              "service_id": "SVC-MON-20261226-003",
+              "name": "1월 롤링아트 운영기간",
+              "opens_on": "2027-01-05",
+              "closes_on": "2027-01-31",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_view.asp?sn=234",
+              "verified_on": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "SVC-MON-20261226-004",
+          "name": "1월 월간만들기 「눈사람 모자 만들기」(2027)",
+          "category": "교육·청소년",
+          "target": "25개월~9세 이하(초등학교 2학년) 아동",
+          "description": "2027년 1월 2층 프로그램실 월간만들기. 무료. 일시는 안내문 확인(일부 일정 변경).",
+          "method": "오산아이드림센터 누리집 예약 또는 031-374-5540 문의(신청 방법은 개별 공고 안내문 확인)",
+          "operation": "2026-12-26 오산아이드림센터 공식 개별 프로그램 공고 확인(예약 가능·잔여석은 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=233",
+          "editedOn": "2026-12-26",
+          "tags": {
+            "target": [
+              "영유아",
+              "아동"
+            ],
+            "need": [
+              "교육",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=233",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-26",
+            "method": "오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
+          },
+          "contacts": [],
+          "rounds": []
+        },
+        {
+          "id": "SVC-MON-20261226-005",
+          "name": "겨울방학 특별프로그램 「오감으로 즐기는 미술 퍼포먼스」(2027)",
+          "category": "교육·청소년",
+          "target": "5~9세 아동",
+          "description": "2027.1.15.(금)·1.22.(금)·1.29.(금) 2층 다목적실 미술 퍼포먼스. 1인 5,000원.",
+          "method": "오산아이드림센터 누리집 예약 또는 031-374-5540 문의(신청 방법은 개별 공고 안내문 확인)",
+          "operation": "2026-12-26 오산아이드림센터 공식 개별 프로그램 공고 확인(예약 가능·잔여석은 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=232",
+          "editedOn": "2026-12-26",
+          "tags": {
+            "target": [
+              "영유아",
+              "아동"
+            ],
+            "need": [
+              "교육",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=232",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-26",
+            "method": "오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
+          },
+          "contacts": [],
+          "rounds": [
+            {
+              "round_id": "ROUND-MON-20261226-005",
+              "service_id": "SVC-MON-20261226-005",
+              "name": "겨울방학 특별프로그램 「오감으로 즐기는 미술 퍼포먼스」 운영기간",
+              "opens_on": "2027-01-15",
+              "closes_on": "2027-01-29",
+              "local_available": "가능",
+              "source_url": "https://www.osanidream.or.kr/play/play_view.asp?sn=232",
+              "verified_on": "2026-12-26"
+            }
+          ]
+        },
+        {
+          "id": "SVC-MON-20261226-006",
+          "name": "1월 롤링레스토랑(2027)",
+          "category": "교육·청소년",
+          "target": "영유아·아동과 보호자(대상·이용료는 안내문 확인)",
+          "description": "2027년 1월 2층 롤링레스토랑 운영. 일시·대상·이용료는 안내문 확인.",
+          "method": "오산아이드림센터 누리집 예약 또는 031-374-5540 문의(신청 방법은 개별 공고 안내문 확인)",
+          "operation": "2026-12-26 오산아이드림센터 공식 개별 프로그램 공고 확인(예약 가능·잔여석은 별도 확인). 원문: https://www.osanidream.or.kr/play/play_view.asp?sn=229",
+          "editedOn": "2026-12-26",
+          "tags": {
+            "target": [
+              "영유아",
+              "아동"
+            ],
+            "need": [
+              "교육",
+              "돌봄"
+            ],
+            "form": [
+              "서비스 제공"
+            ],
+            "intake": [
+              "온라인",
+              "전화"
+            ]
+          },
+          "operationType": "공모형",
+          "localAvailable": "가능",
+          "source": "https://www.osanidream.or.kr/play/play_view.asp?sn=229",
+          "verification": {
+            "status": "사업별 확인 필요",
+            "date": "2026-12-26",
+            "method": "오산아이드림센터 공식 개별 공고에서 프로그램명·일정·대상·이용료 확인; 예약 가능 여부 미확인",
+            "by": "자료 관리자",
+            "next": "2027-01-31"
           },
           "contacts": [],
           "rounds": []
@@ -13469,7 +13780,7 @@ window.WELFARE_DATA = {
           "target": "성착취 관련 위험·피해가 의심되는 청소년",
           "description": "아동청소년 성착취 피해 전문 상담·보호·수사 및 자립지원 연계 안내. 피해 유형 확정은 별도.",
           "method": "현재 안전·신고절차 우선, 전문센터 1551-9116 문의",
-          "operation": "2026-11-24 재점검: 공식 페이지 본문 확인 불충분(마주봄센터 안내 제목만 확인). 연계 전 담당기관에 직접 확인.",
+          "operation": "2026-11-24 재점검: 공식 페이지 본문 확인 불충분(마주봄센터 안내 제목만 확인). 연계 전 담당기관에 직접 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [
@@ -13498,7 +13809,7 @@ window.WELFARE_DATA = {
             "date": "2026-10-24",
             "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -13510,7 +13821,7 @@ window.WELFARE_DATA = {
           "target": "스토킹·교제폭력 관련 위기를 겪는 도민",
           "description": "피해자 안전주거·긴급지원과 심리·법률 연계 안내.",
           "method": "현재 안전과 연락 방식 확인, 전문센터 1551-9050 문의",
-          "operation": "2026-11-24 재점검: 공식 페이지 본문 확인 불충분(마주봄센터 안내 제목만 확인). 연계 전 담당기관에 직접 확인.",
+          "operation": "2026-11-24 재점검: 공식 페이지 본문 확인 불충분(마주봄센터 안내 제목만 확인). 연계 전 담당기관에 직접 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [
@@ -13540,7 +13851,7 @@ window.WELFARE_DATA = {
             "date": "2026-10-24",
             "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -14134,7 +14445,7 @@ window.WELFARE_DATA = {
       "scope": "인근 시",
       "tier": "near",
       "tierCity": "수원시",
-      "reviewed": "2026-11-02",
+      "reviewed": "2026-12-26",
       "status": "운영중",
       "jurisdiction": "사업별 관할·접수기준 확인",
       "services": [
@@ -14234,7 +14545,7 @@ window.WELFARE_DATA = {
           "target": "경기도 거주 기초생활수급권자·차상위계층 및 중위소득 65% 이하 저소득층",
           "description": "경기도 거주 수급권자·차상위계층·중위소득 65% 이하 저소득층의 의료비 지원을 상담. 1인당 500만원 범위 안내가 있으나 제외항목·등록·병원별 운영 및 심사를 확인해야 함.",
           "method": "수원병원 공공사업 담당 031-888-0681에 등록·필요서류·지원 가능 여부 문의",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-22",
           "tags": {
             "target": [
@@ -14260,7 +14571,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -14308,8 +14619,8 @@ window.WELFARE_DATA = {
           "target": "노숙인·외국인근로자와 자녀·국적 취득 전 결혼이민 여성과 자녀·난민 등",
           "description": "의료보장 사각지대 대상자의 입원진료·당일 외래수술 등 지원을 상담. 근로사실·진료항목·본인부담·심사요건은 공공사업과에서 확인.",
           "method": "공공사업과 사회사업팀 031-888-0681 상담 후 방문",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-11-02",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 외국인근로자등 의료지원사업 안내 유지(입원·당일수술 1회 300만원 범위, 공공사업과 031-888-0681).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [],
             "need": [
@@ -14328,10 +14639,10 @@ window.WELFARE_DATA = {
           "source": "https://www.medical.or.kr/suwon/contentsInfo.do?menu_no=1162",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -14368,7 +14679,7 @@ window.WELFARE_DATA = {
       "scope": "전국 공공",
       "tier": "national-public",
       "tierCity": "",
-      "reviewed": "2026-11-02",
+      "reviewed": "2026-12-26",
       "status": "운영중",
       "jurisdiction": "사업별 관할·접수기준 확인",
       "services": [
@@ -14414,8 +14725,8 @@ window.WELFARE_DATA = {
           "target": "불법사금융 채권추심 피해 또는 피해 우려가 있는 사람 등",
           "description": "공단 변호사의 불법추심 대응과 피해 관련 소송대리를 지원. 소송대리는 별도 소득 등 요건 심사.",
           "method": "금융감독원 1332 또는 공단 132 문의. 금융감독원 불법사금융 지킴이 온라인 신청 및 공단 지부·출장소 방문 경로 확인",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
-          "editedOn": "2026-11-02",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 재열람: 정책브리핑(2025-05-07) 안내 기준. 신청 1332(3번)·법률구조공단 132.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [],
             "need": [
@@ -14436,10 +14747,10 @@ window.WELFARE_DATA = {
           "source": "https://www.korea.kr/multi/visualNewsView.do?newsId=148942971",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-11-02",
-            "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -14487,7 +14798,7 @@ window.WELFARE_DATA = {
           "target": "연체 또는 채무 상환에 어려움이 있는 주민",
           "description": "채무조정 상담을 통해 개인워크아웃·프리워크아웃 등 적합한 절차와 법원 개인회생·파산 연계지원 여부를 안내.",
           "method": "서민금융통합지원센터 신용회복위원회 창구 상담; 세부 자격·서류는 위원회 확인",
-          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인.",
+          "operation": "공식 사업안내 확인. 실제 접수·지원 여부는 담당기관 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-10-22",
           "tags": {
             "target": [
@@ -14511,7 +14822,7 @@ window.WELFARE_DATA = {
             "date": "2026-11-02",
             "method": "공식 공개 사업안내에서 서비스 범위 확인; 실제 접수·예산·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-02"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -20050,7 +20361,7 @@ window.WELFARE_DATA = {
       "scope": "오산시",
       "tier": "osan",
       "tierCity": "",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-26",
       "status": "운영중",
       "jurisdiction": "화성·오산 지역 / 학교급별 접수 절차 확인",
       "services": [
@@ -20141,8 +20452,8 @@ window.WELFARE_DATA = {
           "target": "특수교육대상 학생·학교",
           "description": "순회교육·개별화교육 및 특수학급 협력적 수업지원 업무 안내.",
           "method": "학교·교육지원청에서 의뢰·배정 절차 확인",
-          "operation": "2026-11-24 재점검: 공식 페이지가 업무분장표뿐이라 서비스 안내 근거로 부족. 연계 전 담당기관에 직접 확인.",
-          "editedOn": "2026-11-24",
+          "operation": "2026-11-24 재점검: 공식 페이지가 업무분장표뿐이라 서비스 안내 근거로 부족. 연계 전 담당기관에 직접 확인. · 2026-12-26 재열람: 화성오산교육지원청 특수교육지원센터 업무분장에 순회교육·개별화교육 담당 유지(031-8054-7481 등).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -20165,10 +20476,10 @@ window.WELFARE_DATA = {
           "source": "https://goehs.kr/goehs/jo/jobshare/selectJobShareView.do?deptNm=%EC%B4%88%EB%93%B1%EA%B5%90%EC%9C%A1%EC%A7%80%EC%9B%90%EA%B3%BC&mi=18196",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-10-24",
-            "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -20205,7 +20516,7 @@ window.WELFARE_DATA = {
       "scope": "경기도",
       "tier": "gyeonggi",
       "tierCity": "",
-      "reviewed": "2026-11-24",
+      "reviewed": "2026-12-26",
       "status": "운영중",
       "jurisdiction": "경기도 학생 / 학교·교육지원청별 접수 확인",
       "services": [
@@ -20216,8 +20527,8 @@ window.WELFARE_DATA = {
           "target": "학업중단 위험이 있는 경기도 중·고교 학생",
           "description": "학교·지역 연계 학업중단 예방과 2026 대안교육 위탁기관 운영 안내. 재적학교 학적 관리.",
           "method": "재적학교와 위탁기관 사전협의·학교 추천 필요",
-          "operation": "2026-11-24 재점검: 공식 페이지 본문이 열리지 않음(메뉴만 확인). 연계 전 담당기관에 직접 확인.",
-          "editedOn": "2026-11-24",
+          "operation": "2026-11-24 재점검: 공식 페이지 본문이 열리지 않음(메뉴만 확인). 연계 전 담당기관에 직접 확인. · 2026-12-26 재열람: 대안교육 위탁(운영기간 매년 4.1.~12.31., 재적학교장 추천) 안내 유지. 2027 운영현황 게시 확인 필요.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "청소년"
@@ -20239,10 +20550,10 @@ window.WELFARE_DATA = {
           "source": "https://goe.go.kr/goe/cm/cntnts/cntntsView.do?cntntsId=1112&mi=10153",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-10-24",
-            "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-03-31"
           },
           "contacts": [],
           "rounds": []
@@ -20254,8 +20565,8 @@ window.WELFARE_DATA = {
           "target": "학업중단 숙려에 참여하는 학생",
           "description": "학교 내 대안교실 및 온라인 이음교실을 통한 학습·상담·관계회복 지원 안내.",
           "method": "학교별 숙려제·온라인 과정 신청 대상 및 개설 확인",
-          "operation": "2026-11-24 재점검: 등록된 원문 주소가 다른 공지(수능부정행위신고센터)로 바뀜, 출처 재지정 필요. 연계 전 담당기관에 직접 확인.",
-          "editedOn": "2026-11-24",
+          "operation": "2026-11-24 재점검: 등록된 원문 주소가 다른 공지(수능부정행위신고센터)로 바뀜, 출처 재지정 필요. 연계 전 담당기관에 직접 확인. · 2026-12-26 재열람: 2026 이음교실은 4~10월 운영 계획(12기수)으로 올해 운영이 끝났을 수 있음. 2027 계획 게시 확인 필요.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "청소년"
@@ -20277,10 +20588,10 @@ window.WELFARE_DATA = {
           "source": "https://www.goe.go.kr/goe/na/ntt/selectNttInfo.do?nttSn=2341259",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-10-24",
-            "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-03-31"
           },
           "contacts": [],
           "rounds": []
@@ -20292,8 +20603,8 @@ window.WELFARE_DATA = {
           "target": "학습·정서·돌봄 등 복합적 어려움의 학생",
           "description": "2026 학생맞춤통합지원 체계에 따른 학교-교육지원청-지역기관 협력 정책 안내.",
           "method": "재적학교 학생지원 담당자와 관할 교육지원청 문의",
-          "operation": "2026-11-24 재점검: 교육부 원문 서버 오류로 재열람 실패. 연계 전 담당기관에 직접 확인.",
-          "editedOn": "2026-11-24",
+          "operation": "2026-11-24 재점검: 교육부 원문 서버 오류로 재열람 실패. 연계 전 담당기관에 직접 확인. · 2026-12-26 재열람: 교육부 보도(2026-02-12) 기준 학생맞춤통합지원법 2026-03-01 시행·교육지원청 센터 설치.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -20317,10 +20628,10 @@ window.WELFARE_DATA = {
           "source": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105348&lev=0",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-10-24",
-            "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -20409,7 +20720,7 @@ window.WELFARE_DATA = {
           "target": "입교심사를 거친 치유과정 청소년",
           "description": "입교 과정에서 대안교육·학습권·진로탐색·자립 활동 병행.",
           "method": "입교 과정별 교육·자립지원 범위 확인",
-          "operation": "2026-11-24 재점검: 청소년 포털 원문 자동 열람 차단으로 재열람 실패. 연계 전 담당기관에 직접 확인.",
+          "operation": "2026-11-24 재점검: 청소년 포털 원문 자동 열람 차단으로 재열람 실패. 연계 전 담당기관에 직접 확인. · 2026-12-26 자동 열람이 막혀 재열람 실패, 연계 전 기관에 직접 확인.",
           "editedOn": "2026-11-24",
           "tags": {
             "target": [
@@ -20437,7 +20748,7 @@ window.WELFARE_DATA = {
             "date": "2026-10-24",
             "method": "정부·교육청 공식 안내 검토(실제 접수 별도)",
             "by": "자료 관리자",
-            "next": "2026-12-24"
+            "next": "2027-01-26"
           },
           "contacts": [],
           "rounds": []
@@ -22187,7 +22498,7 @@ window.WELFARE_DATA = {
       "scope": "오산시",
       "tier": "osan",
       "tierCity": "",
-      "reviewed": "2026-11-25",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "오산시",
       "services": [
@@ -22238,8 +22549,8 @@ window.WELFARE_DATA = {
           "target": "범죄·폭력 피해로 생활이 어려운 아동·청소년",
           "description": "경찰이 범죄 피해 아동·청소년을 발굴하면 대한적십자사가 맞춤형 회복 프로그램을 제공(LG 성금). 2026년 6월 26일 협약 후 1년간 운영.",
           "method": "개인 신청 창구는 보도에 없음. 사건을 맡은 경찰(학대예방경찰관·학교전담경찰관·피해자보호관)에게 연계 가능 여부를 문의.",
-          "operation": "언론 보도(2026-06-26)만 확인. 지원 기준·금액은 경찰서 확인.",
-          "editedOn": "2026-11-25",
+          "operation": "언론 보도(2026-06-26)만 확인. 지원 기준·금액은 경찰서 확인. · 2026-12-26 재열람: 기사(2026-06-26 협약) 기준 협약일부터 1년 지원. 2027-06 이후 연장 여부 확인 필요.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "아동",
@@ -22262,10 +22573,10 @@ window.WELFARE_DATA = {
           "source": "https://www.asiae.co.kr/article/2026062523102940607",
           "verification": {
             "status": "미확인",
-            "date": "",
-            "method": "",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "",
-            "next": "2026-12-26"
+            "next": "2027-06-26"
           },
           "contacts": [],
           "rounds": []
@@ -25232,7 +25543,7 @@ window.WELFARE_DATA = {
       "level": "경기도",
       "kind": "학교밖청소년지원센터",
       "summary": "경기도 광역 학교밖청소년지원센터(꿈드림). 시·군 꿈드림을 지원하고 광역 프로그램을 운영.",
-      "site": "http://www.gdream.or.kr",
+      "site": "https://gdream.or.kr/",
       "phone": "031-253-1519",
       "source": "https://www.data.go.kr/data/15154140/fileData.do",
       "scope": "경기도",
@@ -25513,7 +25824,7 @@ window.WELFARE_DATA = {
           },
           "operationType": "상시",
           "localAvailable": "확인 필요",
-          "source": "https://hwaseong.goodneighbors.kr/",
+          "source": "https://hwaseong.gcps.or.kr/",
           "verification": {
             "status": "미확인",
             "date": "2026-11-25",
@@ -30750,7 +31061,7 @@ window.WELFARE_DATA = {
       "scope": "인근 시",
       "tier": "near",
       "tierCity": "수원시",
-      "reviewed": "2026-12-17",
+      "reviewed": "2026-12-26",
       "status": "미확인",
       "jurisdiction": "수원시 주민 대상(오산 거주자 이용 여부 확인 필요)",
       "services": [
@@ -30761,8 +31072,8 @@ window.WELFARE_DATA = {
           "target": "결혼이민자, 다문화가족, 외국인주민",
           "description": "한국어교육, 가족상담, 통번역, 자녀 언어발달 지원 등. 세부 사업은 센터 확인.",
           "method": "센터 전화·방문.",
-          "operation": "수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인.",
-          "editedOn": "2026-12-17",
+          "operation": "수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정) 확인(2026-12-17). 실제 접수·대상은 기관 확인. · 2026-12-26 재열람: 수원시청 누리집 「수원시 다문화가족지원센터」 안내 유지(송원로 63 3~4층, 센터 257-8504).",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "다문화",
@@ -30787,10 +31098,10 @@ window.WELFARE_DATA = {
           "source": "https://www.suwon.go.kr/sw-www/deptHome/dep_welfare/welfare11/welfare11-06.jsp",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-12-17",
-            "method": "수원시청 누리집 「다문화가족지원센터」(2024-06-20 수정) 대조",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
-            "next": "2027-03-17"
+            "next": "2027-03-26"
           },
           "contacts": [],
           "rounds": []
@@ -40204,11 +40515,11 @@ window.WELFARE_DATA = {
       "summary": "이혼·가정폭력·상속·양육비 등 가족 문제를 법률상담하고, 저소득·취약계층에게 가사 소송구조를 하는 민간 비영리 법률상담기관.",
       "site": "https://www.lawhome.or.kr/",
       "phone": "1644-7077",
-      "source": "https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf",
+      "source": "https://www.lawhome.or.kr/",
       "scope": "전국 민간",
       "tier": "national-private",
       "tierCity": "",
-      "reviewed": "2026-12-24",
+      "reviewed": "2026-12-26",
       "status": "운영중",
       "jurisdiction": "전국",
       "services": [
@@ -40219,8 +40530,8 @@ window.WELFARE_DATA = {
           "target": "이혼·가정폭력·상속·양육비 등 가족 문제로 법률 도움이 필요한 사람(소송구조는 저소득·취약계층)",
           "description": "이혼, 가정폭력, 상속·유언, 양육비 같은 가족 문제를 법률상담하고, 저소득·취약계층에게는 가사 사건 소송구조를 합니다. 월요일 저녁 야간상담·화상상담도 있습니다. 소송 결과를 보장하지 않습니다.",
           "method": "대표전화 1644-7077로 상담 예약·문의. 소송구조 대상은 상담 때 확인.",
-          "operation": "한국가정법률상담소 소식지(2025-03) 기준. 무료 여부·대상은 연계 전 확인.",
-          "editedOn": "2026-12-24",
+          "operation": "한국가정법률상담소 소식지(2025-03) 기준. 무료 여부·대상은 연계 전 확인. · 2026-12-26 재열람: 소식지 PDF 주소가 없어져(404) 누리집으로 바꿈. 상담전화 1644-7077, 화상·면접·사이버상담 예약, 월요일 야간상담 사전예약제.",
+          "editedOn": "2026-12-26",
           "tags": {
             "target": [
               "가족·한부모",
@@ -40243,11 +40554,11 @@ window.WELFARE_DATA = {
           },
           "operationType": "상시",
           "localAvailable": "확인 필요",
-          "source": "https://www.lawhome.or.kr/webbook/gajung_202503/res/pages/pages.pdf",
+          "source": "https://www.lawhome.or.kr/",
           "verification": {
             "status": "사업별 확인 필요",
-            "date": "2026-12-24",
-            "method": "출처 웹 열람(2026-12-24)",
+            "date": "2026-12-26",
+            "method": "2026-12-26 공식 안내 재열람; 실제 접수·선정 미확인",
             "by": "자료 관리자",
             "next": "2027-06-24"
           },
